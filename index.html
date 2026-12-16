@@ -165,7 +165,9 @@ const Store = (function () {
   let data = { python: blank.python(), llm: blank.llm(), permit: blank.permit(), azure: blank.azure(), last: null };
   try {
     // First visit on a new browser (e.g. the GitHub Pages copy): start from the progress saved in the Claude copy on 2026-12-15.
-    const s = JSON.parse(localStorage.getItem(KEY) || SEED);
+    let raw = localStorage.getItem(KEY);
+    if (!raw || !/"quizDone":true|"done":true|"ex":true|"best":[1-9]/.test(raw)) raw = SEED; // blank or never-started copy: use the seed
+    const s = JSON.parse(raw);
     if (s && typeof s === "object") {
       if (s.python && typeof s.python === "object") data.python = s.python;
       if (s.llm && typeof s.llm === "object") data.llm = s.llm;
