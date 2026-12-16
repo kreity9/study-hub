@@ -160,10 +160,12 @@ video{max-width:100%}
 // Each section owns ONE slice and merges only that slice. One debounced writer for all three.
 const Store = (function () {
   const KEY = "studyhub.v1";
+  const SEED = '{"python":{"1":{"quiz":3,"quizDone":true,"ex":false,"code":null,"hints":0,"act":{"match":true,"order":false,"fill":false}}},"llm":{"1":{"quiz":4,"quizDone":true,"scen":true,"scenBest":3,"widget":true,"act":{"match":true,"order":false,"fill":false}}},"permit":{"mods":{"1":{"best":7,"done":true}},"tests":[]},"azure":{"mods":{"1":{"quiz":3,"quizDone":true,"scen":true,"scenBest":3,"widget":true,"act":{"match":true,"order":false,"fill":false}}},"check":{}},"last":{"h":"azure-module-2","t":"lesson","at":1797377781197}}';
   const blank = { python: () => ({}), llm: () => ({}), permit: () => ({ mods: {}, tests: [] }), azure: () => ({ mods: {}, check: {} }) };
   let data = { python: blank.python(), llm: blank.llm(), permit: blank.permit(), azure: blank.azure(), last: null };
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    // First visit on a new browser (e.g. the GitHub Pages copy): start from the progress saved in the Claude copy on 2026-12-15.
+    const s = JSON.parse(localStorage.getItem(KEY) || SEED);
     if (s && typeof s === "object") {
       if (s.python && typeof s.python === "object") data.python = s.python;
       if (s.llm && typeof s.llm === "object") data.llm = s.llm;
