@@ -1,0 +1,944 @@
+{
+ "title": "Python Winter Course: Beginner Python in 3 Hours 45 Minutes",
+ "research": {
+  "sources": [
+   {
+    "url": "https://docs.python.org/3/tutorial/introduction.html",
+    "label": "VERIFIED",
+    "note": "Opened. Order: numbers, strings, lists, then first programming steps. Pitfalls: / always gives float, strings immutable, b = a does not copy a list."
+   },
+   {
+    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+    "label": "VERIFIED",
+    "note": "Opened. Order: if/elif/else, for, range, break/continue, functions. Pitfalls: range stop excluded, missing return gives None, mutable default arguments, changing a collection while looping."
+   },
+   {
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "label": "VERIFIED",
+    "note": "Opened. Lists then tuples, sets, dictionaries, looping. Pitfalls: list.sort() returns None, KeyError vs get(), {} is a dict not a set."
+   },
+   {
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+    "label": "VERIFIED",
+    "note": "Opened. f-strings, format specs like :.2f, open() modes, with statement, 'w' erases files, read() returns strings."
+   },
+   {
+    "url": "https://docs.python.org/3/tutorial/errors.html",
+    "label": "VERIFIED",
+    "note": "Opened. Syntax errors vs exceptions, try/except/else/finally. Pitfalls: catching too broadly, keep try block small."
+   },
+   {
+    "url": "https://wiki.python.org/moin/BeginnersGuide",
+    "label": "VERIFIED",
+    "note": "Opened, but it only redirects to the python.org getting-started page, so it confirmed nothing about topic order."
+   },
+   {
+    "url": "https://automatetheboringstuff.com/3e/",
+    "label": "VERIFIED",
+    "note": "Opened. Chapter order: basics, if/else, loops, functions, debugging, lists, dictionaries, strings, regex, files. Matches this course order closely."
+   },
+   {
+    "url": "https://www.py4e.com/lessons",
+    "label": "VERIFIED",
+    "note": "Opened. Python for Everybody order: variables, conditionals, functions, loops, strings, files, lists, dictionaries. Same core topics; this course puts functions after lists and files last."
+   }
+  ],
+  "common_mistakes": [
+   "Forgetting that input() always returns a string, so int() or float() is needed before doing math",
+   "Using = (store) when == (compare) is needed",
+   "Forgetting the colon at the end of if, for, while, and def lines",
+   "Wrong or mixed indentation inside blocks",
+   "Thinking range(n) includes n; it stops one short",
+   "Off-by-one errors with indexes, which start at 0",
+   "Using a name before creating it (NameError) or misspelling it; names are case sensitive",
+   "Joining a string and a number with + without str() (TypeError); f-strings avoid this",
+   "Writing x = my_list.sort(), which sets x to None; use sorted() for a new list",
+   "Thinking b = a copies a list; both names point at the same list",
+   "Printing inside a function when the job needs return (function returns None)",
+   "Infinite while loops because the condition never changes",
+   "Reading a missing dictionary key with d[key] (KeyError); use get() or in",
+   "Opening a file with 'w' and erasing its old contents by accident",
+   "Catching every error with a bare except, which hides real bugs"
+  ]
+ },
+ "modules": [
+  {
+   "id": 1,
+   "title": "Print, Variables, and Types",
+   "minutes": 25,
+   "goals": [
+    "Show messages on the screen with print()",
+    "Store values in variables and give them good names",
+    "Tell the four basic types apart: str, int, float, bool",
+    "Use type() and str() to check and convert values"
+   ],
+   "lesson": [
+    {
+     "heading": "Your first line of Python",
+     "text": "Python is a programming language that reads your instructions one line at a time, top to bottom. The print() function shows text on the screen. Text goes inside quotes, and the quotes are not shown in the output.",
+     "code": "print(\"Hello, snowy world!\")\nprint(\"Time for hot cocoa\")",
+     "output": "Hello, snowy world!\nTime for hot cocoa"
+    },
+    {
+     "heading": "Strings and comments",
+     "text": "A piece of text in quotes is called a string. You can use single quotes or double quotes, just be consistent. A line starting with # is a comment. Python ignores comments, so you can use them to leave notes for yourself.",
+     "code": "# This line is a note, Python skips it\nprint('Single quotes work')\nprint(\"So do double quotes\")",
+     "output": "Single quotes work\nSo do double quotes"
+    },
+    {
+     "heading": "Variables are labeled boxes",
+     "text": "A variable is a name that holds a value. You create one with a single equals sign. The name goes on the left and the value goes on the right. Later you can use the name instead of retyping the value.",
+     "code": "snow_inches = 8\nmessage = \"Snow day!\"\nprint(message)\nprint(snow_inches)",
+     "output": "Snow day!\n8"
+    },
+    {
+     "heading": "Changing a variable",
+     "text": "A variable can be given a new value at any time. Python always uses the most recent value. You can even use the old value to work out the new one.",
+     "code": "snow_inches = 8\nsnow_inches = snow_inches + 4\nprint(snow_inches)",
+     "output": "12"
+    },
+    {
+     "heading": "The four basic types",
+     "text": "Every value has a type. A str is text, an int is a whole number, a float is a number with a decimal point, and a bool is True or False. Use type() to ask Python what something is. Notice that \"5\" in quotes is a str, not a number.",
+     "code": "print(type(\"cocoa\"))\nprint(type(5))\nprint(type(5.5))\nprint(type(True))\nprint(type(\"5\"))",
+     "output": "<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>\n<class 'str'>"
+    },
+    {
+     "heading": "Naming rules and a common mistake",
+     "text": "Variable names can use letters, numbers, and underscores, but cannot start with a number or contain spaces. Python is case sensitive, so Snow and snow are different names. Use lowercase words joined by underscores, like ski_lift_price. A very common beginner mistake is using a name before you create it, which gives a NameError. Joining a str and an int with + also fails, so use str() to convert the number first.",
+     "code": "ski_lift_price = 75\nprint(\"Ticket: $\" + str(ski_lift_price))",
+     "output": "Ticket: $75"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does the print() function do?",
+     "options": [
+      "Sends a document to a printer",
+      "Shows a value on the screen",
+      "Saves a value in a variable",
+      "Deletes a variable"
+     ],
+     "answer": 1,
+     "why": "print() displays text or values on the screen so you can see what your program is doing."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "x = 5\ny = x + 2\nprint(y)",
+     "options": [
+      "5",
+      "x + 2",
+      "7",
+      "y"
+     ],
+     "answer": 2,
+     "why": "x holds 5, so x + 2 is 7. That 7 is stored in y, and print(y) shows 7."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "print(\"snow\" + \"man\")",
+     "options": [
+      "snowman",
+      "snow man",
+      "snow + man",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "Using + on two strings joins them together with nothing between. That is called concatenation."
+    },
+    {
+     "q": "Which one is a good, valid variable name?",
+     "options": [
+      "2snow",
+      "snow-depth",
+      "snow depth",
+      "snow_depth"
+     ],
+     "answer": 3,
+     "why": "Names cannot start with a number, and they cannot have dashes or spaces. Underscores are fine."
+    }
+   ],
+   "exercise": {
+    "title": "Build a Snowman Profile",
+    "instructions": "Create five variables that describe a snowman: snowman_name (a str), height_inches (an int, bigger than 0), temperature_f (a float, like 28.5), is_melting (a bool), and description. Build description by joining text with + so it reads like: Frosty is 48 inches tall. Remember to use str() on the number. Use print(description) at the end to see your result.",
+    "starter": "# TODO 1: give the snowman a name (a str)\nsnowman_name = None\n\n# TODO 2: give the snowman a height in inches (an int bigger than 0)\nheight_inches = None\n\n# TODO 3: today's temperature (a float such as 28.5)\ntemperature_f = None\n\n# TODO 4: is the snowman melting? (True or False)\nis_melting = None\n\n# TODO 5: build a sentence: name + \" is \" + height + \" inches tall.\"\n# Hint: use str(height_inches) so + works\ndescription = None\n\nprint(description)\n",
+    "hints": [
+     "A str needs quotes, like \"Frosty\". An int has no quotes, like 48.",
+     "A float must have a decimal point, like 28.5. A bool is True or False with a capital letter and no quotes.",
+     "description = snowman_name + \" is \" + str(height_inches) + \" inches tall.\""
+    ],
+    "tests": "assert isinstance(snowman_name, str) and snowman_name.strip() != '', 'snowman_name should be a str with at least one letter, like \"Frosty\".'\nassert type(height_inches) is int, 'height_inches should be a whole number (int) like 48, with no quotes.'\nassert height_inches > 0, 'height_inches should be bigger than 0.'\nassert type(temperature_f) is float, 'temperature_f should be a float, so include a decimal point like 28.5.'\nassert type(is_melting) is bool, 'is_melting should be True or False (capital letter, no quotes).'\nexpected = snowman_name + ' is ' + str(height_inches) + ' inches tall.'\nassert description == expected, 'description should be exactly: ' + expected + ' but yours is: ' + repr(description)\nprint('PASS')\n",
+    "solution": "snowman_name = \"Frosty\"\nheight_inches = 48\ntemperature_f = 28.5\nis_melting = False\ndescription = snowman_name + \" is \" + str(height_inches) + \" inches tall.\"\n\nprint(description)\n"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Input, Strings, and f-strings",
+   "minutes": 25,
+   "goals": [
+    "Ask the user a question with input()",
+    "Convert text to numbers with int() and float()",
+    "Use common string methods like upper(), strip(), and len()",
+    "Pick out letters with indexing and slicing",
+    "Build messages with f-strings"
+   ],
+   "lesson": [
+    {
+     "heading": "Asking a question with input()",
+     "text": "The input() function pauses the program and waits for the user to type something and press Enter. Whatever they type is handed back to your code. Store it in a variable so you can use it later.",
+     "code": "name = input(\"What is your name? \")\nprint(\"Welcome, \" + name)"
+    },
+    {
+     "heading": "Input is always a string",
+     "text": "Even if the user types 5, input() gives you the text \"5\", not the number 5. To do math you must convert it with int() for whole numbers or float() for decimals. Forgetting this is one of the most common beginner mistakes.",
+     "code": "text = \"3\"\ncups = int(text)\nprint(cups + 1)\nprint(text + \"1\")",
+     "output": "4\n31"
+    },
+    {
+     "heading": "String methods",
+     "text": "A method is a built-in action that belongs to a value, written with a dot. Strings have many: upper() and lower() change the case, strip() removes extra spaces from the ends, and title() capitalizes each word. The len() function counts the characters. Methods return a new string and do not change the original.",
+     "code": "drink = \"  hot cocoa  \"\nprint(drink.strip())\nprint(drink.strip().upper())\nprint(drink.strip().title())\nprint(len(drink.strip()))",
+     "output": "hot cocoa\nHOT COCOA\nHot Cocoa\n9"
+    },
+    {
+     "heading": "Indexing and slicing",
+     "text": "Each character in a string has a position called an index, and counting starts at 0. Use square brackets to grab one character. A slice like word[0:4] gives characters from index 0 up to but not including index 4. A negative index counts from the end, so -1 is the last character.",
+     "code": "word = \"snowflake\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:4])\nprint(word[4:])",
+     "output": "s\ne\nsnow\nflake"
+    },
+    {
+     "heading": "f-strings: the easy way to build text",
+     "text": "Put the letter f before the opening quote, then write variables inside curly braces. Python swaps in their values. This is much easier than gluing pieces together with + and str(). Python even converts numbers for you.",
+     "code": "name = \"Davon\"\ncups = 3\nprint(f\"{name} drank {cups} cups of cocoa.\")",
+     "output": "Davon drank 3 cups of cocoa."
+    },
+    {
+     "heading": "Formatting numbers inside f-strings",
+     "text": "After a colon inside the braces you can control how a number looks. :.2f means 2 digits after the decimal point, which is perfect for money. You can also do small calculations right inside the braces.",
+     "code": "price = 3.5\ncups = 2\nprint(f\"Total: ${price * cups:.2f}\")",
+     "output": "Total: $7.00"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What type of value does input() always give back?",
+     "options": [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     "answer": 2,
+     "why": "input() always returns a string, even when the user types digits. Use int() or float() to convert."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "name = \"snowflake\"\nprint(name[0:4])",
+     "options": [
+      "snow",
+      "snowf",
+      "flak",
+      "now"
+     ],
+     "answer": 0,
+     "why": "A slice [0:4] takes indexes 0, 1, 2, 3 and stops before 4, giving snow."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "cups = 3\nprint(f\"I drank {cups} cups\")",
+     "options": [
+      "I drank {cups} cups",
+      "I drank cups 3",
+      "f I drank 3 cups",
+      "I drank 3 cups"
+     ],
+     "answer": 3,
+     "why": "In an f-string, anything in curly braces is replaced by its value, so {cups} becomes 3."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "word = \" Cocoa \"\nprint(word.strip().upper())",
+     "options": [
+      "cocoa",
+      "COCOA",
+      " COCOA ",
+      "Cocoa"
+     ],
+     "answer": 1,
+     "why": "strip() removes the spaces on both ends, then upper() makes every letter a capital."
+    }
+   ],
+   "exercise": {
+    "title": "Cocoa Stand Receipt",
+    "instructions": "You run a cocoa stand. Cocoa costs $3.50 plus $0.25 for each marshmallow. Write cocoa_receipt(name, marshmallows) which returns a string exactly like: Receipt for Davon: 2 marshmallows, total $4.00 (clean up the name with strip() and title(), and format the total with :.2f). Then write ask_and_receipt() which uses input() to ask for the name, then the number of marshmallows (convert it with int()), and returns cocoa_receipt(...) for them.",
+    "starter": "def cocoa_receipt(name, marshmallows):\n    # TODO 1: clean the name using strip() and title()\n    # TODO 2: work out the total: 3.50 + 0.25 per marshmallow\n    # TODO 3: return an f-string like\n    #   Receipt for Davon: 2 marshmallows, total $4.00\n    pass\n\n\ndef ask_and_receipt():\n    # TODO 4: ask for the name with input()\n    # TODO 5: ask for the marshmallow count with input() and convert to int\n    # TODO 6: return cocoa_receipt(name, count)\n    pass\n",
+    "hints": [
+     "total = 3.50 + 0.25 * marshmallows",
+     "f\"Receipt for {clean}: {marshmallows} marshmallows, total ${total:.2f}\"",
+     "In ask_and_receipt, input() gives text. Use int(input(\"...\")) to get a whole number."
+    ],
+    "tests": "import builtins, io, contextlib\nr = cocoa_receipt('  davon ', 2)\nassert isinstance(r, str), 'cocoa_receipt must return a string with return, not print it. It returned: ' + repr(r)\nassert r == 'Receipt for Davon: 2 marshmallows, total $4.00', 'Expected Receipt for Davon: 2 marshmallows, total $4.00 but got: ' + r\nr = cocoa_receipt('SNOW white', 0)\nassert r == 'Receipt for Snow White: 0 marshmallows, total $3.50', 'Expected Receipt for Snow White: 0 marshmallows, total $3.50 but got: ' + str(r)\nanswers = iter(['  frosty', '4'])\nreal_input = builtins.input\nbuiltins.input = lambda prompt='': next(answers)\ntry:\n    with contextlib.redirect_stdout(io.StringIO()):\n        out = ask_and_receipt()\nfinally:\n    builtins.input = real_input\nassert out == 'Receipt for Frosty: 4 marshmallows, total $4.50', 'ask_and_receipt should ask for a name, then a number, and return the receipt. Expected Receipt for Frosty: 4 marshmallows, total $4.50 but got: ' + repr(out)\nprint('PASS')\n",
+    "solution": "def cocoa_receipt(name, marshmallows):\n    clean = name.strip().title()\n    total = 3.50 + 0.25 * marshmallows\n    return f\"Receipt for {clean}: {marshmallows} marshmallows, total ${total:.2f}\"\n\n\ndef ask_and_receipt():\n    name = input(\"Name? \")\n    count = int(input(\"How many marshmallows? \"))\n    return cocoa_receipt(name, count)\n"
+   }
+  },
+  {
+   "id": 3,
+   "title": "Numbers, Operators, and if/elif/else",
+   "minutes": 30,
+   "goals": [
+    "Do math with + - * / // % and **",
+    "Compare values with ==, !=, <, >, <=, >=",
+    "Make decisions with if, elif, and else",
+    "Combine conditions with and, or, not"
+   ],
+   "lesson": [
+    {
+     "heading": "Math operators",
+     "text": "Python works like a calculator. Use + - * for the basics, and ** for powers. A regular / always gives a float, even when the answer is whole, so 8 / 2 is 4.0. Python follows the normal order of operations, and you can use parentheses to be clear.",
+     "code": "print(8 + 4)\nprint(8 / 2)\nprint(2 ** 3)\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)",
+     "output": "12\n4.0\n8\n14\n20"
+    },
+    {
+     "heading": "Floor division and remainder",
+     "text": "The // operator divides and throws away the decimal part. The % operator, called modulo, gives the remainder. They are great for questions like how many full boxes, and how many are left over.",
+     "code": "snowballs = 17\nprint(snowballs // 5)\nprint(snowballs % 5)",
+     "output": "3\n2"
+    },
+    {
+     "heading": "Comparisons give True or False",
+     "text": "Comparison operators ask a question and answer with a bool. == checks if two things are equal, != checks if they are different, and < > <= >= compare sizes. Be careful: a single = stores a value, while a double == compares.",
+     "code": "inches = 6\nprint(inches > 5)\nprint(inches == 6)\nprint(inches != 6)\nprint(inches <= 3)",
+     "output": "True\nTrue\nFalse\nFalse"
+    },
+    {
+     "heading": "Making a decision with if",
+     "text": "An if statement runs its indented block only when the condition is True. The line ends with a colon, and the block below is indented by 4 spaces. Indentation is how Python knows which lines belong together. An else block runs when the condition is False.",
+     "code": "temp = 20\nif temp < 32:\n    print(\"It is freezing. Wear a coat!\")\nelse:\n    print(\"No coat needed.\")",
+     "output": "It is freezing. Wear a coat!"
+    },
+    {
+     "heading": "elif: more than two choices",
+     "text": "Use elif (short for else if) to check extra conditions in order. Python runs the first block whose condition is True and skips the rest. Put else at the end as the fallback. The order of your checks matters.",
+     "code": "inches = 4\nif inches >= 10:\n    print(\"Big snow day\")\nelif inches >= 3:\n    print(\"Sledding day\")\nelse:\n    print(\"Stay inside\")",
+     "output": "Sledding day"
+    },
+    {
+     "heading": "Combining conditions: and, or, not",
+     "text": "and is True only if both sides are True. or is True if at least one side is True. not flips True and False. You can chain comparisons too, so 15 <= temp <= 40 checks that temp is between two values.",
+     "code": "temp = 25\nwind = 10\nif 15 <= temp <= 40 and wind < 20:\n    print(\"Good ski day\")\nprint(not True)",
+     "output": "Good ski day\nFalse"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does 7 / 2 give in Python?",
+     "options": [
+      "3",
+      "3.5",
+      "4",
+      "3.0"
+     ],
+     "answer": 1,
+     "why": "A single / always does true division and returns a float, so 7 / 2 is 3.5. Use // if you want 3."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "print(10 % 3)",
+     "options": [
+      "3",
+      "0",
+      "10",
+      "1"
+     ],
+     "answer": 3,
+     "why": "10 divided by 3 is 3 with a remainder of 1, and % gives the remainder."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "inches = 5\nif inches > 6:\n    print(\"Ski day\")\nelif inches >= 3:\n    print(\"Sledding\")\nelse:\n    print(\"Stay in\")",
+     "options": [
+      "Ski day",
+      "Stay in",
+      "Sledding",
+      "Nothing"
+     ],
+     "answer": 2,
+     "why": "5 is not bigger than 6, so the first check fails. 5 >= 3 is True, so Sledding runs and the rest is skipped."
+    },
+    {
+     "q": "Which operator checks whether two values are equal?",
+     "options": [
+      "==",
+      "=",
+      "=>",
+      "!="
+     ],
+     "answer": 0,
+     "why": "== compares two values. A single = is for storing a value in a variable."
+    }
+   ],
+   "exercise": {
+    "title": "Ski Lift Ticket Price",
+    "instructions": "Write lift_ticket_price(age, is_weekend) that returns the price in dollars. Kids under 5 ski free (price 0, even on weekends). Ages 5 to 12 pay 30. Ages 13 to 64 pay 60. Ages 65 and up pay 40. On weekends, add 10 to any price that is not free. Return the number (use return, do not print).",
+    "starter": "def lift_ticket_price(age, is_weekend):\n    # TODO 1: under 5 -> return 0\n    # TODO 2: ages 5-12 -> price 30\n    # TODO 3: ages 13-64 -> price 60\n    # TODO 4: ages 65 and up -> price 40\n    # TODO 5: if is_weekend is True, add 10 to the price\n    # TODO 6: return the price\n    pass\n",
+    "hints": [
+     "Start with: if age < 5: return 0. Returning early means the later checks are skipped.",
+     "Use if / elif / else to set a variable called price, then add the weekend fee after.",
+     "if is_weekend: price = price + 10 (is_weekend is already True or False, no need for == True)."
+    ],
+    "tests": "cases = [\n    ((3, False), 0), ((3, True), 0), ((4, True), 0),\n    ((5, False), 30), ((12, False), 30), ((12, True), 40),\n    ((13, False), 60), ((40, True), 70), ((64, False), 60),\n    ((65, False), 40), ((80, True), 50),\n]\nfor args, want in cases:\n    got = lift_ticket_price(*args)\n    assert got == want, f'lift_ticket_price{args} should be {want} but your code gave {got!r}. Check the age boundaries and the weekend fee.'\nprint('PASS')\n",
+    "solution": "def lift_ticket_price(age, is_weekend):\n    if age < 5:\n        return 0\n    elif age <= 12:\n        price = 30\n    elif age <= 64:\n        price = 60\n    else:\n        price = 40\n    if is_weekend:\n        price = price + 10\n    return price\n"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Loops: for, while, and range",
+   "minutes": 30,
+   "goals": [
+    "Repeat code with for loops",
+    "Count with range()",
+    "Repeat until something changes with while loops",
+    "Use break and continue",
+    "Build up a total with the accumulator pattern"
+   ],
+   "lesson": [
+    {
+     "heading": "The for loop",
+     "text": "A loop repeats a block of code. A for loop goes through a collection one item at a time and runs the indented block for each one. The loop variable (here, flavor) holds the current item. You can loop over a list of items or even the letters of a string.",
+     "code": "for flavor in [\"vanilla\", \"mint\", \"mocha\"]:\n    print(\"Cocoa flavor:\", flavor)",
+     "output": "Cocoa flavor: vanilla\nCocoa flavor: mint\nCocoa flavor: mocha"
+    },
+    {
+     "heading": "Counting with range()",
+     "text": "range(n) gives the numbers 0 up to but not including n. range(start, stop) begins at start. range(start, stop, step) jumps by step. The stop number is never included, which trips up almost every beginner at first.",
+     "code": "for i in range(3):\n    print(i)\nprint(\"---\")\nfor i in range(1, 4):\n    print(i)\nprint(\"---\")\nfor i in range(0, 10, 5):\n    print(i)",
+     "output": "0\n1\n2\n---\n1\n2\n3\n---\n0\n5"
+    },
+    {
+     "heading": "The accumulator pattern",
+     "text": "A very common trick is to start a variable at 0 and add to it inside the loop. By the end, it holds the total. Always create the variable before the loop, not inside it, or it will reset every time.",
+     "code": "daily_snow = [2, 5, 0, 7]\ntotal = 0\nfor inches in daily_snow:\n    total = total + inches\nprint(\"Total inches:\", total)",
+     "output": "Total inches: 14"
+    },
+    {
+     "heading": "The while loop",
+     "text": "A while loop keeps repeating as long as its condition is True. It checks the condition before every round. Make sure something inside the loop changes the condition, or it will run forever. That is called an infinite loop, and you can stop it with the stop button.",
+     "code": "count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint(\"Liftoff!\")",
+     "output": "3\n2\n1\nLiftoff!"
+    },
+    {
+     "heading": "break and continue",
+     "text": "break ends the loop immediately. continue skips the rest of the current round and jumps to the next one. Both are usually used inside an if. Use them when you need to leave a loop early or ignore certain items.",
+     "code": "for day in range(1, 8):\n    if day == 3:\n        continue\n    if day == 5:\n        break\n    print(\"Day\", day)",
+     "output": "Day 1\nDay 2\nDay 4"
+    },
+    {
+     "heading": "Loops inside loops and common mistakes",
+     "text": "You can put one loop inside another. The inner loop runs completely for every round of the outer loop. Watch out for two classic mistakes: forgetting that range() stops one short, and forgetting to update the variable in a while loop. Printing inside the loop is a great way to see what is happening.",
+     "code": "for row in range(1, 4):\n    for col in range(1, 3):\n        print(row, col)",
+     "output": "1 1\n1 2\n2 1\n2 2\n3 1\n3 2"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does this code print?",
+     "code": "for i in range(3):\n    print(i)",
+     "options": [
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "1, 2"
+     ],
+     "answer": 0,
+     "why": "range(3) starts at 0 and stops before 3, so it gives 0, 1, 2."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "total = 0\nfor n in [1, 2, 3, 4]:\n    total = total + n\nprint(total)",
+     "options": [
+      "4",
+      "6",
+      "10",
+      "1234"
+     ],
+     "answer": 2,
+     "why": "Each round adds n to total: 1, then 3, then 6, then 10."
+    },
+    {
+     "q": "What does the break statement do inside a loop?",
+     "options": [
+      "Skips to the next round",
+      "Pauses the program",
+      "Restarts the loop",
+      "Exits the loop immediately"
+     ],
+     "answer": 3,
+     "why": "break stops the loop right away and the program continues with the code after the loop."
+    },
+    {
+     "q": "A while loop never stops. What is the most likely cause?",
+     "options": [
+      "You used too many variables",
+      "The condition never becomes False",
+      "You used range()",
+      "You forgot a comment"
+     ],
+     "answer": 1,
+     "why": "A while loop runs until its condition is False. If nothing inside the loop changes the condition, it runs forever."
+    }
+   ],
+   "exercise": {
+    "title": "Snowfall Tracker",
+    "instructions": "Write three functions. total_snow(days) takes a list of daily snowfall numbers and returns the sum, using a for loop and an accumulator (do not use the built-in sum). first_deep_day(days, limit) returns the day NUMBER (the first day is day 1) of the first day with at least limit inches, or None if no day is that deep. Use a loop and return or break. countdown_text(n) uses a while loop and returns text like \"3 2 1 Go!\" for n=3, and just \"Go!\" for n=0.",
+    "starter": "def total_snow(days):\n    # TODO 1: start total at 0\n    # TODO 2: loop through days and add each one to total\n    # TODO 3: return total\n    pass\n\n\ndef first_deep_day(days, limit):\n    # TODO 4: loop with a day counter starting at 1\n    # TODO 5: if the day's snow is >= limit, return the day number\n    # TODO 6: after the loop, return None\n    pass\n\n\ndef countdown_text(n):\n    # TODO 7: use a while loop that counts n down to 1\n    # TODO 8: build text like \"3 2 1 Go!\" and return it\n    pass\n",
+    "hints": [
+     "For first_deep_day you can use: for number, inches in enumerate(days, start=1): ...",
+     "In countdown_text, start with text = \"\" and add str(n) + \" \" inside the while loop, then lower n by 1.",
+     "Return \"Go!\" by adding it to text after the loop ends."
+    ],
+    "tests": "assert total_snow([2, 5, 0, 7]) == 14, 'total_snow([2, 5, 0, 7]) should be 14 but got ' + repr(total_snow([2, 5, 0, 7]))\nassert total_snow([]) == 0, 'total_snow([]) should be 0 for an empty list.'\nassert first_deep_day([1, 2, 6, 9], 5) == 3, 'first_deep_day([1, 2, 6, 9], 5) should be 3 (day 3 is the first with 5+ inches) but got ' + repr(first_deep_day([1, 2, 6, 9], 5))\nassert first_deep_day([5], 5) == 1, 'A day equal to the limit counts. first_deep_day([5], 5) should be 1.'\nassert first_deep_day([1, 2], 10) is None, 'When no day is deep enough, return None.'\nassert countdown_text(3) == '3 2 1 Go!', 'countdown_text(3) should be \"3 2 1 Go!\" but got ' + repr(countdown_text(3))\nassert countdown_text(0) == 'Go!', 'countdown_text(0) should be just \"Go!\" but got ' + repr(countdown_text(0))\nprint('PASS')\n",
+    "solution": "def total_snow(days):\n    total = 0\n    for inches in days:\n        total = total + inches\n    return total\n\n\ndef first_deep_day(days, limit):\n    day_number = 1\n    for inches in days:\n        if inches >= limit:\n            return day_number\n        day_number = day_number + 1\n    return None\n\n\ndef countdown_text(n):\n    text = \"\"\n    while n > 0:\n        text = text + str(n) + \" \"\n        n = n - 1\n    return text + \"Go!\"\n"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Lists",
+   "minutes": 30,
+   "goals": [
+    "Create lists and read items by index",
+    "Slice a list to get a piece of it",
+    "Add and remove items with append, insert, remove, and pop",
+    "Use len(), sum(), sorted(), and the in operator",
+    "Avoid the list copy and sort() mistakes"
+   ],
+   "lesson": [
+    {
+     "heading": "What is a list?",
+     "text": "A list holds many values in order, inside square brackets separated by commas. It can hold any types, and it keeps the order you gave. Use len() to count the items. Lists are the most used data structure in Python.",
+     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\"]\nprint(toppings)\nprint(len(toppings))",
+     "output": "['marshmallow', 'cinnamon', 'chocolate']\n3"
+    },
+    {
+     "heading": "Indexing and slicing",
+     "text": "Just like strings, list positions start at 0, and -1 is the last item. A slice list[a:b] gives a new list from index a up to but not including b. Asking for an index that does not exist causes an IndexError.",
+     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\", \"mint\"]\nprint(toppings[0])\nprint(toppings[-1])\nprint(toppings[1:3])",
+     "output": "marshmallow\nmint\n['cinnamon', 'chocolate']"
+    },
+    {
+     "heading": "Changing a list",
+     "text": "Lists are mutable, which means you can change them after creating them. append() adds to the end, insert() adds at a position, remove() deletes by value, and pop() removes by position and hands the item back. You can also replace an item by assigning to its index.",
+     "code": "gear = [\"hat\", \"scarf\"]\ngear.append(\"gloves\")\ngear.insert(0, \"boots\")\ngear.remove(\"scarf\")\nlast = gear.pop()\ngear[0] = \"snow boots\"\nprint(gear)\nprint(last)",
+     "output": "['snow boots', 'hat']\ngloves"
+    },
+    {
+     "heading": "Handy list tools",
+     "text": "The in operator checks if an item is in a list. sum(), min(), and max() work on lists of numbers. sorted() gives you a new sorted list and leaves the original alone. Add reverse=True to sort from biggest to smallest.",
+     "code": "inches = [4, 9, 1, 6]\nprint(sum(inches))\nprint(max(inches))\nprint(sorted(inches))\nprint(sorted(inches, reverse=True))\nprint(9 in inches)\nprint(inches)",
+     "output": "20\n9\n[1, 4, 6, 9]\n[9, 6, 4, 1]\nTrue\n[4, 9, 1, 6]"
+    },
+    {
+     "heading": "Looping over a list",
+     "text": "A for loop is the natural partner of a list. If you also need the position, use enumerate(), which gives you the index and the item together. Pass start=1 if you want to count from 1 like a person would.",
+     "code": "lifts = [\"Bunny Hill\", \"Summit\", \"Backside\"]\nfor number, name in enumerate(lifts, start=1):\n    print(number, name)",
+     "output": "1 Bunny Hill\n2 Summit\n3 Backside"
+    },
+    {
+     "heading": "Two classic list mistakes",
+     "text": "First, nums.sort() sorts the list in place and returns None, so writing x = nums.sort() makes x useless. Use sorted(nums) if you want a new list. Second, b = a does not copy a list. Both names point to the same list, so changing one changes the other. Make a real copy with a.copy() or a[:].",
+     "code": "a = [3, 1, 2]\nb = a\nb.append(99)\nprint(a)\nc = a.copy()\nc.append(100)\nprint(a)",
+     "output": "[3, 1, 2, 99]\n[3, 1, 2, 99]"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does this code print?",
+     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\"]\nprint(toppings[-1])",
+     "options": [
+      "marshmallow",
+      "cinnamon",
+      "chocolate",
+      "Error"
+     ],
+     "answer": 2,
+     "why": "Index -1 means the last item in the list, which is chocolate."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "nums = [3, 1, 2]\nnums.append(9)\nprint(len(nums))",
+     "options": [
+      "3",
+      "9",
+      "5",
+      "4"
+     ],
+     "answer": 3,
+     "why": "The list started with 3 items and append(9) added one more, so len() is 4."
+    },
+    {
+     "q": "If nums is a list, what does x = nums.sort() store in x?",
+     "options": [
+      "The sorted list",
+      "None",
+      "An error message",
+      "The original list"
+     ],
+     "answer": 1,
+     "why": "sort() changes the list in place and returns None. Use sorted(nums) when you want a new sorted list back."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letters[1:3])",
+     "options": [
+      "['b', 'c']",
+      "['b', 'c', 'd']",
+      "['a', 'b']",
+      "['a', 'b', 'c']"
+     ],
+     "answer": 0,
+     "why": "The slice [1:3] starts at index 1 and stops before index 3, so it gives b and c."
+    }
+   ],
+   "exercise": {
+    "title": "Winter Wishlist Cleaner",
+    "instructions": "Write tidy_list(items) that takes a list of strings and returns a NEW list where every item is lowercase with extra spaces removed, empty items are skipped, duplicates are removed (keep only the first copy), and the final result is sorted A to Z. Then write top_three(scores) that returns the three biggest numbers, biggest first, without changing the original list. If there are fewer than three scores, return as many as there are.",
+    "starter": "def tidy_list(items):\n    # TODO 1: make an empty list called cleaned\n    # TODO 2: loop through items; use strip() and lower() on each one\n    # TODO 3: skip empty text, and skip anything already in cleaned\n    # TODO 4: append the rest, then return sorted(cleaned)\n    pass\n\n\ndef top_three(scores):\n    # TODO 5: sort a copy from biggest to smallest (sorted with reverse=True)\n    # TODO 6: return only the first three (use a slice)\n    pass\n",
+    "hints": [
+     "Use: item = raw.strip().lower() and then if item != \"\" and item not in cleaned:",
+     "sorted() returns a new list, so the original is not changed.",
+     "A slice like biggest_first[:3] safely gives at most three items, even for short lists."
+    ],
+    "tests": "original = ['  Mittens', 'HAT', 'hat ', '', 'scarf', '   ', 'mittens']\nbefore = list(original)\ngot = tidy_list(original)\nassert got == ['hat', 'mittens', 'scarf'], \"tidy_list should return ['hat', 'mittens', 'scarf'] but got \" + repr(got)\nassert original == before, 'tidy_list should not change the list it was given. Build a new list instead.'\nassert tidy_list([]) == [], 'tidy_list([]) should be an empty list.'\nscores = [4, 9, 1, 6, 7]\nkept = list(scores)\ngot = top_three(scores)\nassert got == [9, 7, 6], 'top_three([4, 9, 1, 6, 7]) should be [9, 7, 6] but got ' + repr(got)\nassert scores == kept, 'top_three should not change the original list. Use sorted() instead of sort().'\nassert top_three([5, 2]) == [5, 2], 'With fewer than 3 scores, return them all, biggest first. Got ' + repr(top_three([5, 2]))\nprint('PASS')\n",
+    "solution": "def tidy_list(items):\n    cleaned = []\n    for raw in items:\n        item = raw.strip().lower()\n        if item != \"\" and item not in cleaned:\n            cleaned.append(item)\n    return sorted(cleaned)\n\n\ndef top_three(scores):\n    biggest_first = sorted(scores, reverse=True)\n    return biggest_first[:3]\n"
+   }
+  },
+  {
+   "id": 6,
+   "title": "Functions",
+   "minutes": 30,
+   "goals": [
+    "Define a function with def and call it",
+    "Use parameters and return values",
+    "Tell print and return apart",
+    "Set default parameter values",
+    "Understand local variables (scope)"
+   ],
+   "lesson": [
+    {
+     "heading": "Why functions?",
+     "text": "A function is a named block of code you can run again and again. It saves you from copying and pasting, and gives a job a clear name. You create it with def, then run it by writing its name followed by parentheses. This is called calling the function.",
+     "code": "def say_hello():\n    print(\"Hello from the ski lodge!\")\n\nsay_hello()\nsay_hello()",
+     "output": "Hello from the ski lodge!\nHello from the ski lodge!"
+    },
+    {
+     "heading": "Parameters",
+     "text": "Parameters are names inside the parentheses that receive values when the function is called. The values you pass in are called arguments. This lets one function work with different data each time.",
+     "code": "def greet(name, drink):\n    print(f\"Hi {name}, here is your {drink}!\")\n\ngreet(\"Davon\", \"hot cocoa\")\ngreet(\"Sam\", \"tea\")",
+     "output": "Hi Davon, here is your hot cocoa!\nHi Sam, here is your tea!"
+    },
+    {
+     "heading": "return vs print",
+     "text": "print() only shows something on the screen. return hands a value back to the code that called the function, so you can store it or use it in more math. As soon as Python reaches return, the function ends. A function with no return gives back None.",
+     "code": "def double(n):\n    return n * 2\n\nresult = double(double(3))\nprint(result)",
+     "output": "12"
+    },
+    {
+     "heading": "Default values",
+     "text": "You can give a parameter a default value with an equals sign. If the caller leaves that argument out, the default is used. Parameters with defaults must come after the ones without. You can also name arguments when you call, like greet(drink=\"tea\").",
+     "code": "def greet(name=\"friend\"):\n    return \"Hi \" + name\n\nprint(greet())\nprint(greet(\"Davon\"))",
+     "output": "Hi friend\nHi Davon"
+    },
+    {
+     "heading": "Scope: local variables",
+     "text": "A variable created inside a function is local, which means it only exists while the function runs. Code outside cannot see it, and trying to use it causes a NameError. Pass data in with parameters and get results out with return instead.",
+     "code": "def make_snowman():\n    height = 48\n    return height\n\nsize = make_snowman()\nprint(size)\n# print(height) would cause a NameError",
+     "output": "48"
+    },
+    {
+     "heading": "Small functions that call each other",
+     "text": "Good functions do one small job and have a clear name. Bigger programs are built by having functions call other functions. A function can return anything: numbers, strings, bools, and even lists. Remember that the function must be defined before the line that calls it runs.",
+     "code": "def is_cold(temp):\n    return temp < 32\n\ndef advice(temp):\n    if is_cold(temp):\n        return \"Wear a coat\"\n    return \"T-shirt weather\"\n\nprint(advice(20))\nprint(advice(70))",
+     "output": "Wear a coat\nT-shirt weather"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does a function give back if it has no return statement?",
+     "options": [
+      "0",
+      "None",
+      "An empty string",
+      "An error"
+     ],
+     "answer": 1,
+     "why": "Without a return, a function gives back the special value None."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "def double(n):\n    return n * 2\n\nprint(double(double(3)))",
+     "options": [
+      "6",
+      "9",
+      "12",
+      "32"
+     ],
+     "answer": 2,
+     "why": "double(3) is 6, and double(6) is 12."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "def greet(name=\"friend\"):\n    return \"Hi \" + name\n\nprint(greet())",
+     "options": [
+      "Hi friend",
+      "Hi name",
+      "Hi",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "No argument was given, so the default value \"friend\" is used."
+    },
+    {
+     "q": "Which line correctly starts a function named build_snowman with one parameter?",
+     "options": [
+      "function build_snowman(size):",
+      "def build_snowman(size)",
+      "build_snowman = def(size):",
+      "def build_snowman(size):"
+     ],
+     "answer": 3,
+     "why": "A function starts with def, then the name, parentheses with parameters, and a colon at the end."
+    }
+   ],
+   "exercise": {
+    "title": "Ski Trip Helpers",
+    "instructions": "Write three functions. ticket_total(price, count, discount_percent=0) returns price * count with the percent discount taken off, rounded to 2 decimals (use round(x, 2)). is_good_ski_day(temp_f, wind_mph) returns True only when the temperature is from 15 to 40 (both included) AND the wind is below 20, otherwise False. snowman_summary(name, height_inches=48) returns text like \"Frosty stands 48 inches tall.\". All three must use return.",
+    "starter": "def ticket_total(price, count, discount_percent=0):\n    # TODO 1: work out price * count\n    # TODO 2: take off discount_percent percent of that\n    # TODO 3: return the answer rounded to 2 decimals\n    pass\n\n\ndef is_good_ski_day(temp_f, wind_mph):\n    # TODO 4: return True if 15 <= temp_f <= 40 and wind_mph < 20\n    pass\n\n\ndef snowman_summary(name, height_inches=48):\n    # TODO 5: return an f-string like: Frosty stands 48 inches tall.\n    pass\n",
+    "hints": [
+     "subtotal = price * count, then subtotal * (1 - discount_percent / 100)",
+     "You can return a comparison directly: return 15 <= temp_f <= 40 and wind_mph < 20",
+     "f\"{name} stands {height_inches} inches tall.\""
+    ],
+    "tests": "assert ticket_total(60, 2) == 120, 'ticket_total(60, 2) should be 120 but got ' + repr(ticket_total(60, 2))\nassert ticket_total(60, 3, 10) == 162, 'ticket_total(60, 3, 10) should be 162 (180 minus 10 percent) but got ' + repr(ticket_total(60, 3, 10))\nassert ticket_total(19.99, 3, 15) == 50.97, 'ticket_total(19.99, 3, 15) should be 50.97 (rounded to 2 decimals) but got ' + repr(ticket_total(19.99, 3, 15))\nassert is_good_ski_day(25, 10) is True, 'is_good_ski_day(25, 10) should be True.'\nassert is_good_ski_day(15, 19) is True, 'Temperatures of 15 and 40 count, and wind must be BELOW 20. (15, 19) should be True.'\nassert is_good_ski_day(40, 5) is True, 'is_good_ski_day(40, 5) should be True.'\nassert is_good_ski_day(41, 5) is False, 'is_good_ski_day(41, 5) should be False because it is too warm.'\nassert is_good_ski_day(10, 5) is False, 'is_good_ski_day(10, 5) should be False because it is too cold.'\nassert is_good_ski_day(25, 20) is False, 'is_good_ski_day(25, 20) should be False because the wind is not below 20.'\nassert snowman_summary('Frosty') == 'Frosty stands 48 inches tall.', 'snowman_summary(\"Frosty\") should use the default height 48. Got ' + repr(snowman_summary('Frosty'))\nassert snowman_summary('Olaf', 60) == 'Olaf stands 60 inches tall.', 'snowman_summary(\"Olaf\", 60) should be \"Olaf stands 60 inches tall.\" but got ' + repr(snowman_summary('Olaf', 60))\nprint('PASS')\n",
+    "solution": "def ticket_total(price, count, discount_percent=0):\n    subtotal = price * count\n    total = subtotal * (1 - discount_percent / 100)\n    return round(total, 2)\n\n\ndef is_good_ski_day(temp_f, wind_mph):\n    return 15 <= temp_f <= 40 and wind_mph < 20\n\n\ndef snowman_summary(name, height_inches=48):\n    return f\"{name} stands {height_inches} inches tall.\"\n"
+   }
+  },
+  {
+   "id": 7,
+   "title": "Dictionaries",
+   "minutes": 25,
+   "goals": [
+    "Store key-value pairs in a dictionary",
+    "Read, add, change, and delete entries",
+    "Look up safely with get() and the in operator",
+    "Loop over a dictionary with items()",
+    "Count things with the counting pattern"
+   ],
+   "lesson": [
+    {
+     "heading": "Key-value pairs",
+     "text": "A dictionary stores values under names called keys. Think of a real dictionary: you look up a word (the key) to find its meaning (the value). Dictionaries use curly braces, with a colon between each key and value. Keys are usually strings or numbers.",
+     "code": "prices = {\"small\": 2.50, \"medium\": 3.00, \"large\": 3.75}\nprint(prices[\"large\"])\nprint(len(prices))",
+     "output": "3.75\n3"
+    },
+    {
+     "heading": "Adding and changing entries",
+     "text": "Assign to a key with square brackets. If the key is new, it is added. If the key already exists, its value is replaced without any warning. Use del to remove an entry.",
+     "code": "stock = {\"mittens\": 4}\nstock[\"hats\"] = 6\nstock[\"mittens\"] = 3\ndel stock[\"hats\"]\nprint(stock)",
+     "output": "{'mittens': 3}"
+    },
+    {
+     "heading": "Missing keys and get()",
+     "text": "Asking for a key that does not exist with square brackets causes a KeyError and stops your program. The get() method is safer. It returns None, or a default value you choose, when the key is missing. The in operator checks keys without any error.",
+     "code": "stock = {\"mittens\": 3}\nprint(stock.get(\"scarves\", 0))\nprint(\"mittens\" in stock)\nprint(\"scarves\" in stock)",
+     "output": "0\nTrue\nFalse"
+    },
+    {
+     "heading": "Looping over a dictionary",
+     "text": "A plain for loop gives you the keys. Use .items() to get each key and value together, and .values() for just the values. Dictionaries remember the order that you added items in.",
+     "code": "prices = {\"small\": 2, \"large\": 4}\nfor size, cost in prices.items():\n    print(size, \"costs\", cost)",
+     "output": "small costs 2\nlarge costs 4"
+    },
+    {
+     "heading": "The counting pattern",
+     "text": "A very common job is counting how many times each thing appears. Loop through the items, and use get() with a default of 0 to add 1 to each count. This one pattern solves a huge number of real problems.",
+     "code": "orders = [\"cocoa\", \"tea\", \"cocoa\", \"cocoa\"]\ncounts = {}\nfor drink in orders:\n    counts[drink] = counts.get(drink, 0) + 1\nprint(counts)",
+     "output": "{'cocoa': 3, 'tea': 1}"
+    },
+    {
+     "heading": "Lists of dictionaries",
+     "text": "Real data often looks like a list of dictionaries, where each dictionary describes one thing. This is very close to how data from the web and from AI tools is shaped (it is called JSON). You loop over the list and read keys from each dictionary.",
+     "code": "resorts = [\n    {\"name\": \"Pine Peak\", \"base\": 40},\n    {\"name\": \"Icy Ridge\", \"base\": 55},\n]\nfor resort in resorts:\n    print(resort[\"name\"], resort[\"base\"])",
+     "output": "Pine Peak 40\nIcy Ridge 55"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does this code print?",
+     "code": "d = {\"small\": 3, \"large\": 5}\nprint(d[\"large\"])",
+     "options": [
+      "3",
+      "large",
+      "small",
+      "5"
+     ],
+     "answer": 3,
+     "why": "d[\"large\"] looks up the key \"large\" and gives its value, 5."
+    },
+    {
+     "q": "What happens when you run d[\"medium\"] and \"medium\" is not a key in d?",
+     "options": [
+      "A KeyError happens",
+      "You get None",
+      "You get 0",
+      "You get an empty string"
+     ],
+     "answer": 0,
+     "why": "Square brackets raise a KeyError for a missing key. Use d.get(\"medium\") to get None instead."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "prices = {\"cocoa\": 3}\nprices[\"cocoa\"] = 4\nprices[\"tea\"] = 2\nprint(len(prices))",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 2,
+     "why": "Setting cocoa again just replaces its value. Adding tea makes a second key, so there are 2 entries."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "stock = {\"mittens\": 2}\nprint(stock.get(\"hats\", 0))",
+     "options": [
+      "None",
+      "0",
+      "Error",
+      "hats"
+     ],
+     "answer": 1,
+     "why": "hats is missing, so get() returns the default value we gave it, 0."
+    }
+   ],
+   "exercise": {
+    "title": "Cocoa Stand Orders",
+    "instructions": "Write count_orders(orders) that takes a list of drink names and returns a dictionary mapping each drink to how many times it appears. Then write most_ordered(counts) that returns the drink name with the biggest count (you can assume there is no tie, and return None for an empty dictionary). Last, write restock(inventory, item, amount) that adds amount to the existing number for item (starting from 0 if the item is new), then returns the inventory dictionary.",
+    "starter": "def count_orders(orders):\n    # TODO 1: start with an empty dictionary\n    # TODO 2: loop through orders and add 1 to each drink's count\n    #         (hint: counts.get(drink, 0) + 1)\n    # TODO 3: return the dictionary\n    pass\n\n\ndef most_ordered(counts):\n    # TODO 4: find the key with the biggest value\n    # TODO 5: return None if counts is empty\n    pass\n\n\ndef restock(inventory, item, amount):\n    # TODO 6: add amount to inventory[item] (use get with default 0)\n    # TODO 7: return the inventory\n    pass\n",
+    "hints": [
+     "In most_ordered, loop with for drink, number in counts.items() and remember the biggest so far.",
+     "Start with best = None and best_number = 0, and update them when number > best_number.",
+     "inventory[item] = inventory.get(item, 0) + amount"
+    ],
+    "tests": "got = count_orders(['cocoa', 'tea', 'cocoa', 'cocoa', 'tea', 'cider'])\nassert got == {'cocoa': 3, 'tea': 2, 'cider': 1}, \"count_orders should give {'cocoa': 3, 'tea': 2, 'cider': 1} but got \" + repr(got)\nassert count_orders([]) == {}, 'count_orders([]) should be an empty dictionary {}.'\nassert most_ordered({'cocoa': 3, 'tea': 2, 'cider': 1}) == 'cocoa', 'most_ordered should return cocoa for that dictionary but got ' + repr(most_ordered({'cocoa': 3, 'tea': 2, 'cider': 1}))\nassert most_ordered({'tea': 9}) == 'tea', 'A dictionary with one key should give that key.'\nassert most_ordered({}) is None, 'most_ordered({}) should return None.'\ninv = {'mittens': 4}\nback = restock(inv, 'mittens', 3)\nassert back == {'mittens': 7}, \"restock should give {'mittens': 7} but got \" + repr(back)\nback = restock(inv, 'hats', 5)\nassert back == {'mittens': 7, 'hats': 5}, \"A new item should start from 0. Expected {'mittens': 7, 'hats': 5} but got \" + repr(back)\nassert inv is back, 'restock should change the dictionary it was given and return it.'\nprint('PASS')\n",
+    "solution": "def count_orders(orders):\n    counts = {}\n    for drink in orders:\n        counts[drink] = counts.get(drink, 0) + 1\n    return counts\n\n\ndef most_ordered(counts):\n    best = None\n    best_number = 0\n    for drink, number in counts.items():\n        if number > best_number:\n            best = drink\n            best_number = number\n    return best\n\n\ndef restock(inventory, item, amount):\n    inventory[item] = inventory.get(item, 0) + amount\n    return inventory\n"
+   }
+  },
+  {
+   "id": 8,
+   "title": "Files, Errors, and a Guessing Game",
+   "minutes": 30,
+   "goals": [
+    "Write and read text files with open() and with",
+    "Handle errors with try/except",
+    "Turn user text into a number safely",
+    "Put everything together in a number-guessing game",
+    "Know what to learn next on the path to AI engineering"
+   ],
+   "lesson": [
+    {
+     "heading": "Writing a file",
+     "text": "Use open(filename, \"w\") to write a text file. Always use it with a with block, which closes the file for you even if something goes wrong. Mode \"w\" erases any old contents, and mode \"a\" adds to the end instead. write() does not add a new line, so include \\n yourself.",
+     "code": "with open(\"cocoa_log.txt\", \"w\") as f:\n    f.write(\"Monday: 2 cups\\n\")\n    f.write(\"Tuesday: 3 cups\\n\")\nprint(\"saved\")",
+     "output": "saved"
+    },
+    {
+     "heading": "Reading a file",
+     "text": "Open with mode \"r\" (the default) to read. read() gives you the whole file as one string. Looping with for line in f gives one line at a time, and each line still has its \\n at the end, so use strip(). Files are found in the folder your program runs in.",
+     "code": "with open(\"cocoa_log.txt\") as f:\n    for line in f:\n        print(line.strip())",
+     "output": "Monday: 2 cups\nTuesday: 3 cups"
+    },
+    {
+     "heading": "Errors and exceptions",
+     "text": "When something goes wrong while the program runs, Python raises an exception and stops with a message called a traceback. Read the last line first, because it names the error type. Common ones are ValueError (bad value), TypeError (wrong type), NameError (unknown name), KeyError, IndexError, and FileNotFoundError.",
+     "code": "print(int(\"abc\"))"
+    },
+    {
+     "heading": "try and except",
+     "text": "Put risky code in a try block, and say what to do about a specific error in an except block. If no error happens, the except block is skipped. Name the exact error type, so you do not hide real bugs. Keep the try block small.",
+     "code": "text = \"abc\"\ntry:\n    number = int(text)\nexcept ValueError:\n    number = 0\nprint(number)",
+     "output": "0"
+    },
+    {
+     "heading": "Handling a missing file",
+     "text": "Reading a file that does not exist raises FileNotFoundError. You can catch it and return a safe default. The with block still works inside a try block. This keeps your program friendly instead of crashing.",
+     "code": "try:\n    with open(\"nothing_here.txt\") as f:\n        data = f.read()\nexcept FileNotFoundError:\n    data = \"\"\nprint(repr(data))",
+     "output": "''"
+    },
+    {
+     "heading": "A number-guessing game",
+     "text": "Now combine everything: a secret number, a loop, input, comparisons, and try/except. The game logic is easiest to build as a function you can test. Later you can swap in input() and the random module to make it playable. Here is the playable version, to run in a normal Python file on your own computer.",
+     "code": "import random\n\nsecret = random.randint(1, 20)\ntries = 0\nwhile True:\n    text = input(\"Guess 1-20: \")\n    try:\n        guess = int(text)\n    except ValueError:\n        print(\"Please type a whole number.\")\n        continue\n    tries += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"You got it in {tries} tries!\")\n        break"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is it a good idea to use a with block when opening a file?",
+     "options": [
+      "It closes the file for you automatically",
+      "It makes your computer faster",
+      "It encrypts the file",
+      "It lets you open files on the internet"
+     ],
+     "answer": 0,
+     "why": "with closes the file automatically when the block ends, even if an error happens, so data is not lost."
+    },
+    {
+     "q": "What does opening an existing file with mode \"w\" do?",
+     "options": [
+      "Adds new text at the end",
+      "Opens it read-only",
+      "Erases its old contents",
+      "Makes a backup copy"
+     ],
+     "answer": 2,
+     "why": "Mode w starts with an empty file, so old contents are erased. Use mode a to add to the end."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "try:\n    n = int(\"abc\")\nexcept ValueError:\n    print(\"Not a number\")\nprint(\"Done\")",
+     "options": [
+      "Done",
+      "Not a number, Done",
+      "Not a number",
+      "Nothing, the program crashes"
+     ],
+     "answer": 1,
+     "why": "int(\"abc\") raises a ValueError, so the except block prints Not a number. The program then continues and prints Done."
+    },
+    {
+     "q": "What does this code print?",
+     "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"oops\")",
+     "options": [
+      "0",
+      "inf",
+      "None",
+      "oops"
+     ],
+     "answer": 3,
+     "why": "Dividing by zero raises a ZeroDivisionError before anything is printed, so the except block runs and prints oops."
+    }
+   ],
+   "exercise": {
+    "title": "Guessing Game Toolkit",
+    "instructions": "Build the parts of a guessing game as functions, so they are easy to test. parse_guess(text) returns the whole number the text means, or None if the text is not a whole number (use try/except ValueError). play_game(secret, guesses) goes through a list of guess strings in order. Skip any text parse_guess cannot read (do not count it). Count each real guess. Return the number of real guesses it took to hit the secret, or None if the secret was never guessed. save_score(filename, score) writes the score to a file. read_score(filename) returns the score from the file as an int, or None if the file does not exist.",
+    "starter": "def parse_guess(text):\n    # TODO 1: try to turn text into an int; strip spaces first\n    # TODO 2: if it fails with ValueError, return None\n    pass\n\n\ndef play_game(secret, guesses):\n    # TODO 3: set tries to 0\n    # TODO 4: loop through guesses and use parse_guess on each\n    # TODO 5: skip None results (continue); otherwise add 1 to tries\n    # TODO 6: if the guess equals the secret, return tries\n    # TODO 7: after the loop, return None\n    pass\n\n\ndef save_score(filename, score):\n    # TODO 8: open the file with \"w\" inside a with block and write the score\n    pass\n\n\ndef read_score(filename):\n    # TODO 9: try to open and read the file, then return int(text)\n    # TODO 10: if the file is missing (FileNotFoundError), return None\n    pass\n",
+    "hints": [
+     "int(\"  7 \") already works with spaces, but int(\"abc\") and int(\"3.5\") raise ValueError.",
+     "f.write(str(score)) because write() only accepts text.",
+     "read_score: with open(filename) as f: text = f.read() then return int(text.strip())."
+    ],
+    "tests": "import os\nassert parse_guess('7') == 7, 'parse_guess(\"7\") should be 7 but got ' + repr(parse_guess('7'))\nassert parse_guess('  12 ') == 12, 'parse_guess(\"  12 \") should be 12 but got ' + repr(parse_guess('  12 '))\nassert parse_guess('abc') is None, 'parse_guess(\"abc\") should be None. Use try/except ValueError.'\nassert parse_guess('') is None, 'parse_guess(\"\") should be None.'\nassert parse_guess('3.5') is None, 'parse_guess(\"3.5\") should be None because it is not a whole number.'\nassert play_game(7, ['3', '9', '7']) == 3, 'play_game(7, [\"3\", \"9\", \"7\"]) should be 3 but got ' + repr(play_game(7, ['3', '9', '7']))\nassert play_game(7, ['x', '3', 'oops', '7']) == 2, 'Unreadable guesses must not count. play_game(7, [\"x\", \"3\", \"oops\", \"7\"]) should be 2 but got ' + repr(play_game(7, ['x', '3', 'oops', '7']))\nassert play_game(7, ['1', '2']) is None, 'If the secret is never guessed, return None.'\nassert play_game(7, ['7', '7']) == 1, 'Stop at the first correct guess. Expected 1 but got ' + repr(play_game(7, ['7', '7']))\nname = 'test_best_score.txt'\nif os.path.exists(name):\n    os.remove(name)\ntry:\n    assert read_score(name) is None, 'read_score should return None when the file does not exist (use except FileNotFoundError).'\n    save_score(name, 5)\n    assert os.path.exists(name), 'save_score should create the file.'\n    assert read_score(name) == 5, 'read_score should give back the int 5 but got ' + repr(read_score(name))\n    save_score(name, 12)\n    assert read_score(name) == 12, 'Saving again should replace the old score. Expected 12 but got ' + repr(read_score(name))\nfinally:\n    if os.path.exists(name):\n        os.remove(name)\nprint('PASS')\n",
+    "solution": "def parse_guess(text):\n    try:\n        return int(text.strip())\n    except ValueError:\n        return None\n\n\ndef play_game(secret, guesses):\n    tries = 0\n    for text in guesses:\n        guess = parse_guess(text)\n        if guess is None:\n            continue\n        tries += 1\n        if guess == secret:\n            return tries\n    return None\n\n\ndef save_score(filename, score):\n    with open(filename, \"w\") as f:\n        f.write(str(score))\n\n\ndef read_score(filename):\n    try:\n        with open(filename) as f:\n            text = f.read()\n    except FileNotFoundError:\n        return None\n    return int(text.strip())\n"
+   }
+  }
+ ]
+}

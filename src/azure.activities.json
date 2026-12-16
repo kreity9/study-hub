@@ -1,0 +1,523 @@
+{
+ "1": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "IaaS",
+     "rent VMs; you manage the OS"
+    ],
+    [
+     "PaaS",
+     "bring your code; Microsoft manages the OS"
+    ],
+    [
+     "SaaS",
+     "use a finished app"
+    ],
+    [
+     "CapEx",
+     "a big upfront spend on things you own"
+    ],
+    [
+     "OpEx",
+     "paying over time for services"
+    ],
+    [
+     "Hybrid cloud",
+     "public and private clouds connected"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Who looks after more?",
+   "prompt": "From you doing the most work to you doing the least",
+   "steps": [
+    "On-premises: you look after everything",
+    "IaaS: Microsoft takes the physical layer",
+    "PaaS: Microsoft also takes the operating system",
+    "SaaS: you mostly look after data, settings and users"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Cloud computing is mostly",
+     "answer": "OpEx",
+     "after": "rather than CapEx.",
+     "hint": "4 letters"
+    },
+    {
+     "before": "Your data and",
+     "answer": "identities",
+     "after": "are always your job.",
+     "hint": "plural"
+    },
+    {
+     "before": "Code that runs only when an event happens is called",
+     "answer": "serverless",
+     "after": "computing.",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "2": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "Region",
+     "a geographic area with datacenters"
+    ],
+    [
+     "Availability zone",
+     "separate datacenters inside a region"
+    ],
+    [
+     "Resource group",
+     "container for related resources"
+    ],
+    [
+     "Subscription",
+     "billing and access boundary"
+    ],
+    [
+     "Management group",
+     "rules for many subscriptions"
+    ],
+    [
+     "Region pair",
+     "two regions linked, usually in one geography"
+    ]
+   ]
+  },
+  "order": {
+   "title": "The ladder",
+   "prompt": "From biggest to smallest",
+   "steps": [
+    "Management group",
+    "Subscription",
+    "Resource group",
+    "Resource"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "A resource that uses two or more",
+     "answer": "zones",
+     "after": "can survive one zone outage.",
+     "hint": "plural"
+    },
+    {
+     "before": "Microsoft says a subscription is similar to an AWS",
+     "answer": "account",
+     "after": "in many ways.",
+     "hint": "one word"
+    },
+    {
+     "before": "Every create or change request goes through Azure Resource",
+     "answer": "Manager",
+     "after": "(ARM).",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "3": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "Virtual machine",
+     "full OS control, you patch it"
+    ],
+    [
+     "Scale set",
+     "identical VMs that autoscale"
+    ],
+    [
+     "Container Instances",
+     "run a container on demand"
+    ],
+    [
+     "AKS",
+     "Kubernetes runs many containers"
+    ],
+    [
+     "Functions",
+     "code on events, pay per run"
+    ],
+    [
+     "App Service",
+     "managed web apps and APIs"
+    ]
+   ]
+  },
+  "order": {
+   "title": "From most control to least",
+   "prompt": "Order the compute options from most control to least",
+   "steps": [
+    "Virtual machines (most control)",
+    "Containers",
+    "App Service",
+    "Functions (least to manage)"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "A VM's operating system lives on a managed",
+     "answer": "disk",
+     "after": "resource.",
+     "hint": "one word"
+    },
+    {
+     "before": "Azure Virtual",
+     "answer": "Desktop",
+     "after": "gives staff a Windows desktop in the cloud.",
+     "hint": "one word"
+    },
+    {
+     "before": "Many containers are orchestrated by",
+     "answer": "Kubernetes",
+     "after": "in AKS.",
+     "hint": "starts with K"
+    }
+   ]
+  }
+ },
+ "4": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "VNet",
+     "your private network in Azure"
+    ],
+    [
+     "Subnet",
+     "a slice of the VNet's address range"
+    ],
+    [
+     "NSG",
+     "allow/deny traffic rules"
+    ],
+    [
+     "Peering",
+     "joins two VNets"
+    ],
+    [
+     "VPN Gateway",
+     "encrypted tunnel over the internet"
+    ],
+    [
+     "ExpressRoute",
+     "private line, not the internet"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How an NSG decides",
+   "prompt": "Put the steps of NSG processing in order",
+   "steps": [
+    "A packet arrives at the subnet",
+    "Azure sorts the NSG rules by priority number, lowest first",
+    "It checks the first rule",
+    "If the rule matches, its action (allow or deny) is used",
+    "If not, it moves to the next rule, ending at the default rules"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "NSG priorities run from 100 to",
+     "answer": "4096",
+     "after": "(lowest number first).",
+     "hint": "a number"
+    },
+    {
+     "before": "DenyAllInbound, the default rule that blocks the internet, has priority",
+     "answer": "65500",
+     "after": "(checked last).",
+     "hint": "a number"
+    },
+    {
+     "before": "Peering is not",
+     "answer": "transitive",
+     "after": "so A-B plus B-C does not give A-C.",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "5": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "Blob Storage",
+     "any file; object storage like S3"
+    ],
+    [
+     "Azure Files",
+     "shared folders over SMB or NFS"
+    ],
+    [
+     "Archive tier",
+     "offline; hours to rehydrate"
+    ],
+    [
+     "LRS",
+     "copies in one datacenter"
+    ],
+    [
+     "ZRS",
+     "copies across zones"
+    ],
+    [
+     "GZRS",
+     "zones plus a second region"
+    ]
+   ]
+  },
+  "order": {
+   "title": "More places, more protection",
+   "prompt": "Order from least spread out to most spread out",
+   "steps": [
+    "LRS: one datacenter",
+    "ZRS: three or more zones",
+    "GRS: a second region too",
+    "GZRS: zones plus a second region"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "To read the second region during an outage, choose the read",
+     "answer": "access",
+     "after": "version (RA-GRS).",
+     "hint": "one word"
+    },
+    {
+     "before": "The cool tier has a minimum of",
+     "answer": "30",
+     "after": "days.",
+     "hint": "a number"
+    },
+    {
+     "before": "Microsoft ships a Data",
+     "answer": "Box",
+     "after": "device for huge data moves.",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "6": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "Entra ID",
+     "cloud identity: users, groups, sign-in"
+    ],
+    [
+     "MFA",
+     "two or more proofs of identity"
+    ],
+    [
+     "Conditional Access",
+     "if-then sign-in rules"
+    ],
+    [
+     "RBAC",
+     "role + principal + scope"
+    ],
+    [
+     "Least privilege",
+     "only what's needed, only while needed"
+    ],
+    [
+     "Defender for Cloud",
+     "posture checks and secure score"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Where roles flow",
+   "prompt": "Order the RBAC scopes from widest to narrowest",
+   "steps": [
+    "Management group",
+    "Subscription",
+    "Resource group",
+    "Resource"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "A role assigned at a subscription flows",
+     "answer": "down",
+     "after": "to everything inside it.",
+     "hint": "one word"
+    },
+    {
+     "before": "'Assume compromise' used to be called assume",
+     "answer": "breach",
+     "after": "in older guides.",
+     "hint": "one word"
+    },
+    {
+     "before": "The role that can only look is",
+     "answer": "Reader",
+     "after": "(view only).",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "7": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "Pricing calculator",
+     "estimate costs before building"
+    ],
+    [
+     "Cost Management",
+     "track spending and budgets"
+    ],
+    [
+     "Tag",
+     "name=value label on a resource"
+    ],
+    [
+     "Azure Policy",
+     "rules resources must follow"
+    ],
+    [
+     "Resource lock",
+     "blocks delete or change"
+    ],
+    [
+     "Azure Advisor",
+     "best-practice recommendations"
+    ]
+   ]
+  },
+  "order": {
+   "title": "The cost loop",
+   "prompt": "Put the cost-control steps in order",
+   "steps": [
+    "Estimate with the pricing calculator",
+    "Build the resources, with tags",
+    "Track spending in Cost Management",
+    "Act on Advisor tips to save money"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Bicep compiles into an",
+     "answer": "ARM",
+     "after": "template.",
+     "hint": "3 letters"
+    },
+    {
+     "before": "A CanNotDelete lock is called",
+     "answer": "Delete",
+     "after": "in the portal.",
+     "hint": "one word"
+    },
+    {
+     "before": "Resource Health is part of Azure Service",
+     "answer": "Health",
+     "after": "(the umbrella service).",
+     "hint": "one word"
+    }
+   ]
+  }
+ },
+ "8": {
+  "match": {
+   "title": "Match the terms",
+   "intro": "Tap a term, then tap its meaning.",
+   "pairs": [
+    [
+     "EC2",
+     "Azure Virtual Machines"
+    ],
+    [
+     "S3",
+     "Blob Storage"
+    ],
+    [
+     "Lambda",
+     "Azure Functions"
+    ],
+    [
+     "VPC",
+     "Virtual Network"
+    ],
+    [
+     "Direct Connect",
+     "ExpressRoute"
+    ],
+    [
+     "CloudWatch",
+     "Azure Monitor"
+    ]
+   ]
+  },
+  "order": {
+   "title": "A smart exam plan",
+   "prompt": "Put the steps in a sensible order",
+   "steps": [
+    "Finish this course",
+    "Take Microsoft's free practice assessment",
+    "Review the areas you missed",
+    "Decide if paying for the exam helps you"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "You need a score of",
+     "answer": "700",
+     "after": "to pass AZ-900.",
+     "hint": "a number"
+    },
+    {
+     "before": "The AZ-900 exam lasts",
+     "answer": "45",
+     "after": "minutes.",
+     "hint": "a number"
+    },
+    {
+     "before": "An AWS account is most like an Azure",
+     "answer": "subscription",
+     "after": "(Microsoft's comparison).",
+     "hint": "one word"
+    }
+   ]
+  }
+ }
+}

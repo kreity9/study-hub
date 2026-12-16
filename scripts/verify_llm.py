@@ -1,0 +1,74 @@
+import json,sys,xml.etree.ElementTree as ET
+errs=[]
+def e(m): errs.append(m)
+import os
+SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','llm.content.json'); print('loading',os.path.abspath(SRC))
+try: d=json.load(open(SRC))
+except Exception as x: print("INVALID JSON",x); sys.exit(1)
+M={1:"contextwindow",2:"tokenizer",3:"nextword",4:"attention",5:"temperature",6:"evals",7:"rag",8:"agentloop"}
+mods=d["modules"]
+if len(mods)!=8: e("need 8 modules")
+if sum(m["minutes"] for m in mods)!=240: e("minutes != 240")
+if not d.get("research",{}).get("sources"): e("no sources")
+for s in d["research"]["sources"]:
+    if s["label"] not in("VERIFIED","REPORTED"): e("bad label")
+for m in mods:
+    i=m["id"]; p=f"M{i}: "
+    if i not in M: e(p+"bad id"); continue
+    if not 4<=len(m["lesson"])<=6: e(p+"lesson count")
+    figs=[s for s in m["lesson"] if s.get("figure")]
+    if len(figs)<3: e(p+"fewer than 3 figures")
+    for s in figs:
+        try:
+            r=ET.fromstring(s["figure"])
+            if "script" in s["figure"] or "http" in s["figure"].replace("http://www.w3.org/2000/svg",""): e(p+"svg external/script")
+            if r.get("viewBox")!="0 0 600 260": e(p+"viewBox")
+            for t in r.iter():
+                if t.get("font-size") and int(t.get("font-size"))<16: e(p+"small font")
+        except Exception as x: e(p+f"svg parse {x}")
+    for s in m["lesson"]:
+        n=s["text"].count(". ")+1
+        if n>6: e(p+f"long section {s['heading']} ({n})")
+    if len(m["quiz"])!=4: e(p+"quiz count")
+    for q in m["quiz"]:
+        if len(q["options"])!=4 or not 0<=q["answer"]<4: e(p+"quiz answer")
+    if len({q["answer"] for q in m["quiz"]})<3: e(p+"quiz answers not varied")
+    sc=m["scenario"]
+    if len(sc["steps"])!=3: e(p+"scenario steps")
+    for st in sc["steps"]:
+        if len(st["options"])!=3 or sum(o["best"] for o in st["options"])!=1: e(p+"scenario best")
+    w=m["widget"]; dt=w["data"]
+    if w["type"]!=M[i]: e(p+f"widget type {w['type']}"); continue
+    t=w["type"]
+    if t=="tokenizer":
+        if len(dt["samples"])!=3: e(p+"samples")
+    elif t=="nextword":
+        if len(dt["prompts"])!=3: e(p+"prompts")
+        for q in dt["prompts"]:
+            if len(q["next"])!=5 or abs(sum(x[1] for x in q["next"])-1)>0.011: e(p+"nextword probs")
+    elif t=="temperature":
+        if len(dt["next"])!=6 or abs(sum(x[1] for x in dt["next"])-1)>0.011: e(p+"temp probs")
+    elif t=="attention":
+        if dt["tokens"]!=dt["sentence"].split(): e(p+"tokens != sentence")
+        if len(dt["focus"])!=2: e(p+"focus count")
+        for k,v in dt["focus"].items():
+            if k not in dt["tokens"]: e(p+"focus key")
+            if sum(v.values())>1.0001: e(p+"attn sum")
+            for n in v:
+                if n not in dt["tokens"]: e(p+f"attn token {n}")
+    elif t=="contextwindow":
+        if len(dt["messages"])!=8: e(p+"8 msgs")
+        if sum(x["tokens"] for x in dt["messages"])<=dt["limit"]: e(p+"tokens<=limit")
+    elif t=="rag":
+        if len(dt["docs"])!=5 or len(dt["questions"])!=3: e(p+"rag counts")
+        for q in dt["questions"]:
+            if not 0<=q["best"]<5: e(p+"rag best")
+    elif t=="agentloop":
+        if not 7<=len(dt["steps"])<=9: e(p+"agent steps")
+        if any(s["type"] not in("think","tool","result","answer") for s in dt["steps"]): e(p+"step type")
+    elif t=="evals":
+        if len(dt["cases"])!=6: e(p+"cases")
+        if not any(c["good"] for c in dt["cases"]) or all(c["good"] for c in dt["cases"]): e(p+"mix")
+print("FAILED" if errs else "PASS")
+for x in errs: print(" -",x)
+sys.exit(1 if errs else 0)

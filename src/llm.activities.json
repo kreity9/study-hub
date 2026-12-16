@@ -1,0 +1,583 @@
+{
+ "1": {
+  "match": {
+   "title": "What is what",
+   "intro": "Match each word to what it means.",
+   "pairs": [
+    [
+     "LLM",
+     "a program that learned language patterns from lots of text"
+    ],
+    [
+     "token",
+     "a small piece of text the model predicts"
+    ],
+    [
+     "hallucination",
+     "a wrong answer delivered with confidence"
+    ],
+    [
+     "context window",
+     "what the model can work with right now"
+    ],
+    [
+     "database",
+     "neat exact records you can query; an LLM is not one"
+    ],
+    [
+     "search engine",
+     "browses the live web; an LLM alone does not"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How an LLM builds a reply",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "You send your text to the model",
+    "The model looks at all the text so far",
+    "It predicts which token probably comes next",
+    "It adds that token to the text",
+    "It asks the same question again",
+    "Repeating the loop builds the whole reply"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "An LLM predicts the next",
+     "answer": "token",
+     "after": "over and over.",
+     "hint": "A small piece of text"
+    },
+    {
+     "before": "Wrong but confident answers are called",
+     "answer": "hallucinations",
+     "after": ".",
+     "hint": "Starts with h"
+    },
+    {
+     "before": "The model's workbench space is called the context",
+     "answer": "window",
+     "after": ", measured in tokens.",
+     "hint": "You look through it"
+    },
+    {
+     "before": "An LLM is not a database, a search engine, or a",
+     "answer": "person",
+     "after": ".",
+     "hint": "It has no body or memories of you"
+    }
+   ]
+  }
+ },
+ "2": {
+  "match": {
+   "title": "Tokens and meaning",
+   "intro": "Match each word to what it means.",
+   "pairs": [
+    [
+     "token",
+     "a chunk like a short word or punctuation"
+    ],
+    [
+     "vocabulary",
+     "the fixed list of tokens a model knows"
+    ],
+    [
+     "token ID",
+     "the number each token gets from the vocabulary"
+    ],
+    [
+     "embedding",
+     "a long list of numbers that carries meaning"
+    ],
+    [
+     "semantic search",
+     "finds the vectors closest to your question"
+    ],
+    [
+     "token counter",
+     "the provider's tool for a real token count"
+    ]
+   ]
+  },
+  "order": {
+   "title": "From text to meaning",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Your text is split into tokens",
+    "Each token gets an ID number from the vocabulary",
+    "The model swaps each ID for an embedding vector",
+    "Tokens with similar meanings land close together",
+    "The model works with these lists of numbers"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Models struggle to count letters because they see chunks, not",
+     "answer": "letters",
+     "after": ".",
+     "hint": "What a word is spelled with"
+    },
+    {
+     "before": "An embedding is a long list of numbers called a",
+     "answer": "vector",
+     "after": ".",
+     "hint": "Sounds like a direction"
+    },
+    {
+     "before": "A model's fixed list of known tokens is its",
+     "answer": "vocabulary",
+     "after": ".",
+     "hint": "Like a dictionary of chunks"
+    },
+    {
+     "before": "Common words are often just one",
+     "answer": "token",
+     "after": "each.",
+     "hint": "The chunk the model reads"
+    }
+   ]
+  }
+ },
+ "3": {
+  "match": {
+   "title": "How a model learns",
+   "intro": "Match each term to what it means.",
+   "pairs": [
+    [
+     "logits",
+     "raw scores for every token"
+    ],
+    [
+     "softmax",
+     "turns scores into probabilities that add to 100 percent"
+    ],
+    [
+     "sampling",
+     "picking randomly according to the probabilities"
+    ],
+    [
+     "pretraining",
+     "guess, compare, adjust on huge amounts of text"
+    ],
+    [
+     "fine-tuning",
+     "continued training on a narrower dataset"
+    ],
+    [
+     "knowledge cutoff",
+     "the date where training data stops"
+    ]
+   ]
+  },
+  "order": {
+   "title": "One round of pretraining",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Start with a model whose parameters are essentially random",
+    "Show it text with the next token hidden",
+    "The model makes a guess",
+    "Compare the guess to the real token and measure the error",
+    "Nudge the parameters slightly to do better",
+    "Repeat an enormous number of times"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Training data stops at a knowledge",
+     "answer": "cutoff",
+     "after": ".",
+     "hint": "A date, like a deadline"
+    },
+    {
+     "before": "The numbers the model nudges during training are called",
+     "answer": "parameters",
+     "after": ".",
+     "hint": "Starts with p"
+    },
+    {
+     "before": "Picking a token randomly by probability is called",
+     "answer": "sampling",
+     "after": ".",
+     "hint": "Why the same prompt can differ"
+    },
+    {
+     "before": "The probabilities for all tokens add up to 100",
+     "answer": "percent",
+     "after": ".",
+     "hint": "Out of a hundred"
+    }
+   ]
+  }
+ },
+ "4": {
+  "match": {
+   "title": "Inside attention",
+   "intro": "Match each word to what it means.",
+   "pairs": [
+    [
+     "attention",
+     "each token decides how much others matter"
+    ],
+    [
+     "query",
+     "what a word is looking for"
+    ],
+    [
+     "key",
+     "a label compared against the query"
+    ],
+    [
+     "value",
+     "the content blended using the weights"
+    ],
+    [
+     "multi-head attention",
+     "several attention passes running in parallel"
+    ],
+    [
+     "layer",
+     "attention plus a feed-forward network"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Self-attention for one word",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "The word gets a query, a key and a value",
+    "Its query is compared with every key",
+    "This gives relevance scores",
+    "The scores are normalized to sum to 1",
+    "The values are blended using those weights"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Attention weights are numbers that add up to",
+     "answer": "1",
+     "after": ".",
+     "hint": "A single whole number"
+    },
+    {
+     "before": "In the library example, the",
+     "answer": "query",
+     "after": "is what you are looking for.",
+     "hint": "Starts with q"
+    },
+    {
+     "before": "Multi-head attention runs several passes in",
+     "answer": "parallel",
+     "after": "with different learned weights.",
+     "hint": "At the same time"
+    },
+    {
+     "before": "The 2017 paper Attention Is All You Need proposed the",
+     "answer": "transformer",
+     "after": ".",
+     "hint": "The model design this module covers"
+    }
+   ]
+  }
+ },
+ "5": {
+  "match": {
+   "title": "Settings and limits",
+   "intro": "Match each term to what it does.",
+   "pairs": [
+    [
+     "context window",
+     "total tokens the model handles in one go"
+    ],
+    [
+     "low temperature",
+     "sharpens the menu for steadier answers"
+    ],
+    [
+     "high temperature",
+     "flattens the menu so answers vary more"
+    ],
+    [
+     "top-k",
+     "keeps only the k most likely tokens"
+    ],
+    [
+     "top-p",
+     "keeps the smallest group adding up to p"
+    ],
+    [
+     "noisy extra text",
+     "can distract the model in long input"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How one token gets picked",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "The model builds a probability menu",
+    "Temperature reshapes the menu",
+    "One token is picked from the menu",
+    "The token is added to the text",
+    "The process repeats for the next token"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "For extracting data or writing code, use a",
+     "answer": "low",
+     "after": "temperature.",
+     "hint": "The opposite of high"
+    },
+    {
+     "before": "For brainstorming names or stories, a",
+     "answer": "high",
+     "after": "temperature helps.",
+     "hint": "The opposite of low"
+    },
+    {
+     "before": "Top-k keeps only the",
+     "answer": "k",
+     "after": "most likely tokens.",
+     "hint": "A single letter"
+    },
+    {
+     "before": "The context window is measured in",
+     "answer": "tokens",
+     "after": ".",
+     "hint": "What the model reads"
+    }
+   ]
+  }
+ },
+ "6": {
+  "match": {
+   "title": "Prompting choices",
+   "intro": "Match each term to what it means.",
+   "pairs": [
+    [
+     "prompt",
+     "the instructions you give the model"
+    ],
+    [
+     "system prompt",
+     "developer-set role, tone and rules"
+    ],
+    [
+     "user prompt",
+     "what the person types"
+    ],
+    [
+     "few-shot prompting",
+     "giving examples of the input and output you want"
+    ],
+    [
+     "RAG",
+     "adds your fresh or private facts to the prompt"
+    ],
+    [
+     "fine-tuning",
+     "continues training on your own examples"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Improving an AI feature the smart way",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Define your success criteria",
+    "Write a small test set of real and tricky cases",
+    "Start with a simple prompt",
+    "Judge the outputs against your tests",
+    "Add RAG if the model needs your fresh or private facts",
+    "Consider fine-tuning only for a consistent style at scale"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "The",
+     "answer": "system",
+     "after": "prompt is set by the developer.",
+     "hint": "Defines the assistant's role"
+    },
+    {
+     "before": "Giving examples of what you want is called",
+     "answer": "few",
+     "after": "-shot prompting.",
+     "hint": "Not many"
+    },
+    {
+     "before": "Do not put",
+     "answer": "secrets",
+     "after": "in a system prompt.",
+     "hint": "Things you want kept private"
+    },
+    {
+     "before": "Start with",
+     "answer": "prompting",
+     "after": ", because it is fast and cheap to change.",
+     "hint": "Writing instructions"
+    }
+   ]
+  }
+ },
+ "7": {
+  "match": {
+   "title": "RAG, tools and agents",
+   "intro": "Match each term to what it means.",
+   "pairs": [
+    [
+     "RAG",
+     "an open book the model reads before answering"
+    ],
+    [
+     "chunk",
+     "a piece a document is split into"
+    ],
+    [
+     "retrieval",
+     "fetching the chunks closest to the question"
+    ],
+    [
+     "tool",
+     "something like a calculator the model can request"
+    ],
+    [
+     "agent",
+     "an LLM looping with tools toward a goal"
+    ],
+    [
+     "workflow",
+     "steps that follow predefined code paths"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How RAG answers a question",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Documents are split into chunks",
+    "Each chunk is turned into an embedding and stored",
+    "The question arrives and is embedded too",
+    "The closest chunks are fetched",
+    "The chunks go into the context window with the question",
+    "The model writes its answer"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "RAG stands for retrieval-augmented",
+     "answer": "generation",
+     "after": ".",
+     "hint": "Starts with g"
+    },
+    {
+     "before": "Your own",
+     "answer": "code",
+     "after": "runs the tool and sends the result back.",
+     "hint": "Not the model"
+    },
+    {
+     "before": "Agents need limits like a maximum number of",
+     "answer": "steps",
+     "after": "and human checkpoints.",
+     "hint": "Moves through the loop"
+    },
+    {
+     "before": "Use a",
+     "answer": "workflow",
+     "after": "when the steps are known.",
+     "hint": "Predefined code paths"
+    }
+   ]
+  }
+ },
+ "8": {
+  "match": {
+   "title": "Testing and safety",
+   "intro": "Match each term to what it means.",
+   "pairs": [
+    [
+     "hallucination",
+     "a plausible but false detail"
+    ],
+    [
+     "eval",
+     "test cases plus a way to grade answers"
+    ],
+    [
+     "grader",
+     "judges answers, ideally a different model"
+    ],
+    [
+     "prompt injection",
+     "hidden instructions in text the model reads"
+    ],
+    [
+     "least privilege",
+     "give tools only the access they need"
+    ],
+    [
+     "edge case",
+     "a tricky test input"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Building your first real project",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Pick a narrow problem",
+    "Write 20 test cases first",
+    "Build the simplest version with a prompt",
+    "Add retrieval or a tool only if the tests show a need",
+    "Record your results",
+    "Put the project and eval results on GitHub"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "Prompt",
+     "answer": "injection",
+     "after": "is hidden instructions in text the model reads.",
+     "hint": "Like a sneaky shot"
+    },
+    {
+     "before": "Evals are like unit",
+     "answer": "tests",
+     "after": "for software.",
+     "hint": "They check pass or fail"
+    },
+    {
+     "before": "Write",
+     "answer": "20",
+     "after": "test cases before you build.",
+     "hint": "A number"
+    },
+    {
+     "before": "If the same prompt gives different answers, that disagreement is a",
+     "answer": "warning",
+     "after": "sign.",
+     "hint": "A yellow flag"
+    }
+   ]
+  }
+ }
+}

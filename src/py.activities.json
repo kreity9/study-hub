@@ -1,0 +1,583 @@
+{
+ "1": {
+  "match": {
+   "title": "Meet the building blocks",
+   "intro": "Match each Python word to what it means.",
+   "pairs": [
+    [
+     "variable",
+     "a name that holds a value"
+    ],
+    [
+     "str",
+     "text inside quotes"
+    ],
+    [
+     "int",
+     "a whole number"
+    ],
+    [
+     "float",
+     "a number with a decimal point"
+    ],
+    [
+     "bool",
+     "either True or False"
+    ],
+    [
+     "comment",
+     "a note that Python ignores"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Make and show a variable",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Pick a name like snow_inches",
+    "Type a single equals sign after the name",
+    "Type the value on the right side",
+    "Python stores the value under that name",
+    "Use the name inside print() to show it"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "snow_inches = 8; snow_inches = snow_inches + 4; print(",
+     "answer": "snow_inches",
+     "after": ")",
+     "hint": "This should print 12"
+    },
+    {
+     "before": "print(",
+     "answer": "type",
+     "after": "(5.5))",
+     "hint": "Asks Python what something is"
+    },
+    {
+     "before": "print(\"Ticket: $\" + ",
+     "answer": "str",
+     "after": "(75))",
+     "hint": "Turns a number into text"
+    },
+    {
+     "before": "A line that starts with # is a",
+     "answer": "comment",
+     "after": "and Python ignores it.",
+     "hint": "A note for yourself"
+    }
+   ]
+  }
+ },
+ "2": {
+  "match": {
+   "title": "String and input tools",
+   "intro": "Match each tool to the job it does.",
+   "pairs": [
+    [
+     "input()",
+     "asks the user to type something"
+    ],
+    [
+     "int()",
+     "turns text into a whole number"
+    ],
+    [
+     "float()",
+     "turns text into a decimal number"
+    ],
+    [
+     "upper()",
+     "makes every letter a capital"
+    ],
+    [
+     "strip()",
+     "removes extra spaces from the ends"
+    ],
+    [
+     "len()",
+     "counts the characters"
+    ]
+   ]
+  },
+  "order": {
+   "title": "A greeting program, step by step",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Python shows the question and pauses",
+    "The user types an answer and presses Enter",
+    "input() hands the typed text back to your code",
+    "The text is stored in a variable",
+    "An f-string swaps the variable's value into your message",
+    "print() shows the finished message"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "text = \"3\"; print(",
+     "answer": "int",
+     "after": "(text) + 1)",
+     "hint": "Make the text a number first"
+    },
+    {
+     "before": "word = \"snowflake\"; print(word[",
+     "answer": "0",
+     "after": "])",
+     "hint": "Counting starts here"
+    },
+    {
+     "before": "name = \"Davon\"; print(f\"Hi {",
+     "answer": "name",
+     "after": "}!\")",
+     "hint": "The variable goes in the braces"
+    },
+    {
+     "before": "Whatever a user types in is always a",
+     "answer": "string",
+     "after": "even if it looks like a number.",
+     "hint": "The type called str"
+    }
+   ]
+  }
+ },
+ "3": {
+  "match": {
+   "title": "Operators and decisions",
+   "intro": "Match each operator or word to what it does.",
+   "pairs": [
+    [
+     "//",
+     "divides and drops the decimal part"
+    ],
+    [
+     "%",
+     "gives the remainder"
+    ],
+    [
+     "==",
+     "checks if two things are equal"
+    ],
+    [
+     "!=",
+     "checks if two things are different"
+    ],
+    [
+     "and",
+     "True only if both sides are True"
+    ],
+    [
+     "or",
+     "True if at least one side is True"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How elif picks a block (inches = 4)",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Python checks the first condition, inches >= 10",
+    "It is False, so that block is skipped",
+    "Python checks the elif condition, inches >= 3",
+    "It is True, so that block runs",
+    "Python skips the rest, including else"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "snowballs = 17; print(snowballs ",
+     "answer": "%",
+     "after": " 5)",
+     "hint": "Gives the remainder"
+    },
+    {
+     "before": "temp = 20\nif temp < 32",
+     "answer": ":",
+     "after": "\n    print(\"Wear a coat!\")",
+     "hint": "Every if line ends with this"
+    },
+    {
+     "before": "print(8 ",
+     "answer": "/",
+     "after": " 2)",
+     "hint": "Always gives a float, so 4.0"
+    },
+    {
+     "before": "The word not flips True into",
+     "answer": "False",
+     "after": "and False into True.",
+     "hint": "The opposite of True"
+    }
+   ]
+  }
+ },
+ "4": {
+  "match": {
+   "title": "Loop vocabulary",
+   "intro": "Match each loop word to what it does.",
+   "pairs": [
+    [
+     "for loop",
+     "goes through items one at a time"
+    ],
+    [
+     "while loop",
+     "repeats as long as its condition is True"
+    ],
+    [
+     "range()",
+     "makes numbers up to, not including, the stop"
+    ],
+    [
+     "break",
+     "ends the loop immediately"
+    ],
+    [
+     "continue",
+     "skips to the next round"
+    ],
+    [
+     "accumulator",
+     "a variable that builds up a total"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How a while loop runs (count = 3)",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Python checks the condition, count > 0",
+    "It is True, so the indented block runs",
+    "The block prints count",
+    "The block lowers count by 1",
+    "Python jumps back and checks the condition again",
+    "When the condition is False, the loop ends and the next line runs"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "for i in range(",
+     "answer": "3",
+     "after": "):\n    print(i)",
+     "hint": "Repeats three times"
+    },
+    {
+     "before": "total = ",
+     "answer": "0",
+     "after": "\nfor n in [2, 5]:\n    total = total + n\nprint(total)",
+     "hint": "Where an accumulator starts"
+    },
+    {
+     "before": "for day in range(1, 8):\n    if day == 3:\n        ",
+     "answer": "continue",
+     "after": "\n    print(day)",
+     "hint": "Skip just this round"
+    },
+    {
+     "before": "A while loop that never stops is called an infinite",
+     "answer": "loop",
+     "after": "and you stop it with the stop button.",
+     "hint": "Another word for repeat"
+    }
+   ]
+  }
+ },
+ "5": {
+  "match": {
+   "title": "List tools",
+   "intro": "Match each list tool to what it does.",
+   "pairs": [
+    [
+     "append()",
+     "adds an item to the end"
+    ],
+    [
+     "insert()",
+     "adds an item at a chosen position"
+    ],
+    [
+     "remove()",
+     "deletes an item by its value"
+    ],
+    [
+     "pop()",
+     "removes by position and hands the item back"
+    ],
+    [
+     "sorted()",
+     "makes a new sorted list, original untouched"
+    ],
+    [
+     "enumerate()",
+     "gives the index and item together"
+    ]
+   ]
+  },
+  "order": {
+   "title": "Changing the gear list",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Make the list gear with hat and scarf",
+    "append() adds gloves to the end",
+    "insert() puts boots at position 0",
+    "remove() deletes scarf by its value",
+    "pop() takes off the last item and hands it back",
+    "Assign to gear[0] to replace boots with snow boots"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "toppings = [\"marshmallow\", \"cinnamon\", \"mint\"]; print(toppings[",
+     "answer": "-1",
+     "after": "])",
+     "hint": "Grabs the last item"
+    },
+    {
+     "before": "inches = [4, 9, 1, 6]; print(",
+     "answer": "sum",
+     "after": "(inches))",
+     "hint": "Adds up the numbers"
+    },
+    {
+     "before": "a = [3, 1, 2]; b = a.",
+     "answer": "copy",
+     "after": "(); b.append(99); print(a)",
+     "hint": "Makes a real copy of the list"
+    },
+    {
+     "before": "Asking for an index that does not exist causes an",
+     "answer": "IndexError",
+     "after": "",
+     "hint": "The error name for a bad position"
+    }
+   ]
+  }
+ },
+ "6": {
+  "match": {
+   "title": "Function words",
+   "intro": "Match each function word to its meaning.",
+   "pairs": [
+    [
+     "def",
+     "the keyword that creates a function"
+    ],
+    [
+     "parameter",
+     "a name inside the parentheses that receives a value"
+    ],
+    [
+     "argument",
+     "the value you pass in when you call"
+    ],
+    [
+     "return",
+     "hands a value back to the caller"
+    ],
+    [
+     "default value",
+     "used when the caller leaves an argument out"
+    ],
+    [
+     "local variable",
+     "only exists while the function runs"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How double(3) runs",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "def creates the function double",
+    "The code calls double(3)",
+    "The value 3 goes into the parameter n",
+    "The function works out n * 2",
+    "return hands the answer 6 back",
+    "The caller stores or prints the 6"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "def double(n):\n    ",
+     "answer": "return",
+     "after": " n * 2\nprint(double(4))",
+     "hint": "Hand the value back"
+    },
+    {
+     "before": "def say_hello():\n    print(\"hi\")\n\n",
+     "answer": "say_hello",
+     "after": "()",
+     "hint": "Call it by its name"
+    },
+    {
+     "before": "You create a function with the keyword",
+     "answer": "def",
+     "after": "and then call it later.",
+     "hint": "Three letters"
+    },
+    {
+     "before": "A variable created inside a function is",
+     "answer": "local",
+     "after": "and cannot be seen outside.",
+     "hint": "The opposite of outside"
+    }
+   ]
+  }
+ },
+ "7": {
+  "match": {
+   "title": "Dictionary words",
+   "intro": "Match each dictionary word to what it means.",
+   "pairs": [
+    [
+     "key",
+     "the name you look up"
+    ],
+    [
+     "value",
+     "the data stored under a key"
+    ],
+    [
+     "get()",
+     "safe lookup that gives a default if missing"
+    ],
+    [
+     "items()",
+     "loops over keys and values together"
+    ],
+    [
+     "del",
+     "removes an entry"
+    ],
+    [
+     "KeyError",
+     "the error for asking for a missing key"
+    ]
+   ]
+  },
+  "order": {
+   "title": "The counting pattern",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Start with an empty dictionary called counts",
+    "Loop through the list of orders",
+    "Look up the drink's count with get() and a default of 0",
+    "Add 1 to that count",
+    "Store the new count back under the drink's key",
+    "Print counts to see the totals"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "prices = {\"small\": 2.50, \"large\": 3.75}; print(prices[",
+     "answer": "\"large\"",
+     "after": "])",
+     "hint": "The key, in quotes"
+    },
+    {
+     "before": "stock = {\"mittens\": 3}; print(stock.",
+     "answer": "get",
+     "after": "(\"scarves\", 0))",
+     "hint": "Safe lookup method"
+    },
+    {
+     "before": "prices = {\"small\": 2, \"large\": 4}\nfor size, cost in prices.",
+     "answer": "items",
+     "after": "():\n    print(size, cost)",
+     "hint": "Gives key and value together"
+    },
+    {
+     "before": "A dictionary stores values under names called",
+     "answer": "keys",
+     "after": "and each one has a value.",
+     "hint": "Plural, like a keychain"
+    }
+   ]
+  }
+ },
+ "8": {
+  "match": {
+   "title": "Files and errors",
+   "intro": "Match each word to its job.",
+   "pairs": [
+    [
+     "with",
+     "closes the file for you automatically"
+    ],
+    [
+     "\"w\"",
+     "write mode that erases old contents"
+    ],
+    [
+     "\"a\"",
+     "mode that adds to the end"
+    ],
+    [
+     "try",
+     "holds the risky code"
+    ],
+    [
+     "except",
+     "says what to do about a specific error"
+    ],
+    [
+     "traceback",
+     "the message shown when an exception stops the program"
+    ]
+   ]
+  },
+  "order": {
+   "title": "How try/except saves your program",
+   "prompt": "Put these steps in the right order",
+   "steps": [
+    "Python starts running the try block",
+    "int(text) fails with a ValueError",
+    "Python jumps to the matching except block",
+    "The except block runs, setting a safe value",
+    "The program keeps going instead of crashing"
+   ]
+  },
+  "fill": {
+   "title": "Fill in the blanks",
+   "items": [
+    {
+     "before": "try:\n    number = int(\"abc\")\n",
+     "answer": "except",
+     "after": " ValueError:\n    number = 0\nprint(number)",
+     "hint": "The word that catches the error"
+    },
+    {
+     "before": "with open(\"cocoa_log.txt\", \"",
+     "answer": "w",
+     "after": "\") as f:\n    f.write(\"hi\")",
+     "hint": "Erases old contents"
+    },
+    {
+     "before": "text = \"abc\"\ntry:\n    n = int(text)\nexcept ",
+     "answer": "ValueError",
+     "after": ":\n    n = 0\nprint(n)",
+     "hint": "Bad value for int()"
+    },
+    {
+     "before": "Reading a file that does not exist raises",
+     "answer": "FileNotFoundError",
+     "after": "",
+     "hint": "The error name says it all"
+    }
+   ]
+  }
+ }
+}
