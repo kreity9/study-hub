@@ -66,6 +66,18 @@ const Store = (function () {
       return data[name];
     },
     register(name, mergeFn) { merges[name] = mergeFn; },
+    // Sync between copies (Davon 12/19): the GitHub copy saves only in its browser, so it hands its progress
+    // to the Claude copy as a code ("SH1:" + base64 JSON). Merging keeps the best of both, never erases.
+    exportCode() { return "SH1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data)))); },
+    importCode(code) {
+      const m = String(code || "").trim().match(/SH1:([A-Za-z0-9+\/=_-]+)/);
+      if (!m) return false;
+      let obj; try { obj = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return false; }
+      if (!obj || typeof obj !== "object") return false;
+      for (const name in merges) if (obj[name]) { try { merges[name](obj[name]); } catch (e) {} }
+      if (obj.last && typeof obj.last.h === "string" && (!data.last || (obj.last.at || 0) > (data.last.at || 0))) data.last = obj.last;
+      save(); return true;
+    },
     setLast(h, t) { data.last = { h, t: t || null, at: Date.now() }; save(); },
     save, initCloud,
     onCloud(fn) { onCloud = fn; },
@@ -142,9 +154,39 @@ function dash() {
       el("h3", {}, "Continue where you left off"),
       el("div", { class: "where" }, label || "Nothing started yet. Python module 1 is a good first step."),
       el("button", { onclick: () => label ? route(last.h, last.t) : PY.home() }, label ? "Continue →" : "Start Python →")),
+    syncCard(),
     el("div", { class: "grid" }, cards),
     el("p", { class: "note" }, "Each course keeps its own progress. Finishing modules in one never changes another."));
   window.scrollTo(0, 0);
+}
+const CLAUDE_HUB = "https://claude.ai/artifact/2fMtnQ9iSFd3UuJSjZwsxi";
+function syncCard() {
+  const el = hubEl;
+  if (typeof claude === "undefined") {   // GitHub copy: hand the progress over to the Claude copy
+    const code = Store.exportCode(), box = el("textarea", { class: "synccode", readonly: "readonly", rows: "3" });
+    box.value = code;
+    const msg = el("div", { class: "nx" }, "");
+    return el("div", { class: "cont sync", style: "--acc:#FFC928" },
+      el("h3", {}, "⚠️ This copy only saves on this device"),
+      el("div", { class: "where" }, "Send your progress to your Claude Study Hub once. After that it syncs on every device."),
+      el("button", { onclick: async () => {
+        let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { box.select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
+        localStorage.setItem("studyhub.moved", "1");
+        msg.textContent = ok ? "Code copied ✓ In the Claude Study Hub, paste it in the 'Bring progress' box and tap Merge." : "Copy the code below by hand, then paste it in the Claude Study Hub.";
+        window.open(CLAUDE_HUB, "_blank");
+      } }, "Copy my progress + open Claude Hub →"),
+      msg, box);
+  }
+  const inp = el("textarea", { class: "synccode", rows: "2", placeholder: "Paste your SH1:… progress code here" });
+  const msg = el("div", { class: "nx" }, "");
+  return el("details", { class: "cont sync" },
+    el("summary", {}, "Bring progress from another copy (phone / GitHub link)"),
+    inp,
+    el("button", { onclick: () => {
+      if (Store.importCode(inp.value)) { msg.textContent = "Merged ✓ Saved to your Claude account. Nothing was erased."; setTimeout(dash, 900); }
+      else msg.textContent = "That code didn't work. Copy the whole thing, starting with SH1:";
+    } }, "Merge"),
+    msg);
 }
 function route(h, tab) {
   h = String(h || "").replace(/^#/, "");
@@ -160,6 +202,12 @@ function bootHub() {
   window.addEventListener("hashchange", () => { const h = location.hash.replace(/^#/, ""); if (h !== Hub.cur) route(h); });
   // After the cloud loads: re-render only list views (dashboard / a section's home), never a module in progress.
   Store.onCloud(() => { const c = Hub.cur; if (c === "" || c === null) dash(); else if (c === "py" || c === "llm" || c === "permit" || c === "azure") api(c).home(); });
+  if (typeof claude === "undefined" && localStorage.getItem("studyhub.moved") === "1" && !/[?&]stay/.test(location.search)) {
+    document.getElementById("dash-app").replaceChildren(hubEl("div", { class: "hero" }, hubEl("h1", {}, "Your Study Hub moved"),
+      hubEl("p", {}, "Your progress now lives in your Claude Study Hub, so it syncs everywhere."),
+      hubEl("p", {}, hubEl("a", { href: CLAUDE_HUB }, "Open the Claude Study Hub →"), "  ·  ", hubEl("a", { href: "?stay=1" }, "stay on this copy"))));
+    setTimeout(() => { location.href = CLAUDE_HUB; }, 2500); return;
+  }
   const h0 = location.hash.replace(/^#/, ""), last = Store.data.last;
   route(h0, last && last.h === h0 ? last.t : undefined);
   Store.initCloud();
