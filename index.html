@@ -233,6 +233,9 @@ const Store = (function () {
       const m = String(code || "").trim().match(/SH1:([A-Za-z0-9+\/=_-]+)/);
       if (!m) return false;
       let obj; try { obj = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return false; }
+      return this.mergeObj(obj);
+    },
+    mergeObj(obj) {
       if (!obj || typeof obj !== "object") return false;
       for (const name in merges) if (obj[name]) { try { merges[name](obj[name]); } catch (e) {} }
       if (obj.last && typeof obj.last.h === "string" && (!data.last || (obj.last.at || 0) > (data.last.at || 0))) data.last = obj.last;
@@ -319,6 +322,14 @@ function dash() {
     el("p", { class: "note" }, "Each course keeps its own progress. Finishing modules in one never changes another."));
   window.scrollTo(0, 0);
 }
+// Davon's confirmed progress (12/19, from his phone + library PC): Permit 4/10, LLM 2/8, Azure 2/8.
+// Merged on load with keep-best, so no copy can show less than this. Raise it when he reports more.
+const _M = { quiz: 4, quizDone: true, scen: true, scenBest: 3, widget: true };
+const BASELINE = {
+  permit: { mods: { 1: { best: 7, done: true }, 2: { best: 7, done: true }, 3: { best: 7, done: true }, 4: { best: 7, done: true } }, tests: [] },
+  llm: { 1: Object.assign({}, _M), 2: Object.assign({}, _M) },
+  azure: { mods: { 1: Object.assign({}, _M), 2: Object.assign({}, _M) }, check: {} }
+};
 const CLAUDE_HUB = "https://claude.ai/artifact/2fMtnQ9iSFd3UuJSjZwsxi";
 function syncCard() {
   // Both copies: copy this copy's progress as a code, or paste a code from the other copy (merge keeps the best).
@@ -354,6 +365,7 @@ function bootHub() {
   window.addEventListener("hashchange", () => { const h = location.hash.replace(/^#/, ""); if (h !== Hub.cur) route(h); });
   // After the cloud loads: re-render only list views (dashboard / a section's home), never a module in progress.
   Store.onCloud(() => { const c = Hub.cur; if (c === "" || c === null) dash(); else if (c === "py" || c === "llm" || c === "permit" || c === "azure") api(c).home(); });
+  Store.mergeObj(BASELINE);   // every copy, every device, shows at least Davon's confirmed progress
   const h0 = location.hash.replace(/^#/, ""), last = Store.data.last;
   route(h0, last && last.h === h0 ? last.t : undefined);
   Store.initCloud();
