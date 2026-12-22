@@ -875,9 +875,9 @@
      "why": "Ask for the format you want, or show an example."
     },
     {
-     "t": "Next week the delivery times change",
+     "t": "Its answers must come from 300 recipe pages that change every week",
      "g": 1,
-     "why": "New facts belong in the prompt, looked up when they are needed."
+     "why": "That is far too much to type into every prompt. Look up the right page each time."
     },
     {
      "t": "Thousands of finished samples exist, and a very special tone must be built in for good",
@@ -1036,9 +1036,9 @@
      "why": "Three known steps, always in the same order."
     },
     {
-     "t": "Check in the seat system if seat 22 is free",
+     "t": "Book seat 22 for the guest who is waiting",
      "g": 1,
-     "why": "This is a lookup in a live system. The model asks for it with a tool."
+     "why": "Something has to change in the seat system. The model asks, your code does it."
     },
     {
      "t": "Explain a word the way our course book explains it",

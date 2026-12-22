@@ -145,9 +145,9 @@
   "at a very large scale, and prompting cannot do it"
  ],
  [
-  "It is not a good way to add new facts",
+  "It is not a reliable way to add new facts",
   "tool",
-  "It is not a good way to add new facts"
+  "It is not a reliable way to add new facts"
  ],
  [
   "takes data, time and money",
@@ -203,5 +203,10 @@
   "judge every answer as good or bad, and say why",
   "test",
   "judge every answer as good or bad, and say why"
+ ],
+ [
+  "evals come before tweaks",
+  "test",
+  "evals come before tweaks"
  ]
 ]

@@ -15,6 +15,11 @@
   "looks up the right documents and puts them in the prompt"
  ],
  [
+  "Retrieve means look up. Augment means add to the prompt. Gen",
+  "open",
+  "Retrieve means look up. Augment means add to the prompt. Generate means write"
+ ],
+ [
   "In 2020, Lewis and colleagues",
   "open",
   "In 2020, Lewis and colleagues"

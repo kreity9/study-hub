@@ -3613,7 +3613,7 @@
       "Start with prompting. It is fast and cheap to change.",
       "Add RAG when the model needs your fresh or private facts. RAG means the app looks up the right text and adds it to the prompt. Module 7 is all about it.",
       "Fine-tuning continues the training on your own examples. Think about it when you need the same style or format at a very large scale, and prompting cannot do it.",
-      "Fine-tuning changes how the model behaves. It is not a good way to add new facts.",
+      "Fine-tuning changes how the model behaves. It is not a reliable way to add new facts.",
       "It also takes data, time and money."
      ],
      "terms": [
@@ -3696,7 +3696,8 @@
       "Anthropic's prompt guide says to do two things first. Decide what success means, and have a way to test it.",
       "What success means is written down as success criteria. An example: \"under 80 words, and the price is right\".",
       "Without a test, you cannot tell if a new prompt is really better. Maybe it only looks better on one example.",
-      "So write a small test set, with real cases and tricky cases. Then judge every answer as good or bad, and say why."
+      "So write a small test set, with real cases and tricky cases. Then judge every answer as good or bad, and say why.",
+      "Test cases plus a way to judge the answers are called an eval. That is why evals come before tweaks."
      ],
      "terms": [
       [
@@ -3706,6 +3707,10 @@
       [
        "Test set",
        "a small group of cases that you try every time"
+      ],
+      [
+       "Eval",
+       "test cases plus a way to judge the answers"
       ],
       [
        "Tweak",
@@ -4011,6 +4016,7 @@
       "What a model learned in training is frozen. It is limited too. It does not know your files or this morning's news.",
       "Retrieval-augmented generation, or RAG for short, lets it open a book before it answers.",
       "Your system looks up the right documents and puts them in the prompt. Then the model writes the answer.",
+      "The name says it. Retrieve means look up. Augment means add to the prompt. Generate means write.",
       "In 2020, Lewis and colleagues wrote a well-known paper about RAG. They paired a language model with a searchable index of Wikipedia.",
       "They reported more specific and more factual language than from a model that looks nothing up."
      ],
