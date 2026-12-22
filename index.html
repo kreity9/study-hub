@@ -643,7 +643,7 @@ function trailMap(runs, open) {
       for (let n = 0; n < r.total; n++) if (n !== now) { const y = at(n); art += put(laneX(L, i, y), y, size(y), `flag r-${r.k} ${r.states[n]}`, FLAG); }
       const y = all ? low + 24 : at(now); art += put(laneX(L, i, y), y, size(y) * 1.25, "you r-" + r.k, SKIER);
     });
-    box.innerHTML = `<div class="mappic ${narrow ? "sc-phone" : "sc-map"}"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trail map: ${runs.map(r => `${r.name} ${r.done} of ${r.total}`).join(", ")}">${art}</svg><p class="mapkey">${narrow ? "Filled flag: done. Skier: you. Cabin: your total." : "Filled flag: module done. Skier: where you left off. Lift cabin: how far you are in the course."}</p>`;
+    box.innerHTML = `<div class="mappic ${narrow ? "sc-phone" : "sc-map"}"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trail map: ${runs.map(r => `${r.name} ${r.done} of ${r.total}`).join(", ")}">${art}</svg><p class="mapkey">${narrow ? "Filled flag: done. Skier: next. Cabin: your total." : "Filled flag: module done. Skier: your next module. Lift cabin: how far you are in the course."}</p>`;
     // line the picture up with the flags: its peak is at 1090 (wide) or 350 (phone)
     const cw = box.clientWidth, ch = box.clientHeight, z = Math.max(cw / W, ch / H), pw = narrow ? 700 : 2400;
     box.querySelector(".mappic").style.cssText = `left:${(cw - W * z) / 2 + (cx - L.cx) * z}px;top:${ch - H * z}px;width:${pw * z}px;height:${H * z}px`;
