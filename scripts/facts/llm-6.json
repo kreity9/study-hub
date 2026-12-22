@@ -1,0 +1,207 @@
+[
+ [
+  "A prompt is the instructions you give the model",
+  "order",
+  "A prompt is the instructions you give the model"
+ ],
+ [
+  "work order",
+  "order",
+  "work order"
+ ],
+ [
+  "a new helper who knows nothing about your shop",
+  "order",
+  "a new helper who knows nothing about your shop"
+ ],
+ [
+  "the goal, the background they need, and what a good result l",
+  "order",
+  "the goal, the background they need, and what a good result looks like"
+ ],
+ [
+  "Vague orders get guessed results. Specific orders get specif",
+  "order",
+  "Vague orders get guessed results. Specific orders get specific results"
+ ],
+ [
+  "Fix my text. Make it better.",
+  "order",
+  "Fix my text. Make it better."
+ ],
+ [
+  "Friendly, under 80 words",
+  "order",
+  "Friendly, under 80 words"
+ ],
+ [
+  "cheapest improvement",
+  "order",
+  "cheapest improvement"
+ ],
+ [
+  "written by the developer",
+  "system",
+  "written by the developer"
+ ],
+ [
+  "sets the assistant's role, tone and rules",
+  "system",
+  "sets the assistant's role, tone and rules"
+ ],
+ [
+  "The user prompt is what the person types",
+  "system",
+  "The user prompt is what the person types"
+ ],
+ [
+  "sign on the shop wall",
+  "system",
+  "sign on the shop wall"
+ ],
+ [
+  "customer at the counter",
+  "system",
+  "customer at the counter"
+ ],
+ [
+  "Do not put secrets in a system prompt. Clever users may get ",
+  "system",
+  "Do not put secrets in a system prompt. Clever users may get the model to reveal it"
+ ],
+ [
+  "give examples of the input and the output you want",
+  "help",
+  "give examples of the input and the output you want"
+ ],
+ [
+  "few-shot prompting",
+  "help",
+  "few-shot prompting"
+ ],
+ [
+  "XML-style tags",
+  "help",
+  "XML-style tags"
+ ],
+ [
+  "let the model say it does not know",
+  "help",
+  "let the model say it does not know"
+ ],
+ [
+  "can drastically reduce false information",
+  "help",
+  "can drastically reduce false information"
+ ],
+ [
+  "Anthropic",
+  "help",
+  "Anthropic"
+ ],
+ [
+  "a format you can check, like a table or JSON",
+  "help",
+  "a format you can check, like a table or JSON"
+ ],
+ [
+  "Goal and context",
+  "help",
+  "Goal and context"
+ ],
+ [
+  "Examples of the output",
+  "help",
+  "Examples of the output"
+ ],
+ [
+  "Rules and format",
+  "help",
+  "Rules and format"
+ ],
+ [
+  "Test it on cases",
+  "help",
+  "Test it on cases"
+ ],
+ [
+  "Start with prompting. It is fast and cheap to change",
+  "tool",
+  "Start with prompting. It is fast and cheap to change"
+ ],
+ [
+  "Add RAG when the model needs your fresh or private facts",
+  "tool",
+  "Add RAG when the model needs your fresh or private facts"
+ ],
+ [
+  "continues the training on your own examples",
+  "tool",
+  "continues the training on your own examples"
+ ],
+ [
+  "at a very large scale, and prompting cannot do it",
+  "tool",
+  "at a very large scale, and prompting cannot do it"
+ ],
+ [
+  "It is not a good way to add new facts",
+  "tool",
+  "It is not a good way to add new facts"
+ ],
+ [
+  "takes data, time and money",
+  "tool",
+  "takes data, time and money"
+ ],
+ [
+  "change it in minutes",
+  "tool",
+  "change it in minutes"
+ ],
+ [
+  "adds facts when the question is asked",
+  "tool",
+  "adds facts when the question is asked"
+ ],
+ [
+  "needs example data",
+  "tool",
+  "needs example data"
+ ],
+ [
+  "Climb only as far as you must",
+  "tool",
+  "Climb only as far as you must"
+ ],
+ [
+  "Anthropic's prompt guide",
+  "test",
+  "Anthropic's prompt guide"
+ ],
+ [
+  "Decide what success means, and have a way to test it",
+  "test",
+  "Decide what success means, and have a way to test it"
+ ],
+ [
+  "you cannot tell if a new prompt is really better",
+  "test",
+  "you cannot tell if a new prompt is really better"
+ ],
+ [
+  "only looks better on one example",
+  "test",
+  "only looks better on one example"
+ ],
+ [
+  "small test set, with real cases and tricky cases",
+  "test",
+  "small test set, with real cases and tricky cases"
+ ],
+ [
+  "judge every answer as good or bad, and say why",
+  "test",
+  "judge every answer as good or bad, and say why"
+ ]
+]

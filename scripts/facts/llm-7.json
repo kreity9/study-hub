@@ -1,0 +1,177 @@
+[
+ [
+  "is frozen. It is limited too",
+  "open",
+  "is frozen. It is limited too"
+ ],
+ [
+  "Retrieval-augmented generation, or RAG for short",
+  "open",
+  "Retrieval-augmented generation, or RAG for short"
+ ],
+ [
+  "looks up the right documents and puts them in the prompt",
+  "open",
+  "looks up the right documents and puts them in the prompt"
+ ],
+ [
+  "In 2020, Lewis and colleagues",
+  "open",
+  "In 2020, Lewis and colleagues"
+ ],
+ [
+  "searchable index of Wikipedia",
+  "open",
+  "searchable index of Wikipedia"
+ ],
+ [
+  "more specific and more factual language than from a model th",
+  "open",
+  "more specific and more factual language than from a model that looks nothing up"
+ ],
+ [
+  "Search your documents",
+  "open",
+  "Search your documents"
+ ],
+ [
+  "Add the best passages",
+  "open",
+  "Add the best passages"
+ ],
+ [
+  "The model answers",
+  "open",
+  "The model answers"
+ ],
+ [
+  "each document is cut into pieces called chunks",
+  "find",
+  "each document is cut into pieces called chunks"
+ ],
+ [
+  "turned into an embedding and stored",
+  "find",
+  "turned into an embedding and stored"
+ ],
+ [
+  "it gets an embedding too. The closest chunks are fetched",
+  "find",
+  "it gets an embedding too. The closest chunks are fetched"
+ ],
+ [
+  "go into the context window, next to the question",
+  "find",
+  "go into the context window, next to the question"
+ ],
+ [
+  "Module 2",
+  "find",
+  "Module 2"
+ ],
+ [
+  "Close means close in meaning. The words do not have to be th",
+  "find",
+  "Close means close in meaning. The words do not have to be the same"
+ ],
+ [
+  "If the wrong chunk comes back, the model will still answer f",
+  "quality",
+  "If the wrong chunk comes back, the model will still answer from it"
+ ],
+ [
+  "just as confident",
+  "quality",
+  "just as confident"
+ ],
+ [
+  "too big, the key sentence gets lost",
+  "quality",
+  "too big, the key sentence gets lost"
+ ],
+ [
+  "too small, the sentence loses its context",
+  "quality",
+  "too small, the sentence loses its context"
+ ],
+ [
+  "Answer only from the provided text. Say where it came from. ",
+  "quality",
+  "Answer only from the provided text. Say where it came from. Say so when the answer is not there"
+ ],
+ [
+  "The answer names its source",
+  "quality",
+  "The answer names its source"
+ ],
+ [
+  "A confident wrong answer",
+  "quality",
+  "A confident wrong answer"
+ ],
+ [
+  "The model cannot fix a bad search",
+  "quality",
+  "The model cannot fix a bad search"
+ ],
+ [
+  "A model alone can only write text",
+  "tools",
+  "A model alone can only write text"
+ ],
+ [
+  "a calculator, a database lookup or a ticket system",
+  "tools",
+  "a calculator, a database lookup or a ticket system"
+ ],
+ [
+  "structured request",
+  "tools",
+  "structured request"
+ ],
+ [
+  "Your own code runs the tool and sends the result back into t",
+  "tools",
+  "Your own code runs the tool and sends the result back into the context"
+ ],
+ [
+  "never touches your system directly. Your code decides what i",
+  "tools",
+  "never touches your system directly. Your code decides what it is allowed to do"
+ ],
+ [
+  "The program does the action, not the model",
+  "tools",
+  "The program does the action, not the model"
+ ],
+ [
+  "Anthropic describes agents as models that direct their own p",
+  "agents",
+  "Anthropic describes agents as models that direct their own process and their own tool use"
+ ],
+ [
+  "look at what came back",
+  "agents",
+  "look at what came back"
+ ],
+ [
+  "in a loop",
+  "agents",
+  "in a loop"
+ ],
+ [
+  "follow a path that people wrote in code before",
+  "agents",
+  "follow a path that people wrote in code before"
+ ],
+ [
+  "Use a workflow when you know the steps. Use an agent when yo",
+  "agents",
+  "Use a workflow when you know the steps. Use an agent when you need flexibility"
+ ],
+ [
+  "maximum number of steps, and add human checkpoints",
+  "agents",
+  "maximum number of steps, and add human checkpoints"
+ ]
+]

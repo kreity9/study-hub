@@ -1,0 +1,38 @@
+{
+ "match": {
+  "prompt": "order",
+  "system prompt": "system",
+  "user prompt": "system",
+  "few-shot prompting": "help",
+  "RAG": "tool",
+  "fine-tuning": "tool"
+ },
+ "sort": [
+  "order",
+  "tool",
+  "tool",
+  "system",
+  "tool",
+  "help",
+  "tool",
+  "tool"
+ ],
+ "decide": [
+  "help",
+  "help",
+  "test",
+  "system"
+ ],
+ "quiz": [
+  "system",
+  "order",
+  "tool",
+  "test",
+  "order",
+  "system",
+  "help",
+  "help",
+  "tool",
+  "tool"
+ ]
+}

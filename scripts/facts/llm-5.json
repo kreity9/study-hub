@@ -1,0 +1,217 @@
+[
+ [
+  "the total number of tokens the model can handle in one go",
+  "budget",
+  "the total number of tokens the model can handle in one go"
+ ],
+ [
+  "your prompt, the chat history, any documents, and the reply ",
+  "budget",
+  "your prompt, the chat history, any documents, and the reply it is writing"
+ ],
+ [
+  "A bigger window lets you paste more",
+  "budget",
+  "A bigger window lets you paste more"
+ ],
+ [
+  "more text costs more and takes longer",
+  "budget",
+  "more text costs more and takes longer"
+ ],
+ [
+  "Different models have different window sizes. Check the docu",
+  "budget",
+  "Different models have different window sizes. Check the documentation"
+ ],
+ [
+  "System instructions",
+  "budget",
+  "System instructions"
+ ],
+ [
+  "Chat history and documents",
+  "budget",
+  "Chat history and documents"
+ ],
+ [
+  "Your newest question",
+  "budget",
+  "Your newest question"
+ ],
+ [
+  "Room left for the reply",
+  "budget",
+  "Room left for the reply"
+ ],
+ [
+  "Everything shares one token budget",
+  "budget",
+  "Everything shares one token budget"
+ ],
+ [
+  "input and output share the same space",
+  "budget",
+  "input and output share the same space"
+ ],
+ [
+  "does not mean perfect memory",
+  "remember",
+  "does not mean perfect memory"
+ ],
+ [
+  "can miss a detail that is buried in a very long input",
+  "remember",
+  "can miss a detail that is buried in a very long input"
+ ],
+ [
+  "Noisy extra text can distract the model",
+  "remember",
+  "Noisy extra text can distract the model"
+ ],
+ [
+  "put in what matters and trim the rest",
+  "remember",
+  "put in what matters and trim the rest"
+ ],
+ [
+  "does not remember your past chats, unless the app sends them",
+  "remember",
+  "does not remember your past chats, unless the app sends them again"
+ ],
+ [
+  "Before each token is picked",
+  "temp",
+  "Before each token is picked"
+ ],
+ [
+  "Low temperature makes the top choice even stronger",
+  "temp",
+  "Low temperature makes the top choice even stronger"
+ ],
+ [
+  "steadier",
+  "temp",
+  "steadier"
+ ],
+ [
+  "Unlikely tokens get a real chance, so answers vary more",
+  "temp",
+  "Unlikely tokens get a real chance, so answers vary more"
+ ],
+ [
+  "3Blue1Brown",
+  "temp",
+  "3Blue1Brown"
+ ],
+ [
+  "A higher T gives more weight to the lower values",
+  "temp",
+  "A higher T gives more weight to the lower values"
+ ],
+ [
+  "At T equal to 0, all the weight goes to the biggest one",
+  "temp",
+  "At T equal to 0, all the weight goes to the biggest one"
+ ],
+ [
+  "Steady and predictable",
+  "temp",
+  "Steady and predictable"
+ ],
+ [
+  "Varied and riskier",
+  "temp",
+  "Varied and riskier"
+ ],
+ [
+  "Same model, same prompt",
+  "temp",
+  "Same model, same prompt"
+ ],
+ [
+  "T low: hat",
+  "temp",
+  "T low: hat"
+ ],
+ [
+  "T low: scarf",
+  "temp",
+  "T low: scarf"
+ ],
+ [
+  "T high: hat",
+  "temp",
+  "T high: hat"
+ ],
+ [
+  "T high: scarf",
+  "temp",
+  "T high: scarf"
+ ],
+ [
+  "Made-up numbers",
+  "temp",
+  "Made-up numbers"
+ ],
+ [
+  "keeps only the k most likely tokens",
+  "trim",
+  "keeps only the k most likely tokens"
+ ],
+ [
+  "the rest are thrown away",
+  "trim",
+  "the rest are thrown away"
+ ],
+ [
+  "keeps the smallest group of tokens whose percentages add up ",
+  "trim",
+  "keeps the smallest group of tokens whose percentages add up to p"
+ ],
+ [
+  "0.9",
+  "trim",
+  "0.9"
+ ],
+ [
+  "Both stop truly weird tokens from being picked, and still le",
+  "trim",
+  "Both stop truly weird tokens from being picked, and still leave some variety"
+ ],
+ [
+  "read their documentation",
+  "trim",
+  "read their documentation"
+ ],
+ [
+  "Pulling out data, sorting support tickets and writing code",
+  "choose",
+  "Pulling out data, sorting support tickets and writing code"
+ ],
+ [
+  "Use a low temperature",
+  "choose",
+  "Use a low temperature"
+ ],
+ [
+  "brainstorming names or writing stories, a higher temperature",
+  "choose",
+  "brainstorming names or writing stories, a higher temperature helps"
+ ],
+ [
+  "even at the lowest setting, some systems do not give the exa",
+  "choose",
+  "even at the lowest setting, some systems do not give the exact same words every time"
+ ],
+ [
+  "never count on an exact repeat until you have tested it",
+  "choose",
+  "never count on an exact repeat until you have tested it"
+ ],
+ [
+  "watch the bars change",
+  "next",
+  "slider"
+ ]
+]

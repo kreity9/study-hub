@@ -1,0 +1,38 @@
+{
+ "match": {
+  "context window": "budget",
+  "low temperature": "temp",
+  "high temperature": "temp",
+  "top-k": "trim",
+  "top-p": "trim",
+  "noisy extra text": "remember"
+ },
+ "sort": [
+  "choose",
+  "choose",
+  "remember",
+  "choose",
+  "temp",
+  "remember",
+  "choose",
+  "budget"
+ ],
+ "decide": [
+  "trim",
+  "budget",
+  "temp",
+  "choose"
+ ],
+ "quiz": [
+  "temp",
+  "budget",
+  "trim",
+  "choose",
+  "budget",
+  "remember",
+  "trim",
+  "temp",
+  "choose",
+  "remember"
+ ]
+}

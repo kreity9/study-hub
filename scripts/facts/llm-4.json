@@ -1,0 +1,272 @@
+[
+ [
+  "Before 2017",
+  "before",
+  "Before 2017"
+ ],
+ [
+  "mostly used",
+  "before",
+  "mostly used"
+ ],
+ [
+  "Recurrent networks",
+  "before",
+  "Recurrent networks"
+ ],
+ [
+  "Convolutional networks",
+  "before",
+  "Convolutional networks"
+ ],
+ [
+  "read a text in order",
+  "before",
+  "read a text in order"
+ ],
+ [
+  "slower to train",
+  "before",
+  "slower to train"
+ ],
+ [
+  "Attention Is All You Need",
+  "before",
+  "Attention Is All You Need"
+ ],
+ [
+  "built only on something called attention",
+  "before",
+  "built only on something called attention"
+ ],
+ [
+  "no recurrence and no convolution",
+  "before",
+  "no recurrence and no convolution"
+ ],
+ [
+  "better translations",
+  "before",
+  "better translations"
+ ],
+ [
+  "much faster training",
+  "before",
+  "much faster training"
+ ],
+ [
+  "in parallel",
+  "before",
+  "in parallel"
+ ],
+ [
+  "The robot picked up the ball because it was heavy",
+  "attention",
+  "The robot picked up the ball because it was heavy"
+ ],
+ [
+  "You probably said the ball",
+  "attention",
+  "You probably said the ball"
+ ],
+ [
+  "Attention lets each token look at the other tokens. It decid",
+  "attention",
+  "Attention lets each token look at the other tokens. It decides how much each one matters"
+ ],
+ [
+  "add up to 1",
+  "attention",
+  "add up to 1"
+ ],
+ [
+  "most of its focus to the words that matter most",
+  "attention",
+  "most of its focus to the words that matter most"
+ ],
+ [
+  "ball",
+  "attention",
+  "ball"
+ ],
+ [
+  "robot",
+  "attention",
+  "robot"
+ ],
+ [
+  "picked",
+  "attention",
+  "picked"
+ ],
+ [
+  "everything else",
+  "attention",
+  "everything else"
+ ],
+ [
+  "Made-up weights for the word",
+  "attention",
+  "Made-up weights for the word"
+ ],
+ [
+  "Jay Alammar",
+  "qkv",
+  "Jay Alammar"
+ ],
+ [
+  "three vectors for each word",
+  "qkv",
+  "three vectors for each word"
+ ],
+ [
+  "library",
+  "qkv",
+  "library"
+ ],
+ [
+  "what this word is looking for",
+  "qkv",
+  "what this word is looking for"
+ ],
+ [
+  "a label that other words can check",
+  "qkv",
+  "a label that other words can check"
+ ],
+ [
+  "the content that word can give",
+  "qkv",
+  "the content that word can give"
+ ],
+ [
+  "compared with every key",
+  "qkv",
+  "compared with every key"
+ ],
+ [
+  "weights that add up to 1",
+  "qkv",
+  "weights that add up to 1"
+ ],
+ [
+  "the values are blended using those weights",
+  "qkv",
+  "the values are blended using those weights"
+ ],
+ [
+  "what am I looking for?",
+  "qkv",
+  "what am I looking for?"
+ ],
+ [
+  "the shelf labels",
+  "qkv",
+  "the shelf labels"
+ ],
+ [
+  "One attention step, simplified",
+  "qkv",
+  "One attention step, simplified"
+ ],
+ [
+  "can track only one kind of link",
+  "heads",
+  "can track only one kind of link"
+ ],
+ [
+  "several passes in parallel",
+  "heads",
+  "several passes in parallel"
+ ],
+ [
+  "multi-head attention",
+  "heads",
+  "multi-head attention"
+ ],
+ [
+  "its own learned weights",
+  "heads",
+  "its own learned weights"
+ ],
+ [
+  "One head might follow grammar. Another might follow who did ",
+  "heads",
+  "One head might follow grammar. Another might follow who did what"
+ ],
+ [
+  "Attention plus a feed-forward network make one layer",
+  "heads",
+  "Attention plus a feed-forward network make one layer"
+ ],
+ [
+  "stacks many layers",
+  "heads",
+  "stacks many layers"
+ ],
+ [
+  "What comes out of one layer goes into the next",
+  "heads",
+  "What comes out of one layer goes into the next"
+ ],
+ [
+  "Earlier layers tend to catch simpler patterns, and later one",
+  "heads",
+  "Earlier layers tend to catch simpler patterns, and later ones more abstract ideas"
+ ],
+ [
+  "loose rule",
+  "heads",
+  "loose rule"
+ ],
+ [
+  "as embeddings, plus their place in the row",
+  "heads",
+  "as embeddings, plus their place in the row"
+ ],
+ [
+  "attention, then feed-forward",
+  "heads",
+  "attention, then feed-forward"
+ ],
+ [
+  "one for each possible next token",
+  "heads",
+  "one for each possible next token"
+ ],
+ [
+  "Real models repeat the layer many times",
+  "heads",
+  "Real models repeat the layer many times"
+ ],
+ [
+  "The original paper used two halves",
+  "write",
+  "The original paper used two halves"
+ ],
+ [
+  "encoder",
+  "write",
+  "encoder"
+ ],
+ [
+  "decoder",
+  "write",
+  "decoder"
+ ],
+ [
+  "Many chat models use only a decoder-style design",
+  "write",
+  "Many chat models use only a decoder-style design"
+ ],
+ [
+  "reads the text so far and makes one token",
+  "write",
+  "reads the text so far and makes one token"
+ ],
+ [
+  "position information is added to the embeddings",
+  "write",
+  "position information is added to the embeddings"
+ ]
+]

@@ -1,0 +1,38 @@
+{
+ "match": {
+  "attention": "attention",
+  "query": "qkv",
+  "key": "qkv",
+  "value": "qkv",
+  "multi-head attention": "heads",
+  "layer": "heads"
+ },
+ "sort": [
+  "qkv",
+  "qkv",
+  "qkv",
+  "qkv",
+  "qkv",
+  "qkv",
+  "qkv",
+  "qkv"
+ ],
+ "decide": [
+  "attention",
+  "write",
+  "attention",
+  "heads"
+ ],
+ "quiz": [
+  "before",
+  "attention",
+  "heads",
+  "qkv",
+  "before",
+  "attention",
+  "heads",
+  "write",
+  "write",
+  "qkv"
+ ]
+}

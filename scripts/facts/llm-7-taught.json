@@ -1,0 +1,38 @@
+{
+ "match": {
+  "RAG": "open",
+  "chunk": "find",
+  "retrieval": "find",
+  "tool": "tools",
+  "agent": "agents",
+  "workflow": "agents"
+ },
+ "sort": [
+  "open",
+  "tools",
+  "agents",
+  "open",
+  "tools",
+  "agents",
+  "tools",
+  "open"
+ ],
+ "decide": [
+  "quality",
+  "agents",
+  "quality",
+  "tools"
+ ],
+ "quiz": [
+  "open",
+  "quality",
+  "tools",
+  "agents",
+  "open",
+  "find",
+  "quality",
+  "quality",
+  "tools",
+  "agents"
+ ]
+}

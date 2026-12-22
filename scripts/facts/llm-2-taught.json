@@ -1,0 +1,38 @@
+{
+ "match": {
+  "token": "bricks",
+  "vocabulary": "vocab",
+  "token ID": "numbers",
+  "embedding": "numbers",
+  "semantic search": "care",
+  "token counter": "vocab"
+ },
+ "sort": [
+  "bricks",
+  "numbers",
+  "numbers",
+  "bricks",
+  "numbers",
+  "numbers",
+  "bricks",
+  "numbers"
+ ],
+ "decide": [
+  "care",
+  "vocab",
+  "care",
+  "care"
+ ],
+ "quiz": [
+  "bricks",
+  "numbers",
+  "care",
+  "care",
+  "vocab",
+  "vocab",
+  "numbers",
+  "map",
+  "numbers",
+  "map"
+ ]
+}

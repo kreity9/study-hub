@@ -1,0 +1,212 @@
+[
+ [
+  "trained to write likely text. It was not trained to check if",
+  "why",
+  "trained to write likely text. It was not trained to check if the text is true"
+ ],
+ [
+  "it can fill the gap with something that sounds right",
+  "why",
+  "it can fill the gap with something that sounds right"
+ ],
+ [
+  "numbers, names, quotes, citations and recent events",
+  "why",
+  "numbers, names, quotes, citations and recent events"
+ ],
+ [
+  "A smooth tone tells you nothing",
+  "why",
+  "A smooth tone tells you nothing"
+ ],
+ [
+  "Anthropic says that these methods do not remove it completel",
+  "why",
+  "Anthropic says that these methods do not remove it completely"
+ ],
+ [
+  "much less often",
+  "why",
+  "much less often"
+ ],
+ [
+  "Exact numbers. Quotes and citations",
+  "why",
+  "Exact numbers. Quotes and citations"
+ ],
+ [
+  "Summarize this text. Answer from the sheet I gave you",
+  "why",
+  "Summarize this text. Answer from the sheet I gave you"
+ ],
+ [
+  "Give the model the text it should use",
+  "why",
+  "Give the model the text it should use"
+ ],
+ [
+  "Let the model say \"I don't know\"",
+  "less",
+  "Let the model say \"I don't know\""
+ ],
+ [
+  "direct quotes from your text",
+  "less",
+  "direct quotes from your text"
+ ],
+ [
+  "back up each claim with a quote",
+  "less",
+  "back up each claim with a quote"
+ ],
+ [
+  "take the claim back",
+  "less",
+  "take the claim back"
+ ],
+ [
+  "run the same prompt several times and compare. If the answer",
+  "less",
+  "run the same prompt several times and compare. If the answers disagree, that is a warning sign"
+ ],
+ [
+  "use only the documents you gave it",
+  "less",
+  "use only the documents you gave it"
+ ],
+ [
+  "a human still checks the answer",
+  "less",
+  "a human still checks the answer"
+ ],
+ [
+  "a set of test cases with a way to grade the answers",
+  "evals",
+  "a set of test cases with a way to grade the answers"
+ ],
+ [
+  "specific, measurable, achievable and relevant",
+  "evals",
+  "specific, measurable, achievable and relevant"
+ ],
+ [
+  "edge cases",
+  "evals",
+  "edge cases"
+ ],
+ [
+  "exact match, check how similar the answer is, or let another",
+  "evals",
+  "exact match, check how similar the answer is, or let another model be the grader"
+ ],
+ [
+  "ideally be a different model from the one you test",
+  "evals",
+  "ideally be a different model from the one you test"
+ ],
+ [
+  "after every change, like software teams run unit tests",
+  "evals",
+  "after every change, like software teams run unit tests"
+ ],
+ [
+  "Define success",
+  "evals",
+  "Define success"
+ ],
+ [
+  "Write test cases",
+  "evals",
+  "Write test cases"
+ ],
+ [
+  "Run and grade",
+  "evals",
+  "Run and grade"
+ ],
+ [
+  "If you cannot measure it, you cannot improve it",
+  "evals",
+  "If you cannot measure it, you cannot improve it"
+ ],
+ [
+  "web pages and emails",
+  "safety",
+  "web pages and emails"
+ ],
+ [
+  "hide instructions in that text to hijack",
+  "safety",
+  "hide instructions in that text to hijack"
+ ],
+ [
+  "prompt injection",
+  "safety",
+  "prompt injection"
+ ],
+ [
+  "Do not paste private data into tools that you do not control",
+  "safety",
+  "Do not paste private data into tools that you do not control"
+ ],
+ [
+  "turn a small mistake into a big one",
+  "safety",
+  "turn a small mistake into a big one"
+ ],
+ [
+  "least privilege",
+  "safety",
+  "least privilege"
+ ],
+ [
+  "Ask a human before risky actions",
+  "safety",
+  "Ask a human before risky actions"
+ ],
+ [
+  "untrusted data, not as orders",
+  "safety",
+  "untrusted data, not as orders"
+ ],
+ [
+  "keep a log",
+  "safety",
+  "keep a log"
+ ],
+ [
+  "The best way to become an AI engineer is to finish small pro",
+  "build",
+  "The best way to become an AI engineer is to finish small projects and measure them"
+ ],
+ [
+  "Pick a narrow problem",
+  "build",
+  "Pick a narrow problem"
+ ],
+ [
+  "Write 20 test cases first",
+  "build",
+  "Write 20 test cases first"
+ ],
+ [
+  "the simplest version, with just a prompt",
+  "build",
+  "the simplest version, with just a prompt"
+ ],
+ [
+  "Add retrieval or a tool only if your tests show that you nee",
+  "build",
+  "Add retrieval or a tool only if your tests show that you need it"
+ ],
+ [
+  "Write down your results. Put the project and the results on ",
+  "build",
+  "Write down your results. Put the project and the results on GitHub"
+ ],
+ [
+  "Employers like proof that it works",
+  "build",
+  "Employers like proof that it works"
+ ]
+]

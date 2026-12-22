@@ -1,0 +1,38 @@
+{
+ "match": {
+  "hallucination": "why",
+  "eval": "evals",
+  "grader": "evals",
+  "prompt injection": "safety",
+  "least privilege": "safety",
+  "edge case": "evals"
+ },
+ "sort": [
+  "evals",
+  "safety",
+  "safety",
+  "evals",
+  "safety",
+  "safety",
+  "safety",
+  "evals"
+ ],
+ "decide": [
+  "why",
+  "evals",
+  "safety",
+  "build"
+ ],
+ "quiz": [
+  "less",
+  "evals",
+  "safety",
+  "build",
+  "why",
+  "less",
+  "evals",
+  "evals",
+  "safety",
+  "build"
+ ]
+}

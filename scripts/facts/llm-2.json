@@ -1,0 +1,207 @@
+[
+ [
+  "does not read letters",
+  "bricks",
+  "does not read letters"
+ ],
+ [
+  "does not read whole words either",
+  "bricks",
+  "does not read whole words either"
+ ],
+ [
+  "a whole short word, a piece of a long word, or punctuation",
+  "bricks",
+  "a whole short word, a piece of a long word, or punctuation"
+ ],
+ [
+  "Common words are often one token",
+  "bricks",
+  "Common words are often one token"
+ ],
+ [
+  "Rare or long words get split into several pieces",
+  "bricks",
+  "Rare or long words get split into several pieces"
+ ],
+ [
+  "one word can cost more than one token",
+  "bricks",
+  "one word can cost more than one token"
+ ],
+ [
+  "3Blue1Brown",
+  "bricks",
+  "3Blue1Brown"
+ ],
+ [
+  "un",
+  "bricks",
+  "un"
+ ],
+ [
+  "believ",
+  "bricks",
+  "believ"
+ ],
+ [
+  "able",
+  "bricks",
+  "able"
+ ],
+ [
+  "only an illustration",
+  "bricks",
+  "only an illustration"
+ ],
+ [
+  "depends on the model's tokenizer",
+  "bricks",
+  "depends on the model's tokenizer"
+ ],
+ [
+  "fixed list of tokens it knows",
+  "vocab",
+  "fixed list of tokens it knows"
+ ],
+ [
+  "called its vocabulary",
+  "vocab",
+  "called its vocabulary"
+ ],
+ [
+  "even a brand-new one, by building it from pieces it already ",
+  "vocab",
+  "even a brand-new one, by building it from pieces it already knows"
+ ],
+ [
+  "somewhat under one word per token",
+  "vocab",
+  "somewhat under one word per token"
+ ],
+ [
+  "the token count is a bit higher than the word count",
+  "vocab",
+  "the token count is a bit higher than the word count"
+ ],
+ [
+  "use the provider's token counter",
+  "vocab",
+  "use the provider's token counter"
+ ],
+ [
+  "the token's number in the vocabulary",
+  "numbers",
+  "the token's number in the vocabulary"
+ ],
+ [
+  "swaps the ID for a long list of numbers",
+  "numbers",
+  "swaps the ID for a long list of numbers"
+ ],
+ [
+  "called an embedding",
+  "numbers",
+  "called an embedding"
+ ],
+ [
+  "called a vector",
+  "numbers",
+  "called a vector"
+ ],
+ [
+  "learns its embeddings during training",
+  "numbers",
+  "learns its embeddings during training"
+ ],
+ [
+  "Words with similar meanings tend to get vectors that are clo",
+  "numbers",
+  "Words with similar meanings tend to get vectors that are close to each other"
+ ],
+ [
+  "Token IDs",
+  "numbers",
+  "Token IDs"
+ ],
+ [
+  "Everything the model does happens on these numbers",
+  "numbers",
+  "Everything the model does happens on these numbers"
+ ],
+ [
+  "giant map",
+  "map",
+  "giant map"
+ ],
+ [
+  "The pins for cat and kitten sit close together",
+  "map",
+  "The pins for cat and kitten sit close together"
+ ],
+ [
+  "cat and tractor sit far apart",
+  "map",
+  "cat and tractor sit far apart"
+ ],
+ [
+  "hundreds or thousands of directions",
+  "map",
+  "hundreds or thousands of directions"
+ ],
+ [
+  "Close means related in meaning",
+  "map",
+  "Close means related in meaning"
+ ],
+ [
+  "cat, kitten, puppy. Also wrench and spanner",
+  "map",
+  "cat, kitten, puppy. Also wrench and spanner"
+ ],
+ [
+  "cat and tractor. Also wrench and poem",
+  "map",
+  "cat and tractor. Also wrench and poem"
+ ],
+ [
+  "A flat picture of a much bigger space",
+  "map",
+  "A flat picture of a much bigger space"
+ ],
+ [
+  "struggle to count the letters in a word, because it sees chu",
+  "care",
+  "struggle to count the letters in a word, because it sees chunks and not letters"
+ ],
+ [
+  "can take more tokens than the same idea in English",
+  "care",
+  "can take more tokens than the same idea in English"
+ ],
+ [
+  "That can raise the cost",
+  "care",
+  "That can raise the cost"
+ ],
+ [
+  "find the closest ones",
+  "care",
+  "find the closest ones"
+ ],
+ [
+  "semantic search",
+  "care",
+  "semantic search"
+ ],
+ [
+  "RAG",
+  "care",
+  "RAG"
+ ],
+ [
+  "Module 7",
+  "care",
+  "Module 7"
+ ]
+]
