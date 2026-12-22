@@ -107,7 +107,7 @@ function turnBox(c, s, save) {
     if (y) { T[c.id] = true; save(); did(); bs.forEach(b => b.disabled = true); }
     fb.replaceChildren(el("div", { class: "why" }, el("b", {}, y ? "Correct. " : "Not that one. "), o.why, y ? "" : " Try again."));
   } }, o.t));
-  did(); return el("div", { class: "turn" }, el("h3", {}, "Your turn ", mark), el("p", {}, u.q), bs, fb);
+  did(); return el("div", { class: "turn" }, el("h3", {}, "Your turn ", mark), el("p", {}, u.q), UI.mixed(bs, u.q), fb);
 }
 const sid = (kind, m, c) => `${kind}-${m.id}-${c.id}`;
 function jump(node) { node.scrollIntoView({ behavior: UI.reduce() ? "auto" : "smooth", block: "start" }); const h = node.querySelector("h2,legend") || node; h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }

@@ -18,6 +18,13 @@ function mergeScore(a, b, key, was) {
   const of = x => x[key + "Of"] || was, r = x => (x[key] || 0) / of(x);
   if (r(b) > r(a) || (r(b) === r(a) && of(b) > of(a))) { a[key] = b[key]; if (b[key + "Of"]) a[key + "Of"] = b[key + "Of"]; else delete a[key + "Of"]; }
 }
+// choices in a new random order, never the same order twice in a row. Code keeps each choice's own number, so scoring never depends on the order.
+const lastMix = {};
+function mixed(a, key) {
+  const ix = a.map((_, i) => i); let r, t = 0;
+  do { r = ix.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } } while (a.length > 1 && String(r) === lastMix[key] && ++t < 20);
+  lastMix[key] = String(r); return r.map(i => a[i]);
+}
 function skipped(s) { return !!(s && s.skip && s.skip.on); }
 function setSkip(s, on) { s.skip = { on, at: Date.now() }; }
 
@@ -195,7 +202,7 @@ function quiz(o) {
       inp.addEventListener("change", () => { picks[qi] = oi; opts.forEach(x => x.classList.toggle("sel", x === lab)); tell(); });
       return lab;
     });
-    return { q, why, opts, box: el("fieldset", { class: "q" }, el("legend", {}, `${qi + 1}. ${q.q}`), q.code ? codeView(q.code) : null, opts, why) };
+    return { q, why, opts, box: el("fieldset", { class: "q" }, el("legend", {}, `${qi + 1}. ${q.q}`), q.code ? codeView(q.code) : null, mixed(opts, q.q), why) };
   });
   const left = el("span", { class: "left" }), result = el("div", { role: "status" });
   const tell = () => { left.textContent = `${Object.keys(picks).length} of ${n} answered`; };
@@ -216,5 +223,5 @@ function quiz(o) {
   o.body.append(el("p", { class: "lead" }, `${n} questions. ${need(n)} right is a pass, and you can retake it as often as you like.`), el("div", { class: "quiz" }, cards.map(c => c.box)), el("div", { class: "gobar" }, go, left), result);
   tell();
 }
-return { el, svg, icon, btn, mergeAct, mergeTurn, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
+return { mixed, el, svg, icon, btn, mergeAct, mergeTurn, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
 })();

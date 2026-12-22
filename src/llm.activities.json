@@ -411,15 +411,15 @@
      "q": "You ask for a birthday poem. It is fine, but you want a different one. What is the easiest move?",
      "options": [
       {
-       "t": "Report a bug. It should have given you both the first time.",
+       "t": "Report a bug, because it should have given you both poems.",
        "why": "Nothing is broken. It writes one token at a time and made one set of picks."
       },
       {
-       "t": "Send the same prompt again.",
+       "t": "Send the same prompt again, and see what comes out this time.",
        "why": "It samples, so a new run can pick different tokens and write a different poem."
       },
       {
-       "t": "Give up. The same prompt always gives the same poem.",
+       "t": "Pick another topic, because one prompt gives only one poem.",
        "why": "The same prompt can give different answers, because each token is sampled."
       }
      ],
@@ -433,7 +433,7 @@
        "why": "Now the fresh information is right there in the prompt, and it can answer from it."
       },
       {
-       "t": "Ask it to remember harder.",
+       "t": "Ask it to look harder through all that it knows.",
        "why": "The times are newer than its training text. There is nothing there to remember."
       },
       {

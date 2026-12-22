@@ -14,7 +14,7 @@ function mergeState(remote) {
     if (!a) { state.mods[id] = b; continue; }
     a.quizDone = a.quizDone || b.quizDone; a.scen = a.scen || b.scen; a.widget = a.widget || b.widget;
     UI.mergeAct(a, b); UI.mergeSkip(a, b); UI.mergeScore(a, b, "quiz", 4);
-    a.scenBest = Math.max(a.scenBest || 0, b.scenBest || 0);
+    UI.mergeScore(a, b, "scenBest", 3);   // the first stories had 3 decisions, new ones have 5
   }
   const rc = (remote && remote.check) || {};
   for (const k in rc) if (rc[k]) state.check[k] = true;
@@ -116,27 +116,7 @@ function widgetTab(m, body, i) {
 
 // ---------- Scenario ----------
 function scenario(m, body, i) {
-  const sc = m.scenario, s = ms(m.id); let k = 0, best = 0;
-  const area = el("div", {});
-  body.append(el("div", { class: "card" }, el("h3", {}, sc.title), el("p", {}, sc.setup)), area);
-  if (s.scen) body.prepend(el("div", { class: "msg ok" }, `Scenario finished before (best choices: ${s.scenBest} of ${sc.steps.length}). You can replay it.`));
-  function draw() {
-    if (k >= sc.steps.length) {
-      s.scen = true; s.scenBest = Math.max(s.scenBest || 0, best); save();
-      area.replaceChildren(el("div", { class: "msg ok" }, `Scenario complete. You made the best choice ${best} of ${sc.steps.length} times.`),
-        el("button", { onclick: () => openMod(i, "quiz") }, "Next: quiz"));
-      return;
-    }
-    const st = sc.steps[k], fb = el("div", {}); let done = false;
-    area.replaceChildren(el("div", { class: "card" }, el("small", {}, `Decision ${k + 1} of ${sc.steps.length}`), el("p", {}, st.situation),
-      st.options.map(o => { const b = el("div", { class: "opt", role: "button", tabindex: "0", onclick: () => {
-        if (done) return; done = true; if (o.best) best++;
-        b.classList.add(o.best ? "right" : "wrong");
-        fb.replaceChildren(el("div", { class: "why" }, (o.best ? "Best choice. " : "Not the best. ") + o.feedback), !o.best ? el("div", { class: "why" }, "Better: " + st.options.find(x => x.best).text) : "",
-          el("button", { onclick: () => { k++; draw(); } }, k + 1 < sc.steps.length ? "Next decision" : "Finish scenario"));
-      } }, o.text); return b; }), fb));
-  }
-  draw();
+  Scenario.run({ sc: m.scenario, s: ms(m.id), body, save, next: ["Next: quiz", () => openMod(i, "quiz")] });
 }
 
 // ---------- Quiz ----------

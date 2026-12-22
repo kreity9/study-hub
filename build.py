@@ -63,6 +63,7 @@ out = sub_once(read("shell.html"), {
     "/*UI_JS*/": read("ui.js"),
     "/*LESSON_JS*/": read("lesson.js"),
     "/*ACTIVITIES_JS*/": read("activities.js"),
+    "/*SCENARIO_JS*/": read("scenario.js"),
     "/*PYENGINE_JS*/": pyengine_js,
     "/*PY_JS*/": py_js,
     "/*LLM_JS*/": llm_js,

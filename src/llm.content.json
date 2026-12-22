@@ -1402,7 +1402,7 @@
       "q": "Three tokens have these raw scores: boots 2, gloves 2, banana -1. What does softmax give you?",
       "options": [
        {
-        "t": "Boots gets everything, because it comes first.",
+        "t": "Boots gets the whole share, because it comes first in the list.",
         "why": "The order in the list does not matter. Only the scores matter, and boots and gloves have the same score."
        },
        {
@@ -1410,7 +1410,7 @@
         "why": "Same score, same share. A score below 0 still gets a small slice. Here it is about 49, 49 and 2 percent."
        },
        {
-        "t": "It fails, because -1 is not allowed.",
+        "t": "You get an error, because softmax cannot use a score below 0.",
         "why": "Raw scores can be below 0. Softmax still turns them into percentages above 0."
        }
       ],
@@ -1489,16 +1489,16 @@
       "q": "You spin once. The wheel lands on carrot, which had only 12 percent. What does that tell you?",
       "options": [
        {
-        "t": "The model made a mistake in its scores.",
+        "t": "The model made a mistake when it scored the word carrot.",
         "why": "The scores did their job. A 12 percent slice is small, but it is not zero."
        },
        {
-        "t": "Carrot will win the next spin too.",
+        "t": "Carrot won once, so it is more likely to win the next spin.",
         "why": "Each spin starts fresh. Carrot still has 12 percent on the next one."
        },
        {
-        "t": "Nothing is wrong. A small slice wins sometimes.",
-        "why": "Right. Out of 100 spins you would expect carrot about 12 times."
+        "t": "Nothing is wrong. A small slice wins some of the time.",
+        "why": "Out of 100 spins you would expect carrot about 12 times."
        }
       ],
       "answer": 2
@@ -1575,15 +1575,15 @@
       "q": "The hidden word is stars. The model gave stars 5 percent and soup 9 percent. What happens next?",
       "options": [
        {
-        "t": "The dials turn a little, so stars gets a higher share next time.",
-        "why": "Yes. The real word was stars, so the nudge pushes the model toward stars."
+        "t": "The dials turn a little, so stars gets a higher share.",
+        "why": "The real word was stars, so the nudge pushes the model toward stars."
        },
        {
-        "t": "The dials are set back to random and it starts over.",
+        "t": "The dials go back to random, and the practice starts over.",
         "why": "It keeps what it has learned so far. It only makes a small change."
        },
        {
-        "t": "Soup wins, so the model learns soup.",
+        "t": "The dials turn toward soup, because soup had more percent.",
         "why": "The model learns from the real word on the page, not from its own favorite."
        }
       ],
@@ -1647,12 +1647,12 @@
         "why": "In pretraining the model checks itself against the hidden token. Nobody rates its replies."
        },
        {
-        "t": "Softmax",
-        "why": "Softmax is not a training stage. It turns raw scores into percentages."
+        "t": "Instruction tuning",
+        "why": "There it studies example instructions with good answers. Here people are comparing two replies."
        },
        {
         "t": "Preference feedback",
-        "why": "Yes. People choose the better reply, and that choice guides the training."
+        "why": "People choose the better reply, and that choice guides the training."
        }
       ],
       "answer": 2
@@ -1718,14 +1718,14 @@
       "options": [
        {
         "t": "A storm in February",
-        "why": "Yes. February is before the cutoff, so it could be in the training text."
+        "why": "February is before the cutoff, so it could be in the training text."
        },
        {
         "t": "A concert in May",
         "why": "May is after March. It would need fresh information from the app or from you."
        },
        {
-        "t": "A game that was played last night",
+        "t": "A game last night",
         "why": "Last night is long after the cutoff. The training text cannot include it."
        }
       ],
@@ -1824,79 +1824,148 @@
     ]
    },
    "scenario": {
-    "title": "Why the writing bot gave two different answers",
-    "setup": "A student asks a homework helper the same question twice and gets two different phrasings. A friend says the tool is broken. You explain what is going on.",
+    "title": "The message helper at Rosa's bike shop",
+    "setup": [
+     "Rosa runs a small bike repair shop, and you help at the front desk. This month she started using an app that writes messages to customers. You type what you need, and it writes the message.",
+     "Two things about this app matter today. It cannot search the web. It also starts empty every time you open a new chat."
+    ],
+    "needs": "What Rosa needs",
+    "picture": {
+     "src": "img/pic/llm-3-story.webp",
+     "alt": "A bike repair shop. A gray robot stands at the front desk next to an open laptop. A red bike hangs on a repair stand, a blue bike waits by the wall, and tools hang on a board."
+    },
     "steps": [
      {
-      "situation": "Why can the same prompt produce different answers?",
+      "happened": "Two bikes are ready. You type the exact same prompt for each customer: “Write a short message that says the bike is ready.” The two messages come out worded differently.",
+      "see": [
+       "Both messages are polite, and both say the bike is ready.",
+       "Rosa frowns at the screen. “Same prompt, two answers. Did we break it?”"
+      ],
+      "need": "She has forty of these messages to send this week. She wants to know why the wording changes.",
+      "ask": "What do you tell Rosa?",
       "options": [
        {
-        "text": "The model samples from a probability menu, so different tokens can be chosen on different runs.",
-        "best": true,
-        "feedback": "Correct. Sampling adds variety by design."
+        "t": "It picks each word by chance, so the wording can change each time.",
+        "why": "The app builds a menu of likely next words and samples one, again and again. A few different picks give a different message. Nothing broke."
        },
        {
-        "text": "The tool is broken and should be reported.",
-        "best": false,
-        "feedback": "This is normal behavior for sampling."
+        "t": "It learned from the first message, so the second one is better.",
+        "why": "Writing a message does not teach it anything. Its weights stay the same, so the second message is only another spin of the wheel."
        },
        {
-        "text": "It searches a different website each time.",
-        "best": false,
-        "feedback": "Plain LLM generation does not browse by itself."
+        "t": "It used up its best words, so it had to find new ones.",
+        "why": "Words do not run out. Every token it knows gets a fresh score at every step."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "The student asks about an event from last week and the bot is vague. Likely reason?",
+      "happened": "A customer writes: “I heard my brakes were recalled last week. Is my bike safe to ride?” You ask the app. It answers with general advice about brakes and says nothing about this recall.",
+      "see": [
+       "The app's info page says its training text ended in March of last year.",
+       "The brake maker's recall notice is open on Rosa's other screen."
+      ],
+      "need": "The customer is waiting, and a wrong answer about brakes could hurt someone.",
+      "ask": "How do you get a useful answer from the app?",
       "options": [
        {
-        "text": "The bot is lazy.",
-        "best": false,
-        "feedback": "It has no knowledge of newer events, not laziness."
+        "t": "Run the same question a few more times until it finds the recall.",
+        "why": "More runs only pick different words from what it already has. The recall came after its cutoff, so no spin can land on it."
        },
        {
-        "text": "Events only exist if they are on page one of Google.",
-        "best": false,
-        "feedback": "That is unrelated to how the model's knowledge works."
+        "t": "Paste the recall notice into the chat, and then ask it again.",
+        "why": "The recall is newer than its training text. With the notice in the prompt, it can answer from the notice."
        },
        {
-        "text": "The training data has a cutoff date, so newer events may be unknown unless the app provides them.",
-        "best": true,
-        "feedback": "Correct. Knowledge stops at the cutoff."
+        "t": "Tell it that the recall is real, and then ask for the details.",
+        "why": "Now it believes there is a recall, but it still has no facts about it. It would fill in details that only sound right."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "The student thinks the bot copied an essay word for word from its training. What is the most accurate view?",
+      "happened": "That worked. The next morning you open a new chat, and two more people ask about the same brakes. The app acts as if it never heard of the recall.",
+      "see": [
+       "The new chat is empty. Yesterday's chat still shows the good answer.",
+       "Rosa says, “But you taught it that yesterday!”"
+      ],
+      "need": "Both customers need the same correct answer, and Rosa wants to know what went wrong.",
+      "ask": "What do you say and do?",
       "options": [
        {
-        "text": "It keeps every training document in a folder it opens.",
-        "best": false,
-        "feedback": "Training compresses patterns into parameters."
+        "t": "“One time was not enough.” Paste the notice ten times so it stays.",
+        "why": "Pasting is not training, no matter how often you do it. The weights are frozen while people use the app."
        },
        {
-        "text": "It stores patterns in parameters, not neat copies, though it can sometimes reproduce common text closely. Check sources either way.",
-        "best": true,
-        "feedback": "Correct. Patterns, not a document library, but verify claims."
+        "t": "“It still has it stored.” Remind it to use what it read yesterday.",
+        "why": "Yesterday's notice was only text in yesterday's chat. It never became part of the weights, so there is nothing to remind it of."
        },
        {
-        "text": "It can never repeat any training text.",
-        "best": false,
-        "feedback": "Memorization of frequent text can happen."
+        "t": "“It only read it for that chat.” Paste the notice into this one too.",
+        "why": "The notice helped because it was in the prompt. The weights did not change, so every new chat needs the text again."
        }
-      ]
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Rosa likes the app now. She wants every message to sound like her shop, short and friendly, without pasting samples into each chat. A company offers to train a model for her.",
+      "see": [
+       "Rosa has 2,000 messages that she wrote to customers herself.",
+       "The app already writes clear messages. They just do not sound like her."
+      ],
+      "need": "She wants her own style built in, and she has only her 2,000 messages to train with.",
+      "ask": "Which job should she ask the company for?",
+      "options": [
+       {
+        "t": "Build a brand-new model, and pretrain it on her 2,000 messages.",
+        "why": "A new model starts with essentially random numbers. Pretraining needs a huge amount of general text, and 2,000 messages are far too few."
+       },
+       {
+        "t": "Take a finished model, and train it a bit more on her messages.",
+        "why": "That is fine-tuning: more training on a narrower set of data. The model can already write, and her messages teach it her style."
+       },
+       {
+        "t": "Take a finished model, and add her favorite words to its vocabulary.",
+        "why": "The vocabulary is only the list of tokens it can pick from. It already has common words. Which ones it picks comes from its weights."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "The new model writes a page about fixing a flat tire for the shop's website. One paragraph sounds very familiar. You open the famous repair manual on the shelf, and that paragraph is almost the same, word for word.",
+      "see": [
+       "The rest of the page does not match the manual.",
+       "That manual has been quoted on thousands of websites."
+      ],
+      "need": "She wants to put the page online tonight, with her own name on it.",
+      "ask": "What do you do with that paragraph?",
+      "options": [
+       {
+        "t": "Rewrite it yourself, and check the steps against the manual.",
+        "why": "A model stores patterns, not copies. But text it met very often can still come out almost word for word. So you check it and make it your own."
+       },
+       {
+        "t": "Keep it. A model stores patterns, so its writing is always new.",
+        "why": "It does store patterns. But a text it met thousands of times can still come out almost the same, as it did here."
+       },
+       {
+        "t": "Throw out the whole page. The model must have saved the manual.",
+        "why": "It does not keep copies of documents. This one paragraph was so common that its pattern came out nearly whole. The rest is fine to check and use."
+       }
+      ],
+      "answer": 0
      }
-    ]
+    ],
+    "end": "Rosa's messages go out, the brake answers are right, and the tire page is in her own words. You knew when the app was picking by chance, when it needed fresh text, and when to check its work."
    },
    "quiz": [
     {
      "q": "What does the model produce at each step?",
      "options": [
       "Probabilities over possible next tokens",
-      "One guaranteed correct word",
-      "A full search result list",
-      "A random letter"
+      "One finished sentence, all in one go",
+      "One word that is sure to be the right one",
+      "A list of pages that match your text"
      ],
      "answer": 0,
      "why": "It scores all tokens and a sampler chooses."
@@ -1904,10 +1973,10 @@
     {
      "q": "Token A has a raw score of 3. Token B has a raw score of 1. What is true after softmax?",
      "options": [
-      "B gets the bigger share, because a lower score means the word fits better",
-      "Both get 50 percent",
-      "A gets the bigger share, and all the shares together make 100 percent",
-      "A gets 3 percent and B gets 1 percent"
+      "B gets the bigger share, because a lower score fits the text better",
+      "Both get 50 percent, because both of them are on the menu",
+      "A gets the bigger share, and all the shares add up to 100 percent",
+      "A gets 3 percent and B gets 1 percent, the same as their scores"
      ],
      "answer": 2,
      "why": "A higher score always gets a bigger share, and softmax makes all the shares add up to 100."
@@ -1916,20 +1985,20 @@
      "q": "A token has a 25 percent chance. You sample 100 times. About how often should it show up?",
      "options": [
       "About 25 times",
-      "Never",
-      "Every time",
-      "Exactly once"
+      "About 4 times",
+      "About 50 times",
+      "About 100 times"
      ],
      "answer": 0,
-     "why": "Sampling follows the percentages, so 25 percent means about 25 times out of 100."
+     "why": "Sampling follows the percentages, so 25 percent means about 25 times out of 100. It is 1 spin in 4, not 4 spins in all."
     },
     {
      "q": "In pretraining, what is the learning signal?",
      "options": [
-      "A teacher grading essays",
+      "The grade a teacher gives to each finished essay",
       "The gap between its guess and the real next token",
-      "User clicks",
-      "A spell checker"
+      "The number of people who liked its last answer",
+      "The list of spelling mistakes found in its text"
      ],
      "answer": 1,
      "why": "Error between guess and truth drives the nudges."
@@ -1938,8 +2007,8 @@
      "q": "What are a model's parameters like at the very start of training?",
      "options": [
       "Copied from a dictionary",
-      "Typed in by hand by the engineers",
-      "All set to 100",
+      "Set by hand by engineers",
+      "All the same number",
       "Essentially random"
      ],
      "answer": 3,
@@ -1948,10 +2017,10 @@
     {
      "q": "What would happen if a model always took the top choice?",
      "options": [
-      "It would learn faster",
+      "Its answers would all be correct",
       "Its answers would be repetitive",
-      "It would forget what it learned in training",
-      "Its vocabulary would shrink"
+      "It would learn new words faster",
+      "It would forget its training text"
      ],
      "answer": 1,
      "why": "Sampling lets other likely tokens win sometimes. That adds variety."
@@ -1959,10 +2028,10 @@
     {
      "q": "What does instruction tuning add after pretraining?",
      "options": [
-      "A live internet connection",
-      "Bigger vocabulary",
-      "Perfect accuracy",
-      "Behavior that follows instructions and answers helpfully"
+      "A live link to the web for newer information",
+      "A bigger vocabulary with many more tokens",
+      "A guarantee that all of its answers are true",
+      "The habit of answering instructions helpfully"
      ],
      "answer": 3,
      "why": "It shapes a text predictor into an assistant."
@@ -1971,9 +2040,9 @@
      "q": "Two companies both start with a model that only finishes text. Why can their assistants end up acting differently?",
      "options": [
       "They tune the later training stages in different ways",
-      "One of them skipped softmax",
-      "Only one of them uses tokens",
-      "One of them has a knowledge cutoff and the other one never does"
+      "One turns scores into percentages and the other does not",
+      "One reads text as tokens and the other reads whole pages",
+      "One has a knowledge cutoff and the other has none"
      ],
      "answer": 0,
      "why": "Instruction tuning and preference feedback are set up differently at each company."
@@ -1981,10 +2050,10 @@
     {
      "q": "What is a knowledge cutoff?",
      "options": [
-      "A limit on reply length",
-      "A safety filter",
-      "The date after which the training data has no information",
-      "The date the user last chatted"
+      "The longest reply that it is able to write",
+      "The topics that it is not allowed to discuss",
+      "The date where its training text stops",
+      "The last day that you chatted with it"
      ],
      "answer": 2,
      "why": "The model does not know later events unless given them."
@@ -1992,10 +2061,10 @@
     {
      "q": "An app adds today's weather report to your prompt. What changed inside the model?",
      "options": [
-      "Its cutoff moved to today",
-      "Its weights were trained again",
-      "Nothing. It just has fresh text to read for this answer",
-      "It deleted older facts from its memory to make room for the report"
+      "Its cutoff moved up to today for this answer",
+      "Its weights were trained again with the report",
+      "Nothing. It has fresh text to read for this answer",
+      "An older fact was removed to make room for the report"
      ],
      "answer": 2,
      "why": "The weights are frozen. The report is only extra text for this one answer."

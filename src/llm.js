@@ -10,7 +10,7 @@ function mergeState(remote) {
     if (!a) { state[id] = b; continue; }
     a.quizDone = a.quizDone || b.quizDone; a.scen = a.scen || b.scen; a.widget = a.widget || b.widget;
     UI.mergeAct(a, b); UI.mergeTurn(a, b); UI.mergeSkip(a, b); UI.mergeScore(a, b, "quiz", 4);
-    a.scenBest = Math.max(a.scenBest || 0, b.scenBest || 0);
+    UI.mergeScore(a, b, "scenBest", 3);   // the first stories had 3 decisions, new ones have 5
   }
 }
 Store.register("llm", mergeState);
@@ -78,7 +78,7 @@ function addSides(m, body, i, tab, s) {
       right: k => [C("Key words here", el("dl", { class: "rwords" }, m.lesson[k].terms.map(([w, d]) => el("div", {}, el("dt", {}, w), el("dd", {}, d))))), C("The workshop", el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }), el("p", {}, m.lesson[k].cue)), C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done"))] },
     widget: { title: "On this page", parts: [{ label: m.widget.title, node: body.querySelector(".card"), done: () => s.widget }], right: () => [C("Things to try", el("ol", { class: "rtry" }, m.widget.tries.map(t => el("li", {}, t)))), todo()] },
     activity: { title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong pick tells you why, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] },
-    scenario: { title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "Pick what you would do. Each choice gets a short explanation. Reach the end and the scenario counts as finished.")), todo()] },
+    scenario: { title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, m.scenario.end ? "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished." : "Pick what you would do. Each choice gets a short explanation. Reach the end and the scenario counts as finished.")), todo()] },
     quiz: { title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.quiz ? el("p", {}, `Best so far: ${s.quiz} of ${s.quizOf || 4}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } }
   };
   Lesson.sides(body, Object.assign({ kind: "llm" }, P[tab]));
@@ -213,28 +213,7 @@ function widgetTab(m, body, i) {
 
 // ---------- Scenario ----------
 function scenario(m, body, i) {
-  const sc = m.scenario, s = ms(m.id); let k = 0, best = 0;
-  const area = el("div", {});
-  body.append(el("div", { class: "card" }, el("h3", {}, sc.title), el("p", {}, sc.setup)), area);
-  if (s.scen) body.prepend(el("div", { class: "msg ok" }, `Scenario finished before (best choices: ${s.scenBest} of ${sc.steps.length}). You can replay it.`));
-  function draw() {
-    if (k >= sc.steps.length) {
-      s.scen = true; s.scenBest = Math.max(s.scenBest || 0, best); save();
-      area.replaceChildren(el("div", { class: "msg ok" }, `Scenario complete. You made the best choice ${best} of ${sc.steps.length} times.`),
-        el("button", { class: "or", onclick: () => openMod(i, "quiz") }, "Next: quiz"));
-      return;
-    }
-    Lesson.step(k);
-    const st = sc.steps[k], fb = el("div", {}); let done = false;
-    area.replaceChildren(el("div", { class: "card" }, el("small", {}, `Decision ${k + 1} of ${sc.steps.length}`), el("p", {}, st.situation),
-      st.options.map(o => { const b = el("div", { class: "opt", onclick: () => {
-        if (done) return; done = true; if (o.best) best++;
-        b.classList.add(o.best ? "right" : "wrong");
-        fb.replaceChildren(el("div", { class: "why" }, (o.best ? "Best choice. " : "Not the best. ") + o.feedback), !o.best ? el("div", { class: "why" }, "Better: " + st.options.find(x => x.best).text) : "",
-          el("button", { class: "or", onclick: () => { k++; draw(); } }, k + 1 < sc.steps.length ? "Next decision" : "Finish scenario"));
-      } }, o.text); return b; }), fb));
-  }
-  draw();
+  Scenario.run({ sc: m.scenario, s: ms(m.id), body, save, next: ["Next: quiz", () => openMod(i, "quiz")] });
 }
 
 // ---------- Quiz ----------

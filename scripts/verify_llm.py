@@ -17,6 +17,25 @@ def new(m): return "idea" in m["lesson"][0]
 def words(x):   # every piece of text inside a part
     if isinstance(x,str): return [x]
     return [t for v in (x.values() if isinstance(x,dict) else x if isinstance(x,list) else []) for t in words(v)]
+def story(m):   # one line of text per decision, for the near-copy check. Old stories have "situation", new ones have five full decisions
+    return [x["happened"]+" "+x["options"][x["answer"]]["t"] if "happened" in x else x["situation"]+" "+next(o["text"] for o in x["options"] if o["best"]) for x in m["scenario"]["steps"]]
+def check_story(sc,p,root):   # a new story: five decisions, each with what happened, what you see, what is needed, three choices that each explain themselves
+    if len(sc["steps"])!=5: e(p+"scenario needs 5 decisions")
+    if not isinstance(sc["setup"],list) or not sc.get("end"): e(p+"scenario setup or end")
+    pics=[sc.get("picture")]+[x.get("picture") for x in sc["steps"]]
+    if not pics[0] and not all(pics[1:]): e(p+"scenario has no picture")
+    for pc in pics:
+        for f in (pc and [pc["src"]]+([pc["above"]] if pc.get("above") else [])) or []:
+            if not os.path.exists(os.path.join(root,f)): e(p+"scenario picture missing "+f)
+        if pc and len(pc.get("alt",""))<30: e(p+"scenario picture needs a description")
+    for k,x in enumerate(sc["steps"]):
+        q=p+f"decision {k+1}: "
+        for f in("happened","see","need","ask"):
+            if not x.get(f): e(q+"missing "+f)
+        L=[len(o["t"]) for o in x["options"]]
+        if len(L)!=3 or not 0<=x["answer"]<3: e(q+"choices")
+        if any(len(o.get("why",""))<40 for o in x["options"]): e(q+"a choice has no real explanation")
+        if max(L)>1.25*min(L): e(q+f"choices are not about the same length {L}")
 def check_new(m,p):
     ids=[c["id"] for c in m["lesson"]]
     for c in m["lesson"]:
@@ -57,7 +76,7 @@ def check_new(m,p):
     if len({c["turn"]["answer"] for c in m["lesson"]})<2 or len({i["answer"] for i in a["decide"]["items"]})<2: e(p+"turn or decide answers all in one place")
     seen=[]                      # near-copies: turns, sort and decide against quiz and scenario
     big=lambda t:{w for w in re.findall(r"[a-z]{5,}",t.lower())}-{"model","which","would","about","there","could","their","these","other"}
-    test=[q["q"]+" "+q["options"][q["answer"]] for q in m["quiz"]]+[x["situation"]+" "+next(o["text"] for o in x["options"] if o["best"]) for x in m["scenario"]["steps"]]
+    test=[q["q"]+" "+q["options"][q["answer"]] for q in m["quiz"]]+story(m)
     for t in [i["q"]+" "+i["options"][i["answer"]]["t"] for i in a["decide"]["items"]]+[i["t"] for i in a["sort"]["items"]]+[c["turn"]["q"]+" "+c["turn"]["options"][c["turn"]["answer"]]["t"] for c in m["lesson"]]:
         for u in test:
             A,B=big(t),big(u); k=len(A&B)/max(1,min(len(A),len(B)))
@@ -87,8 +106,10 @@ for m in mods:
         if len(q["options"])!=4 or not 0<=q["answer"]<4: e(p+"quiz answer")
     if len({q["answer"] for q in m["quiz"]})<3: e(p+"quiz answers not varied")
     sc=m["scenario"]
-    if len(sc["steps"])!=3: e(p+"scenario steps")
+    if "happened" in sc["steps"][0]: check_story(sc,p,os.path.join(os.path.dirname(SRC),".."))
+    elif len(sc["steps"])!=3: e(p+"scenario steps")
     for st in sc["steps"]:
+        if "happened" in st: continue
         if len(st["options"])!=3 or sum(o["best"] for o in st["options"])!=1: e(p+"scenario best")
     w=m["widget"]; dt=w["data"]
     if w["type"]!=M[i]: e(p+f"widget type {w['type']}"); continue

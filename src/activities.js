@@ -78,7 +78,7 @@ const R = {
         if (y) { ok.add(k); bs.forEach(b => b.disabled = true); }
         fb.replaceChildren(el("div", { class: "why" }, el("b", {}, y ? "Good call. " : "Think again. "), o.why)); if (ok.size === A.items.length) win("You worked through every situation.");
       } }, o.t));
-      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.q), bs, fb));
+      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.q), UI.mixed(bs, it.q), fb));
     });
   }
 };

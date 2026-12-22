@@ -259,3 +259,63 @@ def scene8():   # a machine with one wrong piece, tags, a test track with a judg
     # the one small key, on a ring in the robot's hand
     for k in range(14): a,b=k*math.pi/7,(k+1)*math.pi/7; rod((.55+.3*math.cos(a),-.5,2.75+.3*math.sin(a)),(.55+.3*math.cos(b),-.5,2.75+.3*math.sin(b)),.06,gold)
     rod((.55,-.5,2.45),(.55,-.5,1.55),.07,gold); box(.7,-.5,1.62,.28,.1,.12,gold); box(.7,-.5,1.86,.22,.1,.12,gold)
+
+# ---------- pictures for the five-decision stories: scene 30 + module number ----------
+def ring(x,z,r,t,m,parent=None,y=0.):   # a tire, rim or loop that faces the camera
+    bpy.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=t,major_segments=64,minor_segments=14,location=(x,y,z),rotation=(math.pi/2,0,0)); o=bpy.context.object; o.data.materials.append(m)
+    for p in o.data.polygons: p.use_smooth=True
+    if parent: o.parent=parent
+    return o
+def wheel(x,z,E=None,r=1.7,y=0.,a0=0.):
+    ring(x,z,r,.13,dark,E,y); ring(x,z,r-.17,.06,steel,E,y); rod((x,y-.18,z),(x,y+.18,z),.13,steel,E,seg=18)
+    for k in range(20): a=a0+k*math.pi/10; b=a+(.5 if k%2 else -.5); s=.1 if k%4<2 else -.1; rod((x+.11*math.cos(b),y+s,z+.11*math.sin(b)),(x+(r-.2)*math.cos(a),y,z+(r-.2)*math.sin(a)),.014,cream,E,seg=5)
+def bike(x,y,z,m,rot=0.,s=1.,lean=0.,basket=False):   # side view, front wheel to the right; z is the ground under the wheels
+    E=empty((x,y,z),rot,s); E.rotation_euler=(lean,0,rot)
+    R=(-2.4,0,1.83); F=(2.45,0,1.83); BB=(-.35,0,1.45); ST=(-1.05,0,3.7); HT=(1.5,0,4.05); HB=(1.66,0,3.45)
+    wheel(R[0],R[2],E,a0=.1); wheel(F[0],F[2],E,a0=.3)
+    for a,b,r in((BB,ST,.1),(ST,HT,.1),(BB,HB,.13),(HT,HB,.15)): rod(a,b,r,m,E,seg=16)
+    for d in(-.2,.2):
+        rod((R[0],d,R[2]),(BB[0],d*.5,BB[2]),.06,m,E); rod((R[0],d,R[2]),(ST[0],d*.4,ST[2]),.055,m,E); rod((HB[0],d,HB[2]-.05),(2.1,d,2.6),.075,m,E); rod((2.1,d,2.6),(F[0],d,F[2]),.06,m,E)
+        rod((d*0-.35+(.62 if d<0 else -.62),d*2.2,1.45+(-.35 if d<0 else .35)),(-.35,d*2.2,1.45),.06,steel,E); box(-.35+(.66 if d<0 else -.66),d*3,1.45+(-.38 if d<0 else .38),.55,.4,.12,dark,E,bev=.04)
+    rod(HB,(1.7,0,3.35),.17,steel,E); rod(ST,(-1.18,0,4.25),.07,steel,E)
+    box(-1.3,0,4.36,.95,.5,.16,dark,E,bev=.07,seg=4); box(-.82,0,4.36,.55,.24,.13,dark,E,bev=.06,seg=4)
+    rod(HT,(1.42,0,4.5),.08,steel,E); rod((1.42,-.85,4.55),(1.42,.85,4.55),.06,steel,E); [rod((1.42,d,4.55),(1.12,d*1.05,4.6),.1,dark,E) for d in(-.85,.85)]
+    ring(-.35,1.45,.38,.045,steel,E,-.2); ring(-2.4,1.83,.2,.05,steel,E,-.2); rod((-.35,-.2,1.83),(-2.4,-.2,2.03),.025,dark,E); rod((-.35,-.2,1.07),(-2.4,-.2,1.63),.025,dark,E)
+    ball(2.05,0,3.75,.17,mat('blamp',lin('#FFE7A8'),.3,emit=1.2),E)
+    if basket:
+        for k in range(4): z0=3.55+k*.3; [rod((2.0,-.5,z0),(3.1,-.5,z0),.03,wood,E),rod((2.0,.5,z0),(3.1,.5,z0),.03,wood,E),rod((3.1,-.5,z0),(3.1,.5,z0),.03,wood,E)]
+        for k in range(8): rod((2.0+k*.157,-.5,3.5),(2.0+k*.157,-.5,4.5),.025,wood,E)
+    return E
+def scene33():   # Rosa's bike shop: the helper at the front desk, a laptop with two notes on it, one bike on the stand and one by the wall
+    robot(-4.5,1.6,.12,.82)
+    # left: spare tires on hooks and a blue bike by the wall, with a paper tag
+    box(-12.4,6.7,12.2,8.8,.3,.5,wood2,bev=.06)
+    for k,x in enumerate((-15.3,-12.4,-9.5)): rod((x,6.6,12.1),(x,5.9,12.1),.07,steel); ring(x,10.86,1.16,.19 if k%2 else .15,dark,None,6.05); ring(x,10.86,.97,.04,steel,None,6.05) if k%2 else None
+    bike(-12.55,3.9,0,FIVE[1],0,1.02,-.09,True)
+    box(-13.4,3.2,3.1,.8,.04,.5,cream,bev=.02); rod((-13.4,3.22,3.35),(-13.55,3.6,3.75),.02,dark)
+    D=set(S.objects)
+    # front desk with the laptop, a bell, order slips, a cup of pens and a few books
+    box(3.,2.4,1.75,8.6,2.8,3.5,FIVE[3],bev=.1); box(3.,2.3,3.62,9.2,3.4,.28,wood,bev=.06)
+    for k in range(6): box(-.75+k*1.5,.96,1.75,1.3,.06,3.,mat('panel',lin('#3E7F56'),.75),bev=.03)
+    box(3.,.9,2.1,5.6,.1,1.15,cream,bev=.05); label("ROSA'S BIKES",3.,.82,2.08,.78)
+    L=empty((2.2,1.5,3.78),.0); box(0,0,.05,3.1,1.9,.12,steel,L,bev=.05); [box(-1.25+c*.28,-.5+r*.27,.13,.22,.2,.05,dark,L,bev=.02) for c in range(10) for r in range(4)]
+    T=empty((2.2,2.42,3.85)); T.rotation_euler=(-.22,0,0); box(0,0,1.08,3.1,.1,2.1,dark,T,bev=.05); box(0,-.07,1.08,2.86,.02,1.86,mat('screen',lin('#F3F8FA'),.4,emit=.75),T)
+    q=mat('bubq',lin('#BFD9EA'),.5,emit=.45); an=mat('buba',lin('#CFE8D6'),.5,emit=.45)
+    for z,x,w,m in((1.76,.45,1.7,q),(1.28,-.35,1.9,an),(.78,.45,1.7,q),(.32,-.45,1.7,an)): box(x,-.1,z,w,.03,.36,m,T,bev=.05); [box(x-(w*.06)*j,-.125,z+.07-j*.15,w*(.78-.12*j),.01,.05,ink,T) for j in(0,1)]
+    ball(5.05,1.4,3.86,.42,brass,None,(1,1,.7)); rod((5.05,1.4,4.1),(5.05,1.4,4.3),.07,brass); rod((5.05,1.4,3.76),(5.05,1.4,3.84),.5,dark,seg=24)
+    for k,c in enumerate((0,2,1)): box(6.35,2.5,3.96+k*.36,1.9-k*.14,1.3,.34,FIVE[c],bev=.05); box(6.35,1.84,3.96+k*.36,1.1,.04,.16,cream,bev=.01)
+    rod((-.55,2.3,3.76),(-.55,2.3,4.6),.32,FIVE[4],seg=22); [rod((-.55+d*.12,2.3,4.4),(-.55+d*.32,2.3,5.4),.05,FIVE[(0,2,1)[d+1]]) for d in(-1,0,1)]
+    for k in range(3): sheet(.0+k*.06,.95,3.79+k*.03,None,.05*k,0,0,.9,1.1,3)
+    for o in set(S.objects)-D:
+        if not o.parent: o.location.x+=.45
+    # right: tool board and the red bike on a stand
+    box(12.2,6.5,10.7,9.4,.3,5.,wood,bev=.06); [box(12.2,6.32,8.6+k*1.05,9.,.04,.05,wood2) for k in range(5)]
+    for k in range(5):   # wrenches from small to large
+        x=8.4+k*.85; h=1.3+k*.22; rod((x,6.2,12.6),(x,6.2,12.6-h),.09+.012*k,steel); ring(x,12.6-h-.2,.2+.02*k,.08,steel,None,6.2); ball(x,6.2,12.75,.2,steel)
+    for k in range(3): x=13.1+k*.95; rod((x,6.2,12.8),(x,6.2,11.9),.2,FIVE[(0,2,1)[k]],seg=16); rod((x,6.2,11.9),(x,6.2,10.7),.06,steel)
+    rod((16.1,6.2,12.9),(16.1,6.2,10.3),.12,wood2); box(16.1,6.2,12.8,1.2,.5,.55,steel,bev=.08)
+    rod((12.1,4.4,0),(12.1,4.4,7.7),.17,steel,seg=18); [rod((12.1,4.4,.5),(12.1+a,4.4+b,.05),.12,steel) for a,b in((-1.7,-1.),(1.7,-1.),(0,1.8))]; rod((12.1,4.4,7.55),(12.1,3.,7.55),.15,steel); box(12.1,2.95,7.6,.7,.5,.6,dark,bev=.08)
+    bike(12.35,2.95,2.95,FIVE[0],0,1.17)
+    # on the floor: a pump, a toolbox and a small tire
+    rod((8.6,.4,.1),(8.6,.4,2.6),.16,FIVE[2],seg=18); box(8.6,.4,.08,1.,.8,.14,dark,bev=.04); rod((8.6,.4,2.6),(8.6,.4,3.1),.05,steel); rod((8.2,.4,3.15),(9.,.4,3.15),.1,dark)
+    box(12.4,.1,.62,2.5,1.2,1.05,FIVE[0],bev=.1); box(12.4,.1,1.22,2.6,1.3,.2,mat('lid',lin('#8E3220'),.5),bev=.06); rod((11.7,.1,1.3),(11.7,.1,1.65),.06,steel); rod((13.1,.1,1.3),(13.1,.1,1.65),.06,steel); rod((11.7,.1,1.65),(13.1,.1,1.65),.09,dark)

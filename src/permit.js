@@ -58,21 +58,22 @@ function lesson(m, body, i) {
 }
 // shared question renderer: returns {box, grade()}
 function questionSet(qs, showRef) {
-  const picks = {}, box = el("div", {});
+  const picks = {}, rows = [], box = el("div", {});
   qs.forEach((q, qi) => {
     const wrap = el("div", { class: "card" }, el("h3", {}, `Question ${qi + 1}`), el("p", { style: "white-space:pre-wrap" }, q.q));
-    q.options.forEach((o, oi) => {
-      const lab = el("label", { class: "opt" }, el("input", { type: "radio", name: "q" + qi }), o);
-      lab.querySelector("input").addEventListener("change", () => { picks[qi] = oi; wrap.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); lab.classList.add("sel"); });
-      wrap.append(lab);
+    const labs = q.options.map((o, oi) => {
+      const lab = el("label", { class: "opt" }, el("input", { type: "radio", name: "q" + qi }), el("span", {}, o));
+      lab.querySelector("input").addEventListener("change", () => { picks[qi] = oi; labs.forEach(x => x.classList.toggle("sel", x === lab)); });
+      return lab;
     });
+    rows.push(labs); wrap.append(...UI.mixed(labs, q.q));
     wrap.append(el("div", { class: "whybox" })); box.append(wrap);
   });
   function grade() {
     let score = 0;
     box.querySelectorAll(".card").forEach((c, qi) => {
       const q = qs[qi];
-      c.querySelectorAll(".opt").forEach((o, oi) => { o.classList.remove("sel"); if (oi === q.answer) o.classList.add("right"); else if (oi === picks[qi]) o.classList.add("wrong"); o.querySelector("input").disabled = true; });
+      rows[qi].forEach((o, oi) => { o.classList.remove("sel"); if (oi === q.answer) o.classList.add("right"); else if (oi === picks[qi]) o.classList.add("wrong"); o.querySelector("input").disabled = true; });
       const ok = picks[qi] === q.answer; if (ok) score++;
       c.querySelector(".whybox").replaceChildren(el("div", { class: "why" }, (ok ? "Correct. " : "Not quite. ") + q.why, showRef && q.ref ? el("div", { class: "ref" }, "Handbook: " + q.ref) : null));
     });
