@@ -9,6 +9,7 @@ import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(D, "src")
 NO_VIDEO = "--no-video" in sys.argv
+GH_LIVE = "--github" in sys.argv   # turn on once the python-class repo exists on GitHub
 
 
 def read(name):
@@ -51,13 +52,15 @@ az, az_act = load("azure.content.json"), load("azure.activities.json")
 nv_py, nv_llm, nv_az = add_videos(py, "py"), add_videos(llm, "llm"), add_videos(az, "azure")
 
 pyengine_js = sub_once(read("pyengine.js"), {"__PY_HARNESS__": esc(read("pyharness.py"))})
-py_js = sub_once(read("py.js"), {"__PY_CONTENT__": esc(py), "__PY_ACT__": esc(py_act)})
+py_js = sub_once(read("py.js"), {"__PY_CONTENT__": esc(py), "__PY_ACT__": esc(py_act), "__GH_LIVE__": "true" if GH_LIVE else "false"})
 llm_js = sub_once(read("llm.js"), {"__LLM_CONTENT__": esc(llm), "__LLM_ACT__": esc(llm_act)})
 permit_js = sub_once(read("permit.js"), {"__PERMIT_CONTENT__": esc(permit)})
 azure_js = sub_once(read("azure.js"), {"__AZ_CONTENT__": esc(az), "__AZ_ACT__": esc(az_act)})
 
 out = sub_once(read("shell.html"), {
-    "/*STORE_JS*/": read("store.js"),
+    "/*STORE_JS*/": read("sbsync.js").replace("/*SB_PUBLIC_KEY*/", open(os.path.join(D, "sb_public_key.txt")).read().strip() if os.path.exists(os.path.join(D, "sb_public_key.txt")) else "/*SB_PUBLIC_KEY*/") + "\n" + read("store.js"),
+    "/*HUB_CSS*/": read("hub.css"),
+    "/*UI_JS*/": read("ui.js"),
     "/*ACTIVITIES_JS*/": read("activities.js"),
     "/*PYENGINE_JS*/": pyengine_js,
     "/*PY_JS*/": py_js,

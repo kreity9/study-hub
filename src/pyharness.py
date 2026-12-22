@@ -100,12 +100,22 @@ class _Out:
         pass
 
 
+def _same_words(text):
+    # Say it the way Python on a computer says it, so the lesson and the screen match.
+    head, sep, tail = text.rpartition("TypeError: unsupported operand type(s) for +")
+    if sep:
+        names = tail.split("'")
+        if len(names) >= 4 and names[1] in ("str", "list", "tuple"):
+            return head + 'TypeError: can only concatenate %s (not "%s") to %s\n' % (names[1], names[3], names[1])
+    return text
+
+
 def _fmt():
     et, ev, tb = sys.exc_info()
     try:
         frames = [f for f in traceback.extract_tb(tb) if f.filename == "<string>"]
         parts = (["Traceback (most recent call last):\n"] + traceback.format_list(frames)) if frames else []
-        return "".join(parts + traceback.format_exception_only(et, ev))
+        return _same_words("".join(parts + traceback.format_exception_only(et, ev)))
     except Exception:
         return traceback.format_exc()
 
@@ -141,6 +151,7 @@ def _run(user_src, tests, stdin_text):
         user_out = "".join(out)
         if not err:
             del out[:]
+            ns["__out__"], ns["__src__"] = user_out, user_src   # what it printed, and the code itself
             try:
                 exec(tests, ns)
             except BaseException:

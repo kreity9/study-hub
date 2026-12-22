@@ -37,7 +37,7 @@ W.zonepicker = function (d, box, seen, el) {
     const region = (reg) => el("div", { class: "card", style: "margin:8px 0;padding:10px" }, el("b", {}, `Region ${reg}` + (reg === "B" ? " (a second region far away)" : "")),
       el("div", { class: "row" }, [1, 2, 3].map(z => {
         const n = D.copies.filter(c => c[0] === reg && c[1] === z).length;
-        return el("div", { class: "zone" + (down(reg, z) ? " down" : "") }, el("div", {}, `Zone ${z}`), el("div", { style: "font-size:1.3rem" }, n ? "🖥️".repeat(n) : "·"), down(reg, z) ? el("small", {}, "outage") : null);
+        return el("div", { class: "zone" + (down(reg, z) ? " down" : "") }, el("div", {}, `Zone ${z}`), el("div", { style: "font-size:1.3rem" }, n ? `${n} VM${n > 1 ? "s" : ""}` : "empty"), down(reg, z) ? el("small", {}, "outage") : null);
       })));
     area.replaceChildren(el("p", {}, el("b", {}, "Your design")), chips(el, d.designs, des, k => { des = k; draw(); }), el("p", { class: "sub" }, D.desc),
       el("p", {}, el("b", {}, "What goes wrong?")), chips(el, d.outages, out, k => { out = k; seen(); draw(); }),
@@ -91,12 +91,12 @@ W.vnetbuilder = function (d, box, seen, el) {
     const list = [...rules[nsg], ...DEF].sort((a, b) => a.p - b.p);
     return el("div", { style: "overflow-x:auto" }, el("table", {}, el("thead", {}, el("tr", {}, ["Priority", "Source", "Port", "Action", ""].map(h => el("th", {}, h)))),
       el("tbody", {}, list.map(r => el("tr", {}, el("td", {}, String(r.p)), el("td", {}, r.src), el("td", {}, r.port), el("td", {}, r.act),
-        el("td", {}, r.p < 65000 ? el("button", { class: "alt", style: "padding:4px 10px;min-height:36px;margin:0", onclick: () => { rules[nsg] = rules[nsg].filter(x => x !== r); draw(); } }, "✕") : el("small", {}, "default")))))));
+        el("td", {}, r.p < 65000 ? el("button", { class: "alt", style: "padding:4px 10px;min-height:36px;margin:0", onclick: () => { rules[nsg] = rules[nsg].filter(x => x !== r); draw(); } }, "Delete") : el("small", {}, "default")))))));
   }
   function draw() {
     let good = 0;
     const res = d.packets.map(pk => { const r = evalPkt(pk), ok = r.act === pk.want; if (ok) good++;
-      return el("div", { class: "pkt " + (ok ? "ok" : "no") }, el("b", {}, `${pk.from} → ${pk.to} subnet, port ${pk.port}`), el("div", {}, `Goal: ${pk.want}. Now: ${r.act} by rule ${r.p} ${r.name}. ${ok ? "✓" : "✗"}`)); });
+      return el("div", { class: "pkt " + (ok ? "ok" : "no") }, el("b", {}, `${pk.from} to ${pk.to} subnet, port ${pk.port}`), el("div", {}, `Goal: ${pk.want}. Now: ${r.act} by rule ${r.p} ${r.name}. ${ok ? "That matches." : "That does not match yet."}`)); });
     area.replaceChildren(
       el("div", { class: "card", style: "padding:10px" }, el("b", {}, `Virtual network ${d.vnet.name} · address space ${d.vnet.space}`),
         el("div", { class: "row" }, d.vnet.subnets.map(s => el("div", { class: "zone", style: "text-align:left" }, el("b", {}, s.name + " subnet"), el("div", {}, s.cidr), el("small", {}, s.what))))),

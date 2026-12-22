@@ -1,73 +1,97 @@
-// ---------- Activities (match / order / fill) ----------
-// Study Hub copy: a factory so each section gets its own scope (its own ms/save/openMod/ACT).
-// Usage inside a section: const activityTab = makeActivityTab({ ms, ACT, el, save, openMod: (i, t) => openMod(i, t) });
+// ---------- Activities ----------
+// Every module keeps the matching game. The rest depends on the course:
+//   match   tap a word, then its meaning
+//   predict read the code, type what it prints            (Python)
+//   fix     a broken program: repair it and run it        (Python)
+//   sort    put each thing in the right group             (AI models, Azure)
+//   decide  read a real situation, pick what you would do (AI models, Azure)
+// Usage: const activityTab = makeActivityTab({ ms, ACT, save, openMod }); activityTab.done(id)
 function makeActivityTab(ctx) {
-const { ms, ACT, el, save } = ctx;
-const openMod = (i, t) => ctx.openMod(i, t);
-if (!document.getElementById("act-css")) (function () {
-  const st = document.createElement("style"); st.id = "act-css";
-  st.textContent = ".mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mcell{padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);cursor:pointer;margin:6px 0}.mcell.pick{border-color:var(--yel,var(--orange,#FFC928))}.mcell.done{border-color:#4ADE80;background:#12351f;cursor:default}.mcell.bad{border-color:#FF6B6B}.ostep{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:6px 0;border-radius:10px;border:2px solid var(--line);background:var(--panel2)}.ostep span{flex:1}.ostep button{padding:6px 12px;margin:0}.fill{margin:12px 0}.fill input{font:inherit;font-weight:700;width:150px;max-width:40vw;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:#0e1115;color:inherit}.fill input.ok{border-color:#4ADE80}.fill input.no{border-color:#FF6B6B}@media(max-width:600px){.mrow{grid-template-columns:1fr}}";
-  document.head.append(st);
-})();
-function actShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function actState(id) { const s = ms(id); return s.act || (s.act = { match: false, order: false, fill: false }); }
-function activityTab(m, body, i) {
-  const A = (typeof ACT !== "undefined" && ACT[m.id]) || null;
-  if (!A) { body.append(el("div", { class: "msg info" }, "No activities for this module yet.")); return; }
-  const as = actState(m.id);
-  const doneAll = () => as.match && as.order && as.fill;
-  const head = el("div", { class: "msg info" }, "Three short activities to check you understood the lesson. They help, and then the quiz is easy.");
-  body.append(head);
-  // MATCH
-  const mc = el("div", { class: "card", style: "margin-top:14px" }, el("h3", {}, "1. " + A.match.title), el("p", {}, A.match.intro || "Tap a term, then tap its meaning."));
-  const left = actShuffle(A.match.pairs.map((p, k) => [p[0], k])), right = actShuffle(A.match.pairs.map((p, k) => [p[1], k]));
-  let pick = null, matched = 0; const mmsg = el("div", {});
-  const colL = el("div", {}), colR = el("div", {});
-  const cells = [];
-  function mk(txt, k, side, col) {
-    const c = el("div", { class: "mcell" }, txt);
-    c.addEventListener("click", () => {
-      if (c.classList.contains("done")) return;
-      if (!pick || pick.side === side) { if (pick) pick.c.classList.remove("pick"); pick = { c, k, side }; c.classList.add("pick"); return; }
-      if (pick.k === k) { pick.c.classList.remove("pick", "bad"); pick.c.classList.add("done"); c.classList.add("done"); pick = null; matched++; if (matched === A.match.pairs.length) { as.match = true; save(); mmsg.replaceChildren(el("div", { class: "msg ok" }, "All matched! ✅")); refresh(); } }
-      else { const p = pick.c; c.classList.add("bad"); p.classList.add("bad"); setTimeout(() => { c.classList.remove("bad"); p.classList.remove("bad", "pick"); }, 600); pick = null; }
+const { ms, ACT, save } = ctx, el = hubEl, KINDS = ["match", "predict", "fix", "sort", "decide"];
+const kindsOf = id => KINDS.filter(k => ACT[id] && ACT[id][k]);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function done(id) { const a = (ms(id).act || {}), k = kindsOf(id); return k.length > 0 && k.every(x => a[x]); }
+const good = t => el("div", { class: "msg ok", role: "status" }, t), bad = t => el("div", { class: "msg bad", role: "status" }, t);
+
+const R = {
+  match(A, box, win) {
+    const L = shuffle(A.pairs.map((p, k) => [p[0], k])), Q = shuffle(A.pairs.map((p, k) => [p[1], k]));
+    let pick = null, n = 0;
+    const cell = side => ([t, k]) => {
+      const c = el("button", { class: "mcell", type: "button", onclick: () => {
+        if (!pick || pick.side === side) { if (pick) pick.c.classList.remove("pick"); pick = { c, k, side }; c.classList.add("pick"); return; }
+        const p = pick; pick = null; p.c.classList.remove("pick");
+        if (p.k === k) { for (const x of [p.c, c]) { x.classList.add("done"); x.disabled = true; } if (++n === A.pairs.length) win("All matched."); }
+        else { p.c.classList.add("no"); c.classList.add("no"); setTimeout(() => { p.c.classList.remove("no"); c.classList.remove("no"); }, 700); }
+      } }, t);
+      return c;
+    };
+    box.append(el("div", { class: "mrow" }, el("div", {}, L.map(cell("L"))), el("div", {}, Q.map(cell("R")))));
+  },
+  predict(A, box, win) {
+    const ok = new Set(), norm = s => s.replace(/\r/g, "").split("\n").map(x => x.trim()).filter(Boolean).join("\n");
+    A.items.forEach((it, k) => {
+      const lines = it.output.split("\n").length, fb = el("div", {}); let tries = 0;
+      const inp = el("textarea", { class: "ans", rows: String(lines), spellcheck: "false", autocapitalize: "off", autocorrect: "off", id: `pr-${k}-${Math.random().toString(36).slice(2, 7)}`, placeholder: lines > 1 ? `${lines} lines` : "Type what it prints" });
+      const check = UI.btn("Check", () => {
+        const a = norm(inp.value), b = norm(it.output); if (!a) return; tries++;
+        if (a === b) { ok.add(k); inp.disabled = true; check.disabled = true; fb.replaceChildren(good("Yes. " + it.why)); if (ok.size === A.items.length) win("You read all " + A.items.length + " programs correctly."); }
+        else fb.replaceChildren(bad(a.toLowerCase() === b.toLowerCase() ? "So close. Check your capital letters." : /^["']|["']$/.test(a) ? "Leave the quotes out. Python does not print them." : tries < 2 ? "Not that. Read it one line at a time, from the top." : "Not yet. " + it.hint),
+          tries >= 2 ? UI.btn("Run it and show me", async () => { const o = el("div", {}); fb.replaceChildren(o); await UI.runInto(o, it.code); o.append(el("div", { class: "why" }, it.why)); }, "alt", "play") : null);
+      });
+      box.append(el("div", { class: "item" }, UI.codeView(it.code), el("label", { class: "lab2", for: inp.id }, "What will it print?"), el("div", { class: "ansrow" }, inp, check), fb));
     });
-    col.append(c);
+  },
+  fix(A, box, win) {
+    const ok = new Set();
+    A.items.forEach((it, k) => {
+      const out = el("div", {}), more = el("div", {}); let shown = 0;
+      const go = async () => {
+        run.disabled = true; const r = await UI.runInto(out, ed.value, it.tests, it.stdin || ""); run.disabled = false;
+        if (r && r.ok) { ok.add(k); out.append(good("Fixed. " + it.why)); if (ok.size === A.items.length) win("All " + A.items.length + " bugs fixed."); }
+      };
+      const ed = UI.editor({ value: it.code, label: "Broken program " + (k + 1), min: 3, onrun: go }), run = UI.btn("Run it", go, "", "play");
+      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.goal), ed.box, el("div", { class: "row2" }, run,
+        UI.btn("Hint", () => { shown++; more.replaceChildren(el("div", { class: "msg info" }, it.hint), shown > 1 ? UI.codeView(it.solution) : el("small", {}, "Tap Hint again to see the answer.")); }, "alt", "hint")), out, more));
+    });
+  },
+  sort(A, box, win) {
+    const picks = {}, fb = el("div", {}), items = shuffle(A.items.map((it, k) => Object.assign({ k }, it)));
+    const rows = items.map(it => {
+      const why = el("div", {}), bs = A.groups.map((g, gi) => el("button", { class: "pickb", type: "button", "aria-pressed": "false", onclick: () => { picks[it.k] = gi; bs.forEach((b, x) => { b.classList.toggle("on", x === gi); b.classList.remove("no", "ok"); b.setAttribute("aria-pressed", String(x === gi)); }); why.replaceChildren(); } }, g));
+      return { it, bs, why, box: el("div", { class: "srow" }, el("p", {}, it.t), el("div", { class: "pickrow" }, bs), why) };
+    });
+    box.append(...rows.map(r => r.box), UI.btn("Check my groups", () => {
+      const left = items.filter(it => picks[it.k] == null).length; if (left) { fb.replaceChildren(el("div", { class: "msg info" }, `${left} still to sort.`)); return; }
+      let n = 0; rows.forEach(r => { const g = picks[r.it.k], y = g === r.it.g; if (y) n++; r.bs[g].classList.add(y ? "ok" : "no"); r.why.replaceChildren(y ? "" : el("div", { class: "why" }, r.it.why)); });
+      if (n === items.length) { fb.replaceChildren(); win("Everything is in the right group."); } else fb.replaceChildren(bad(`${n} of ${items.length} right. Move the red ones and check again.`));
+    }), fb);
+  },
+  decide(A, box, win) {
+    const ok = new Set();
+    A.items.forEach((it, k) => {
+      const fb = el("div", {});
+      const bs = it.options.map((o, oi) => el("button", { class: "opt", type: "button", onclick: () => {
+        bs.forEach(b => b.classList.remove("wrong")); const y = oi === it.answer; bs[oi].classList.add(y ? "right" : "wrong");
+        if (y) { ok.add(k); bs.forEach(b => b.disabled = true); }
+        fb.replaceChildren(el("div", { class: "why" }, el("b", {}, y ? "Good call. " : "Think again. "), o.why)); if (ok.size === A.items.length) win("You worked through every situation.");
+      } }, o.t));
+      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.q), bs, fb));
+    });
   }
-  left.forEach(([t, k]) => mk(t, k, "L", colL)); right.forEach(([t, k]) => mk(t, k, "R", colR));
-  mc.append(el("div", { class: "mrow" }, colL, colR), mmsg); if (as.match) mc.append(el("div", { class: "msg ok" }, "Done before ✅ (you can replay)"));
-  body.append(mc);
-  // ORDER
-  const oc = el("div", { class: "card", style: "margin-top:14px" }, el("h3", {}, "2. " + A.order.title), el("p", {}, A.order.prompt || "Put these steps in the right order."));
-  let order = actShuffle(A.order.steps.map((s, k) => ({ s, k }))); if (order.every((o, k) => o.k === k)) order.reverse();
-  const olist = el("div", {}), omsg = el("div", {});
-  function drawO() {
-    olist.replaceChildren(...order.map((o, k) => el("div", { class: "ostep" }, el("b", {}, String(k + 1) + "."), el("span", {}, o.s),
-      el("button", { class: "alt", onclick: () => { if (k > 0) { [order[k - 1], order[k]] = [order[k], order[k - 1]]; drawO(); } } }, "↑"),
-      el("button", { class: "alt", onclick: () => { if (k < order.length - 1) { [order[k + 1], order[k]] = [order[k], order[k + 1]]; drawO(); } } }, "↓"))));
+};
+function activityTab(m, body, i) {
+  const A = ACT[m.id], ks = kindsOf(m.id);
+  if (!ks.length) { body.append(el("div", { class: "msg info" }, "No activities for this module yet.")); return; }
+  const s = ms(m.id), as = s.act || (s.act = {}), end = el("div", { class: "gobar" });
+  const refresh = () => end.replaceChildren(UI.btn("Go to the quiz", () => ctx.openMod(i, "quiz"), done(m.id) ? "" : "alt", "next"), el("span", { class: "left" }, `${ks.filter(k => as[k]).length} of ${ks.length} activities done`));
+  for (const k of ks) {
+    const inner = el("div", {}), msg = el("div", {}), was = as[k] ? el("p", { class: "was" }, UI.icon("check"), "Done before. Play it again any time.") : null;
+    body.append(el("section", { class: "les" }, el("h2", {}, A[k].title), was, A[k].intro ? el("p", {}, A[k].intro) : null, inner, msg));
+    R[k](A[k], inner, t => { as[k] = true; save(); msg.replaceChildren(good(t)); refresh(); });
   }
-  drawO();
-  oc.append(olist, el("button", { onclick: () => {
-    const wrong = order.filter((o, k) => o.k !== k).length;
-    if (!wrong) { as.order = true; save(); omsg.replaceChildren(el("div", { class: "msg ok" }, "Perfect order! ✅")); refresh(); }
-    else omsg.replaceChildren(el("div", { class: "msg bad" }, `${wrong} step${wrong > 1 ? "s are" : " is"} in the wrong place. Move them and check again.`));
-  } }, "Check the order"), omsg);
-  if (as.order) oc.append(el("div", { class: "msg ok" }, "Done before ✅ (you can replay)"));
-  body.append(oc);
-  // FILL
-  const fc = el("div", { class: "card", style: "margin-top:14px" }, el("h3", {}, "3. " + A.fill.title), el("p", {}, "Type the missing word in each blank."));
-  const inputs = A.fill.items.map(it => { const inp = el("input", { type: "text", autocapitalize: "off", autocorrect: "off", spellcheck: "false", placeholder: it.hint || "" }); fc.append(el("div", { class: "fill" }, it.before + " ", inp, " " + it.after)); return inp; });
-  const fmsg = el("div", {});
-  fc.append(el("button", { onclick: () => {
-    let ok = 0; inputs.forEach((inp, k) => { const good = inp.value.trim().toLowerCase() === String(A.fill.items[k].answer).trim().toLowerCase(); inp.className = good ? "ok" : "no"; if (good) ok++; });
-    if (ok === inputs.length) { as.fill = true; save(); fmsg.replaceChildren(el("div", { class: "msg ok" }, "All correct! ✅")); refresh(); }
-    else fmsg.replaceChildren(el("div", { class: "msg bad" }, `${ok} of ${inputs.length} right. Fix the red ones and check again.`));
-  } }, "Check my answers"), fmsg);
-  if (as.fill) fc.append(el("div", { class: "msg ok" }, "Done before ✅ (you can replay)"));
-  body.append(fc);
-  const nav = el("div", {});
-  function refresh() { nav.replaceChildren(doneAll() ? el("div", { class: "msg ok" }, "All 3 activities done! Now take the quiz.") : "", el("button", { class: "alt", onclick: () => openMod(i, "quiz") }, "Go to the quiz →")); }
-  refresh(); body.append(nav);
+  refresh(); body.append(end);
 }
+activityTab.done = done;
 return activityTab;
 }

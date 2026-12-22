@@ -20,9 +20,20 @@ const Store = (function () {
     }
   } catch (e) {}
   const merges = {};
+  let sbReady = false;
+  async function initSB() {   // GitHub copy: the online save (Supabase)
+    if (!SB.on() || !SB.signedIn()) return;
+    try { const remote = await SB.pull(); if (remote) mergeIn(remote); } catch (e) { return; }
+    sbReady = true; save(); if (onCloud) onCloud();
+  }
+  function mergeIn(obj) {
+    for (const name in merges) if (obj[name]) { try { merges[name](obj[name]); } catch (e) {} }
+    if (obj.last && typeof obj.last.h === "string" && (!data.last || (obj.last.at || 0) > (data.last.at || 0))) data.last = obj.last;
+  }
   let cloudDoc = null, cloudReady = false, cloudTimer = null, onCloud = null;
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    if (typeof SB !== "undefined" && sbReady) SB.queue(data);
     if (cloudDoc && cloudReady) {
       clearTimeout(cloudTimer);
       cloudTimer = setTimeout(() => { try { cloudDoc.set({ state: JSON.stringify(data), saved: Date.now() }); } catch (e) {} }, 1200);
@@ -82,7 +93,7 @@ const Store = (function () {
       save(); return true;
     },
     setLast(h, t) { data.last = { h, t: t || null, at: Date.now() }; save(); },
-    save, initCloud,
+    save, initCloud, initSB,
     onCloud(fn) { onCloud = fn; },
     cloudOn: () => cloudReady
   };
@@ -96,7 +107,7 @@ const Hub = (function () {
   let cur = null;
   function show(which) {
     for (const k in views) { const v = document.getElementById(views[k]); if (v) v.hidden = k !== which; }
-    document.querySelectorAll(".bnav a").forEach(a => a.classList.toggle("on", a.dataset.v === which));
+    document.querySelectorAll(".bnav a").forEach(a => { const on = a.dataset.v === which; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
   // Every section calls nav() instead of writing location.hash itself.
   function nav(h, tab) {
@@ -110,56 +121,45 @@ const Hub = (function () {
   return { nav, show, get cur() { return cur; }, setCur(h) { cur = h; } };
 })();
 function hubEl(tag, attrs, ...kids) {
-  const e = document.createElement(tag);
+  const e = document.createElement(tag); kids = kids.flat(4);
   for (const k in (attrs || {})) {
     if (k === "class") e.className = attrs[k];
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
     else e.setAttribute(k, attrs[k]);
   }
-  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  for (const c of kids) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
   return e;
 }
 
 // ---------- Dashboard ----------
 // Section APIs (PY, LLM, PERMIT, AZ) are defined later in the bundle; these run only after bootHub().
-const SECS = { py: { name: "Python", kind: "Python course", c: "#5CB8FF" }, llm: { name: "LLM", kind: "How AI language models work", c: "#FF8A5B" }, permit: { name: "Permit", kind: "California permit test", c: "#FFC928" }, azure: { name: "Azure", kind: "Azure cloud fundamentals", c: "#9BE15D" } };
-const TABN = { lesson: "Lesson", activity: "Activities", quiz: "Quiz", exercise: "Code", widget: "Try it", scenario: "Scenario", recap: "Recap" };
+const SECS = { py: { name: "Python", kind: "Write real code from day one" }, llm: { name: "AI models", kind: "How language models work" }, permit: { name: "Permit", kind: "California permit test" }, azure: { name: "Azure", kind: "Cloud basics, taught as golf" } };
+const TABN = { lesson: "lesson", activity: "activities", quiz: "quiz", exercise: "coding exercise", widget: "try it", scenario: "scenario", recap: "recap" };
 function api(k) { return { py: PY, llm: LLM, permit: PERMIT, azure: AZ }[k]; }
 function routeLabel(last) {
   if (!last || !last.h) return null;
   const h = last.h, sec = SECS[h.split("-")[0]];
   if (!sec) return null;
-  if (h === "permit-test") return "Permit · practice test";
+  if (h === "permit-test") return "Permit practice test";
   const m = h.match(/-module-(\d+)$/);
-  if (!m) return sec.name + " · all modules";
-  return `${sec.name} · Module ${m[1]}` + (last.t && TABN[last.t] ? ` · ${TABN[last.t]}` : "");
+  if (!m) return sec.name;
+  return `${sec.name} ${h.startsWith("azure") ? "hole" : "module"} ${m[1]}` + (last.t && TABN[last.t] ? `, ${TABN[last.t]}` : "");
 }
 function dash() {
   Hub.nav("");
-  const app = document.getElementById("dash-app"), el = hubEl;
-  const last = Store.data.last, label = routeLabel(last);
-  const cards = Object.keys(SECS).map(k => {
-    const s = SECS[k], p = api(k).progress(), pct = Math.round(p.done / p.total * 100);
-    const extra = k === "permit"
-      ? el("div", { class: "nx" }, `${p.tests} practice test${p.tests === 1 ? "" : "s"} taken · ${p.streak} of ${p.need} in a row at 90%+`)
-      : el("div", { class: "nx" }, p.next ? `Next: Module ${p.next.id} · ${p.next.title}` : (p.done === p.total ? "Course finished" : ""));
-    return el("div", { class: "card scard", style: `--acc:${s.c}` },
-      el("div", { class: "kind" }, s.kind),
-      el("div", { class: "t" }, p.title),
-      el("div", { class: "big" }, `${p.done}`, el("span", {}, ` of ${p.total} modules ${k === "permit" ? "passed" : "done"}`)),
-      el("div", { class: "bar" }, el("i", { style: `width:${pct}%` })),
-      extra,
-      el("button", { onclick: () => api(k).home(), style: `--acc:${s.c}` }, "Open " + s.name));
-  });
+  const app = document.getElementById("dash-app"), el = hubEl, last = Store.data.last, label = routeLabel(last);
+  const P = Object.keys(SECS).map(k => Object.assign({ k, name: SECS[k].name }, api(k).progress())), all = P.reduce((a, p) => a + p.done, 0), of = P.reduce((a, p) => a + p.total, 0);
   app.replaceChildren(
-    el("div", { class: "hero" }, el("h1", {}, "Davon's Study Hub"), el("p", {}, "Python, AI language models, the permit test and Azure cloud in one place. Progress saves to your Claude account.")),
-    el("div", { class: "cont", style: last && SECS[last.h.split("-")[0]] ? `--acc:${SECS[last.h.split("-")[0]].c}` : "" },
-      el("h3", {}, "Continue where you left off"),
-      el("div", { class: "where" }, label || "Nothing started yet. Python module 1 is a good first step."),
-      el("button", { onclick: () => label ? route(last.h, last.t) : PY.home() }, label ? "Continue →" : "Start Python →")),
-    syncCard(),
-    el("div", { class: "grid" }, cards),
-    el("p", { class: "note" }, "Each course keeps its own progress. Finishing modules in one never changes another."));
+    el("header", { class: "hero" }, UI.trailMap(P, k => api(k).home()),
+      el("div", { class: "herotext" }, el("h1", {}, "Davon's Study Hub"), el("p", {}, `Four runs down one mountain. You have finished ${all} of ${of} stops.`),
+        UI.btn(label ? "Keep going" : "Start Python", () => label ? route(last.h, last.t) : PY.home(), "big", "play"), label ? el("small", {}, label) : null)),
+    el("div", { class: "in" },
+      el("h2", { class: "sr" }, "Your courses"),
+      el("div", { class: "runs" }, P.map(p => el("a", { class: "runrow r-" + p.k, href: "#" + p.k, onclick: e => { e.preventDefault(); api(p.k).home(); } },
+        el("span", { class: "plate" }, p.name),
+        el("span", { class: "what" }, el("b", {}, SECS[p.k].kind), el("span", {}, p.done === p.total ? "Finished" : p.next ? "Next: " + p.next.title : "Go back to a skipped one")),
+        el("span", { class: "pips", role: "img", "aria-label": `${p.done} of ${p.total} finished` }, p.states.map(x => el("i", { class: x }))), el("span", { class: "tally" }, `${p.done} of ${p.total}`)))),
+      syncCard()));
   window.scrollTo(0, 0);
 }
 // Davon's confirmed progress (12/19, from his phone + library PC): Permit 4/10, LLM 2/8, Azure 2/8.
@@ -172,21 +172,42 @@ const BASELINE = {
 };
 const CLAUDE_HUB = "https://claude.ai/artifact/2fMtnQ9iSFd3UuJSjZwsxi";
 function syncCard() {
+  if (typeof claude === "undefined" && SB.on()) return sbCard();
+  return codeCard();
+}
+function sbCard() {
+  const el = hubEl, msg = el("div", { class: "nx" }, SB.status());
+  if (SB.signedIn()) return el("div", { class: "cont sync" },
+    el("h3", {}, "Synced to your account"),
+    el("div", { class: "where" }, (SB.email() || "Signed in") + ". Every device you sign in on shares this progress."),
+    msg, el("button", { onclick: () => { SB.signOut(); dash(); } }, "Sign out of this device"));
+  const inp = el("input", { type: "email", class: "synccode", placeholder: "your email", autocomplete: "email" });
+  return el("div", { class: "cont sync" },
+    el("h3", {}, "Save your progress on every device"),
+    el("div", { class: "where" }, "Sign in once on each phone or computer. We email you a sign-in link (no password)."),
+    inp,
+    el("button", { onclick: async () => {
+      const e = inp.value.trim(); if (!/.+@.+\..+/.test(e)) { msg.textContent = "Type your email first."; return; }
+      msg.textContent = "Sending"; const err = await SB.sendLink(e);
+      msg.textContent = err || "Check your email and tap the link on this same device.";
+    } }, "Email me a sign-in link"), msg);
+}
+function codeCard() {
   // Both copies: copy this copy's progress as a code, or paste a code from the other copy (merge keeps the best).
   // (No redirect: the Claude copy doesn't open on Davon's iPhone browser, so the GitHub copy stays his phone copy.)
   const el = hubEl, cloud = typeof claude !== "undefined";
   const code = Store.exportCode(), out = el("textarea", { class: "synccode", readonly: "readonly", rows: "2" }); out.value = code;
-  const inp = el("textarea", { class: "synccode", rows: "2", placeholder: "Paste a SH1:… progress code here" });
+  const inp = el("textarea", { class: "synccode", rows: "2", placeholder: "Paste a progress code that starts with SH1:" });
   const msg = el("div", { class: "nx" }, "");
   return el("details", { class: "cont sync" },
     el("summary", {}, cloud ? "Sync with your phone copy" : "Sync with your Claude copy (this copy saves only on this device)"),
     el("button", { onclick: async () => {
       let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { out.select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
-      msg.textContent = ok ? "Progress code copied ✓ Paste it in your other copy, or send it to Lyra on Discord." : "Copy the code below by hand.";
+      msg.textContent = ok ? "Progress code copied. Paste it in your other copy, or send it to Lyra on Discord." : "Copy the code below by hand.";
     } }, "Copy my progress code"),
     out, inp,
     el("button", { onclick: () => {
-      if (Store.importCode(inp.value)) { msg.textContent = "Merged ✓ Nothing was erased (best score kept)."; setTimeout(dash, 900); }
+      if (Store.importCode(inp.value)) { msg.textContent = "Merged. Nothing was erased (best score kept)."; setTimeout(dash, 900); }
       else msg.textContent = "That code didn't work. Copy the whole thing, starting with SH1:";
     } }, "Merge pasted code"),
     msg);
@@ -205,8 +226,11 @@ function bootHub() {
   window.addEventListener("hashchange", () => { const h = location.hash.replace(/^#/, ""); if (h !== Hub.cur) route(h); });
   // After the cloud loads: re-render only list views (dashboard / a section's home), never a module in progress.
   Store.onCloud(() => { const c = Hub.cur; if (c === "" || c === null) dash(); else if (c === "py" || c === "llm" || c === "permit" || c === "azure") api(c).home(); });
+  if (typeof claude === "undefined") SB.takeHash();
+  SB.onChange(() => { const st = document.querySelector('.sync .nx'); if (st && Hub.cur === "") st.textContent = SB.status(); });
   Store.mergeObj(BASELINE);   // every copy, every device, shows at least Davon's confirmed progress
   const h0 = location.hash.replace(/^#/, ""), last = Store.data.last;
   route(h0, last && last.h === h0 ? last.t : undefined);
   Store.initCloud();
+  if (typeof claude === "undefined") Store.initSB();
 }

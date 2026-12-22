@@ -4,161 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Davon's Study Hub</title>
-<meta name="claude:search" content="A study hub that joins four beginner courses in one page: a winter-themed Python course with coding exercises that run in the browser, a robot-themed course on how AI language models work, a California driver's permit guide with practice tests, and a golf-themed Azure cloud fundamentals course with simulated hands-on toys. A dashboard shows progress per course and a continue button, and a bottom bar switches between them. Dark design with one accent colour per course.">
+<meta name="claude:search" content="A study hub with four beginner courses drawn as ski runs on one trail map: a Python course with live code examples, practice programs and coding exercises checked in the page, a course on how AI language models work, a California driver's permit guide with practice tests, and Azure cloud fundamentals taught with golf. Every module has a quiz, a matching game and a skip button. Follows the device's light or dark setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&family=Overpass:wght@600;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0D1117;--panel:#161C24;--panel2:#1E2631;--line:#323D4B;--ink:#EEF2F6;--mute:#A9B4C1;--ok:#5BE39A;--okbg:#113524;--bad:#FF7B7B;--badbg:#3F1E25;--info:#8FC4FF;--acc:#8FC4FF;--acc-ink:#04203a;--yel:var(--acc);--orange:var(--acc)}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-x:clip}
-[hidden]{display:none!important}
-.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
-/* section accents: one colour each */
-.sec-py{--acc:#5CB8FF;--acc-ink:#04203a;--acc2:#BFE3FF}
-.sec-llm{--acc:#FF8A5B;--acc-ink:#2b1100;--acc2:#FFC2A8}
-.sec-permit{--acc:#FFC928;--acc-ink:#201700;--acc2:#FFE28A}
-.sec-azure{--acc:#9BE15D;--acc-ink:#0f2405;--acc2:#D4F3B8;--sand:#E8CF9C;--flag:#FF5A5F;--steel:#AEB8C2}
-.sec,.dash{--yel:var(--acc);--orange:var(--acc)}
-/* shared components (all sections) */
-.sec h1,.dash h1{font-size:2rem;line-height:1.15;margin:6px 0 4px;color:#fff}
-.sec h2,.dash h2{font-size:1.4rem;color:var(--acc);margin:24px 0 8px}
-.sec h3,.dash h3{font-size:1.15rem;color:var(--acc2,var(--acc));margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 14px}
-.bar{height:14px;background:#0A0E13;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.bar>i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.mod{cursor:pointer;transition:transform .15s,border-color .15s}
-.mod:hover{transform:translateY(-2px);border-color:var(--acc)}
-.mod.locked{opacity:.5;cursor:not-allowed}
-.mod .n{font-size:.9rem;color:var(--mute)}
-.mod .t{font-size:1.2rem;font-weight:700;color:#fff}
-.badge{display:inline-block;padding:2px 10px;border-radius:8px;font-size:.85rem;margin:4px 6px 0 0;background:#0A0E13;border:1px solid var(--line);color:var(--mute)}
-.badge.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 20px;min-height:44px;margin:6px 8px 6px 0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
-button.alt{background:#2C3645;color:var(--ink)}
-button.gold,button.or{background:var(--acc);color:var(--acc-ink)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,.tab:focus-visible,.bnav a:focus-visible,.opt:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tab{padding:10px 16px;min-height:44px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;font-weight:700}
-.tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.opt{display:block;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
-.opt.sel{border-color:var(--acc)}
-.opt.right{border-color:var(--ok);background:var(--okbg)}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.opt input{margin-right:10px;transform:scale(1.3)}
-.why{color:var(--mute);margin:4px 0 14px;padding-left:8px;border-left:4px solid var(--acc)}
-.msg{padding:12px 14px;border-radius:10px;margin:10px 0;font-weight:700;overflow-wrap:anywhere}
-.msg.ok{background:var(--okbg);color:var(--ok)}
-.msg.bad{background:var(--badbg);color:var(--bad)}
-.msg.info{background:#0A0E13;color:var(--info);border:1px solid var(--line)}
-pre{font:16px/1.5 "SF Mono",Menlo,Consolas,monospace;background:#0A0E13;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;white-space:pre-wrap;margin:8px 0;color:#DDE7F2}
-pre.out{border-color:var(--ok)}
-pre.err{border-color:var(--bad);color:#ffd0d0}
-a.back{color:var(--acc);cursor:pointer;text-decoration:underline;display:inline-block;padding:8px 0}
-.sec a{color:var(--acc2,var(--acc));overflow-wrap:anywhere}
-small{color:var(--mute)}
-video{max-width:100%}
-/* Python section only */
-.sec-py #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sec-py .flake{position:absolute;top:-10px;color:#fff;opacity:.35;animation:fall linear infinite;user-select:none}
-@keyframes fall{to{transform:translateY(105vh) translateX(40px)}}
-@media (prefers-reduced-motion:reduce){.sec-py .flake{animation:none;display:none}}
-.sec-py textarea{width:100%;min-height:260px;font:16px/1.5 "SF Mono",Menlo,Consolas,monospace;background:#0A0E13;color:#E6F3FF;border:2px solid var(--line);border-radius:12px;padding:12px;tab-size:4;resize:vertical}
-.sec-py textarea:focus{border-color:var(--acc);outline:0}
-.sec-py textarea.small{min-height:70px}
-.sec-py .goals li{margin:2px 0}
-/* LLM section only */
-.sec-llm .fig{background:#EAF4FB;border-radius:12px;padding:10px;margin:12px 0;overflow-x:auto}
-.sec-llm .fig svg{width:100%;height:auto;display:block;min-width:300px}
-.sec-llm .cap{color:#27425a;font-size:.9rem;margin:4px 6px 0}
-.sec-llm .chip{display:inline-block;padding:2px 8px;margin:3px 2px;border-radius:6px;font:16px "SF Mono",Menlo,Consolas,monospace;color:#04202b}
-.sec-llm .prow{display:flex;align-items:center;margin:6px 0;gap:10px}
-.sec-llm .prow .w{width:110px;font-weight:700;overflow-wrap:anywhere}
-.sec-llm .prow .b{flex:1;height:22px;background:#0A0E13;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.sec-llm .prow .b i{display:block;height:100%;background:var(--acc)}
-.sec-llm .prow .p{width:56px;text-align:right;color:var(--mute);font-size:.9rem}
-.sec-llm input[type=range]{width:100%;accent-color:var(--acc);height:34px}
-.sec-llm textarea{width:100%;min-height:90px;background:#0A0E13;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px;font:18px/1.4 -apple-system,Arial,sans-serif}
-.sec-llm .tok{display:inline-block;padding:3px 10px;margin:4px 3px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);font-size:1.05rem}
-.sec-llm .tok.focus{border-color:var(--acc)}
-.sec-llm .msgrow{padding:8px 12px;border-radius:10px;margin:6px 0;border:2px solid var(--line)}
-.sec-llm .msgrow.in{border-color:var(--ok);background:var(--okbg)}
-.sec-llm .msgrow.out{opacity:.45;text-decoration:line-through}
-.sec-llm .step{padding:10px 12px;border-radius:10px;margin:6px 0;border-left:6px solid var(--line);background:var(--panel2)}
-.sec-llm .step.think{border-color:#5CB8FF}.sec-llm .step.tool{border-color:var(--acc)}.sec-llm .step.result{border-color:var(--ok)}.sec-llm .step.answer{border-color:#fff}
-.sec-llm .step b{text-transform:uppercase;font-size:.8rem;letter-spacing:1px;color:var(--mute)}
-/* Permit section only */
-.sec-permit .road{height:8px;margin:0 0 14px;background:repeating-linear-gradient(90deg,var(--acc) 0 40px,transparent 40px 70px);border-radius:4px;opacity:.9}
-.sec-permit .key{background:#2a2410;border:1px solid #6b5a1a;border-radius:10px;padding:8px 14px;margin:10px 0}
-.sec-permit .key li{margin:3px 0}
-.sec-permit .stat{display:inline-block;margin:6px 18px 6px 0}
-.sec-permit .stat b{font-size:1.6rem;color:var(--acc);display:block}
-.sec-permit .ref{font-size:.85rem;color:var(--mute)}
-/* Azure section only (golf theme) */
-.sec-azure{background:linear-gradient(180deg,#0f1f14 0,#0D1117 420px)}
-.sec-azure .tee{height:10px;margin:0 0 14px;border-radius:5px;background:linear-gradient(90deg,var(--acc) 0 70%,var(--sand) 70% 88%,var(--flag) 88%)}
-.sec-azure .fig{background:#132619;border:1px solid #2c4a33;border-radius:12px;padding:10px;margin:12px 0;overflow-x:auto}
-.sec-azure .fig svg{width:100%;height:auto;display:block;min-width:300px}
-.sec-azure .cap{color:var(--mute);font-size:.9rem;margin:4px 6px 0}
-.sec-azure .lab{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
-.sec-azure .lab.v{background:#16361d;color:var(--acc)}.sec-azure .lab.n{background:#3a2a12;color:var(--sand)}.sec-azure .lab.r{background:#1d2a3a;color:#8FC4FF}
-.sec-azure .golf{border-left:6px solid var(--sand);background:#1f1d14}
-.sec-azure .term{color:var(--acc2);font-weight:800}
-.sec-azure table{width:100%;border-collapse:collapse;font-size:.95rem}.sec-azure td,.sec-azure th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.sec-azure .chipb{display:inline-block;padding:8px 12px;margin:4px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:700}
-.sec-azure .chipb.on{border-color:var(--acc);background:#1d3a20}
-.sec-azure .zone{flex:1;min-width:90px;border:2px solid var(--line);border-radius:10px;padding:8px;background:#11241a;text-align:center}
-.sec-azure .zone.down{border-color:var(--flag);background:#3a1a1c}
-.sec-azure .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.sec-azure select,.sec-azure input[type=number]{font:inherit;font-size:16px;background:#0A0E13;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px;min-height:44px;max-width:100%}
-.sec-azure input[type=range]{width:100%;accent-color:var(--acc);height:34px}
-.sec-azure .pkt{padding:8px 12px;border-radius:10px;margin:6px 0;border:2px solid var(--line);background:var(--panel2)}
-.sec-azure .pkt.ok{border-color:var(--ok);background:var(--okbg)}.sec-azure .pkt.no{border-color:var(--bad);background:var(--badbg)}
-.sec-azure .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.sec-azure .chk input{transform:scale(1.5);margin-top:6px}
-/* Dashboard */
-.dash .hero{padding:22px 0 6px}
-.dash .hero p{color:var(--mute);margin:4px 0 0}
-.cont{margin:18px 0 8px;padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.synccode{width:100%;margin-top:10px;font:12px/1.4 ui-monospace,monospace;background:rgba(0,0,0,.25);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;box-sizing:border-box}
-.sync summary{cursor:pointer;font-weight:600}
-.sync button{margin-top:10px}
-.cont .where{font-size:1.25rem;font-weight:700;margin:4px 0 10px;color:#fff}
-.cont button{font-size:1.05rem;padding:14px 24px}
-.scard{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--acc)}
-.scard .kind{font-size:.9rem;color:var(--acc);font-weight:700}
-.scard .t{font-size:1.25rem;font-weight:700;color:#fff;line-height:1.25}
-.scard .big{font-size:2rem;font-weight:800;color:var(--acc);line-height:1.1}
-.scard .big span{font-size:1rem;color:var(--mute);font-weight:600}
-.scard .nx{color:var(--mute);font-size:.95rem}
-.scard button{align-self:flex-start;margin-top:6px}
-.note{color:var(--mute);font-size:.95rem;margin-top:22px}
-/* Bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(13,17,23,.96);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));backdrop-filter:blur(8px)}
-.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:700;font-size:16px}
-.bnav a i{display:block;width:26px;height:4px;border-radius:2px;background:var(--line)}
-.bnav a.on{color:#fff;background:var(--panel2)}
-.bnav a.on i{background:var(--c)}
-@media (max-width:420px){.bnav a{font-size:15px}.bnav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}}
-@media (max-width:600px){body{font-size:18px}.sec h1,.dash h1{font-size:1.6rem}.sec-llm .prow .w{width:80px}.tab{padding:10px 12px}}
+/*HUB_CSS*/
 </style>
 </head>
 <body>
-<section id="dash" class="dash"><div class="wrap" id="dash-app"><div class="hero"><h1>Davon's Study Hub</h1><p>Loading your courses…</p></div></div></section>
-<section id="sec-py" class="sec sec-py" hidden><div id="snow"></div><div class="wrap" id="py-app"></div></section>
-<section id="sec-llm" class="sec sec-llm" hidden><div class="wrap" id="llm-app"></div></section>
-<section id="sec-permit" class="sec sec-permit" hidden><div class="wrap" id="permit-app"></div></section>
-<section id="sec-azure" class="sec sec-azure" hidden><div class="wrap" id="azure-app"></div></section>
-<nav class="bnav" aria-label="Sections">
-<a href="#" data-v="dash" style="--c:#fff"><i></i>Home</a>
-<a href="#py" data-v="py" style="--c:#5CB8FF"><i></i>Python</a>
-<a href="#llm" data-v="llm" style="--c:#FF8A5B"><i></i>LLM</a>
-<a href="#permit" data-v="permit" style="--c:#FFC928"><i></i>Permit</a>
-<a href="#azure" data-v="azure" style="--c:#9BE15D"><i></i>Azure</a>
+<main>
+<section id="dash" class="dash"><div id="dash-app"><div class="in"><h1>Davon's Study Hub</h1><p>Loading your courses.</p></div></div></section>
+<section id="sec-py" class="sec r-py" hidden><div id="py-app"></div></section>
+<section id="sec-llm" class="sec sec-llm r-llm" hidden><div id="llm-app"></div></section>
+<section id="sec-permit" class="sec sec-permit r-permit" hidden><div id="permit-app"></div></section>
+<section id="sec-azure" class="sec sec-azure r-azure" hidden><div id="azure-app"></div></section>
+</main>
+<nav class="bnav" aria-label="Courses">
+<a href="#" data-v="dash">Map</a>
+<a href="#py" data-v="py" class="r-py">Python</a>
+<a href="#llm" data-v="llm" class="r-llm">AI</a>
+<a href="#permit" data-v="permit" class="r-permit">Permit</a>
+<a href="#azure" data-v="azure" class="r-azure">Azure</a>
 </nav>
 <script>
 /*STORE_JS*/
+/*UI_JS*/
 /*ACTIVITIES_JS*/
 /*PYENGINE_JS*/
 /*PY_JS*/

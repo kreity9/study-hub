@@ -30,43 +30,77 @@
     ]
    ]
   },
-  "order": {
-   "title": "Make and show a variable",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Pick a name like snow_inches",
-    "Type a single equals sign after the name",
-    "Type the value on the right side",
-    "Python stores the value under that name",
-    "Use the name inside print() to show it"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Read each program from the top and type exactly what shows on the screen.",
    "items": [
     {
-     "before": "snow_inches = 8; snow_inches = snow_inches + 4; print(",
-     "answer": "snow_inches",
-     "after": ")",
-     "hint": "This should print 12"
+     "code": "print(\"Snow\")\nprint(\"Day\")",
+     "hint": "Two prints make two lines.",
+     "why": "Each print() starts a new line.",
+     "output": "Snow\nDay"
     },
     {
-     "before": "print(",
-     "answer": "type",
-     "after": "(5.5))",
-     "hint": "Asks Python what something is"
+     "code": "a = 4\nb = a\na = 9\nprint(b)",
+     "hint": "When line 2 runs, what is in a?",
+     "why": "b got the value a had at that moment, which was 4. Changing a later doesn't change b.",
+     "output": "4"
     },
     {
-     "before": "print(\"Ticket: $\" + ",
-     "answer": "str",
-     "after": "(75))",
-     "hint": "Turns a number into text"
+     "code": "print(\"3\" + \"4\")\nprint(3 + 4)",
+     "hint": "One line has text, the other has numbers.",
+     "why": "Text sticks together and makes 34. Numbers add and make 7.",
+     "output": "34\n7"
     },
     {
-     "before": "A line that starts with # is a",
-     "answer": "comment",
-     "after": "and Python ignores it.",
-     "hint": "A note for yourself"
+     "code": "coins = 10\n# coins = 50\ncoins = coins - 3\nprint(coins)",
+     "hint": "Python skips the line with #.",
+     "why": "The middle line is a comment, so coins goes from 10 to 7.",
+     "output": "7"
+    },
+    {
+     "code": "pet = \"cat\"\nprint(\"pet\")\nprint(pet)",
+     "hint": "Quotes mean text. No quotes means look in the box.",
+     "why": "With quotes you get the word pet. Without quotes you get what's in the box.",
+     "output": "pet\ncat"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, read what Python says, and repair it.",
+   "items": [
+    {
+     "goal": "This should print: Good luck, Vex",
+     "code": "player = \"Vex\"\nprint(\"Good luck, \" + Player)",
+     "tests": "assert __out__.strip()==\"Good luck, Vex\", \"It should print: Good luck, Vex\"\nprint(\"PASS\")",
+     "hint": "Compare the name on line 1 and line 2, letter by letter.",
+     "solution": "player = \"Vex\"\nprint(\"Good luck, \" + player)",
+     "why": "Player and player are two different names to Python."
+    },
+    {
+     "goal": "This should print: Level 7",
+     "code": "level = 7\nprint(\"Level \" + level)",
+     "tests": "assert __out__.strip()==\"Level 7\", \"It should print: Level 7\"\nassert \"level\" in __src__.split(\"print\",1)[1], \"Use the variable level, not a typed 7.\"\nprint(\"PASS\")",
+     "hint": "You can't glue text to a number. Which command turns a number into text?",
+     "solution": "level = 7\nprint(\"Level \" + str(level))",
+     "why": "str(level) turns 7 into text, so + can glue it."
+    },
+    {
+     "goal": "Lunch costs 15, so this should print: 25",
+     "code": "money = 40\nmoney - 15\nprint(money)",
+     "tests": "assert __out__.strip()==\"25\", \"It should print 25. Yours prints: \"+__out__.strip()\nassert \"15\" in __src__, \"Let Python take the 15 away.\"\nprint(\"PASS\")",
+     "hint": "Line 2 does the math but doesn't save it anywhere.",
+     "solution": "money = 40\nmoney = money - 15\nprint(money)",
+     "why": "money = money - 15 puts the answer back in the box."
+    },
+    {
+     "goal": "This should print: It's a powder day",
+     "code": "print('It's a powder day')",
+     "tests": "assert __out__.strip()==\"It's a powder day\", \"It should print: It's a powder day\"\nprint(\"PASS\")",
+     "hint": "The apostrophe ends the text too early. What other kind of quotes can you use?",
+     "solution": "print(\"It's a powder day\")",
+     "why": "Inside double quotes, an apostrophe is just a letter."
     }
    ]
   }

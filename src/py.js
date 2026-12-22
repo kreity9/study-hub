@@ -2,199 +2,160 @@
 const PY = (function () {
 const COURSE = __PY_CONTENT__;
 const ACT = __PY_ACT__;
+const GH = { repo: "kreity9/python-class", live: __GH_LIVE__ };   // Davon's class folder on GitHub
 let state = Store.slice("python");
-function save() { Store.save(); }
+const save = () => Store.save(), el = hubEl, app = document.getElementById("py-app"), N = COURSE.modules.length;
 function mergeState(remote) {
   for (const id in remote) {
     const a = state[id], b = remote[id];
     if (!a) { state[id] = b; continue; }
-    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex;
-    a.quiz = Math.max(a.quiz || 0, b.quiz || 0); a.hints = Math.max(a.hints || 0, b.hints || 0);
+    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex; a.gh = a.gh || b.gh;
+    a.hints = Math.max(a.hints || 0, b.hints || 0);
     if (a.code == null && b.code != null) a.code = b.code;
-    if (b.act) { a.act = a.act || {}; for (const k of ['match','order','fill']) a.act[k] = a.act[k] || b.act[k]; }
+    if (b.turn) { a.turn = a.turn || {}; for (const k in b.turn) a.turn[k] = a.turn[k] || b.turn[k]; }
+    UI.mergeScore(a, b, "quiz", 4); UI.mergeAct(a, b); UI.mergeSkip(a, b);
   }
 }
 Store.register("python", mergeState);
 function ms(id) { return state[id] || (state[id] = { quiz: 0, quizDone: false, ex: false, code: null, hints: 0 }); }
-function modDone(id) { const s = ms(id); return s.quizDone && s.ex; }
-function unlocked(i) { return i === 0 || modDone(COURSE.modules[i - 1].id); }
-
-const app = document.getElementById("py-app");
-function el(tag, attrs, ...kids) {
-  const e = document.createElement(tag);
-  for (const k in (attrs || {})) {
-    if (k === "class") e.className = attrs[k];
-    else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
-    else e.setAttribute(k, attrs[k]);
-  }
-  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
-  return e;
-}
-function snow() {
-  const s = document.getElementById("snow");
-  for (let i = 0; i < 32; i++) {
-    const f = el("div", { class: "flake" }, i % 3 ? "❄" : "❅");
-    f.style.left = Math.random() * 100 + "vw";
-    f.style.fontSize = 10 + Math.random() * 18 + "px";
-    f.style.animationDuration = 9 + Math.random() * 14 + "s";
-    f.style.animationDelay = -Math.random() * 20 + "s";
-    s.append(f);
-  }
-}
+function modDone(id) { const s = ms(id); return !!(s.quizDone && s.ex); }
+function past(i) { const id = COURSE.modules[i].id; return modDone(id) || UI.skipped(ms(id)); }
+function unlocked(i) { return i === 0 || past(i - 1) || past(i); }
+function stateOf(m, i) { return modDone(m.id) ? "done" : UI.skipped(ms(m.id)) ? "skipped" : unlocked(i) ? "open" : "locked"; }
+function skip(i) { UI.setSkip(ms(COURSE.modules[i].id), true); save(); }
+const activityTab = makeActivityTab({ ms, ACT, save, openMod: (i, t) => openMod(i, t) });
 
 // ---------- Home ----------
+let armed = 0;
 function home() {
   Hub.nav("py");
-  const done = COURSE.modules.filter(m => modDone(m.id)).length;
-  const total = COURSE.modules.reduce((a, m) => a + m.minutes, 0);
-  app.replaceChildren(
-    el("h1", {}, "❄ " + COURSE.title),
-    el("p", { class: "sub" }, `${COURSE.modules.length} modules · about ${Math.round(total / 60 * 10) / 10} hours · you type real code in every module`),
-    el("div", { class: "bar" }, el("i", { style: `width:${done / COURSE.modules.length * 100}%` })),
-    el("p", {}, `${done} of ${COURSE.modules.length} modules finished. Pass the quiz (3 of 4) and the coding exercise to unlock the next one.`),
-    el("div", { class: "grid" }, COURSE.modules.map((m, i) => {
-      const s = ms(m.id), ok = unlocked(i);
-      return el("div", { class: "card mod" + (ok ? "" : " locked"), onclick: () => ok ? openMod(i) : null },
-        el("div", { class: "n" }, `Module ${m.id} · ${m.minutes} min`),
-        el("div", { class: "t" }, m.title),
-        el("div", {},
-          el("span", { class: "badge" + (s.quizDone ? " ok" : "") }, s.quizDone ? "Quiz ✓" : "Quiz"),
-          el("span", { class: "badge" + (s.ex ? " ok" : "") }, s.ex ? "Code ✓" : "Code"),
-          ok ? null : el("span", { class: "badge" }, "🔒 locked")));
-    })),
-    el("h2", {}, "How this course was built"),
-    el("div", { class: "card" },
-      el("p", {}, "Lessons follow the order of the official Python tutorial and other beginner guides. Sources:"),
-      el("ul", {}, (COURSE.research.sources || []).map(s => el("li", {}, `${s.label}: `, el("a", { href: s.url, target: "_blank", rel: "noopener", style: "color:#BFE3FF" }, s.url), s.note ? " — " + s.note : ""))),
-      el("button", { class: "alt", onclick: () => { if (confirm_reset()) { state = Store.reset("python"); save(); home(); } } }, "Reset my progress")));
+  const hours = Math.round(COURSE.modules.reduce((a, m) => a + m.minutes, 0) / 60);
+  UI.courseHome({
+    app, kind: "py", word: "Module", title: "Python from zero", sub: `${N} modules, about ${hours} hours. You write real Python in every one.`,
+    rule: "Pass the quiz and the coding exercise to open the next module. If your progress did not save, skip ahead. You can undo a skip.",
+    mods: COURSE.modules.map((m, i) => ({ id: m.id, title: m.title, min: m.minutes, state: stateOf(m, i), bits: [["Quiz", ms(m.id).quizDone], ["Code", ms(m.id).ex]] })),
+    open: i => openMod(i), skipTo: i => { for (let k = 0; k < i; k++) if (!past(k)) skip(k); openMod(i); },
+    unskip: i => { UI.setSkip(ms(COURSE.modules[i].id), false); save(); home(); },
+    after: el("details", { class: "more" }, el("summary", {}, "Where the lessons come from, and starting over"),
+      el("ul", {}, (COURSE.research.sources || []).map(s => el("li", {}, s.label + ": ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.url)))),
+      UI.btn("Erase my Python progress", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("python"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt"))
+  });
 }
-let resetArmed = false;
-function confirm_reset() { if (resetArmed) { resetArmed = false; return true; } resetArmed = true; setTimeout(() => resetArmed = false, 4000); alert_inline("Tap Reset again within 4 seconds to erase your progress."); return false; }
-function alert_inline(t) { const m = el("div", { class: "msg info" }, t); app.prepend(m); setTimeout(() => m.remove(), 4000); }
 
 // ---------- Module ----------
-let tab = "lesson";
 function openMod(i, t) {
-  tab = t || "lesson";
-  Hub.nav("py-module-" + COURSE.modules[i].id, tab);
-  const m = COURSE.modules[i], s = ms(m.id);
-  const body = el("div", {});
-  const tabs = el("div", { class: "tabs" }, ["lesson", "activity", "quiz", "exercise"].map(k =>
-    el("div", { class: "tab" + (tab === k ? " on" : ""), onclick: () => openMod(i, k) },
-      { lesson: "📖 Lesson", activity: "🎮 Activities" + (((s.act || {}).match && (s.act || {}).order && (s.act || {}).fill) ? " ✓" : ""), quiz: "🧠 Quiz" + (s.quizDone ? " ✓" : ""), exercise: "💻 Code" + (s.ex ? " ✓" : "") }[k])));
-  app.replaceChildren(
-    el("a", { class: "back", onclick: home }, "← All modules"),
-    el("h1", {}, `Module ${m.id}: ${m.title}`),
-    el("p", { class: "sub" }, `About ${m.minutes} minutes`),
-    tabs, body);
-  if (tab === "lesson") lesson(m, body, i);
-  else if (tab === "activity") activityTab(m, body, i);
-  else if (tab === "quiz") quiz(m, body, i);
-  else exercise(m, body, i);
+  const tab = t || "lesson", m = COURSE.modules[i], s = ms(m.id), body = el("div", { class: "in" });
+  Hub.nav("py-module-" + m.id, tab);
+  app.replaceChildren(UI.modHead({
+    kind: "py", word: "Module", m, sub: `Module ${m.id} of ${N}, about ${m.minutes} minutes`, s, done: modDone(m.id), cur: tab, back: home, go: k => openMod(i, k),
+    tabs: [["lesson", "Lesson"], ["activity", "Activities", activityTab.done(m.id)], ["quiz", "Quiz", s.quizDone], ["exercise", "Code", s.ex]],
+    skip: () => { skip(i); i + 1 < N ? openMod(i + 1) : home(); }, unskip: () => { UI.setSkip(s, false); save(); openMod(i, tab); }
+  }), body);
+  ({ lesson, activity: activityTab, quiz, exercise })[tab](m, body, i);
   window.scrollTo(0, 0);
 }
+// small drawings: a variable is a box with a name tag
+function boxes(f) {
+  return el("figure", { class: "boxes" }, el("div", { class: "brow" }, f.boxes.map((b, k) => [k && f.arrow ? el("span", { class: "arrow" }, el("small", {}, f.arrow), UI.icon("next")) : null,
+    el("div", { class: "vbox" }, el("code", { class: "tag" }, b.name), el("div", { class: "in2" }, el("code", {}, b.value)), b.note ? el("small", {}, b.note) : null)])), f.caption ? el("figcaption", {}, f.caption) : null);
+}
+function example(x, id) {
+  const out = el("div", { class: "exout" }), ran = el("div", {});
+  const go = async () => { run.disabled = true; await UI.runInto(ran, ed.value, "", x.stdin || ""); out.hidden = true; run.disabled = false; };
+  const ed = UI.editor({ value: x.code, id, label: "Example: " + x.say, onrun: go }), run = UI.btn("Run", go, "run", "play");
+  out.append(el("div", { class: "prt" }, el("span", {}, "Prints"), el("pre", { class: "out" }, x.output)));
+  return el("div", { class: "exa" }, el("p", {}, x.say), el("div", { class: "edbox" }, ed.box, run), out, ran, x.after ? el("p", { class: "aft" }, x.after) : null);
+}
 function lesson(m, body, i) {
-  body.append(el("div", { class: "card" }, el("h3", {}, "Lesson video"), m.video
-    ? el("video", { src: m.video, controls: true, preload: "metadata", playsinline: true, style: "width:100%;border-radius:12px;background:#000;margin-top:8px" })
-    : el("p", {}, "The video for this lesson is still being made. Read the lesson below for now.")));
-  body.append(el("div", { class: "card" }, el("h3", {}, "By the end you can:"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g)))));
-  for (const sec of m.lesson) {
-    const c = el("div", { class: "card", style: "margin-top:14px" }, el("h3", {}, sec.heading), el("p", {}, sec.text));
-    if (sec.code) c.append(el("pre", {}, sec.code));
-    if (sec.output) { c.append(el("small", {}, "Output:")); c.append(el("pre", { class: "out" }, sec.output)); }
-    body.append(c);
+  const s = ms(m.id);
+  body.append(el("section", { class: "les first" }, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
+    m.video ? el("details", { class: "more" }, el("summary", {}, "Watch the lesson video"), el("video", { src: m.video, controls: true, preload: "metadata", playsinline: true })) : null));
+  if (m.lesson[0].examples) {
+    const T = s.turn || {}, n = m.lesson.filter(c => T[c.id]).length;
+    body.append(el("nav", { class: "les jump", "aria-label": "Ideas in this lesson" }, el("h2", {}, `${m.lesson.length} small ideas`), el("p", {}, n === m.lesson.length ? "You have finished all of them. Come back to any one you want to see again." : n ? `You have finished ${n} of ${m.lesson.length}. Pick up where you left off.` : "Take them one at a time. Each one has examples to run and a turn for you."),
+      el("ol", {}, m.lesson.map(c => el("li", {}, el("a", { href: "#", onclick: e => { e.preventDefault(); const h = document.getElementById(`py-${m.id}-${c.id}`); h.scrollIntoView(); h.querySelector("h2").focus({ preventScroll: true }); } }, c.heading), T[c.id] ? el("span", { class: "was" }, UI.icon("check"), "Done") : null)))));
   }
-  body.append(el("button", { class: "gold", onclick: () => openMod(i, "activity") }, "I read it — try the activities →"));
+  m.lesson.forEach((c, k) => {
+    if (!c.examples) {   // older lesson format
+      body.append(el("section", { class: "les" }, el("h2", {}, c.heading), el("p", {}, c.text), c.code ? example({ say: "Change it and run it.", code: c.code, output: c.output || "" }) : null)); return;
+    }
+    const sec = el("section", { class: "les", id: `py-${m.id}-${c.id}` }, el("h2", { tabindex: "-1" }, c.heading), el("p", { class: "idea" }, c.idea), c.picture ? el("p", { class: "life" }, el("b", {}, "In real life: "), c.picture) : null, c.fig ? boxes(c.fig) : null,
+      el("h3", {}, "See it work"), el("p", { class: "tip" }, k ? null : "Every box below is live. Change something, tap Run, and see what happens."), c.examples.map((x, n) => example(x, `py${m.id}-${c.id}-${n}`)));
+    const w = c.mistake;
+    if (w) {
+      const o = el("div", {});
+      sec.append(el("h3", {}, "A mistake everyone makes"), el("div", { class: "oops" }, el("p", {}, w.say), el("div", { class: "two" }, el("div", {}, el("small", {}, w.silent ? "Runs, but gives the wrong answer" : "Breaks"), UI.codeView(w.code), el("pre", { class: w.silent ? "out" : "err" }, w.error)), el("div", {}, el("small", {}, "Works"), UI.codeView(w.fix), w.output ? el("pre", { class: "out" }, w.output) : null)), o));
+    }
+    const u = c.turn;
+    if (u) {
+      const out = el("div", {}), help = el("div", {}), T = s.turn || (s.turn = {}); let n = 0;
+      const mark = el("span", { class: "was" }), did = () => { if (T[c.id]) mark.replaceChildren(UI.icon("check"), "Done"); };
+      const go = async () => { run.disabled = true; const r = await UI.runInto(out, ed.value, u.tests, u.stdin || ""); run.disabled = false; if (r && r.ok) { T[c.id] = true; save(); did(); out.append(el("div", { class: "msg ok" }, u.good || "That works. You wrote that yourself.")); } };
+      const ed = UI.editor({ value: u.starter, id: `py${m.id}-${c.id}-turn`, label: "Your turn: " + c.heading, min: 4, onrun: go }), run = UI.btn("Check it", go, "", "play");
+      did();
+      sec.append(el("div", { class: "turn" }, el("h3", {}, "Your turn ", mark), el("p", {}, u.task), ed.box, el("div", { class: "row2" }, run, UI.btn("Hint", () => { n++; help.replaceChildren(el("div", { class: "msg info" }, u.hint), n > 1 ? UI.codeView(u.answer) : el("small", {}, "Tap Hint again to see one answer.")); }, "alt", "hint")), out, help));
+    }
+    body.append(sec);
+  });
+  body.append(el("div", { class: "gobar" }, UI.btn("Go to the activities", () => openMod(i, "activity"), "", "next")));
 }
 function quiz(m, body, i) {
-  const s = ms(m.id), picks = {};
-  const box = el("div", {});
-  m.quiz.forEach((q, qi) => {
-    const wrap = el("div", { class: "card", style: "margin-top:14px" }, el("h3", {}, `Question ${qi + 1}`), el("p", { style: "white-space:pre-wrap" }, q.q), q.code ? el("pre", {}, q.code) : null);
-    q.options.forEach((o, oi) => {
-      const lab = el("label", { class: "opt" }, el("input", { type: "radio", name: "q" + qi }), o);
-      lab.querySelector("input").addEventListener("change", () => { picks[qi] = oi; wrap.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); lab.classList.add("sel"); });
-      wrap.append(lab);
-    });
-    wrap.append(el("div", { class: "whybox" }));
-    box.append(wrap);
-  });
-  const result = el("div", {});
-  const btn = el("button", { class: "gold", onclick: () => {
-    if (Object.keys(picks).length < m.quiz.length) { result.replaceChildren(el("div", { class: "msg info" }, "Answer all 4 questions first.")); return; }
-    let score = 0;
-    box.querySelectorAll(".card").forEach((c, qi) => {
-      const q = m.quiz[qi], opts = c.querySelectorAll(".opt");
-      opts.forEach((o, oi) => { o.classList.remove("sel"); if (oi === q.answer) o.classList.add("right"); else if (oi === picks[qi]) o.classList.add("wrong"); o.querySelector("input").disabled = true; });
-      if (picks[qi] === q.answer) score++;
-      c.querySelector(".whybox").replaceChildren(el("div", { class: "why" }, (picks[qi] === q.answer ? "Correct. " : "Not quite. ") + q.why));
-    });
-    s.quiz = Math.max(s.quiz || 0, score);
-    const pass = score >= 3;
-    if (pass) s.quizDone = true;
-    save();
-    btn.disabled = true;
-    result.replaceChildren(
-      el("div", { class: "msg " + (pass ? "ok" : "bad") }, pass ? `You got ${score} of 4. Quiz passed! ❄` : `You got ${score} of 4. You need 3 to pass. Read the explanations, then try again.`),
-      pass ? el("button", { class: "gold", onclick: () => openMod(i, "exercise") }, "Next: coding exercise →") : el("button", { onclick: () => openMod(i, "quiz") }, "Try the quiz again"));
-  } }, "Check my answers");
-  body.append(box, btn, result);
-  if (s.quizDone) body.prepend(el("div", { class: "msg ok" }, `You already passed this quiz (best ${s.quiz} of 4). You can retake it anytime.`));
+  const s = ms(m.id);
+  UI.quiz({ body, qs: m.quiz, s, save, was: 4, name: "py" + m.id + "q", retry: () => openMod(i, "quiz"),
+    pass: () => [modDone(m.id) ? (i + 1 < N ? UI.btn("Next module", () => openMod(i + 1), "", "next") : el("div", { class: "msg ok" }, "You finished the whole course.")) : UI.btn("Go to the coding exercise", () => openMod(i, "exercise"), "", "next")] });
 }
 
-// ---------- Exercise (Python runs in Brython, see pyengine.js) ----------
-function exercise(m, body, i) {
-  const s = ms(m.id), ex = m.exercise;
-  const editor = el("textarea", { spellcheck: "false", autocapitalize: "off", autocorrect: "off" });
-  editor.value = s.code != null ? s.code : ex.starter;
-  editor.addEventListener("input", () => { s.code = editor.value; save(); });
-  editor.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const p = editor.selectionStart; editor.setRangeText("    ", p, editor.selectionEnd, "end"); s.code = editor.value; save(); } });
-  const stdinBox = el("textarea", { class: "small", spellcheck: "false", placeholder: "Only needed if your program uses input(). Type one answer per line." });
-  const out = el("div", {});
-  const hintBox = el("div", {});
-  const status = el("div", { class: "msg info" }, "Python loads the first time you tap Run (a few seconds).");
-  const run = el("button", { class: "gold", onclick: async () => {
-    run.disabled = true; out.replaceChildren(el("div", { class: "msg info" }, "Running…"));
+// ---------- Exercise: on GitHub (like a class), or right here ----------
+const pad = id => String(id).padStart(2, "0");
+async function fetchGrades() {
+  const get = async (u, h) => { const r = await fetch(u, { headers: h || {}, cache: "no-store" }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+  try { return await get(`https://api.github.com/repos/${GH.repo}/contents/results.json?ref=grades`, { Accept: "application/vnd.github.raw+json" }); }
+  catch (e) { return get(`https://raw.githubusercontent.com/${GH.repo}/grades/results.json?t=${Date.now()}`); }
+}
+function githubBox(m, i, onpass) {
+  const s = ms(m.id), file = `module-${pad(m.id)}/exercise.py`, out = el("div", {}), canFetch = typeof claude === "undefined";
+  const a = (t, u, c) => el("a", { class: "btn " + (c || ""), href: u, target: "_blank", rel: "noopener" }, t);
+  const pass = () => { s.ex = true; s.gh = true; save(); out.replaceChildren(el("div", { class: "msg ok" }, "GitHub says this one passes. It is marked done here."), ...onpass()); };
+  const check = UI.btn("Check my GitHub work", async () => {
+    check.disabled = true; out.replaceChildren(el("div", { class: "msg info" }, "Asking GitHub for your grade."));
     try {
-      const runPy = await PyEngine.get();
-      await new Promise(r => setTimeout(r, 30)); // let "Running…" paint before Python runs
-      let r;
-      try { r = runPy(editor.value, ex.tests, stdinBox.value); } catch (e) { r = ["", "The Python engine hit an internal error: " + String((e && e.message) || e), false]; }
-      const userOut = String(r[0] || ""), err = r[1] ? String(r[1]) : null, passed = r[2] === true;
-      const nodes = [];
-      if (userOut) nodes.push(el("small", {}, "Your program printed:"), el("pre", { class: "out" }, userOut));
-      if (err) {
-        const tail = err.trim().split("\n").slice(-6).join("\n");
-        nodes.push(el("div", { class: "msg bad" }, "Not there yet. Read the last line below, it tells you what to fix."), el("pre", { class: "err" }, tail));
-      } else if (passed) {
-        s.ex = true; save();
-        nodes.push(el("div", { class: "msg ok" }, "All checks passed! ❄ Nice work."));
-        nodes.push(modDone(m.id) ? (i + 1 < COURSE.modules.length ? el("button", { class: "gold", onclick: () => openMod(i + 1) }, "Module complete → next module") : el("div", { class: "msg ok" }, "You finished the whole course! 🎉")) : el("button", { class: "gold", onclick: () => openMod(i, "quiz") }, "Finish the quiz to unlock the next module"));
-      } else nodes.push(el("div", { class: "msg bad" }, "Your code ran, but the checks did not print PASS."));
-      out.replaceChildren(...nodes);
-    } catch (e) {
-      out.replaceChildren(el("div", { class: "msg bad" }, "Python could not start: " + e.message + ". Check the internet connection and try again."));
-    }
-    status.remove(); run.disabled = false;
-  } }, "▶ Run my code");
-  const hint = el("button", { class: "alt", onclick: () => {
-    if (s.hints < ex.hints.length) s.hints++; save();
-    hintBox.replaceChildren(...ex.hints.slice(0, s.hints).map((h, k) => el("div", { class: "msg info" }, `Hint ${k + 1}: ${h}`)),
-      s.hints >= ex.hints.length ? el("button", { class: "alt", onclick: () => { hintBox.append(el("pre", {}, ex.solution)); } }, "Show a full solution (try first!)") : "");
-  } }, "💡 Hint");
-  const reset = el("button", { class: "alt", onclick: () => { editor.value = ex.starter; s.code = ex.starter; save(); } }, "Reset code");
-  body.append(
-    el("div", { class: "card" }, el("h3", {}, ex.title), el("p", { style: "white-space:pre-wrap" }, ex.instructions)),
-    el("div", { style: "margin-top:12px" }, editor),
-    el("p", {}, el("small", {}, "Program input (optional)")), stdinBox,
-    el("div", {}, run, hint, reset), status, out, hintBox);
-  if (s.ex) body.prepend(el("div", { class: "msg ok" }, "You already passed this exercise. You can keep experimenting."));
-  if (s.hints) hint.click(), s.hints--, save();
+      const g = (await fetchGrades()).modules[m.id];
+      if (g && g.ok) pass();
+      else out.replaceChildren(el("div", { class: "msg bad" }, g ? "Not passing yet: " + g.msg : "No grade for this module yet."), g ? el("small", {}, "Graded " + new Date(g.at * 1000).toLocaleString() + ". A new commit takes about a minute to grade.") : null);
+    } catch (e) { out.replaceChildren(el("div", { class: "msg info" }, "Could not read a grade. Either nothing has been graded yet, or GitHub is busy. Commit your work, wait a minute, and check again.")); }
+    check.disabled = false;
+  }, "", "check");
+  const inp = el("input", { type: "text", id: "ghcode" + m.id, placeholder: "SH1:...", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
+  const paste = el("div", { class: "paste" }, el("label", { for: inp.id }, "Paste the code GitHub gave you when your work passed"), el("div", { class: "ansrow" }, inp, UI.btn("Save it", () => {
+    const was = s.ex; if (Store.importCode(inp.value) && ms(m.id).ex) pass(); else out.replaceChildren(el("div", { class: "msg bad" }, was ? "That code did not work, but this module was already done." : "That code did not work. Copy all of it, starting with SH1:")); })));
+  return el("section", { class: "les gh" }, el("h2", {}, "Write it on GitHub"),
+    el("p", {}, "This is how a coding class does it. You write the code in your own class folder (GitHub calls it a repo), save it with a commit, and GitHub grades it for you."),
+    el("ol", { class: "steps" }, el("li", {}, "Open the class folder. A full code editor starts in your browser."), el("li", {}, "Open ", el("code", {}, file), " and write your code."), el("li", {}, "Test it in the terminal: ", el("code", { style: "white-space:nowrap" }, "python check.py " + m.id)), el("li", {}, "Commit and push. That hands it in."), el("li", {}, canFetch ? "Come back here and check your grade." : "Open the green check on GitHub, copy your code, and paste it here.")),
+    GH.live ? el("div", { class: "row2" }, a("Open the class folder", `https://codespaces.new/${GH.repo}?quickstart=1`), a("Edit just this file", `https://github.com/${GH.repo}/edit/main/${file}`, "alt")) : el("div", { class: "msg info" }, "The class folder is not on GitHub yet. Use the editor below for now."),
+    GH.live ? (canFetch ? check : paste) : null, out);
 }
-
-const activityTab = makeActivityTab({ ms, ACT, el, save, openMod });
-snow();
-function openById(id, t) { const idx = COURSE.modules.findIndex(m => m.id == id); if (idx >= 0 && unlocked(idx)) openMod(idx, t); else home(); }
-function progress() { return { done: COURSE.modules.filter(m => modDone(m.id)).length, total: COURSE.modules.length, title: COURSE.title, next: COURSE.modules.find((m, i) => unlocked(i) && !modDone(m.id)) }; }
+function exercise(m, body, i) {
+  const s = ms(m.id), ex = m.exercise, out = el("div", {}), help = el("div", {});
+  const nextBtns = () => [modDone(m.id) ? (i + 1 < N ? UI.btn("Next module", () => openMod(i + 1), "", "next") : el("div", { class: "msg ok" }, "You finished the whole course.")) : UI.btn("Go to the quiz", () => openMod(i, "quiz"), "", "next")];
+  const stdin = el("textarea", { class: "ans", rows: "3", spellcheck: "false", id: "stdin" + m.id, placeholder: "One answer per line" });
+  const go = async () => {
+    run.disabled = true; const r = await UI.runInto(out, ed.value, ex.tests, stdin.value); run.disabled = false;
+    if (r && r.ok) { s.ex = true; save(); out.append(el("div", { class: "msg ok", role: "status" }, "Every check passed. Nice work."), ...nextBtns()); }
+  };
+  const ed = UI.editor({ value: s.code != null ? s.code : ex.starter, id: `py${m.id}-ex`, label: ex.title, min: 14, onrun: go, onchange: v => { s.code = v; save(); } }), run = UI.btn("Run and check", go, "", "play");
+  const hint = more => { if (more && s.hints < ex.hints.length) { s.hints++; save(); } help.replaceChildren(...ex.hints.slice(0, s.hints).map(h => el("div", { class: "msg info" }, h)), s.hints >= ex.hints.length ? UI.btn("Show a full answer", e => { e.target.replaceWith(UI.codeView(ex.solution)); }, "alt") : ""); };
+  if (s.ex) body.append(el("div", { class: "msg ok" }, "You already passed this one. Keep experimenting if you like."));
+  body.append(el("section", { class: "les first" }, el("h2", {}, ex.title), ex.steps ? [el("p", {}, ex.intro), el("ol", { class: "steps" }, ex.steps.map(x => el("li", {}, x)))] : el("p", { style: "white-space:pre-wrap" }, ex.instructions)),
+    githubBox(m, i, nextBtns),
+    el("section", { class: "les" }, el("h2", {}, "Or write it right here"), ed.box,
+      /input\(/.test(ex.starter + ex.solution) ? el("div", { class: "paste" }, el("label", { for: stdin.id }, "Answers for input()"), stdin) : null,
+      el("div", { class: "row2" }, run, UI.btn("Hint", () => hint(true), "alt", "hint"), UI.btn("Start this over", () => { ed.value = ex.starter; }, "alt", "undo")), out, help));
+  if (s.hints) hint(false);
+}
+function openById(id, t) { const k = COURSE.modules.findIndex(m => m.id == id); if (k >= 0 && unlocked(k)) openMod(k, t); else home(); }
+function progress() {
+  const st = COURSE.modules.map(stateOf);
+  return { done: st.filter(x => x === "done").length, total: N, title: COURSE.title, states: st, next: COURSE.modules[st.indexOf("open")] };
+}
 return { home, openById, progress };
 })();

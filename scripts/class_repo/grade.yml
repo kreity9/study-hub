@@ -1,0 +1,30 @@
+# Grades your work every time you push. You never need to change this file.
+name: Grade my work
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: grade
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check every module
+        run: python3 check.py --ci
+        timeout-minutes: 2
+      - name: Save the grades for the Study Hub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/grades && cp results.json /tmp/grades/ && cd /tmp/grades
+          git init -q -b grades
+          git -c user.name=grader -c user.email=grader@users.noreply.github.com add results.json
+          git -c user.name=grader -c user.email=grader@users.noreply.github.com commit -qm "Grades"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" grades
