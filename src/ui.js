@@ -33,28 +33,36 @@ function smooth(pts, upto) {
   }
   return d;
 }
-// The front page picture: one mountain, one run per course, one dot per module.
+// The front page picture. The mountain, trails, lift towers and cables are part of the Blender picture;
+// this adds what changes with your progress: a flag per module, a skier where you left off, a cabin on each lift.
+// KEEP IN STEP with LANE and lane_x() in scripts/scenery/scenery.py (it prints the LIFTS numbers when it runs).
+const LANE = { wide: { cx: 1090, s: 1, v0: 150, v1: 486 }, phone: { cx: 350, s: .56, v0: 186, v1: 566 } }, TRAIL_A = [-.64, -.2, .24, .68];
+const LIFTS = {
+  wide: [[[764.9, 400.9], [811.6, 350.3], [857.6, 298.7], [903.6, 246.5], [950.3, 194], [996.3, 140.9]], [[932.9, 400.8], [955.6, 349.2], [978.3, 298.3], [1000.3, 245.8], [1023, 193.2], [1045, 141]], [[1097.6, 399.8], [1097, 348.1], [1095.6, 295.7], [1094.3, 244.5], [1093.6, 193.5], [1092.3, 140.1]], [[1262.4, 400.9], [1237.7, 348], [1213.7, 297.5], [1189, 246.1], [1164.3, 192.3], [1140.3, 140.6]]],
+  phone: [[[134.1, 478.2], [170.8, 404.9], [206.8, 329.7], [243.5, 255.8], [280.2, 182.1]], [[245.7, 478.6], [263.7, 405.6], [280.9, 328.2], [298.9, 256.2], [316.2, 178.7]], [[355, 476.3], [354.3, 402.2], [353.6, 329.8], [352.9, 255.9], [352.2, 180.6]], [[464.4, 478.7], [445.7, 404.6], [426.3, 329.9], [406.8, 255.7], [387.4, 180.2]]] };
+const laneX = (L, i, y) => L.cx + (TRAIL_A[i] + .07 * Math.sin((y - L.v0) / (L.v1 - L.v0) * 8.2 + i * 1.9)) * (y - 56) * L.s;
+const FLAG = '<path class="pole" d="M0 0V-19"/><path class="pen" d="M.6-18.6L13-14 .6-9.4z"/>';
+const SKIER = '<path class="ski" d="M-11 2.2L9 .4q2-.2 2.6-1.5M-9 3.6L11 1.8"/><path class="pol" d="M6.5-9.5L11.5 1M-5-10.5L-9.5 0"/><path class="leg" d="M-2-10L2.6-6 .4 0M-2-10L1.2-5.4-1.6.8"/><path class="bod" d="M-1.8-10.6L2.4-17.2"/><path class="sle" d="M2-16.6L3.4-11.6 6.8-10M1.4-16.4L-1.8-12.6-4.6-11"/><circle class="hed" cx="4" cy="-20.8" r="2.7"/><path class="hat" d="M1.1-21a3 3 0 015.8-.4z"/><circle class="hat" cx="3.4" cy="-24.4" r="1"/>';
+const CABIN = '<path class="arm" d="M0 0V7"/><rect class="cab" x="-9.5" y="7" width="19" height="16" rx="4"/><path class="win" d="M-6.5 10.5h5.6v5.5h-5.6zM.9 10.5h5.6v5.5H.9z"/>';
 function trailMap(runs, open) {
   const box = el("div", { class: "map" });
   function draw() {
-    const narrow = box.clientWidth < 700, stack = box.clientWidth < 960, H = narrow ? 640 : 560, W = narrow ? 600 : Math.max(stack ? 700 : 1100, H * box.clientWidth / (box.clientHeight || 560)), cx = narrow ? 300 : stack ? W / 2 : Math.min(W / 2 + 90, 1090), k = narrow ? .78 : 1;
-    const X = (dx) => cx + dx * k, base = H - 74;
-    const shapes = [
-      [[-26, 120], [-96, 190], [-150, 250], [-250, 312], [-236, 376], [-330, base]],
-      [[-8, 138], [-50, 214], [8, 268], [-86, 336], [-54, 392], [-116, base]],
-      [[14, 132], [62, 206], [24, 280], [110, 334], [58, 398], [104, base]],
-      [[28, 112], [118, 184], [170, 244], [214, 306], [262, 372], [326, base]]];
-    const paths = runs.map((r, i) => `<path class="run0" d="${smooth(shapes[i].map(p => [X(p[0]), p[1]]))}"/><path class="run r-${r.k}" data-i="${i}" d="${smooth(shapes[i].map(p => [X(p[0]), p[1]]))}"/>`).join("");
-    box.innerHTML = `<div class="mappic ${narrow ? "sc-phone" : "sc-map"}"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trail map: ${runs.map(r => `${r.name} ${r.done} of ${r.total}`).join(", ")}">${paths}<g class="dots"></g></svg>`;
-    // line the picture up with the runs: its peak is at 1090 (wide) or 350 (phone)
-    const cw = box.clientWidth, ch = box.clientHeight, z = Math.max(cw / W, ch / H), pic = narrow ? [350, 700] : [1090, 2400];
-    box.querySelector(".mappic").style.cssText = `left:${(cw - W * z) / 2 + (cx - pic[0]) * z}px;top:${ch - H * z}px;width:${pic[1] * z}px;height:${H * z}px`;
-    const g = box.querySelector(".dots");
+    const narrow = box.clientWidth < 700, stack = box.clientWidth < 960, H = narrow ? 640 : 560, W = narrow ? 600 : Math.max(stack ? 700 : 1100, H * box.clientWidth / (box.clientHeight || 560)), cx = narrow ? 300 : stack ? W / 2 : Math.min(W / 2 + 90, 1090);
+    const L = narrow ? LANE.phone : LANE.wide, lifts = narrow ? LIFTS.phone : LIFTS.wide, dx = cx - L.cx, top = L.v0 + 26, low = L.v1 - (narrow ? 82 : 74);
+    const put = (x, y, k, cls, art) => `<g class="${cls}" transform="translate(${(x + dx).toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">${art}</g>`;
+    const size = y => (narrow ? 1.15 : .8) + (narrow ? .3 : .4) * (y - top) / (low - top);   // things higher up look smaller
+    let art = "";
     runs.forEach((r, i) => {
-      const p = box.querySelector(`.run[data-i="${i}"]`), L = p.getTotalLength(); let s = "";
-      for (let n = 0; n < r.total; n++) { const q = p.getPointAtLength(L * (.05 + .88 * n / (r.total - 1))); s += `<circle class="dot r-${r.k} ${r.states[n]}" cx="${q.x}" cy="${q.y}" r="${r.states[n] === "done" ? 8.5 : 7}"/>`; }
-      g.insertAdjacentHTML("beforeend", s);
+      const at = n => top + (low - top) * n / (r.total - 1), all = r.done === r.total, now = r.states.indexOf("open") >= 0 ? r.states.indexOf("open") : r.states.findIndex(x => x !== "done");
+      const pts = lifts[i], t = r.done / r.total * (pts.length - 1), a = Math.min(Math.floor(t), pts.length - 2), q = [0, 1].map(j => pts[a][j] + (pts[a + 1][j] - pts[a][j]) * (t - a));
+      art += put(q[0], q[1], narrow ? 1.25 : 1.05, "lift r-" + r.k, CABIN + (narrow ? "" : `<text y="36">${r.done} of ${r.total}</text>`));
+      for (let n = 0; n < r.total; n++) if (n !== now) { const y = at(n); art += put(laneX(L, i, y), y, size(y), `flag r-${r.k} ${r.states[n]}`, FLAG); }
+      const y = all ? low + 24 : at(now); art += put(laneX(L, i, y), y, size(y) * 1.25, "you r-" + r.k, SKIER);
     });
+    box.innerHTML = `<div class="mappic ${narrow ? "sc-phone" : "sc-map"}"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trail map: ${runs.map(r => `${r.name} ${r.done} of ${r.total}`).join(", ")}">${art}</svg><p class="mapkey">${narrow ? "Filled flag: done. Skier: you. Cabin: your total." : "Filled flag: module done. Skier: where you left off. Lift cabin: how far you are in the course."}</p>`;
+    // line the picture up with the flags: its peak is at 1090 (wide) or 350 (phone)
+    const cw = box.clientWidth, ch = box.clientHeight, z = Math.max(cw / W, ch / H), pw = narrow ? 700 : 2400;
+    box.querySelector(".mappic").style.cssText = `left:${(cw - W * z) / 2 + (cx - L.cx) * z}px;top:${ch - H * z}px;width:${pw * z}px;height:${H * z}px`;
     box.append(el("div", { class: "signs" }, runs.map(r => el("a", { class: "sgn r-" + r.k, href: "#" + r.k, onclick: e => { e.preventDefault(); open(r.k); } }, el("b", {}, r.name), el("span", {}, `${r.done} of ${r.total}`)))));
   }
   requestAnimationFrame(draw);

@@ -27,6 +27,7 @@ def ridged(x,y,o=8,gain=.52):
     return s/t
 # ---------- land: a grid that follows the camera, so detail is even across the picture ----------
 nu,nv=int(W*1.55),1050; us=np.linspace(-40,W+40,nu); dn,dfar={'map':(62,2600),'phone':(62,2600)}.get(KIND,(34,2200)); ds=dn*(dfar/dn)**(np.linspace(0,1,nv)**1.0)
+if KIND in('map','phone'): nv=1250; ds=np.exp(np.interp(np.arange(nv),[0,330,1010,nv-1],np.log([62,430,1150,2600])))   # more detail on the big mountain, so the trail edges are clean
 UU,DD=np.meshgrid(us,ds); X=(UU-CU)/F*DD; Y=DD.copy()
 Z=fbm(X/60+3,Y/60)*1.3*np.clip(DD/140,.25,3)+fbm(X/14,Y/14,3)*.12
 def peak(u,vtop,d,wpx,seed,rough=1.,steep=1.05,depth=.8):
@@ -70,6 +71,22 @@ gz=lambda u,d:float(Z[min(np.searchsorted(ds,d),nv-1),int(np.clip(np.searchsorte
 vv=VH-F*(Z-HC)/DD
 def place(u,v):   # first bit of land seen at this spot of the picture
     j=int(np.clip(np.searchsorted(us,u),0,nu-1)); i=int(np.argmax(vv[:,j]<=v)); return V((X[i,j],Y[i,j],Z[i,j]))
+# ---------- front page: one ski trail and one lift per course ----------
+# KEEP IN STEP with LANE and laneX() in src/ui.js: the site puts flags, skiers and lift cabins on top of these.
+LANE={'map':dict(cx=1090,s=1.,v0=150,v1=486,lift=430),'phone':dict(cx=350,s=.56,v0=186,v1=566,lift=500)}.get(KIND)
+TRAIL_A=(-.64,-.20,.24,.68); LIFT_A=(-.87,-.42,.02,.46); trail=[]
+def lane_x(i,v):
+    t=(v-LANE['v0'])/(LANE['v1']-LANE['v0']); return LANE['cx']+(TRAIL_A[i]+.07*np.sin(t*8.2+i*1.9))*(v-56)*LANE['s']
+def lane_w(v): return (3.6+8.4*((v-LANE['v0'])/(LANE['v1']-LANE['v0'])).clip(0,1))*(1 if KIND=='map' else .8)
+def blur(a,n,ax):
+    c=np.cumsum(np.concatenate([np.repeat(np.take(a,[0],ax),n+1,ax),a,np.repeat(np.take(a,[-1],ax),n,ax)],ax),ax,dtype=float); m=a.shape[ax]
+    return (np.take(c,range(2*n+1,2*n+1+m),ax)-np.take(c,range(0,m),ax))/(2*n+1)
+if LANE:
+    KT=np.full(vv.shape,9.); TT=(vv-LANE['v0'])/(LANE['v1']-LANE['v0'])
+    for i in range(4):
+        x=lane_x(i,vv); sl_=(lane_x(i,vv+1)-lane_x(i,vv-1))/2; q=np.abs(UU-x)/np.sqrt(1+sl_**2)/lane_w(vv); q=q+np.clip(-TT*40,0,9)+np.clip((TT-1)*12,0,9); KT=np.minimum(KT,q)
+    on=1-((KT-.8)/.35).clip(0,1); on=on*on*(3-2*on); Zs=blur(blur(blur(Z,15,1),22,0),15,1); far=((DD-190)/160).clip(0,1); on=on*far
+    Z=Z*(1-on)+(Zs-1.0*np.clip(DD/700,.12,1))*on+np.exp(-((KT-1.2)/.16)**2)*.9*np.clip(DD/700,.12,1)*far
 if KIND=='azure':   # shape the golf hole
     def ell(u,d,ru,rd,rot=0): x0=(u-CU)/F*d; a,b=(X-x0)*math.cos(rot)+(Y-d)*math.sin(rot),-(X-x0)*math.sin(rot)+(Y-d)*math.cos(rot); return np.hypot(a/ru,b/rd)
     WOB=1+.12*noise(X/6,Y/6)
@@ -83,7 +100,7 @@ p=np.stack([X,Y,Z],-1); n=np.cross(np.gradient(p,axis=1),np.gradient(p,axis=0));
 def ss(a,b,x): t=((x-a)/(b-a)).clip(0,1); return t*t*(3-2*t)
 rn=fbm(X/9,Z/5+Y/9,4); rk={'phone':(.30,.47),'map':(.44,.60)}.get(KIND,(.50,.66)); rock=1-ss(*rk,slope+rn*.16); rock*=ss(110,200,DD)
 C=lambda h:np.array(lin(h)); snow=C('#F2F6F9'); r1,r2=C('#5D6C76'),C('#39464F'); strat=(.5+.5*np.sin(Z*.55+rn*5))[...,None]
-col=snow*(1-.05*(fbm(X/20,Y/20,3).clip(-1,1)[...,None]+1)); col=col*(1-rock[...,None])+(r1*(1-strat)+r2*strat)*rock[...,None]
+rock=rock*(ss(1.1,2.1,KT) if LANE else 1); col=snow*(1-.05*(fbm(X/20,Y/20,3).clip(-1,1)[...,None]+1)); col=col*(1-rock[...,None])+(r1*(1-strat)+r2*strat)*rock[...,None]
 if KIND=='azure':
     line=130+fbm(X/120,Y/120,3)*60; gr=(1-ss(line*.35,line*.8,Z))*(1-ss(620,900,DD)); rough=C('#4E7A3C')*(1+.5*fbm(X/7,Y/7,4))[...,None].clip(.5,1.6)*.9
     fair=1-ss(.9,1.05,np.abs(X-(.16*Y+np.sin(Y/45)*9+2))/(17+Y*.03)*WOB); fair*=1-ss(240,300,DD); st=(np.sin((X*.9+Y*.35)*.55)>0)[...,None]; gc=rough*(1-fair[...,None])+(C('#6FA04A')*np.where(st,1.,.84))*fair[...,None]
@@ -93,6 +110,9 @@ if KIND=='azure':
     col=col*(1-gr[...,None])+gc*gr[...,None]
 if KIND=='permit':
     k=np.abs(X-road[0](Y)); w=((1-ss(5.6,6.4,k+.5*noise(X/2,Y/3)))*(Y<620))[...,None]; col=col*(1-w)+C('#B9C4CB')*w
+if LANE:   # groomed snow: clean white, fine stripes from the snow machine, a soft blue edge
+    k=on[...,None]; stripe=(.5+.5*np.sin(KT*13))[...,None]; edge=(np.exp(-((KT-1.28)/.24)**2)*far)[...,None]; col=col*(1-.09*far*(DD<1000))[...,None]
+    col=col*(1-edge*.6)+C('#7F9FB3')*edge*.6; col=col*(1-k)+(C('#FFFFFF')*(1-.13*stripe)+C('#BFD6E4')*.10*stripe)*k
 # ---------- materials ----------
 MATS={}
 def mat(name,color=(.8,.8,.8),rough=.8,emit=0,metal=0,attr=None,mixn=None):
@@ -118,7 +138,12 @@ def obj(me,loc=(0,0,0),rot=0,sc=1,parent=None):
     return o
 land=bpy.data.meshes.new('land'); land.vertices.add(nu*nv); land.vertices.foreach_set('co',p.reshape(-1)); i=np.arange(nu*(nv-1)).reshape(nv-1,nu)[:,:-1].ravel(); q=np.stack([i,i+1,i+nu+1,i+nu],1).ravel()
 land.loops.add(len(q)); land.loops.foreach_set('vertex_index',q); land.polygons.add(len(i)); land.polygons.foreach_set('loop_start',np.arange(0,len(q),4)); land.update(calc_edges=True); land.polygons.foreach_set('use_smooth',np.ones(len(i),bool))
-ca=land.color_attributes.new('c','FLOAT_COLOR','POINT'); ca.data.foreach_set('color',np.concatenate([col.clip(0,1),np.ones((nv,nu,1))],-1).ravel().astype('f')); land.materials.append(mat('land',rough=.92,attr='c')); obj(land)
+if LANE:   # trails also give off a little light of their own, so they stay readable on the shady side
+    k=(on*.72)[...,None]; tint=C('#4F7186') if NIGHT else C('#F1F7FB'); gl=tint*(1-.10*stripe)*k; col=col*(1-k*.8)
+    ce=land.color_attributes.new('e','FLOAT_COLOR','POINT'); ce.data.foreach_set('color',np.concatenate([gl.clip(0,1),np.ones((nv,nu,1))],-1).ravel().astype('f'))
+ca=land.color_attributes.new('c','FLOAT_COLOR','POINT'); ca.data.foreach_set('color',np.concatenate([col.clip(0,1),np.ones((nv,nu,1))],-1).ravel().astype('f')); lm_=mat('land',rough=.92,attr='c'); land.materials.append(lm_)
+if LANE: t_=lm_.node_tree; b_=next(n for n in t_.nodes if n.type=='BSDF_PRINCIPLED'); a_=t_.nodes.new('ShaderNodeVertexColor'); a_.layer_name='e'; t_.links.new(a_.outputs[0],b_.inputs['Emission Color']); b_.inputs['Emission Strength'].default_value=1.
+obj(land)
 # ---------- pines ----------
 GREENS=['#234F3B','#1C4436','#2E5A3E'] if KIND!='azure' else ['#2B5F3A','#22523A','#3B7040']
 def pine(seed,tiers,per,snowy,detail):
@@ -152,15 +177,16 @@ def tree(x,y,z,h,lod=None):
 def front(u0,u1,d0,d1,n,h0,h1):   # trees we place by hand near the camera
     for k in range(n):
         d=R.uniform(d0,d1); u=u0+(u1-u0)*(k+R.random())/n; tree((u-CU)/F*d,d,gz(u,d),R.uniform(h0,h1))
-if KIND in('map','phone'):
-    cx,k,base=(1090,1,H-74) if KIND=='map' else (350,.78,H-74)
-    for s in([[-26,120],[-96,190],[-150,250],[-250,312],[-236,376],[-330,base]],[[-8,138],[-50,214],[8,268],[-86,336],[-54,392],[-116,base]],[[14,132],[62,206],[24,280],[110,334],[58,398],[104,base]],[[28,112],[118,184],[170,244],[214,306],[262,372],[326,base]]): PATHS.append((smooth([(cx+a*k,b) for a,b in s]),13.))
-    PATHS.append((np.array([(cx-380*k+350*k*t,H-96+(192-H)*t) for t in np.linspace(0,1,60)]),7.))
+if LANE:
+    vs=np.linspace(LANE['v0'],LANE['v1'],70)
+    for i in range(4): PATHS.append((np.stack([lane_x(i,vs),vs],1),15. if KIND=='map' else 11.))
+    for a in LIFT_A: y=np.linspace(140,LANE['lift'],50); PATHS.append((np.stack([LANE['cx']+a*(y-56)*LANE['s'],y],1),6.))
 def forest(n,dmin,dmax,line,h0,h1,dens=.0,avoid=None):
     i=R.integers(0,nv,n*6); j=R.integers(0,nu,n*6); d,z,sl,u,v=DD[i,j],Z[i,j],slope[i,j],UU[i,j],vv[i,j]; ok=(d>dmin)&(d<dmax)&(sl>.66)
     lm=line*(1+.35*fbm(X[i,j]/70,Y[i,j]/70,3)); ok&=(z<lm)&(R.random(len(i))>(z/lm).clip(0,1)**3)&(fbm(X[i,j]/48+7,Y[i,j]/48,3)>dens-.25*(z/line))
     vis=np.minimum.accumulate(vv,axis=0)[i,j]>=v-7; ok&=vis
-    for path,w in PATHS: ok&=np.min(np.hypot(u[:,None]-path[None,::4,0],v[:,None]-path[None,::4,1]),1)>w*(.75+.5*R.random(len(i)))
+    for path,w in PATHS:
+        for up in((0,3.,6.) if LANE else (0,)): ok&=np.min(np.hypot(u[:,None]-path[None,::(1 if LANE else 4),0],(v-up*F/d)[:,None]-path[None,::(1 if LANE else 4),1]),1)>w*(1-up*.06)*(.75+.5*R.random(len(i)))
     if avoid is not None: ok&=~avoid(X[i,j],Y[i,j],u,v)
     for a in np.where(ok)[0][:n]: tree(X[i[a],j[a]],Y[i[a],j[a]],z[a],R.uniform(h0,h1)*(1-.35*z[a]/line))
 # ---------- things ----------
@@ -207,22 +233,22 @@ def cabin(loc,rot,s,storeys=1):
 def skier(loc,face,s,c,lean=.25):
     E=empty(loc,face,s); mm=mat('jk'+c,lin(c),.7); rod((0,0,.75),(lean,0,1.35),.17,mm,E,10,.2); ball(lean*1.35,0,1.6,.15,mat('skin',lin('#C68F6A')),E); ball(lean*1.35,0,1.67,.155,dark,E,(1,1,.8))
     for y in(-.14,.14): rod((0,y,.8),(.18,y,.42),.09,dark,E); rod((.18,y,.42),(-.02,y,.06),.075,dark,E); box(.1,y,.03,1.8,.1,.035,red,E); rod((lean*.8,y*1.6,1.25),(lean+.35,y*2.6,.95),.06,mm,E); rod((lean+.35,y*2.6,1.),(-.35,y*3,.1),.018,steel,E,6)
-def tower(loc,ang,h,s=1.):
-    E=empty(loc,ang,s); rod((0,0,-1),(0,0,h),.26,steel,E,12,.18); box(0,0,h,.3,3.6,.26,steel,E); box(0,0,.2,1.1,1.1,.7,stone,E,.05); box(0,0,h+.16,.3,3.4,.1,snowm,E,.04)
-    for y in(-1.6,1.6):
+def tower(loc,ang,h,s=1.,arm=1.):
+    E=empty(loc,ang,s); rod((0,0,-1),(0,0,h),.26,steel,E,12,.18); box(0,0,h,.3,3.6*arm,.26,steel,E); box(0,0,.2,1.1,1.1,.7,stone,E,.05); box(0,0,h+.16,.3,3.4*arm,.1,snowm,E,.04)
+    for y in((-1.6,1.6) if arm==1 else (0,)):
         box(0,y,h+.24,1.9,.12,.18,dark,E)
         for x in(-.75,-.25,.25,.75): ball(x,y,h+.36,.13,steel,E,(1,.5,1))
     for i in range(int(h/.6)): rod((.27,-.16,.8+i*.6),(.27,.16,.8+i*.6),.02,dark,E,5)
-def lift(pts,h,nch,s=1.):   # pts: tower feet, bottom to top
+def lift(pts,h,nch,s=1.,one=False):   # pts: tower feet, bottom to top
     tops=[]
     for i,q in enumerate(pts):
-        d=(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]); a=math.atan2(d.y,d.x); tower(q,a,h,s); tops.append((q+V((0,0,(h+.45)*s)),a))
+        d=(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]); a=math.atan2(d.y,d.x); tower(q,a,h,s,.45 if one else 1.); tops.append((q+V((0,0,(h+.45)*s)),a))
     jk=['#C8412B','#F2B927','#2A6FA8','#E7EEF2','#2C7440']; c=0
-    for side in(-1.6,1.6):
-        P_=[t+V((-math.sin(a)*side*s,math.cos(a)*side*s,0)) for t,a in tops]
+    for side in((0,) if one else (-1.6,1.6)):
+        P_=[t+V((-math.sin(a)*side*s,math.cos(a)*side*s,0)) for t,a in tops]; out=P_
         for i in range(len(P_)-1):
             L=(P_[i+1]-P_[i]).length; f=lambda t:P_[i].lerp(P_[i+1],t)-V((0,0,4*t*(1-t)*L*.022)); pr=f(0); ang=math.atan2((P_[i+1]-P_[i]).y,(P_[i+1]-P_[i]).x)
-            for t in np.linspace(.125,1,8): cu=f(float(t)); rod(pr,cu,.045*s*max(1,cu.y/160),dark,seg=6); pr=cu
+            for t in np.linspace(.125,1,8): cu=f(float(t)); ro=rod(pr,cu,.045*s*max(1,cu.y/160)*(.75 if one else 1),dark,seg=6); ro.visible_shadow=not one; pr=cu
             for t in (np.arange(nch)+.5)/nch:
                 q=f(float(t)); E=empty(q,ang,s*1.15); rod((0,0,0),(0,0,-1.5),.04,dark,E,6); rod((0,-.85,-1.5),(0,.85,-1.5),.045,dark,E,6)
                 for y in(-.85,.85): rod((0,y,-1.5),(-.18,y,-2.5),.04,dark,E,6); rod((-.18,y,-2.5),(.42,y,-2.5),.04,dark,E,6)
@@ -230,6 +256,7 @@ def lift(pts,h,nch,s=1.):   # pts: tower feet, bottom to top
                 if side<0:
                     for y in(-.42,.42):
                         if R.random()<.75: m=mat('jk'+jk[c%5],lin(jk[c%5]),.7); c+=1; rod((-.02,y,-2.45),(.02,y,-1.85),.17,m,E,8,.2); ball(.04,y,-1.62,.15,dark,E); rod((0,y,-2.42),(.5,y,-2.42),.1,dark,E,8); rod((.5,y,-2.42),(.52,y,-2.95),.08,dark,E,8); box(.6,y,-3.02,1.4,.1,.04,steel,E)
+    return out
 def smoke(loc,s):
     m=mat('smoke',lin('#C9D6DD' if not NIGHT else '#7C95A5'),1); 
     return
@@ -309,7 +336,10 @@ if KIND=='azure':
         d=R.uniform(40,100); u=R.uniform(0,W); i,j=np.searchsorted(ds,d),np.searchsorted(us,u)
         if g[i,j]>1.35 and min(b1[i,j],b2[i,j],b3[i,j],pond[i,j])>1.15 and fair[i,j]<.3: obj(me,(X[i,j],d,Z[i,j]),R.uniform(0,6),R.uniform(.7,1.7))
 if KIND in('map','phone'):
-    k=1 if KIND=='map' else .78; L=lambda t:(cx-380*k+350*k*t,H-96+(192-H)*t); feet=[place(*L(t)) for t in(.03,.16,.30,.44,.58,.72,.86,.97)]; lift(feet,9,3,1.35)
+    cx,k=LANE['cx'],1 if KIND=='map' else .78; scr=lambda q:(round(CU+q.x*F/q.y,1),round(VH-F*(q.z-HC)/q.y,1))
+    for a in LIFT_A:   # bottom to top; prints where the cable is in the picture, for LIFTS in src/ui.js
+        feet=[place(LANE['cx']+a*(y-56)*LANE['s'],y) for y in np.linspace(LANE['lift'],LANE['v0']+14,6 if KIND=='map' else 5)]; tops=lift(feet,8,0,1.25 if KIND=='map' else 1.,True); print('LIFT',[scr(q) for q in tops],flush=True)
+        q=feet[-1]; cabin(q+V((0,3,-.6)),0,.62)
     lo=place(cx-14*k,H-40); cabin(lo+V((0,0,-.3)),.0,.95 if KIND=='map' else .85,2)
     for u,v_,c,fc in((cx+75*k,H-40,'#F2B927',2.6),(cx+118*k,H-48,'#C8412B',.3),(cx-92*k,H-36,'#2A6FA8',2.9),(cx-140*k,H-46,'#C8412B',.5)): skier(place(u,v_),fc,1.3,c)
     if KIND=='map': front(-30,560,100,230,60,9,15); front(560,720,95,150,9,9,13); front(1450,2430,100,230,90,9,15); front(-30,2430,64,78,16,8,11) if 0 else None
