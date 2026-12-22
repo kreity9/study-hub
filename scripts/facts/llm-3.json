@@ -1,0 +1,142 @@
+[
+ [
+  "Model does not pick one word; it scores every token in its vocabulary",
+  "menu",
+  "gives a score to every token in its vocabulary"
+ ],
+ [
+  "Scores become probabilities that add to 100 percent",
+  "menu",
+  "percentages that add up to 100"
+ ],
+ [
+  "3Blue1Brown: raw scores called logits go through softmax",
+  "menu",
+  "3Blue1Brown explains it the same way: logits go through softmax"
+ ],
+ [
+  "Then one token is chosen from that menu",
+  "menu",
+  "one token is chosen from that menu"
+ ],
+ [
+  "Snowman figure 52/20/12/10/6 is illustrative",
+  "menu",
+  "Illustrative numbers, not real model output."
+ ],
+ [
+  "Always taking the top would be repetitive",
+  "choose",
+  "answers would be repetitive"
+ ],
+ [
+  "It can sample according to the probabilities; hat likely, scarf possible",
+  "choose",
+  "Hat is likely. Scarf is still possible."
+ ],
+ [
+  "Same prompt can give different answers",
+  "choose",
+  "the same prompt can give different answers"
+ ],
+ [
+  "Module 5 shows how temperature changes this",
+  "choose",
+  "Module 5 shows a setting called temperature"
+ ],
+ [
+  "Parameters start essentially random",
+  "train",
+  "essentially random"
+ ],
+ [
+  "Shown text with the next token hidden, makes a guess",
+  "train",
+  "sees text with the next token hidden, and it guesses"
+ ],
+ [
+  "Guess compared to the real token, error measured",
+  "train",
+  "compared with the real token, and the size of the error is measured"
+ ],
+ [
+  "Parameters nudged slightly",
+  "train",
+  "nudged a tiny bit"
+ ],
+ [
+  "Repeats an enormous number of times",
+  "train",
+  "repeats an enormous number of times"
+ ],
+ [
+  "Loop figure: hide, guess, measure, nudge",
+  "train",
+  "Nudge the parameters"
+ ],
+ [
+  "After many repeats it gets good at predicting",
+  "train",
+  "After many repeats the model gets good at predicting text."
+ ],
+ [
+  "A text finisher is not yet a helpful assistant",
+  "assist",
+  "not yet a helpful assistant"
+ ],
+ [
+  "Later stages train on good instructions and answers",
+  "assist",
+  "examples of good instructions with good answers"
+ ],
+ [
+  "Often use human preference feedback for helpful, safe replies",
+  "assist",
+  "pushed toward the helpful, safe ones"
+ ],
+ [
+  "Fine-tuning is the general name for more training on a narrower dataset",
+  "assist",
+  "Fine-tuning is the general name for training a model more on a narrower set of data"
+ ],
+ [
+  "Companies tune later stages differently, so assistants differ",
+  "assist",
+  "Companies tune these later stages in different ways"
+ ],
+ [
+  "Training data stops at a date called the knowledge cutoff",
+  "stop",
+  "That date is called the knowledge cutoff"
+ ],
+ [
+  "Knows nothing newer unless the app gives fresh information",
+  "stop",
+  "knows nothing newer, unless the app gives it fresh information"
+ ],
+ [
+  "Stored as patterns in parameters, not copies of documents",
+  "stop",
+  "It is not stored as copies of documents"
+ ],
+ [
+  "Can blend or misremember details",
+  "stop",
+  "blend two things together or remember a detail wrong"
+ ],
+ [
+  "Stages figure: weights frozen, cutoff fixed",
+  "stop",
+  "Weights frozen. Cutoff date fixed."
+ ],
+ [
+  "Stages are simplified; vary by company",
+  "stop",
+  "Real pipelines vary by company."
+ ],
+ [
+  "Pointer to the next-word widget",
+  "next",
+  "press \"Pick the next word\""
+ ]
+]

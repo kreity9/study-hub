@@ -61,6 +61,7 @@ out = sub_once(read("shell.html"), {
     "/*STORE_JS*/": read("sbsync.js").replace("/*SB_PUBLIC_KEY*/", open(os.path.join(D, "sb_public_key.txt")).read().strip() if os.path.exists(os.path.join(D, "sb_public_key.txt")) else "/*SB_PUBLIC_KEY*/") + "\n" + read("store.js"),
     "/*HUB_CSS*/": read("hub.css"),
     "/*UI_JS*/": read("ui.js"),
+    "/*LESSON_JS*/": read("lesson.js"),
     "/*ACTIVITIES_JS*/": read("activities.js"),
     "/*PYENGINE_JS*/": pyengine_js,
     "/*PY_JS*/": py_js,

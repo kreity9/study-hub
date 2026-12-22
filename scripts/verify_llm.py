@@ -12,12 +12,46 @@ if sum(m["minutes"] for m in mods)!=240: e("minutes != 240")
 if not d.get("research",{}).get("sources"): e("no sources")
 for s in d["research"]["sources"]:
     if s["label"] not in("VERIFIED","REPORTED"): e("bad label")
+ACTS=json.load(open(SRC.replace("content","activities"))); FACTS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"facts")
+def new(m): return "idea" in m["lesson"][0]
+def words(x):   # every piece of text inside a part
+    if isinstance(x,str): return [x]
+    return [t for v in (x.values() if isinstance(x,dict) else x if isinstance(x,list) else []) for t in words(v)]
+def check_new(m,p):
+    ids=[c["id"] for c in m["lesson"]]
+    for c in m["lesson"]:
+        q=p+c["id"]+": "
+        for k in("idea","terms","picture","example","mistake","turn","cue"):
+            if not c.get(k): e(q+"missing "+k)
+        t=c["turn"]
+        if not 0<=t["answer"]<len(t["options"]) or any(not o.get("why") for o in t["options"]): e(q+"turn")
+        for x in c["idea"]:
+            for y in x.split(". "):
+                if len(y.split())>24: e(q+"long sentence: "+y)
+    if not os.path.exists(os.path.join(os.path.dirname(SRC),"..",m["picture"]["src"])): e(p+"picture file missing")
+    f=os.path.join(FACTS,f"llm-{m['id']}.json")
+    if not os.path.exists(f): e(p+"no fact list"); return
+    for fact,part,phrase in json.load(open(f)):   # every original fact must still be on the page
+        src=m["widget"] if part=="next" else m["lesson"][ids.index(part)]
+        if not any(phrase in t for t in words(src)) and phrase not in " ".join(words(src)): e(p+f"fact lost: {fact} ({phrase})")
+    a=ACTS[str(m["id"])]
+    if sorted(a)!=["decide","match","sort"]: e(p+"activities "+str(sorted(a)))
+    if any(not i["why"] or not 0<=i["g"]<len(a["sort"]["groups"]) for i in a["sort"]["items"]): e(p+"sort")
+    for i in a["decide"]["items"]:
+        if not 0<=i["answer"]<len(i["options"]) or any(not o["why"] for o in i["options"]): e(p+"decide")
+    qs={q["q"].lower() for q in m["quiz"]}
+    for t in [i["q"] for i in a["decide"]["items"]]+[i["t"] for i in a["sort"]["items"]]+[c["turn"]["q"] for c in m["lesson"]]:
+        if t.lower() in qs: e(p+"quiz question copied: "+t)
+    taught=json.load(open(f.replace(".json","-taught.json")))
+    for k,n in(("sort",len(a["sort"]["items"])),("decide",len(a["decide"]["items"])),("quiz",len(m["quiz"]))):
+        if len(taught[k])!=n or any(x not in ids for x in taught[k]): e(p+"taught list "+k)
 for m in mods:
     i=m["id"]; p=f"M{i}: "
     if i not in M: e(p+"bad id"); continue
     if not 4<=len(m["lesson"])<=6: e(p+"lesson count")
+    if new(m): check_new(m,p)
     figs=[s for s in m["lesson"] if s.get("figure")]
-    if len(figs)<3: e(p+"fewer than 3 figures")
+    if not new(m) and len(figs)<3: e(p+"fewer than 3 figures")
     for s in figs:
         try:
             r=ET.fromstring(s["figure"])
@@ -26,10 +60,10 @@ for m in mods:
             for t in r.iter():
                 if t.get("font-size") and int(t.get("font-size"))<16: e(p+"small font")
         except Exception as x: e(p+f"svg parse {x}")
-    for s in m["lesson"]:
+    for s in [] if new(m) else m["lesson"]:
         n=s["text"].count(". ")+1
         if n>6: e(p+f"long section {s['heading']} ({n})")
-    if len(m["quiz"])!=4: e(p+"quiz count")
+    if len(m["quiz"])!=(10 if new(m) else 4): e(p+"quiz count")
     for q in m["quiz"]:
         if len(q["options"])!=4 or not 0<=q["answer"]<4: e(p+"quiz answer")
     if len({q["answer"] for q in m["quiz"]})<3: e(p+"quiz answers not varied")

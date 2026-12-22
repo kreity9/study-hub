@@ -447,36 +447,433 @@
    ],
    "lesson": [
     {
+     "id": "menu",
      "heading": "A menu of possible next words",
-     "text": "After reading your text, the model does not pick one word. It scores every token in its vocabulary and turns the scores into probabilities that add up to 100 percent. 3Blue1Brown describes this: raw scores called logits go through softmax to become probabilities. Then one token is chosen from that menu.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">The snowman wore a ... (illustrative)</text><text x=\"150\" y=\"69\" text-anchor=\"end\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">hat</text><rect x=\"160\" y=\"50\" width=\"173\" height=\"28\" rx=\"5\" fill=\"#2b5fb4\"/><text x=\"341\" y=\"70\" text-anchor=\"start\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">52%</text><text x=\"150\" y=\"109\" text-anchor=\"end\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">scarf</text><rect x=\"160\" y=\"90\" width=\"68\" height=\"28\" rx=\"5\" fill=\"#2b5fb4\"/><text x=\"236\" y=\"110\" text-anchor=\"start\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">20%</text><text x=\"150\" y=\"149\" text-anchor=\"end\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">carrot</text><rect x=\"160\" y=\"130\" width=\"41\" height=\"28\" rx=\"5\" fill=\"#2b5fb4\"/><text x=\"209\" y=\"150\" text-anchor=\"start\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">12%</text><text x=\"150\" y=\"189\" text-anchor=\"end\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">smile</text><rect x=\"160\" y=\"170\" width=\"35\" height=\"28\" rx=\"5\" fill=\"#2b5fb4\"/><text x=\"203\" y=\"190\" text-anchor=\"start\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">10%</text><text x=\"150\" y=\"229\" text-anchor=\"end\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">coat</text><rect x=\"160\" y=\"210\" width=\"21\" height=\"28\" rx=\"5\" fill=\"#2b5fb4\"/><text x=\"189\" y=\"230\" text-anchor=\"start\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">6%</text></svg>",
-     "caption": "Illustrative numbers, not real model output."
+     "idea": [
+      "The model reads your text. Then it has to add one more token.",
+      "It does not jump to one word. It gives a score to every token in its vocabulary. The vocabulary is the full list of tokens it knows.",
+      "These raw scores are called logits. A step called softmax turns the logits into percentages that add up to 100. A percentage like this is called a probability.",
+      "The site 3Blue1Brown explains it the same way: logits go through softmax and come out as probabilities. Then one token is chosen from that menu."
+     ],
+     "terms": [
+      [
+       "Vocabulary",
+       "every token the model knows"
+      ],
+      [
+       "Logits",
+       "raw scores, before they are percentages"
+      ],
+      [
+       "Softmax",
+       "turns raw scores into percentages that add up to 100"
+      ],
+      [
+       "Probability",
+       "how likely something is, from 0 to 100 percent"
+      ]
+     ],
+     "picture": "Logits are raw scores, like judges' points before anyone wins. The robot puts a score sticker on every single drawer. Softmax is the machine that turns those points into percentages.",
+     "example": {
+      "say": "The text so far is \"The snowman wore a\". Here are five of the drawers.",
+      "fig": {
+       "kind": "scores",
+       "rows": [
+        [
+         "hat",
+         2.16
+        ],
+        [
+         "scarf",
+         1.2
+        ],
+        [
+         "carrot",
+         0.69
+        ],
+        [
+         "smile",
+         0.51
+        ],
+        [
+         "coat",
+         0.0
+        ]
+       ],
+       "cap": "Illustrative numbers, not real model output."
+      },
+      "after": "Hat has the highest score, so it gets the biggest share. Coat has a score of 0 and still gets a small share. Add the five percentages and you get 100."
+     },
+     "toy": {
+      "kind": "scores",
+      "say": "Drag the raw score for hat. Watch what happens to the other four.",
+      "rows": [
+       [
+        "hat",
+        2.16
+       ],
+       [
+        "scarf",
+        1.2
+       ],
+       [
+        "carrot",
+        0.69
+       ],
+       [
+        "smile",
+        0.51
+       ],
+       [
+        "coat",
+        0.0
+       ]
+      ]
+     },
+     "mistake": {
+      "wrong": "The scores are already percentages.",
+      "right": "A raw score can be any number, even 0 or below 0. It only becomes a percentage after softmax."
+     },
+     "turn": {
+      "q": "Three tokens have these raw scores: boots 2, gloves 2, banana -1. What does softmax give you?",
+      "options": [
+       {
+        "t": "Boots gets everything, because it comes first.",
+        "why": "The order in the list does not matter. Only the scores matter, and boots and gloves have the same score."
+       },
+       {
+        "t": "Boots and gloves get equal shares, and banana gets a small one.",
+        "why": "Same score, same share. A score below 0 still gets a small slice. Here it is about 49, 49 and 2 percent."
+       },
+       {
+        "t": "It fails, because -1 is not allowed.",
+        "why": "Raw scores can be below 0. Softmax still turns them into percentages above 0."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Look at the drawers. Every one has a score sticker."
     },
     {
+     "id": "choose",
      "heading": "Choosing is not always picking the top",
-     "text": "If the model always took the top choice, answers would be repetitive. Instead it can sample: pick randomly according to the probabilities, so hat is likely but scarf is possible. This is why the same prompt can give different answers. Module 5 shows how temperature changes this."
+     "idea": [
+      "Now the robot has a menu. It still has to choose.",
+      "If it always took the top choice, its answers would be repetitive.",
+      "So it can sample instead. Sampling means picking at random, but following the percentages. Hat is likely. Scarf is still possible.",
+      "This is why the same prompt can give different answers. A prompt is the text you type in."
+     ],
+     "terms": [
+      [
+       "Sampling",
+       "picking at random, following the percentages"
+      ],
+      [
+       "Prompt",
+       "the text you give the model"
+      ]
+     ],
+     "picture": "Think of a prize wheel with slices of different sizes. Hat owns about half the wheel. Coat owns a thin slice. A spin usually lands on a big slice, but any slice can win.",
+     "example": {
+      "say": "Two people send the same prompt.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "First spin lands on hat",
+         "The snowman wore a hat."
+        ],
+        [
+         "Next spin lands on scarf",
+         "The snowman wore a scarf."
+        ]
+       ]
+      },
+      "after": "Both answers are fine. Nothing broke. The wheel was the same and only the spin was different. Module 5 shows a setting called temperature, which changes how big the slices are."
+     },
+     "toy": {
+      "kind": "spin",
+      "say": "Spin the wheel. Then spin it 20 times and compare your results with the slices.",
+      "rows": [
+       [
+        "hat",
+        2.16
+       ],
+       [
+        "scarf",
+        1.2
+       ],
+       [
+        "carrot",
+        0.69
+       ],
+       [
+        "smile",
+        0.51
+       ],
+       [
+        "coat",
+        0.0
+       ]
+      ]
+     },
+     "mistake": {
+      "wrong": "Random means every word has the same chance.",
+      "right": "The slices are not the same size. Hat has 52 percent and coat has 6 percent, so hat wins far more often."
+     },
+     "turn": {
+      "q": "You spin once. The wheel lands on carrot, which had only 12 percent. What does that tell you?",
+      "options": [
+       {
+        "t": "The model made a mistake in its scores.",
+        "why": "The scores did their job. A 12 percent slice is small, but it is not zero."
+       },
+       {
+        "t": "Carrot will win the next spin too.",
+        "why": "Each spin starts fresh. Carrot still has 12 percent on the next one."
+       },
+       {
+        "t": "Nothing is wrong. A small slice wins sometimes.",
+        "why": "Right. Out of 100 spins you would expect carrot about 12 times."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Look at the wheel. The slices are not the same size."
     },
     {
+     "id": "train",
      "heading": "Pretraining: guess, compare, adjust",
-     "text": "Training starts with a model whose numbers (parameters) are essentially random. It is shown text with the next token hidden and makes a guess. The guess is compared to the real token, and the amount of error is measured. Then the parameters are nudged slightly to do better, and this repeats an enormous number of times.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">The training loop</text><rect x=\"20\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"77\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Hide the</text><text x=\"77\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">next token</text><line x1=\"138\" y1=\"135\" x2=\"160\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"168,135 158,128 158,142\" fill=\"#2b5fb4\"/><rect x=\"168\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"226\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Model</text><text x=\"226\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">guesses</text><line x1=\"287\" y1=\"135\" x2=\"309\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"317,135 307,128 307,142\" fill=\"#2b5fb4\"/><rect x=\"317\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"374\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Measure</text><text x=\"374\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">the error</text><line x1=\"436\" y1=\"135\" x2=\"458\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"466,135 456,128 456,142\" fill=\"#2b5fb4\"/><rect x=\"466\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"523\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Nudge the</text><text x=\"523\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">parameters</text></svg>",
-     "caption": "After many repeats the model gets good at predicting text."
+     "idea": [
+      "Where do good scores come from? Practice.",
+      "The model holds a very long list of numbers called parameters. They are also called weights. They decide every score it gives.",
+      "At the start those numbers are essentially random, so its guesses are bad.",
+      "Then practice begins. This first big practice is called pretraining. The model sees text with the next token hidden, and it guesses. The guess is compared with the real token, and the size of the error is measured. Then the parameters are nudged a tiny bit so the next guess is better.",
+      "This repeats an enormous number of times."
+     ],
+     "terms": [
+      [
+       "Parameters (weights)",
+       "the numbers inside the model that decide its scores"
+      ],
+      [
+       "Pretraining",
+       "the first big practice: guess, compare, adjust"
+      ],
+      [
+       "Error",
+       "how far the guess was from the real token"
+      ]
+     ],
+     "picture": "The robot has a wall of small dials. On day one they point in random directions. Someone covers the next word on a page. The robot guesses, looks at the real word, and turns its dials a hair. Then it does the next page.",
+     "example": {
+      "say": "The page says \"The cup is on the table.\" The word table is covered.",
+      "fig": {
+       "kind": "steps",
+       "loop": true,
+       "rows": [
+        [
+         "Hide the next token",
+         "The cup is on the ..."
+        ],
+        [
+         "Model guesses",
+         "table gets only 25 percent"
+        ],
+        [
+         "Measure the error",
+         "The real word was table, so 25 is too low"
+        ],
+        [
+         "Nudge the parameters",
+         "Next time table gets a little more"
+        ]
+       ],
+       "cap": "Then it starts again with new text. After many repeats the model gets good at predicting text."
+      }
+     },
+     "toy": {
+      "kind": "train",
+      "say": "You are the trainer. Run some practice rounds on this one sentence.",
+      "text": "The cup is on the",
+      "words": [
+       "table",
+       "roof",
+       "moon",
+       "spoon"
+      ]
+     },
+     "mistake": {
+      "wrong": "One good example teaches it the answer for good.",
+      "right": "Each nudge is tiny. Skill comes from an enormous number of small nudges on lots of different text."
+     },
+     "turn": {
+      "q": "The hidden word is stars. The model gave stars 5 percent and soup 9 percent. What happens next?",
+      "options": [
+       {
+        "t": "The dials turn a little, so stars gets a higher share next time.",
+        "why": "Yes. The real word was stars, so the nudge pushes the model toward stars."
+       },
+       {
+        "t": "The dials are set back to random and it starts over.",
+        "why": "It keeps what it has learned so far. It only makes a small change."
+       },
+       {
+        "t": "Soup wins, so the model learns soup.",
+        "why": "The model learns from the real word on the page, not from its own favorite."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Imagine small dials inside the robot. Practice turns them a tiny bit at a time."
     },
     {
+     "id": "assist",
      "heading": "From autocomplete to assistant",
-     "text": "A model that only finished text is not yet a helpful assistant. Later stages train it on examples of good instructions and answers, and often use human preference feedback to prefer helpful, safe replies. Fine-tuning is the general name for continuing training on a narrower dataset. Companies tune how these later stages work, so assistants differ."
+     "idea": [
+      "After pretraining the model is good at one thing: finishing text. That is not yet a helpful assistant.",
+      "So more training stages come after.",
+      "In instruction tuning, it studies examples of good instructions with good answers.",
+      "Many teams then add preference feedback. People compare replies, and the model is pushed toward the helpful, safe ones.",
+      "Fine-tuning is the general name for training a model more on a narrower set of data.",
+      "Companies tune these later stages in different ways. That is why assistants feel different from each other."
+     ],
+     "terms": [
+      [
+       "Instruction tuning",
+       "practice on example instructions with good answers"
+      ],
+      [
+       "Preference feedback",
+       "people rate replies, and the better kind is favored"
+      ],
+      [
+       "Fine-tuning",
+       "more training on a narrower set of data"
+      ]
+     ],
+     "picture": "The robot has finished its reading practice. Now it trains for the help desk. First it studies example questions with good answers. Then people read two of its replies and point to the better one.",
+     "example": {
+      "say": "Both robots get the same prompt: \"How do I reset my router?\"",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "Only pretrained: it finishes the text",
+         "How do I change my Wi-Fi name? How do I find my password?"
+        ],
+        [
+         "After the later stages: it helps",
+         "Unplug the power. Wait 30 seconds. Plug it back in."
+        ]
+       ],
+       "cap": "Made-up replies to show the difference."
+      },
+      "after": "The first robot saw a question and added more questions, like a page of common questions. The second robot learned that a question should get an answer."
+     },
+     "mistake": {
+      "wrong": "Fine-tuning and pretraining are the same thing.",
+      "right": "Pretraining comes first and uses huge amounts of general text. Fine-tuning comes later and uses a narrower set."
+     },
+     "turn": {
+      "q": "People read reply A and reply B. They like B more, and the model is pushed toward replies like B. Which stage is this?",
+      "options": [
+       {
+        "t": "Pretraining",
+        "why": "In pretraining the model checks itself against the hidden token. Nobody rates its replies."
+       },
+       {
+        "t": "Softmax",
+        "why": "Softmax is not a training stage. It turns raw scores into percentages."
+       },
+       {
+        "t": "Preference feedback",
+        "why": "Yes. People choose the better reply, and that choice guides the training."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Reading practice is over. Now the robot trains for the help desk."
     },
     {
+     "id": "stop",
      "heading": "What it learned and when it stopped",
-     "text": "Training data stops at some date, called a knowledge cutoff. The model knows nothing newer unless the app gives it fresh information. What it learned is stored as patterns in its parameters, not as copies of documents, which is why it can blend or misremember details. Try the next-word widget to feel the probabilities.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">Stages of building an assistant</text><rect x=\"40\" y=\"44\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"72.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Pretraining: huge text, predict the next token</text><rect x=\"40\" y=\"98\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#fff3dc\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"126.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Instruction tuning: examples of good answers</text><rect x=\"40\" y=\"152\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"180.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Preference feedback: humans rate replies</text><rect x=\"40\" y=\"206\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#fff3dc\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"234.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Deployment: weights frozen, cutoff date fixed</text></svg>",
-     "caption": "Simplified; real pipelines vary by company."
+     "idea": [
+      "The training text stops at some date. That date is called the knowledge cutoff.",
+      "The model knows nothing newer, unless the app gives it fresh information.",
+      "After training comes deployment. Deployment means people can now use the model. Its weights are frozen, so they no longer change.",
+      "What it learned is stored as patterns in its parameters. It is not stored as copies of documents. That is why it can blend two things together or remember a detail wrong. Text it met very often can still come out almost word for word."
+     ],
+     "terms": [
+      [
+       "Knowledge cutoff",
+       "the date where the training text stops"
+      ],
+      [
+       "Deployment",
+       "the model is finished and people can use it"
+      ],
+      [
+       "Frozen weights",
+       "the numbers inside no longer change"
+      ]
+     ],
+     "picture": "One day the workshop door closes. The dials are locked and the robot goes to work. News from after that day never reached it. It carries no filing cabinet, only the way its dials are set. If you hand it a newspaper, it can read that page for you.",
+     "example": {
+      "say": "These are the four stages, from first practice to real use.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Pretraining",
+         "Huge text. Predict the next token."
+        ],
+        [
+         "Instruction tuning",
+         "Examples of good answers."
+        ],
+        [
+         "Preference feedback",
+         "Humans rate replies."
+        ],
+        [
+         "Deployment",
+         "Weights frozen. Cutoff date fixed."
+        ]
+       ],
+       "cap": "Simplified. Real pipelines vary by company."
+      },
+      "after": "Say the training text ends in March. In June you ask about a phone that came out in May. The model never saw it. Paste an article about the phone, and it can answer from the article."
+     },
+     "mistake": {
+      "wrong": "It learns from every chat, so it is always up to date.",
+      "right": "Its weights are frozen while you chat. New facts have to come from the app or from you."
+     },
+     "turn": {
+      "q": "A robot's training text stopped in March. Which event could it know about without extra help?",
+      "options": [
+       {
+        "t": "A storm in February",
+        "why": "Yes. February is before the cutoff, so it could be in the training text."
+       },
+       {
+        "t": "A concert in May",
+        "why": "May is after March. It would need fresh information from the app or from you."
+       },
+       {
+        "t": "A game that was played last night",
+        "why": "Last night is long after the cutoff. The training text cannot include it."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "The door is closed and the dials are locked. The robot is at work."
     }
    ],
    "widget": {
     "type": "nextword",
     "title": "Guess the next word",
-    "intro": "For each prompt, look at the probability menu. Click candidates to see how a sampler might pick one.",
+    "intro": "Pick a prompt and look at its menu of possible words. Then press \"Pick the next word\" and see which one it takes.",
     "data": {
      "prompts": [
       {
@@ -555,7 +952,12 @@
        ]
       }
      ]
-    }
+    },
+    "tries": [
+     "Press \"Pick the next word\" a few times. Does the top word always win?",
+     "Tap the same prompt to start over. Do you get the same sentence?",
+     "Try another prompt. Which bars are tall, and which are tiny?"
+    ]
    },
    "scenario": {
     "title": "Why the writing bot gave two different answers",
@@ -638,6 +1040,28 @@
      "why": "It scores all tokens and a sampler chooses."
     },
     {
+     "q": "Token A has a raw score of 3. Token B has a raw score of 1. What is true after softmax?",
+     "options": [
+      "B gets the bigger share",
+      "Both get 50 percent",
+      "A gets the bigger share, and all the shares together make 100 percent",
+      "A gets 3 percent and B gets 1 percent"
+     ],
+     "answer": 2,
+     "why": "A higher score always gets a bigger share, and softmax makes all the shares add up to 100."
+    },
+    {
+     "q": "A token has a 25 percent chance. You sample 100 times. About how often should it show up?",
+     "options": [
+      "About 25 times",
+      "Never",
+      "Every time",
+      "Exactly once"
+     ],
+     "answer": 0,
+     "why": "Sampling follows the percentages, so 25 percent means about 25 times out of 100."
+    },
+    {
      "q": "In pretraining, what is the learning signal?",
      "options": [
       "A teacher grading essays",
@@ -649,6 +1073,52 @@
      ],
      "answer": 1,
      "why": "Error between guess and truth drives the nudges."
+    },
+    {
+     "q": "What are a model's parameters like at the very start of training?",
+     "options": [
+      "Copied from a dictionary",
+      "Typed in by hand",
+      "All set to 100",
+      "Essentially random"
+     ],
+     "answer": 3,
+     "why": "It starts with essentially random numbers. Practice slowly makes them useful."
+    },
+    {
+     "q": "What would happen if a model always took the top choice?",
+     "options": [
+      "It would learn faster",
+      "Its answers would be repetitive",
+      "It would forget its training",
+      "Its vocabulary would shrink"
+     ],
+     "answer": 1,
+     "why": "Sampling lets other likely tokens win sometimes. That adds variety."
+    },
+    {
+     "q": "What does instruction tuning add after pretraining?",
+     "options": [
+      "A live internet connection",
+      "Bigger vocabulary",
+      "Perfect accuracy",
+      [
+       "Behavior that follows instructions and answers helpfully"
+      ]
+     ],
+     "answer": 3,
+     "why": "It shapes a text predictor into an assistant."
+    },
+    {
+     "q": "Two companies both start with a model that only finishes text. Why can their assistants end up acting differently?",
+     "options": [
+      "They tune the later training stages in different ways",
+      "One of them skipped softmax",
+      "Only one of them uses tokens",
+      "One has a knowledge cutoff and the other never does"
+     ],
+     "answer": 0,
+     "why": "Instruction tuning and preference feedback are set up differently at each company."
     },
     {
      "q": "What is a knowledge cutoff?",
@@ -664,19 +1134,22 @@
      "why": "The model does not know later events unless given them."
     },
     {
-     "q": "What does instruction tuning add after pretraining?",
+     "q": "An app adds today's weather report to your prompt. What changed inside the model?",
      "options": [
-      "A live internet connection",
-      "Bigger vocabulary",
-      "Perfect accuracy",
-      [
-       "Behavior that follows instructions and answers helpfully"
-      ]
+      "Its cutoff moved to today",
+      "Its weights were trained again",
+      "Nothing. It just has fresh text to read for this answer",
+      "It deleted older facts"
      ],
-     "answer": 3,
-     "why": "It shapes a text predictor into an assistant."
+     "answer": 2,
+     "why": "The weights are frozen. The report is only extra text for this one answer."
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/llm-3.webp",
+    "alt": "A robot in a workshop, between a wall of small drawers with score stickers and a prize wheel with slices of different sizes",
+    "text": "A workshop robot builds a sentence one token at a time. A token is a word or a piece of a word. The drawers on the left hold every token it knows. The wheel on the right helps it choose one. This whole lesson happens in this room."
+   }
   },
   {
    "id": 4,

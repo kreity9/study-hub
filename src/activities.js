@@ -16,17 +16,19 @@ const good = t => el("div", { class: "msg ok", role: "status" }, t), bad = t => 
 const R = {
   match(A, box, win) {
     const L = shuffle(A.pairs.map((p, k) => [p[0], k])), Q = shuffle(A.pairs.map((p, k) => [p[1], k]));
-    let pick = null, n = 0;
+    let pick = null, n = 0; const fb = el("div", { role: "status" });
     const cell = side => ([t, k]) => {
       const c = el("button", { class: "mcell", type: "button", onclick: () => {
         if (!pick || pick.side === side) { if (pick) pick.c.classList.remove("pick"); pick = { c, k, side }; c.classList.add("pick"); return; }
         const p = pick; pick = null; p.c.classList.remove("pick");
-        if (p.k === k) { for (const x of [p.c, c]) { x.classList.add("done"); x.disabled = true; } if (++n === A.pairs.length) win("All matched."); }
-        else { p.c.classList.add("no"); c.classList.add("no"); setTimeout(() => { p.c.classList.remove("no"); c.classList.remove("no"); }, 700); }
+        if (p.k === k) { fb.replaceChildren(); for (const x of [p.c, c]) { x.classList.add("done"); x.disabled = true; } if (++n === A.pairs.length) win("All matched."); }
+        else { const w = side === "L" ? k : p.k, d = side === "L" ? p.k : k;   // w = the word you tapped, d = the meaning you tapped
+          fb.replaceChildren(el("div", { class: "why" }, el("b", {}, "Not a match. "), `"${A.pairs[d][1]}" goes with ${A.pairs[d][0]}, not with ${A.pairs[w][0]}. Try again.`));
+          p.c.classList.add("no"); c.classList.add("no"); setTimeout(() => { p.c.classList.remove("no"); c.classList.remove("no"); }, 700); }
       } }, t);
       return c;
     };
-    box.append(el("div", { class: "mrow" }, el("div", {}, L.map(cell("L"))), el("div", {}, Q.map(cell("R")))));
+    box.append(el("div", { class: "mrow" }, el("div", {}, L.map(cell("L"))), el("div", {}, Q.map(cell("R")))), fb);
   },
   predict(A, box, win) {
     const ok = new Set(), norm = s => s.replace(/\r/g, "").split("\n").map(x => x.trim()).filter(Boolean).join("\n");
@@ -87,7 +89,7 @@ function activityTab(m, body, i) {
   const refresh = () => end.replaceChildren(UI.btn("Go to the quiz", () => ctx.openMod(i, "quiz"), done(m.id) ? "" : "alt", "next"), el("span", { class: "left" }, `${ks.filter(k => as[k]).length} of ${ks.length} activities done`));
   for (const k of ks) {
     const inner = el("div", {}), msg = el("div", {}), was = as[k] ? el("p", { class: "was" }, UI.icon("check"), "Done before. Play it again any time.") : null;
-    body.append(el("section", { class: "les" }, el("h2", {}, A[k].title), was, A[k].intro ? el("p", {}, A[k].intro) : null, inner, msg));
+    body.append(el("section", { class: "les", "data-act": k }, el("h2", {}, A[k].title), was, A[k].intro ? el("p", {}, A[k].intro) : null, inner, msg));
     R[k](A[k], inner, t => { as[k] = true; save(); msg.replaceChildren(good(t)); refresh(); });
   }
   refresh(); body.append(end);

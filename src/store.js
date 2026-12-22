@@ -33,6 +33,7 @@ const Store = (function () {
   let cloudDoc = null, cloudReady = false, cloudTimer = null, onCloud = null;
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    document.dispatchEvent(new Event("hub:save"));   // the side panels redraw their check marks
     if (typeof SB !== "undefined" && sbReady) SB.queue(data);
     if (cloudDoc && cloudReady) {
       clearTimeout(cloudTimer);

@@ -147,7 +147,7 @@
  "3": {
   "match": {
    "title": "How a model learns",
-   "intro": "Match each term to what it means.",
+   "intro": "Tap a word, then tap what it means.",
    "pairs": [
     [
      "logits",
@@ -175,44 +175,132 @@
     ]
    ]
   },
-  "order": {
-   "title": "One round of pretraining",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Start with a model whose parameters are essentially random",
-    "Show it text with the next token hidden",
-    "The model makes a guess",
-    "Compare the guess to the real token and measure the error",
-    "Nudge the parameters slightly to do better",
-    "Repeat an enormous number of times"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Which stage is it?",
+   "intro": "Put each moment in the stage where it happens. Practice means pretraining. The help desk means instruction tuning, preference feedback or fine-tuning. At work means people are using it.",
+   "groups": [
+    "Practice",
+    "Help desk",
+    "At work"
+   ],
    "items": [
     {
-     "before": "Training data stops at a knowledge",
-     "answer": "cutoff",
-     "after": ".",
-     "hint": "A date, like a deadline"
+     "t": "The word umbrella is covered on a page. The robot guesses it, then checks the page.",
+     "g": 0,
+     "why": "A hidden token, a guess and a check is the pretraining loop."
     },
     {
-     "before": "The numbers the model nudges during training are called",
-     "answer": "parameters",
-     "after": ".",
-     "hint": "Starts with p"
+     "t": "It works through a huge mix of recipes, forum posts and manuals.",
+     "g": 0,
+     "why": "Huge amounts of general text is pretraining. The later stages use narrower sets."
     },
     {
-     "before": "Picking a token randomly by probability is called",
-     "answer": "sampling",
-     "after": ".",
-     "hint": "Why the same prompt can differ"
+     "t": "It is good at finishing sentences but was never shown how to answer a question.",
+     "g": 0,
+     "why": "A model that can only finish text has done pretraining and nothing after it."
     },
     {
-     "before": "The probabilities for all tokens add up to 100",
-     "answer": "percent",
-     "after": ".",
-     "hint": "Out of a hundred"
+     "t": "It studies sample questions, each with a good answer written out.",
+     "g": 1,
+     "why": "Example instructions with good answers is instruction tuning."
+    },
+    {
+     "t": "People read two birthday plans it wrote and mark the better one.",
+     "g": 1,
+     "why": "People choosing the better reply is preference feedback."
+    },
+    {
+     "t": "A clinic trains a finished model some more, using only its own type of notes.",
+     "g": 1,
+     "why": "More training on a narrower set is fine-tuning. That is one of the later training stages."
+    },
+    {
+     "t": "You chat with it on your phone, and its weights stay exactly the same.",
+     "g": 2,
+     "why": "After deployment the weights are frozen, even while you chat."
+    },
+    {
+     "t": "A new law passes tonight. The robot has no idea, because its training text ended long ago.",
+     "g": 2,
+     "why": "It is already in use, and its cutoff date is fixed."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four real moments with an AI. Pick the best move. If it is not the best one, read why and try again.",
+   "items": [
+    {
+     "q": "You ask for a birthday poem. It is fine, but you want a different one. What is the easiest move?",
+     "options": [
+      {
+       "t": "Report a bug. It should have given you both the first time.",
+       "why": "Nothing is broken. It writes one token at a time and made one set of picks."
+      },
+      {
+       "t": "Send the same prompt again.",
+       "why": "It samples, so a new run can pick different tokens and write a different poem."
+      },
+      {
+       "t": "Give up. The same prompt always gives the same poem.",
+       "why": "The same prompt can give different answers, because each token is sampled."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "You need this week's bus times. The chat app you are using has no live information. What do you do?",
+     "options": [
+      {
+       "t": "Paste the current timetable into the chat, then ask.",
+       "why": "Now the fresh information is right there in the prompt, and it can answer from it."
+      },
+      {
+       "t": "Ask it to remember harder.",
+       "why": "The times are newer than its training text. There is nothing there to remember."
+      },
+      {
+       "t": "Tell it the times once, so its weights keep them for everyone.",
+       "why": "The weights are frozen while you chat. Your message does not change them."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "For your homework, it gives you a quote and says who wrote it. What do you do before you use it?",
+     "options": [
+      {
+       "t": "Use it. It must have a saved copy of the book.",
+       "why": "It keeps patterns, not saved copies. It can mix up the words or the author."
+      },
+      {
+       "t": "Ask it if it is sure, and trust a yes.",
+       "why": "The yes comes from the same patterns as the quote. You need a different source."
+      },
+      {
+       "t": "Look the quote up in a trusted source.",
+       "why": "It can blend or misremember details, so a quote needs a check."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A friend downloads a model that only had pretraining. They type \"Write me a cover letter\". It adds \"Write me a thank-you note. Write me a speech.\" What do you tell them?",
+     "options": [
+      {
+       "t": "Pick a model that also had the later training stages.",
+       "why": "This one only finishes text. Instruction tuning is what teaches a model to answer a request."
+      },
+      {
+       "t": "Keep typing the same thing until its dials change.",
+       "why": "Using a model does not train it. Its weights stay the same."
+      },
+      {
+       "t": "Its vocabulary is too small to know the words cover letter.",
+       "why": "It clearly handles words like these. It is finishing the pattern, not missing words."
+      }
+     ],
+     "answer": 0
     }
    ]
   }

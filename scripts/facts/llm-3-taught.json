@@ -1,0 +1,38 @@
+{
+ "match": {
+  "logits": "menu",
+  "softmax": "menu",
+  "sampling": "choose",
+  "pretraining": "train",
+  "fine-tuning": "assist",
+  "knowledge cutoff": "stop"
+ },
+ "sort": [
+  "train",
+  "train",
+  "assist",
+  "assist",
+  "assist",
+  "assist",
+  "stop",
+  "stop"
+ ],
+ "decide": [
+  "choose",
+  "stop",
+  "stop",
+  "assist"
+ ],
+ "quiz": [
+  "menu",
+  "menu",
+  "choose",
+  "train",
+  "train",
+  "choose",
+  "assist",
+  "assist",
+  "stop",
+  "stop"
+ ]
+}

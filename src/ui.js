@@ -11,6 +11,8 @@ function btn(label, onclick, cls, ic) { return el("button", { class: cls || "", 
 function mergeAct(a, b) { if (!b.act) return; a.act = a.act || {}; for (const k in b.act) a.act[k] = !!(a.act[k] || b.act[k]); }
 // skip is a switch that can be turned off again, so the newest choice wins
 function mergeSkip(a, b) { if (b.skip && (!a.skip || (b.skip.at || 0) > (a.skip.at || 0))) a.skip = b.skip; }
+// "your turn" boxes finished on either copy stay finished
+function mergeTurn(a, b) { if (!b.turn) return; a.turn = a.turn || {}; for (const k in b.turn) a.turn[k] = a.turn[k] || b.turn[k]; }
 // best score is kept together with how many questions that quiz had (old quizzes had 4 or 8)
 function mergeScore(a, b, key, was) {
   const of = x => x[key + "Of"] || was, r = x => (x[key] || 0) / of(x);
@@ -206,5 +208,5 @@ function quiz(o) {
   o.body.append(el("p", { class: "lead" }, `${n} questions. ${need(n)} right is a pass, and you can retake it as often as you like.`), el("div", { class: "quiz" }, cards.map(c => c.box)), el("div", { class: "gobar" }, go, left), result);
   tell();
 }
-return { el, svg, icon, btn, mergeAct, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
+return { el, svg, icon, btn, mergeAct, mergeTurn, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
 })();
