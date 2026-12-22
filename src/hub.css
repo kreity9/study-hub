@@ -197,7 +197,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
 .cbox{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
 .cbox small{display:block;font-weight:700;color:var(--mute);margin-bottom:6px}.cbox p{margin:0}
 .cbox.no small{color:var(--bad)}.cbox.yes small{color:var(--ok)}
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:12px}
 .steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;margin-bottom:8px}
 .steps b,.steps span{display:block}.steps span{margin-top:4px;font-size:16px}
@@ -211,6 +211,17 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
 .tl{display:grid;grid-template-columns:18px 1fr 60px 92px;gap:10px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}
 .tl i{width:16px;height:16px;border-radius:4px}.tl.hd{color:var(--mute);font-size:15px}
 .cover{font-size:20px}.cover span{display:inline-block;padding:2px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:16px}
+
+/* map of words, tick list, slips of paper, cut rows */
+.shead.pl,.sline.pl{grid-template-columns:110px 1fr 54px}
+.wmap{display:block;width:100%;height:auto}.wmap circle{fill:var(--acc)}.wmap circle.me{stroke:var(--ink);stroke-width:4}
+.wmap text{fill:var(--ink);font-size:20px;font-weight:600}.wmap path{fill:none}.wmap .gr{stroke:var(--line);stroke-width:1}
+.wmap .ne{stroke:var(--ink);stroke-width:4}.wmap .fa{stroke:var(--mute);stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.picks{margin-bottom:14px}.picks button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-3px;font-weight:700}
+.slip{margin:0 0 10px;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;background:var(--panel)}
+.ticks{display:grid;gap:4px;margin-bottom:14px}.ticks label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.ticks input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+.sline.cut{color:var(--mute)}.sline.cut b{text-decoration:line-through}
+.cover.grow span{padding:0;background:none;color:inherit;font-size:inherit;white-space:pre-wrap}.cover.grow span.new{background:var(--ink);color:var(--bg);padding:2px 6px}
 
 /* ---------- side panels: only on wide screens ---------- */
 .side{display:none}

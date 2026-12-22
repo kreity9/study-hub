@@ -1,0 +1,38 @@
+{
+ "match": {
+  "LLM": "learned",
+  "token": "loop",
+  "hallucination": "fluent",
+  "context window": "window",
+  "database": "isnot",
+  "search engine": "isnot"
+ },
+ "sort": [
+  "isnot",
+  "isnot",
+  "isnot",
+  "isnot",
+  "isnot",
+  "isnot",
+  "isnot",
+  "isnot"
+ ],
+ "decide": [
+  "fluent",
+  "window",
+  "loop",
+  "isnot"
+ ],
+ "quiz": [
+  "loop",
+  "fluent",
+  "window",
+  "window",
+  "isnot",
+  "learned",
+  "fluent",
+  "loop",
+  "isnot",
+  "window"
+ ]
+}

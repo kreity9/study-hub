@@ -15,12 +15,60 @@ function table(words, scores, sel) {
 const FIG = {
   scores: f => table(f.rows.map(x => x[0]), f.rows.map(x => x[1])),
   compare: f => el("div", { class: "two" }, f.boxes.map(([h, t]) => el("div", { class: "cbox" }, el("small", {}, h), el("p", {}, t)))),
-  steps: f => el("div", {}, el("ol", { class: "steps" + (f.loop ? " loop" : "") }, f.rows.map(([h, t]) => el("li", {}, el("b", {}, h), el("span", {}, t)))), f.loop ? el("p", { class: "again" }, UI.icon("undo"), "Back to step 1, with new text") : null)
+  steps: f => el("div", {}, el("ol", { class: "steps", style: `--n:${f.rows.length}` }, f.rows.map(([h, t]) => el("li", {}, el("b", {}, h), el("span", {}, t)))), f.loop ? el("p", { class: "again" }, UI.icon("undo"), f.loop === true ? "Back to step 1, with new text" : f.loop) : null),
+  // plain shares in percent, no raw scores: f.head = [first column, second column]
+  bars: f => el("div", { class: "stab", role: "table", "aria-label": f.head.join(" and ") }, el("div", { class: "shead pl", role: "row" }, [...f.head, ""].map(t => el("span", { role: "columnheader" }, t))),
+    f.rows.map(([w, p]) => el("div", { class: "sline pl", role: "row" }, el("b", { role: "cell" }, w), el("span", { class: "sbar", role: "cell" }, el("i", { style: `width:${p}%` })), el("span", { class: "spc", role: "cell" }, p + "%")))),
+  map: f => UI.svg(mapSvg(f.pts, null))
 };
+// Words as dots on a flat map. pts = [[word, x, y]], x 0 to 640, y 0 to 300. sel = the dot he tapped.
+const far = (a, b) => Math.hypot(a[1] - b[1], a[2] - b[2]);
+function mapSvg(P, sel) {
+  const near = sel === null ? null : P.map((p, i) => [far(p, P[sel]), i]).filter(x => x[1] !== sel).sort((a, b) => a[0] - b[0]), dot = (p, i) => `<circle cx="${p[1]}" cy="${p[2]}" r="${i === sel ? 11 : 8}" class="${i === sel ? "me" : ""}"/><text x="${p[1]}" y="${p[2] + 29}" text-anchor="middle">${p[0]}</text>`;
+  const line = (i, c) => `<path d="M${P[sel][1]} ${P[sel][2]}L${P[i][1]} ${P[i][2]}" class="${c}"/>`;
+  return `<svg class="wmap" viewBox="0 0 640 300" role="img" aria-label="Word map with ${P.map(p => p[0]).join(", ")}"><path class="gr" d="M0 75H640M0 150H640M0 225H640M160 0V300M320 0V300M480 0V300"/>${near ? line(near[near.length - 1][1], "fa") + line(near[0][1], "ne") : ""}${P.map(dot).join("")}</svg>`;
+}
 function fig(f) { return el("figure", { class: "lfig" }, FIG[f.kind](f), f.cap ? el("figcaption", {}, f.cap) : null); }
 
 // ---------- small things to play with inside a lesson ----------
 const TOY = {
+  // press the button, one piece is added, and the whole text is read again
+  loop(t, box) {
+    const text = el("p", { class: "cover grow" }), say = el("p", { class: "aft", role: "status" }); let n = 0;
+    const draw = () => { text.replaceChildren(t.start, ...t.pieces.slice(0, n).map((w, i) => el("span", { class: i === n - 1 ? "new" : "" }, w))); add.disabled = n === t.pieces.length;
+      say.textContent = !n ? `The text so far has ${t.count} pieces.` : `Round ${n}. It read ${t.count + n - 1} pieces and added one: "${t.pieces[n - 1].trim()}".` + (n === t.pieces.length ? " The reply is finished. That took " + n + " rounds." : ""); };
+    const add = UI.btn("Add the next piece", () => { n++; draw(); }, "", "play"); draw();
+    box.append(text, el("div", { class: "row2" }, add, UI.btn("Start over", () => { n = 0; draw(); }, "link", "undo")), say, el("small", {}, t.note));
+  },
+  // tap a word, see its closest and farthest neighbor on the map
+  near(t, box) {
+    const P = t.pts, out = el("div", {}), say = el("p", { class: "aft", role: "status" }), bs = P.map((p, i) => el("button", { class: "alt", type: "button", "aria-pressed": "false", onclick: () => draw(i) }, p[0]));
+    const draw = i => { bs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); const o = P.filter((x, k) => k !== i).sort((a, b) => far(a, P[i]) - far(b, P[i])); out.replaceChildren(UI.svg(mapSvg(P, i))); say.textContent = `${P[i][0]}: closest is ${o[0][0]}, farthest is ${o[o.length - 1][0]}.`; };
+    draw(0); box.append(el("div", { class: "row2 picks" }, bs), out, say, el("small", {}, t.note));
+  },
+  // choose one of a few settings, see what changes
+  pick(t, box) {
+    const out = el("div", {}), say = el("p", { class: "aft", role: "status" }), bs = t.picks.map((p, i) => el("button", { class: "alt", type: "button", "aria-pressed": "false", onclick: () => draw(i) }, p.label));
+    const draw = i => { const p = t.picks[i]; bs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); out.replaceChildren(...[p.show ? p.show.map(x => el("p", { class: "slip" }, x)) : null, p.fig ? FIG[p.fig.kind](p.fig) : null].flat().filter(Boolean)); say.textContent = p.after; };
+    draw(0); box.append(el("div", { class: "row2 picks" }, bs), out, say, t.note ? el("small", {}, t.note) : null);
+  },
+  // tick parts of a work order, watch what is left to guess
+  build(t, box) {
+    const on = t.parts.map(() => false), out = el("p", { class: "slip" }), say = el("div", { class: "aft", role: "status" });
+    const draw = () => { out.textContent = [t.start, ...t.parts.filter((p, i) => on[i]).map(p => p.text)].join(" "); const g = t.parts.filter((p, i) => !on[i]).map(p => p.guess); say.replaceChildren(g.length ? el("p", {}, `The model still has to guess: ${g.join("; ")}.`) : el("p", {}, t.full)); };
+    box.append(el("div", { class: "ticks" }, t.parts.map((p, i) => { const c = el("input", { type: "checkbox" }); c.addEventListener("change", () => { on[i] = c.checked; draw(); }); return el("label", {}, c, el("span", {}, p.label)); })), out, say); draw();
+  },
+  // top-k and top-p: cut the menu, then share the wheel again
+  trim(t, box) {
+    const R = t.rows, out = el("div", {}), say = el("p", { class: "aft", role: "status" }), lab = el("output", {}); let mode = "k";
+    const sl = el("input", { type: "range" }), name = el("span", {}), bs = ["k", "p"].map(k => el("button", { class: "alt", type: "button", onclick: () => set(k) }, "Top-" + k));
+    const set = k => { mode = k; bs.forEach((b, i) => b.setAttribute("aria-pressed", String("kp"[i] === k))); [sl.min, sl.max, sl.step] = k === "k" ? ["1", String(R.length), "1"] : ["30", "100", "5"]; sl.value = k === "k" ? "3" : "90"; sl.setAttribute("aria-label", "Top-" + k); draw(); };
+    const draw = () => { const v = +sl.value; let n = 0, sum = 0; if (mode === "k") { n = v; sum = R.slice(0, n).reduce((a, r) => a + r[1], 0); } else while (n < R.length && sum < v) sum += R[n++][1];
+      const now = pct(R.map((r, i) => i < n ? r[1] / sum : 0)), of = R.slice(0, n).map(r => r[1]).join(" + "); name.textContent = "Top-" + mode + ": "; lab.textContent = mode === "k" ? String(v) : (v / 100).toFixed(2);
+      out.replaceChildren(el("div", { class: "stab" }, el("div", { class: "shead" }, ["Word", "Before", "On the wheel now", ""].map(x => el("span", {}, x))), R.map((r, i) => el("div", { class: "sline" + (i < n ? "" : " cut") }, el("b", {}, r[0]), el("span", { class: "raw1" }, r[1] + "%"), el("span", { class: "sbar" }, el("i", { style: `width:${now[i]}%` })), el("span", { class: "spc" }, i < n ? now[i] + "%" : "out")))));
+      say.textContent = mode === "k" ? `Keep the best ${n}. The other ${R.length - n} can never be picked.` : `${of}${n > 1 ? " = " + sum : ""}. That is the smallest group that reaches ${v} percent, so ${n === 1 ? "1 word stays" : n + " words stay"}.`; };
+    sl.addEventListener("input", draw); box.append(el("div", { class: "row2 picks" }, bs), el("label", { class: "slide" }, el("span", {}, name, lab), sl), out, say); set("k");
+  },
   scores(t, box) {
     const W = t.rows.map(x => x[0]), S = t.rows.map(x => x[1]), out = el("div", {}), lab = el("output", {}), sum = el("p", { class: "aft", role: "status" });
     const sl = el("input", { type: "range", min: "-2", max: "5", step: "0.04", value: String(S[0]), "aria-label": `Raw score for ${W[0]}` });

@@ -30,44 +30,132 @@
     ]
    ]
   },
-  "order": {
-   "title": "How an LLM builds a reply",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "You send your text to the model",
-    "The model looks at all the text so far",
-    "It predicts which token probably comes next",
-    "It adds that token to the text",
-    "It asks the same question again",
-    "Repeating the loop builds the whole reply"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Who should do this job?",
+   "intro": "Each job fits one of three tools best. Put it where it belongs. Here the LLM has no search tool and no records.",
+   "groups": [
+    "LLM",
+    "Database",
+    "Search engine"
+   ],
    "items": [
     {
-     "before": "An LLM predicts the next",
-     "answer": "token",
-     "after": "over and over.",
-     "hint": "A small piece of text"
+     "t": "Turn my messy notes into three clear sentences.",
+     "g": 0,
+     "why": "Rewriting is a language task. That is what an LLM is good at."
     },
     {
-     "before": "Wrong but confident answers are called",
-     "answer": "hallucinations",
-     "after": ".",
-     "hint": "Starts with h"
+     "t": "Show invoice 4417 exactly as it was saved.",
+     "g": 1,
+     "why": "An exact saved record comes out of a database."
     },
     {
-     "before": "The model's workbench space is called the context",
-     "answer": "window",
-     "after": ", measured in tokens.",
-     "hint": "You look through it"
+     "t": "Find which stores nearby posted holiday hours this morning.",
+     "g": 2,
+     "why": "Fresh pages on the live web are a job for a search engine."
     },
     {
-     "before": "An LLM is not a database, a search engine, or a",
-     "answer": "person",
-     "after": ".",
-     "hint": "It has no body or memories of you"
+     "t": "Write a friendly reminder about a dentist visit.",
+     "g": 0,
+     "why": "Writing likely-sounding text is the LLM's core trick."
+    },
+    {
+     "t": "Count the size 9 boots in the stock list.",
+     "g": 1,
+     "why": "The stock list is a set of exact records, so ask the database."
+    },
+    {
+     "t": "Find a news page about today's storm.",
+     "g": 2,
+     "why": "It happened today and it is on the web. A search engine finds pages like that."
+    },
+    {
+     "t": "Explain gravity to a six-year-old, in rhyme.",
+     "g": 0,
+     "why": "This needs language patterns, not a record or a live page."
+    },
+    {
+     "t": "List every customer whose order is late.",
+     "g": 1,
+     "why": "Each order is a record. A database can list them exactly."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four real moments. Pick the best move. If it is not the best one, read why and try again.",
+   "items": [
+    {
+     "q": "A plain chat app with no search tool tells you who won last night's game, with the score. What do you do?",
+     "options": [
+      {
+       "t": "Trust it. A score is just a number.",
+       "why": "A made-up number is as easy to write as a real one."
+      },
+      {
+       "t": "Look at a sports site before you tell anyone.",
+       "why": "Right. The app cannot browse, so this score may only be likely-sounding."
+      },
+      {
+       "t": "Ask it to say it again with more detail.",
+       "why": "More detail is more predicted text. It is still not a check."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "At the start of a very long chat you said you can't eat nuts. Now you want snack ideas. What is the safest move?",
+     "options": [
+      {
+       "t": "Say it again: no nuts. Then ask.",
+       "why": "Yes. That puts the fact back on the bench, right where the model can see it."
+      },
+      {
+       "t": "Just ask. It learned that about you.",
+       "why": "Chatting does not change what it learned. The old message may have fallen off the bench."
+      },
+      {
+       "t": "Ask it to try to remember harder.",
+       "why": "If the message is gone, there is nothing to remember."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "A friend says the chatbot is broken. It gave them a different birthday poem than it gave you. What do you tell them?",
+     "options": [
+      {
+       "t": "One of the two apps must be out of date.",
+       "why": "Nothing here points to an old app. Think about how the text gets made."
+      },
+      {
+       "t": "It copied two poems from its database.",
+       "why": "It has no database of poems. It writes from patterns."
+      },
+      {
+       "t": "It builds each poem piece by piece, so poems can come out different.",
+       "why": "Right. It picks likely pieces one after another. It is not reading out a stored poem."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Your boss wants one tool to keep exact work hours for payroll. Someone suggests a chatbot. What do you say?",
+     "options": [
+      {
+       "t": "Use a database for the hours. The chatbot can help write the emails.",
+       "why": "Yes. Exact records go in a database, and language tasks go to the LLM."
+      },
+      {
+       "t": "Use the chatbot. It has read about payroll.",
+       "why": "Reading about payroll is not the same as keeping your exact records."
+      },
+      {
+       "t": "Use the chatbot, but tell it to be careful.",
+       "why": "Being told to be careful does not turn it into a record keeper."
+      }
+     ],
+     "answer": 0
     }
    ]
   }

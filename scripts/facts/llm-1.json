@@ -1,0 +1,162 @@
+[
+ [
+  "LLM is a computer program that learned patterns by reading huge text",
+  "learned",
+  "It read a huge amount of text."
+ ],
+ [
+  "Robot read more manuals, emails and web pages than any human",
+  "learned",
+  "read more manuals, emails and web pages than any person could"
+ ],
+ [
+  "Does not look things up while it talks",
+  "learned",
+  "It does not look things up while it talks."
+ ],
+ [
+  "Builds each reply from patterns absorbed in training",
+  "learned",
+  "builds each reply from the patterns it picked up during training"
+ ],
+ [
+  "One question over and over: what token probably comes next",
+  "loop",
+  "what small piece of text probably comes next"
+ ],
+ [
+  "Picks one, adds it, asks again",
+  "loop",
+  "adds it to the text. Then it reads everything again and asks the same question"
+ ],
+ [
+  "Paragraphs, code and poems come from the loop",
+  "loop",
+  "Whole paragraphs, code and poems come from repeating that loop."
+ ],
+ [
+  "Hugging Face course: very large models, huge text data, many language tasks",
+  "loop",
+  "The Hugging Face course describes LLMs as very large models trained on huge text data. It says they can handle many language tasks."
+ ],
+ [
+  "Loop figure caption",
+  "loop",
+  "The loop that produces every reply."
+ ],
+ [
+  "Loop figure steps",
+  "loop",
+  "Your text so far"
+ ],
+ [
+  "Loop figure steps",
+  "loop",
+  "Score the next pieces"
+ ],
+ [
+  "Loop figure steps",
+  "loop",
+  "Pick one piece"
+ ],
+ [
+  "Loop figure steps",
+  "loop",
+  "Add it"
+ ],
+ [
+  "Not a database: no neat records you can query exactly",
+  "isnot",
+  "does not store records you can look up exactly"
+ ],
+ [
+  "Not a search engine unless connected to a search tool",
+  "isnot",
+  "not browsing the web unless someone connects a search tool"
+ ],
+ [
+  "Not a person: no body",
+  "isnot",
+  "It is not a person. It has no body."
+ ],
+ [
+  "No memories between chats unless an app feeds them back in",
+  "isnot",
+  "no memory of you between chats, unless the app feeds old messages back in"
+ ],
+ [
+  "No way to check facts on its own",
+  "isnot",
+  "It cannot check facts on its own."
+ ],
+ [
+  "Is column",
+  "isnot",
+  "A pattern predictor. It was trained on lots of text. It is good at language tasks."
+ ],
+ [
+  "Is not column",
+  "isnot",
+  "A database of facts. A live web search. A person or a fact-checker."
+ ],
+ [
+  "Built to produce likely-sounding text; smooth even when wrong",
+  "fluent",
+  "a wrong answer reads just as smoothly as a true one"
+ ],
+ [
+  "Wrong but confident answers are hallucinations",
+  "fluent",
+  "A wrong answer given with confidence is called a hallucination."
+ ],
+ [
+  "Anthropic guidance: most advanced models can be factually incorrect",
+  "fluent",
+  "Even the most advanced models can produce text that is factually incorrect."
+ ],
+ [
+  "Validate critical information",
+  "fluent",
+  "validate critical information"
+ ],
+ [
+  "Module 8 goes deeper",
+  "fluent",
+  "Module 8 goes deep on this."
+ ],
+ [
+  "Only what is on the bench: messages, instructions, pasted documents",
+  "window",
+  "That is your messages, the instructions, and any documents you pasted."
+ ],
+ [
+  "Context window, limit measured in tokens",
+  "window",
+  "It has a size limit, and the size is measured in tokens."
+ ],
+ [
+  "Overflow: older messages dropped or summarized",
+  "window",
+  "Older messages are dropped, or squeezed into a short summary."
+ ],
+ [
+  "Weights normally do not change while you talk",
+  "window",
+  "The weights normally do not change while you talk."
+ ],
+ [
+  "Weights are its learned patterns",
+  "window",
+  "the numbers that hold its learned patterns"
+ ],
+ [
+  "Replies one token at a time",
+  "window",
+  "one token at a time"
+ ],
+ [
+  "Widget shows which messages fall off",
+  "next",
+  "Which message disappears first?"
+ ]
+]

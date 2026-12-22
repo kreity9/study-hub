@@ -67,30 +67,379 @@
    ],
    "lesson": [
     {
-     "heading": "The parts sorter that read a library",
-     "text": "A large language model (LLM) is a computer program that learned patterns in language by reading a huge amount of text. Think of a robot in a workshop that has read more manuals, emails and web pages than any human could. It does not look things up while it talks. It builds each reply from patterns it absorbed during training."
+     "id": "learned",
+     "heading": "A robot that learned from reading",
+     "idea": [
+      "A large language model is a computer program. People call it an LLM for short.",
+      "It read a huge amount of text. From all that reading it learned patterns: which words go together, and what usually comes next.",
+      "It does not look things up while it talks. It builds each reply from the patterns it picked up during training."
+     ],
+     "terms": [
+      [
+       "LLM",
+       "a program that learned language patterns from lots of text"
+      ],
+      [
+       "Training",
+       "the reading stage, before anyone chats with it"
+      ],
+      [
+       "Pattern",
+       "something that keeps happening the same way"
+      ]
+     ],
+     "picture": "A workshop robot once read more manuals, emails and web pages than any person could. Then the library door closed. It walked into the workshop with habits from all that reading, but it carries none of the books.",
+     "example": {
+      "say": "You type: \"Thanks for the ride. I really\". The robot has seen thousands of thank-you notes. In those, the next word was often \"appreciate\". So that word feels right to it.",
+      "after": "Nobody wrote a rule that says \"appreciate\" goes there. The habit came from reading."
+     },
+     "mistake": {
+      "wrong": "The model opens a book or a web page each time you ask something.",
+      "right": "The reading is over. It answers from patterns it learned, not by looking things up."
+     },
+     "turn": {
+      "q": "You ask an LLM how to thank a neighbor. Where does the reply come from?",
+      "options": [
+       {
+        "t": "It finds a thank-you note someone saved and copies it out word for word.",
+        "why": "It is not opening a saved note. The reading stage is over."
+       },
+       {
+        "t": "It uses patterns from all the text it read in training.",
+        "why": "Right. It has seen many thank-you notes, so it knows how they usually go."
+       },
+       {
+        "t": "A person at the company types it.",
+        "why": "No person writes the reply. The program builds it."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The bookcase is behind glass. The robot read those books once. It is not holding any of them now."
     },
     {
-     "heading": "The core trick: predict the next piece",
-     "text": "At its heart an LLM answers one question over and over: given the text so far, what small piece of text (a token) probably comes next? It picks one, adds it to the text, and asks again. Whole paragraphs, code and poems come from repeating that loop. The Hugging Face course describes LLMs as very large models trained on huge text data that can handle many language tasks.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">The generation loop</text><rect x=\"20\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"77\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Your text</text><text x=\"77\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">so far</text><line x1=\"138\" y1=\"135\" x2=\"160\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"168,135 158,128 158,142\" fill=\"#2b5fb4\"/><rect x=\"168\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"226\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Model scores</text><text x=\"226\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">next pieces</text><line x1=\"287\" y1=\"135\" x2=\"309\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"317,135 307,128 307,142\" fill=\"#2b5fb4\"/><rect x=\"317\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"374\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Pick one</text><text x=\"374\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">piece</text><line x1=\"436\" y1=\"135\" x2=\"458\" y2=\"135\" stroke=\"#2b5fb4\" stroke-width=\"3\"/><polygon points=\"466,135 456,128 456,142\" fill=\"#2b5fb4\"/><rect x=\"466\" y=\"90\" width=\"114\" height=\"90\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"523\" y=\"125\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">Add it and</text><text x=\"523\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">repeat</text></svg>",
-     "caption": "The loop that produces every reply."
+     "id": "loop",
+     "heading": "The core trick: guess the next piece",
+     "idea": [
+      "An LLM answers one question over and over. Given the text so far, what small piece of text probably comes next?",
+      "A small piece of text is called a token. It can be a word or a part of a word.",
+      "The model picks one token and adds it to the text. Then it reads everything again and asks the same question.",
+      "Whole paragraphs, code and poems come from repeating that loop.",
+      "The Hugging Face course describes LLMs as very large models trained on huge text data. It says they can handle many language tasks."
+     ],
+     "terms": [
+      [
+       "Token",
+       "a small piece of text the model predicts"
+      ],
+      [
+       "Predict",
+       "make a good guess about what comes next"
+      ],
+      [
+       "Loop",
+       "the same steps, again and again"
+      ]
+     ],
+     "picture": "The robot builds a sentence like a row of blocks. It looks at the whole row, picks the block that fits best, and sets it down. Then it looks at the whole row again.",
+     "fig": {
+      "kind": "steps",
+      "rows": [
+       [
+        "Your text so far",
+        "everything written up to now"
+       ],
+       [
+        "Score the next pieces",
+        "how well would each one fit?"
+       ],
+       [
+        "Pick one piece",
+        "a likely one"
+       ],
+       [
+        "Add it",
+        "it is now part of the text"
+       ]
+      ],
+      "loop": "Back to step 1. The text is now one piece longer.",
+      "cap": "The loop that produces every reply."
+     },
+     "example": {
+      "say": "The text so far is \"The robot\". Watch three trips around the loop.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Trip 1",
+         "The robot picked"
+        ],
+        [
+         "Trip 2",
+         "The robot picked up"
+        ],
+        [
+         "Trip 3",
+         "The robot picked up the"
+        ]
+       ],
+       "cap": "Made-up example. A real model does this for every token in its answer."
+      }
+     },
+     "toy": {
+      "kind": "loop",
+      "say": "You press the button. The robot adds one piece each time and then reads the whole row again.",
+      "start": "The robot opened the",
+      "count": 4,
+      "pieces": [
+       " tool",
+       "box",
+       " and",
+       " took",
+       " out",
+       " a",
+       " small",
+       " wrench",
+       "."
+      ],
+      "note": "Made-up pieces, already chosen for this demo. Notice that one word was built from two pieces."
+     },
+     "mistake": {
+      "wrong": "It plans the whole reply first and then types it out.",
+      "right": "It adds one token at a time. After each one it reads the text so far and guesses again."
+     },
+     "turn": {
+      "q": "The text so far is \"Please close the\". What does the model do next?",
+      "options": [
+       {
+        "t": "It writes the rest of the paragraph in one step, then checks it.",
+        "why": "It never adds a whole paragraph at once. It adds one piece, then looks again."
+       },
+       {
+        "t": "It checks which door you mean.",
+        "why": "It cannot see your room. It only has the text so far."
+       },
+       {
+        "t": "It picks one likely piece, such as \"door\", and adds it.",
+        "why": "Yes. One piece goes on the end, and then the loop starts again."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Follow the row of blocks on the bench. The robot adds one block at a time to the end."
     },
     {
+     "id": "isnot",
      "heading": "What an LLM is not",
-     "text": "It is not a database: it does not store neat records you can query exactly. It is not a search engine: unless connected to a search tool, it is not browsing the live web. It is not a person: it has no body, no memories of you between chats unless an app feeds them back in, and no way to check facts on its own.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">Is and is not</text><rect x=\"20\" y=\"50\" width=\"265\" height=\"190\" rx=\"10\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"152\" y=\"80\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\">LLM is</text><text x=\"152\" y=\"116\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">a pattern predictor</text><text x=\"152\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">trained on lots of text</text><text x=\"152\" y=\"176\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">good at language tasks</text><rect x=\"315\" y=\"50\" width=\"265\" height=\"190\" rx=\"10\" fill=\"#fff3dc\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"447\" y=\"80\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\">LLM is NOT</text><text x=\"447\" y=\"116\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">a database of facts</text><text x=\"447\" y=\"146\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">a live web search</text><text x=\"447\" y=\"176\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">a person or a fact-checker</text></svg>",
-     "caption": "Keep these two columns in your head."
+     "idea": [
+      "It is not a database. A database keeps neat, exact records, like a list of orders. An LLM does not store records you can look up exactly.",
+      "It is not a search engine. A search engine finds pages on the live web. An LLM is not browsing the web unless someone connects a search tool to it.",
+      "It is not a person. It has no body. It cannot check facts on its own.",
+      "It also has no memory of you between chats, unless the app feeds old messages back in."
+     ],
+     "terms": [
+      [
+       "Database",
+       "neat exact records you can look up"
+      ],
+      [
+       "Search engine",
+       "a tool that finds pages on the live web"
+      ]
+     ],
+     "picture": "A workshop has different stations. The filing cabinet holds exact records. The phone reaches the outside world. The robot is great with words, but it is neither the cabinet nor the phone.",
+     "fig": {
+      "kind": "compare",
+      "boxes": [
+       [
+        "An LLM is",
+        "A pattern predictor. It was trained on lots of text. It is good at language tasks."
+       ],
+       [
+        "An LLM is not",
+        "A database of facts. A live web search. A person or a fact-checker."
+       ]
+      ],
+      "cap": "Keep these two boxes in your head."
+     },
+     "example": {
+      "say": "A bike shop has three questions. Each one belongs at a different station.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "How many red helmets are left?",
+         "the shop's database"
+        ],
+        [
+         "Is the bridge road closed today?",
+         "a search engine"
+        ],
+        [
+         "Make this sign sound friendlier.",
+         "an LLM"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "It is on my computer, so it must be looking online.",
+      "right": "It only reaches the live web if the app gave it a search tool."
+     },
+     "turn": {
+      "q": "You need the exact price printed on receipt number 88. Where should you look?",
+      "options": [
+       {
+        "t": "Ask an LLM, because it has read so much text already.",
+        "why": "It read general text. It does not hold your exact receipts."
+       },
+       {
+        "t": "Look in the shop's database of receipts.",
+        "why": "Right. Exact records live in a database."
+       },
+       {
+        "t": "Ask an LLM twice and compare.",
+        "why": "Two guesses are still guesses. The exact number is in the records."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The filing cabinet and the phone are not part of the robot. They are separate tools."
     },
     {
-     "heading": "Fluent is not the same as true",
-     "text": "Because the model is built to produce likely-sounding text, its answers read smoothly even when they are wrong. Wrong but confident answers are called hallucinations. Anthropic's own guidance says even the most advanced models can produce text that is factually incorrect, and that you should validate critical information. We go deep on this in module 8."
+     "id": "fluent",
+     "heading": "Sounding right is not being right",
+     "idea": [
+      "The model is built to produce text that sounds likely. Text can sound likely and still be wrong.",
+      "So a wrong answer reads just as smoothly as a true one. A wrong answer given with confidence is called a hallucination.",
+      "Anthropic, a company that makes these models, says this in its own guidance. Even the most advanced models can produce text that is factually incorrect.",
+      "Its advice is to validate critical information. That means you check anything important before you use it. Module 8 goes deep on this."
+     ],
+     "terms": [
+      [
+       "Fluent",
+       "smooth and natural to read"
+      ],
+      [
+       "Hallucination",
+       "a wrong answer delivered with confidence"
+      ],
+      [
+       "Validate",
+       "check it against a source you trust"
+      ]
+     ],
+     "picture": "The robot hands you a gold block, polished until it shines. It looks perfect. But it is square and the hole is round. The shine tells you nothing about the fit.",
+     "example": {
+      "say": "You ask who invented the zipper on your grandfather's coat. The robot answers with a full name, a year and a town. All three sound real.",
+      "after": "Nothing in the reply warns you. The names might be right, or they might only be likely-sounding. You would have to check."
+     },
+     "mistake": {
+      "wrong": "It sounded sure, so it must know.",
+      "right": "It sounds the same when it is right and when it is wrong. Only checking tells you."
+     },
+     "turn": {
+      "q": "Two replies about a train ticket rule. One is polished. One is clumsy. Which one is true?",
+      "options": [
+       {
+        "t": "The polished one, because good writing means good facts.",
+        "why": "Good writing is what the model is built for. It says nothing about the facts."
+       },
+       {
+        "t": "The clumsy one, because it is more honest.",
+        "why": "Clumsy writing is no proof either. How it sounds does not tell you."
+       },
+       {
+        "t": "You can't tell from the writing. Check the ticket rules.",
+        "why": "Yes. Smooth or clumsy, the only test is a source you trust."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "See the shiny gold block next to the round hole. It looks great and it does not fit."
     },
     {
-     "heading": "The workbench: your context window",
-     "text": "The model can only work with what is on its workbench right now: your messages, the instructions, any documents you pasted. That space is called the context window, and it has a size limit measured in tokens. When a long chat overflows, older messages must be dropped or summarized. Try the widget to see which messages fall off the bench.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"300\" y=\"28\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\">Where things live</text><rect x=\"40\" y=\"44\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"72.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">You and the app write messages</text><rect x=\"40\" y=\"98\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#fff3dc\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"126.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">The context window holds what the model can see</text><rect x=\"40\" y=\"152\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#e8f1ff\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"180.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">The model weights (its learned patterns) stay fixed</text><rect x=\"40\" y=\"206\" width=\"520\" height=\"44\" rx=\"8\" fill=\"#fff3dc\" stroke=\"#2b5fb4\" stroke-width=\"2\"/><text x=\"300\" y=\"234.0\" text-anchor=\"middle\" fill=\"#10264d\" font-family=\"Arial, sans-serif\" font-size=\"16\">The model replies, one token at a time</text></svg>",
-     "caption": "Chats are not learning: the weights normally do not change while you talk."
+     "id": "window",
+     "heading": "The workbench: what it can see right now",
+     "idea": [
+      "The model can only work with what is in front of it right now. That is your messages, the instructions, and any documents you pasted.",
+      "This space is called the context window. It has a size limit, and the size is measured in tokens.",
+      "When a long chat gets too big, something has to give. Older messages are dropped, or squeezed into a short summary.",
+      "Chatting is not training. The patterns it learned are stored in numbers called weights. The weights normally do not change while you talk."
+     ],
+     "terms": [
+      [
+       "Context window",
+       "what the model can work with right now"
+      ],
+      [
+       "Weights",
+       "the numbers that hold its learned patterns"
+      ]
+     ],
+     "picture": "The context window is the top of the workbench. Every message is a sheet of paper. When the bench is full, the oldest sheets slide off the edge. The robot cannot read paper on the floor.",
+     "fig": {
+      "kind": "steps",
+      "rows": [
+       [
+        "Messages come in",
+        "from you and from the app"
+       ],
+       [
+        "The window holds them",
+        "this is all the model can see"
+       ],
+       [
+        "The weights stay fixed",
+        "its learned patterns do not change"
+       ],
+       [
+        "The reply comes out",
+        "one token at a time"
+       ]
+      ],
+      "cap": "Where things live during a chat."
+     },
+     "example": {
+      "say": "A bench holds 10 tokens. Three messages come in, and each one is 4 tokens long.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "On the bench",
+         "Message 2 (4 tokens) and message 3 (4 tokens). That is 8 of 10."
+        ],
+        [
+         "Fell off",
+         "Message 1. All three would need 12 tokens, and only 10 fit."
+        ]
+       ],
+       "cap": "Made-up sizes, small enough to count."
+      }
+     },
+     "mistake": {
+      "wrong": "If I tell it something once, it knows it forever.",
+      "right": "It knows it while the message is on the bench. When the message falls off, it is gone."
+     },
+     "turn": {
+      "q": "Early in a very long chat you said your name. Now the chat calls you \"there\". What probably happened?",
+      "options": [
+       {
+        "t": "The model is annoyed with you.",
+        "why": "It has no feelings about the chat. Think about the bench."
+       },
+       {
+        "t": "The model's weights forgot your name.",
+        "why": "Your name was never in the weights. They normally stay the same while you talk."
+       },
+       {
+        "t": "The message with your name no longer fits on the bench.",
+        "why": "Yes. Say your name again and it is back on the bench."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "The bench is full. Look at the oldest sheets sliding off the edge."
     }
    ],
    "widget": {
@@ -141,7 +490,12 @@
        "tokens": 4
       }
      ]
-    }
+    },
+    "tries": [
+     "Slide the window smaller. Which message disappears first?",
+     "Find the size where the names Mia and Rusty fall off. What could the bot get wrong after that?",
+     "Make the window as big as it goes. Do all 8 messages fit?"
+    ]
    },
    "scenario": {
     "title": "The helpdesk bot that sounded sure",
@@ -214,9 +568,7 @@
      "q": "What is the core task an LLM repeats to generate text?",
      "options": [
       "Look up the answer in a fact database",
-      [
-       "Predict the next token given the text so far"
-      ],
+      "Predict the next token given the text so far",
       "Search the live web for each word",
       "Translate every word into another language first"
      ],
@@ -229,9 +581,7 @@
       "They always check facts before replying",
       "They permanently learn from each chat",
       "They are the same thing as a search engine",
-      [
-       "They can produce fluent text that is factually wrong"
-      ]
+      "They can produce fluent text that is factually wrong"
      ],
      "answer": 3,
      "why": "Fluent output does not guarantee accuracy; that is a hallucination."
@@ -239,9 +589,7 @@
     {
      "q": "What is the context window?",
      "options": [
-      [
-       "The amount of text, in tokens, the model can see at once"
-      ],
+      "The amount of text, in tokens, the model can see at once",
       "The model's long-term memory of all users",
       "The screen where the chat is displayed",
       "The list of words the model knows"
@@ -254,15 +602,84 @@
      "options": [
       "The model gets bigger to fit them",
       "The model memorizes them forever",
-      [
-       "Older messages are dropped or summarized so the model no longer sees them fully"
-      ],
+      "Older messages are dropped or summarized so the model no longer sees them fully",
       "Nothing, the window is unlimited"
      ],
      "answer": 2,
      "why": "The window has a limit, so something has to give."
+    },
+    {
+     "q": "A chat app has no search tool. You ask about something that happened an hour ago. What is the problem?",
+     "options": [
+      "The model needs a longer question",
+      "The model is not connected to the live web",
+      "The model answers only once a day",
+      "The model's database is locked"
+     ],
+     "answer": 1,
+     "why": "Without a search tool, an LLM is not browsing the live web."
+    },
+    {
+     "q": "Where do the patterns in an LLM come from?",
+     "options": [
+      "From rules a programmer typed for each topic",
+      "From the messages you sent it today",
+      "From the huge amount of text it read in training",
+      "From a live link to a library"
+     ],
+     "answer": 2,
+     "why": "Training is the reading stage. That is where it picks up its patterns."
+    },
+    {
+     "q": "Which one is a hallucination?",
+     "options": [
+      "A reply that names a book that does not exist, in a confident tone",
+      "A reply that says it is not sure and tells you to look the answer up yourself",
+      "A reply that takes a long time to appear",
+      "A reply that repeats your question back"
+     ],
+     "answer": 0,
+     "why": "A hallucination is a wrong answer delivered with confidence."
+    },
+    {
+     "q": "What is a token?",
+     "options": [
+      "A password for the chat app",
+      "A finished paragraph",
+      "A reward for a good answer",
+      "A small piece of text"
+     ],
+     "answer": 3,
+     "why": "The model builds text from tokens. Each one is a word or part of a word."
+    },
+    {
+     "q": "You need an exact list of everyone who paid in May. Which tool fits best?",
+     "options": [
+      "An LLM with no other tools",
+      "A poem generator",
+      "A search engine",
+      "A database"
+     ],
+     "answer": 3,
+     "why": "Exact records belong in a database."
+    },
+    {
+     "q": "While you chat, what normally happens to the model's weights?",
+     "options": [
+      "They grow with every message",
+      "They are erased when you close the tab",
+      "They stay the same",
+      "They turn into a summary"
+     ],
+     "answer": 2,
+     "why": "Chatting is not training. The weights normally do not change while you talk."
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/llm-1.webp",
+    "alt": "A robot at a full workbench, setting blocks in a row while old sheets of paper slide off the edge, with a glass bookcase, a filing cabinet and a phone behind it",
+    "text": "A workshop robot read a whole library once. Now it stands at a workbench and builds a sentence one block at a time. It can only use what is on the bench. This whole lesson happens in this room."
+   }
   },
   {
    "id": 2,
@@ -387,9 +804,7 @@
       "Always exactly one word",
       "Always exactly one letter",
       "A password for the AI",
-      [
-       "A chunk of text such as a short word, word piece or punctuation"
-      ]
+      "A chunk of text such as a short word, word piece or punctuation"
      ],
      "answer": 3,
      "why": "Tokens are the chunks models read; they vary in size."
@@ -398,9 +813,7 @@
      "q": "What is an embedding?",
      "options": [
       "A picture attached to a message",
-      [
-       "A list of numbers that represents a token's meaning"
-      ],
+      "A list of numbers that represents a token's meaning",
       "A secret key",
       "A spelling correction"
      ],
@@ -410,9 +823,7 @@
     {
      "q": "Why might a model struggle to count the letters in a word?",
      "options": [
-      [
-       "It sees tokens, not individual letters"
-      ],
+      "It sees tokens, not individual letters",
       "It cannot do math at all",
       "It refuses to count",
       "Letters are not in its vocabulary"
@@ -425,9 +836,7 @@
      "options": [
       "Sort documents by file size",
       "Delete duplicate words",
-      [
-       "Find documents whose vectors are close to the question's vector"
-      ],
+      "Find documents whose vectors are close to the question's vector",
       "Guarantee answers are true"
      ],
      "answer": 2,
@@ -1029,9 +1438,7 @@
     {
      "q": "What does the model produce at each step?",
      "options": [
-      [
-       "Probabilities over possible next tokens"
-      ],
+      "Probabilities over possible next tokens",
       "One guaranteed correct word",
       "A full search result list",
       "A random letter"
@@ -1042,7 +1449,7 @@
     {
      "q": "Token A has a raw score of 3. Token B has a raw score of 1. What is true after softmax?",
      "options": [
-      "B gets the bigger share",
+      "B gets the bigger share, because a lower score means the word fits better",
       "Both get 50 percent",
       "A gets the bigger share, and all the shares together make 100 percent",
       "A gets 3 percent and B gets 1 percent"
@@ -1065,9 +1472,7 @@
      "q": "In pretraining, what is the learning signal?",
      "options": [
       "A teacher grading essays",
-      [
-       "The gap between its guess and the real next token"
-      ],
+      "The gap between its guess and the real next token",
       "User clicks",
       "A spell checker"
      ],
@@ -1078,7 +1483,7 @@
      "q": "What are a model's parameters like at the very start of training?",
      "options": [
       "Copied from a dictionary",
-      "Typed in by hand",
+      "Typed in by hand by the engineers",
       "All set to 100",
       "Essentially random"
      ],
@@ -1090,7 +1495,7 @@
      "options": [
       "It would learn faster",
       "Its answers would be repetitive",
-      "It would forget its training",
+      "It would forget what it learned in training",
       "Its vocabulary would shrink"
      ],
      "answer": 1,
@@ -1102,9 +1507,7 @@
       "A live internet connection",
       "Bigger vocabulary",
       "Perfect accuracy",
-      [
-       "Behavior that follows instructions and answers helpfully"
-      ]
+      "Behavior that follows instructions and answers helpfully"
      ],
      "answer": 3,
      "why": "It shapes a text predictor into an assistant."
@@ -1115,7 +1518,7 @@
       "They tune the later training stages in different ways",
       "One of them skipped softmax",
       "Only one of them uses tokens",
-      "One has a knowledge cutoff and the other never does"
+      "One of them has a knowledge cutoff and the other one never does"
      ],
      "answer": 0,
      "why": "Instruction tuning and preference feedback are set up differently at each company."
@@ -1125,9 +1528,7 @@
      "options": [
       "A limit on reply length",
       "A safety filter",
-      [
-       "The date after which the training data has no information"
-      ],
+      "The date after which the training data has no information",
       "The date the user last chatted"
      ],
      "answer": 2,
@@ -1139,7 +1540,7 @@
       "Its cutoff moved to today",
       "Its weights were trained again",
       "Nothing. It just has fresh text to read for this answer",
-      "It deleted older facts"
+      "It deleted older facts from its memory to make room for the report"
      ],
      "answer": 2,
      "why": "The weights are frozen. The report is only extra text for this one answer."
@@ -1293,9 +1694,7 @@
      "options": [
       "A model based on recurrence only",
       "A new search engine",
-      [
-       "An architecture based solely on attention"
-      ],
+      "An architecture based solely on attention",
       "A way to avoid training"
      ],
      "answer": 2,
@@ -1305,9 +1704,7 @@
      "q": "What do attention weights for one word add up to?",
      "options": [
       "Exactly 10",
-      [
-       "1 (100 percent)"
-      ],
+      "1 (100 percent)",
       "The number of tokens",
       "0"
      ],
@@ -1317,9 +1714,7 @@
     {
      "q": "Why use multiple attention heads?",
      "options": [
-      [
-       "Different heads can track different kinds of relationships"
-      ],
+      "Different heads can track different kinds of relationships",
       "To make the model smaller",
       "To block the user",
       "To store more documents"
@@ -1333,9 +1728,7 @@
       "The content of a shelf",
       "The final answer",
       "The book's price",
-      [
-       "What the current word is looking for"
-      ]
+      "What the current word is looking for"
      ],
      "answer": 3,
      "why": "Queries are compared with keys; values hold the content."
@@ -1487,9 +1880,7 @@
       "Makes the model smarter",
       "Makes the answer always longer",
       "Turns off sampling",
-      [
-       "Flattens the probabilities so less likely tokens are picked more often"
-      ]
+      "Flattens the probabilities so less likely tokens are picked more often"
      ],
      "answer": 3,
      "why": "It spreads weight toward lower-probability tokens."
@@ -1498,9 +1889,7 @@
      "q": "What does the context window include?",
      "options": [
       "Only your latest question",
-      [
-       "Prompt, history, documents and the reply being written"
-      ],
+      "Prompt, history, documents and the reply being written",
       "Only the reply",
       "The whole internet"
      ],
@@ -1512,9 +1901,7 @@
      "options": [
       "Picks the very first token alphabetically",
       "Sets the reply length",
-      [
-       "Keeps the smallest set of tokens whose probabilities add up to p"
-      ],
+      "Keeps the smallest set of tokens whose probabilities add up to p",
       "Adds punctuation"
      ],
      "answer": 2,
@@ -1523,9 +1910,7 @@
     {
      "q": "Best temperature for extracting invoice numbers into a fixed format?",
      "options": [
-      [
-       "Low"
-      ],
+      "Low",
       "Very high",
       "Random each time",
       "Temperature never matters"
@@ -1690,9 +2075,7 @@
     {
      "q": "What is a system prompt?",
      "options": [
-      [
-       "Developer instructions that set the assistant's role and rules"
-      ],
+      "Developer instructions that set the assistant's role and rules",
       "The user's typed question",
       "A virus warning",
       "The model's training data"
@@ -1704,9 +2087,7 @@
      "q": "What does a good prompt often include?",
      "options": [
       "Only the word help",
-      [
-       "Clear goal, context, examples and a format"
-      ],
+      "Clear goal, context, examples and a format",
       "Random capital letters",
       "Nothing except a greeting"
      ],
@@ -1718,9 +2099,7 @@
      "options": [
       "As the very first step always",
       "To add this morning's news",
-      [
-       "When you need consistent style or format that prompting cannot reach, and you have good example data"
-      ],
+      "When you need consistent style or format that prompting cannot reach, and you have good example data",
       "To avoid testing"
      ],
      "answer": 2,
@@ -1732,9 +2111,7 @@
       "A longer prompt",
       "A higher temperature",
       "A new logo",
-      [
-       "Success criteria and a way to test them"
-      ]
+      "Success criteria and a way to test them"
      ],
      "answer": 3,
      "why": "Without tests you cannot tell if a change helped."
@@ -1894,9 +2271,7 @@
      "options": [
       "More parameters",
       "A larger vocabulary",
-      [
-       "Relevant retrieved text placed into the prompt"
-      ],
+      "Relevant retrieved text placed into the prompt",
       "A guarantee of truth"
      ],
      "answer": 2,
@@ -1908,9 +2283,7 @@
       "The model refuses to answer",
       "The model searches again automatically",
       "The window shrinks",
-      [
-       "A confident but wrong answer based on that chunk"
-      ]
+      "A confident but wrong answer based on that chunk"
      ],
      "answer": 3,
      "why": "The model answers from what it is given."
@@ -1919,9 +2292,7 @@
      "q": "In tool use, who actually runs the tool?",
      "options": [
       "The model directly",
-      [
-       "Your code, not the model"
-      ],
+      "Your code, not the model",
       "The user",
       "The tokenizer"
      ],
@@ -1931,9 +2302,7 @@
     {
      "q": "When does Anthropic suggest agents over workflows?",
      "options": [
-      [
-       "When you need flexibility and model-driven decisions"
-      ],
+      "When you need flexibility and model-driven decisions",
       "Whenever steps are fully known",
       "Never",
       "Only for spelling"
@@ -2097,9 +2466,7 @@
       "Ask it to sound more confident",
       "Use higher temperature",
       "Remove all documents",
-      [
-       "Allow the model to say it does not know and ground answers in provided quotes"
-      ]
+      "Allow the model to say it does not know and ground answers in provided quotes"
      ],
      "answer": 3,
      "why": "Grounding and permission to be uncertain reduce false claims."
@@ -2109,9 +2476,7 @@
      "options": [
       "A type of GPU",
       "A single lucky example",
-      [
-       "A set of test cases with a way to grade outputs"
-      ],
+      "A set of test cases with a way to grade outputs",
       "A chatbot skin"
      ],
      "answer": 2,
@@ -2121,9 +2486,7 @@
      "q": "What is prompt injection?",
      "options": [
       "Adding a longer system prompt",
-      [
-       "Hidden instructions in text the model reads that try to hijack it"
-      ],
+      "Hidden instructions in text the model reads that try to hijack it",
       "A faster tokenizer",
       "A way to train the model"
      ],
@@ -2133,9 +2496,7 @@
     {
      "q": "Which is a sound first step for a real AI project?",
      "options": [
-      [
-       "Pick a narrow problem and write test cases first"
-      ],
+      "Pick a narrow problem and write test cases first",
       "Pick the vaguest goal",
       "Skip testing",
       "Give it every permission"

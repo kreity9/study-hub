@@ -1,4 +1,4 @@
-import json,sys,xml.etree.ElementTree as ET
+import json,re,sys,xml.etree.ElementTree as ET
 errs=[]
 def e(m): errs.append(m)
 import os
@@ -43,6 +43,25 @@ def check_new(m,p):
     for t in [i["q"] for i in a["decide"]["items"]]+[i["t"] for i in a["sort"]["items"]]+[c["turn"]["q"] for c in m["lesson"]]:
         if t.lower() in qs: e(p+"quiz question copied: "+t)
     taught=json.load(open(f.replace(".json","-taught.json")))
+    if not m["widget"].get("tries"): e(p+"no tries")
+    for w,_ in a["match"]["pairs"]:   # every match word is explained in the part named for it
+        c=taught["match"].get(w)
+        if c not in ids: e(p+"match word has no part: "+w); continue
+        if w.lower() not in " ".join(words(m["lesson"][ids.index(c)])).lower(): e(p+f"match word {w} is not in part {c}")
+    def tells(rows,what):   # the right answer must not give itself away by being the longest
+        n=sum(len(o[a])>max(len(x) for i,x in enumerate(o) if i!=a) for o,a in rows)
+        if n>len(rows)*.5: e(p+f"{what}: right answer is the longest in {n} of {len(rows)}")
+    tells([(q["options"],q["answer"]) for q in m["quiz"]],"quiz")
+    tells([([o["t"] for o in c["turn"]["options"]],c["turn"]["answer"]) for c in m["lesson"]]+[([o["t"] for o in i["options"]],i["answer"]) for i in a["decide"]["items"]],"turns and decide")
+    if max(sum(q["answer"]==k for q in m["quiz"]) for k in range(4))>4: e(p+"quiz answers bunched")
+    if len({c["turn"]["answer"] for c in m["lesson"]})<2 or len({i["answer"] for i in a["decide"]["items"]})<2: e(p+"turn or decide answers all in one place")
+    seen=[]                      # near-copies: turns, sort and decide against quiz and scenario
+    big=lambda t:{w for w in re.findall(r"[a-z]{5,}",t.lower())}-{"model","which","would","about","there","could","their","these","other"}
+    test=[q["q"]+" "+q["options"][q["answer"]] for q in m["quiz"]]+[x["situation"]+" "+next(o["text"] for o in x["options"] if o["best"]) for x in m["scenario"]["steps"]]
+    for t in [i["q"]+" "+i["options"][i["answer"]]["t"] for i in a["decide"]["items"]]+[i["t"] for i in a["sort"]["items"]]+[c["turn"]["q"]+" "+c["turn"]["options"][c["turn"]["answer"]]["t"] for c in m["lesson"]]:
+        for u in test:
+            A,B=big(t),big(u); k=len(A&B)/max(1,min(len(A),len(B)))
+            if len(A&B)>=4 and k>=.5: e(p+f"near-copy: '{t[:60]}' / '{u[:60]}' {sorted(A&B)}")
     for k,n in(("sort",len(a["sort"]["items"])),("decide",len(a["decide"]["items"])),("quiz",len(m["quiz"]))):
         if len(taught[k])!=n or any(x not in ids for x in taught[k]): e(p+"taught list "+k)
 for m in mods:

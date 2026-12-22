@@ -5,20 +5,28 @@ const Store = (function () {
   const KEY = "studyhub.v1";
   const SEED = '{"python":{"1":{"quiz":3,"quizDone":true,"ex":false,"code":null,"hints":0,"act":{"match":true,"order":false,"fill":false}}},"llm":{"1":{"quiz":4,"quizDone":true,"scen":true,"scenBest":3,"widget":true,"act":{"match":true,"order":false,"fill":false}}},"permit":{"mods":{"1":{"best":7,"done":true}},"tests":[]},"azure":{"mods":{"1":{"quiz":3,"quizDone":true,"scen":true,"scenBest":3,"widget":true,"act":{"match":true,"order":false,"fill":false}}},"check":{}},"last":{"h":"azure-module-2","t":"lesson","at":1797377781197}}';
   const blank = { python: () => ({}), llm: () => ({}), permit: () => ({ mods: {}, tests: [] }), azure: () => ({ mods: {}, check: {} }) };
-  let data = { python: blank.python(), llm: blank.llm(), permit: blank.permit(), azure: blank.azure(), last: null };
+  let data = { python: blank.python(), llm: blank.llm(), permit: blank.permit(), azure: blank.azure(), last: null, fmt: 2 };
+  // Before format 2 a module had only the matching game to finish. A module he ticked back then stays ticked: act.was = true.
+  const FMT = 2;
+  function keepOld(o) {
+    if (!o || typeof o !== "object" || o.fmt >= FMT) return o;
+    for (const c of [o.python, o.llm, o.azure && o.azure.mods]) for (const id in c || {}) if (c[id] && c[id].act && c[id].act.match) c[id].act.was = true;
+    return o;
+  }
   try {
     // First visit on a new browser (e.g. the GitHub Pages copy): start from the progress saved in the Claude copy on 2026-12-15.
     let raw = localStorage.getItem(KEY);
     if (!raw || !/"quizDone":true|"done":true|"ex":true|"best":[1-9]/.test(raw)) raw = SEED; // blank or never-started copy: use the seed
     const s = JSON.parse(raw);
     if (s && typeof s === "object") {
+      keepOld(s);
       if (s.python && typeof s.python === "object") data.python = s.python;
       if (s.llm && typeof s.llm === "object") data.llm = s.llm;
       if (s.permit && typeof s.permit === "object") data.permit = { mods: s.permit.mods || {}, tests: s.permit.tests || [] };
       if (s.azure && typeof s.azure === "object") data.azure = { mods: s.azure.mods || {}, check: s.azure.check || {} };
       if (s.last && typeof s.last.h === "string") data.last = s.last;
     }
-  } catch (e) {}
+  } catch (e) { try { localStorage.setItem(KEY + ".unread", localStorage.getItem(KEY) || ""); } catch (x) {} console.error("Saved progress could not be read. A copy is kept.", e); }   // never lose a save without a trace
   const merges = {};
   let sbReady = false;
   async function initSB() {   // GitHub copy: the online save (Supabase)
@@ -27,6 +35,7 @@ const Store = (function () {
     sbReady = true; save(); if (onCloud) onCloud();
   }
   function mergeIn(obj) {
+    keepOld(obj);
     for (const name in merges) if (obj[name]) { try { merges[name](obj[name]); } catch (e) {} }
     if (obj.last && typeof obj.last.h === "string" && (!data.last || (obj.last.at || 0) > (data.last.at || 0))) data.last = obj.last;
   }
@@ -57,7 +66,7 @@ const Store = (function () {
       const snap = await freshGet(doc);
       if (snap.exists) {
         let remote = null;
-        try { remote = JSON.parse(snap.data().state); } catch (e) {}
+        try { remote = keepOld(JSON.parse(snap.data().state)); } catch (e) {}
         if (remote && typeof remote === "object") {
           for (const name in merges) if (remote[name]) { try { merges[name](remote[name]); } catch (e) {} }
           if (remote.last && typeof remote.last.h === "string" && (!data.last || (remote.last.at || 0) > (data.last.at || 0))) data.last = remote.last;
@@ -89,6 +98,7 @@ const Store = (function () {
     },
     mergeObj(obj) {
       if (!obj || typeof obj !== "object") return false;
+      keepOld(obj);
       for (const name in merges) if (obj[name]) { try { merges[name](obj[name]); } catch (e) {} }
       if (obj.last && typeof obj.last.h === "string" && (!data.last || (obj.last.at || 0) > (data.last.at || 0))) data.last = obj.last;
       save(); return true;

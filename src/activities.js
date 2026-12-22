@@ -10,7 +10,7 @@ function makeActivityTab(ctx) {
 const { ms, ACT, save } = ctx, el = hubEl, KINDS = ["match", "predict", "fix", "sort", "decide"];
 const kindsOf = id => KINDS.filter(k => ACT[id] && ACT[id][k]);
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function done(id) { const a = (ms(id).act || {}), k = kindsOf(id); return k.length > 0 && k.every(x => a[x]); }
+function done(id) { const a = (ms(id).act || {}), k = kindsOf(id); return k.length > 0 && (!!a.was || k.every(x => a[x])); }   // was: finished before the new activities existed (store.js)
 const good = t => el("div", { class: "msg ok", role: "status" }, t), bad = t => el("div", { class: "msg bad", role: "status" }, t);
 
 const R = {
@@ -86,7 +86,7 @@ function activityTab(m, body, i) {
   const A = ACT[m.id], ks = kindsOf(m.id);
   if (!ks.length) { body.append(el("div", { class: "msg info" }, "No activities for this module yet.")); return; }
   const s = ms(m.id), as = s.act || (s.act = {}), end = el("div", { class: "gobar" });
-  const refresh = () => end.replaceChildren(UI.btn("Go to the quiz", () => ctx.openMod(i, "quiz"), done(m.id) ? "" : "alt", "next"), el("span", { class: "left" }, `${ks.filter(k => as[k]).length} of ${ks.length} activities done`));
+  const refresh = () => end.replaceChildren(UI.btn("Go to the quiz", () => ctx.openMod(i, "quiz"), done(m.id) ? "" : "alt", "next"), el("span", { class: "left" }, `${ks.filter(k => as[k]).length} of ${ks.length} activities done` + (as.was && !ks.every(k => as[k]) ? ". You finished this page before, so the new ones are extra practice." : "")));
   for (const k of ks) {
     const inner = el("div", {}), msg = el("div", {}), was = as[k] ? el("p", { class: "was" }, UI.icon("check"), "Done before. Play it again any time.") : null;
     body.append(el("section", { class: "les", "data-act": k }, el("h2", {}, A[k].title), was, A[k].intro ? el("p", {}, A[k].intro) : null, inner, msg));
