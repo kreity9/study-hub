@@ -72,5 +72,9 @@ def check_new(m,p,K):   # K is the course: llm, permit
             A,B=big(t),big(u); k=len(A&B)/max(1,min(len(A),len(B)))
             if len(A&B)>=4 and k>=.5: e(p+f"near-copy: '{t[:60]}' / '{u[:60]}' {sorted(A&B)}")
     if "scenario" in taught and (len(taught["scenario"])!=len(m["scenario"]["steps"]) or any(x not in ids for y in taught["scenario"] for x in y)): e(p+"taught list scenario")
+    for q in m["quiz"]:   # the quiz must not replay a moment from the story
+        for u in story(m):
+            A,B=big(q["q"]+" "+q["options"][q["answer"]]),big(u); k=len(A&B)/max(1,min(len(A),len(B)))
+            if len(A&B)>=4 and k>=.5: e(p+f"quiz repeats the story: '{q['q'][:60]}' / '{u[:60]}' {sorted(A&B)}")
     for k,n in(("sort",len(a["sort"]["items"])),("decide",len(a["decide"]["items"])),("quiz",len(m["quiz"]))):
         if len(taught[k])!=n or any(x not in ids for x in taught[k]): e(p+"taught list "+k)

@@ -1422,12 +1422,12 @@
      "ref": "Section 7: Traffic Signals"
     },
     {
-     "q": "A traffic light at an intersection is not working. What should you do?",
+     "q": "A wide road crosses a small street. The power goes out, so the traffic signals do not work. Which drivers have to stop?",
      "options": [
-      "Slow down, then go through if it looks clear",
-      "Stop as if every direction had a STOP sign",
-      "Go first, if you are on the bigger road",
-      "Follow the car in front of you through it"
+      "The drivers on the small street",
+      "The drivers from every direction",
+      "The drivers who want to turn left",
+      "The drivers who got there last"
      ],
      "answer": 1,
      "why": "When a traffic light is not working, stop as if STOP signs control all directions. Then go on carefully.",
@@ -1446,7 +1446,7 @@
      "ref": "Section 7: Right-of-Way Rules: Who Goes First?"
     },
     {
-     "q": "A pedestrian with a white cane is at the crosswalk. What must you do?",
+     "q": "A person with a guide dog is about to cross in front of you. What must you do?",
      "options": [
       "Go, if your light is green at that moment",
       "Yield, because they go first at all times",
