@@ -45,6 +45,9 @@ function home() {
     after: el("div", {}, el("details", { class: "more" }, el("summary", {}, "Where the lessons come from, and starting over"), about(),
       UI.btn("Erase my progress in this course", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("llm"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt")))
   });
+  const st = COURSE.modules.map((m, i) => stateOf(m, i)), done = st.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "llm", title: "Modules", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("llm-st-" + m.id).closest("li"), done: () => st[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("In module " + m.id, m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null, el("ul", { class: "rgoals" }, m.goals.map(g => el("li", {}, g)))), Lesson.card("Your progress", Lesson.meter(done, N, "modules finished"))]; } });
 }
 function about() {
   return [el("p", {}, "Lessons follow the sources below, which were opened and read while the course was built."),

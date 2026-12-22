@@ -237,6 +237,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
 .side{display:none}
 @media (min-width:1300px){
 .page{display:grid;grid-template-columns:minmax(0,1fr) 800px minmax(0,1fr);min-height:calc(100vh - 300px)}
+@media (min-width:1300px){main:has(.page){padding-bottom:0}.page>.in{padding-bottom:50px}}
 .page>.in{width:100%;margin:0}
 .page .jump{display:none}
 .side{display:flex;position:relative}
@@ -264,6 +265,7 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .rwords{margin:0;display:grid;gap:10px;font-size:16px;line-height:1.4}.rwords dt{font-weight:700}.rwords dd{margin:0}
 .rmeter .bar{margin-top:8px}
 .rlist li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:16px}
+.rail ul.rgoals{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:6px;margin-top:10px}
 .rail ol.rtry{list-style:decimal;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:8px}
 .sd-llm .side.l::before{background-image:url(img/side-llm-left-day.webp)}.sd-llm .side.r::before{background-image:url(img/side-llm-right-day.webp)}
 }
@@ -1333,6 +1335,9 @@ function home() {
     after: el("div", {}, el("details", { class: "more" }, el("summary", {}, "Where the lessons come from, and starting over"), about(),
       UI.btn("Erase my progress in this course", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("llm"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt")))
   });
+  const st = COURSE.modules.map((m, i) => stateOf(m, i)), done = st.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "llm", title: "Modules", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("llm-st-" + m.id).closest("li"), done: () => st[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("In module " + m.id, m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null, el("ul", { class: "rgoals" }, m.goals.map(g => el("li", {}, g)))), Lesson.card("Your progress", Lesson.meter(done, N, "modules finished"))]; } });
 }
 function about() {
   return [el("p", {}, "Lessons follow the sources below, which were opened and read while the course was built."),

@@ -227,6 +227,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
 .side{display:none}
 @media (min-width:1300px){
 .page{display:grid;grid-template-columns:minmax(0,1fr) 800px minmax(0,1fr);min-height:calc(100vh - 300px)}
+@media (min-width:1300px){main:has(.page){padding-bottom:0}.page>.in{padding-bottom:50px}}
 .page>.in{width:100%;margin:0}
 .page .jump{display:none}
 .side{display:flex;position:relative}
@@ -254,6 +255,7 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .rwords{margin:0;display:grid;gap:10px;font-size:16px;line-height:1.4}.rwords dt{font-weight:700}.rwords dd{margin:0}
 .rmeter .bar{margin-top:8px}
 .rlist li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:16px}
+.rail ul.rgoals{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:6px;margin-top:10px}
 .rail ol.rtry{list-style:decimal;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:8px}
 .sd-llm .side.l::before{background-image:url(img/side-llm-left-day.webp)}.sd-llm .side.r::before{background-image:url(img/side-llm-right-day.webp)}
 }
