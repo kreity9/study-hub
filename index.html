@@ -892,14 +892,17 @@ function render(o) {
 // sides(body, {kind, title, parts:[{label, node, done}], grid, right}) wraps the page: list on the left, helper on the right.
 // right(at) gives the helper's content; `at` is the part you are reading. Narrow windows hide both (hub.css).
 let live = null, tick = 0;
+let held = -1;   // the part he just clicked: keeps its mark at the very bottom of the page, until he scrolls himself
+["wheel", "touchmove", "keydown"].forEach(e => window.addEventListener(e, () => { held = -1; }, { passive: true }));
 function sides(body, o) {
-  const at = { i: 0 }, btns = o.parts.map((p, i) => el("button", { type: "button", onclick: () => { if (p.node) jump(p.node); } }, el("span", { class: "n" }), o.grid ? null : el("span", {}, p.label)));
+  held = -1;
+  const at = { i: 0 }, btns = o.parts.map((p, i) => el("button", { type: "button", onclick: () => { if (p.node) { held = i; jump(p.node); if (live) live.find(); } } }, el("span", { class: "n" }), o.grid ? null : el("span", {}, p.label)));
   const left = el("nav", { class: "rail", "aria-label": o.title }, el("h2", {}, o.title), el("ol", { class: o.grid ? "rgrid" : "" }, btns.map(b => el("li", {}, b)))), right = el("div", { class: "rail" });
   const wrap = el("div", { class: "page sd-" + o.kind }, el("aside", { class: "side l" }, left), null, el("aside", { class: "side r", "aria-label": "Study helper" }, right));
   body.replaceWith(wrap); wrap.insertBefore(body, wrap.lastChild);
   live = { wrap, find() {   // the part you are reading: the last one whose top has passed under the menu
-      if (!o.parts[0] || !o.parts[0].node) return; let i = 0; o.parts.forEach((p, k) => { if (p.node.getBoundingClientRect().top < 170) i = k; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = o.parts.length - 1; if (i !== at.i) { at.i = i; this.draw(); } },
+      if (!o.parts[0] || !o.parts[0].node) return; let i = 0; o.parts.forEach((p, k) => { if (p.node.getBoundingClientRect().top < Math.min(300, innerHeight * .35)) i = k; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = held >= 0 ? held : o.parts.length - 1; if (i !== at.i) { at.i = i; this.draw(); } },
     draw() {
       o.parts.forEach((p, i) => { const d = !!(p.done && p.done()), b = btns[i]; b.classList.toggle("on", i === at.i); b.classList.toggle("did", d); if (i === at.i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
         b.firstChild.replaceChildren(d && !o.grid ? UI.icon("check") : String(i + 1)); b.setAttribute("aria-label", (o.grid ? "Question " + (i + 1) : p.label) + (d ? (o.grid ? ", answered" : ", done") : "")); });
