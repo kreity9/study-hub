@@ -1,11 +1,11 @@
 // ---------- Permit study section (own scope) ----------
 const PERMIT = (function () {
-const COURSE = __PERMIT_CONTENT__;
+const COURSE = __PERMIT_CONTENT__, ACT = __PERMIT_ACT__;
 const PASS = 0.8, READY = 0.9, STREAK = 3, TESTLEN = 20;
 let state = Store.slice("permit");
 function save() { Store.save(); }
 function mergeState(r) {
-  for (const id in (r.mods || {})) { const a = state.mods[id], b = r.mods[id]; if (!a) state.mods[id] = b; else { UI.mergeScore(a, b, "best", 8); UI.mergeSkip(a, b); a.done = a.done || b.done; } }
+  for (const id in (r.mods || {})) { const a = state.mods[id], b = r.mods[id]; if (!a) state.mods[id] = b; else { UI.mergeScore(a, b, "best", 8); UI.mergeSkip(a, b); UI.mergeAct(a, b); UI.mergeTurn(a, b); if (a.scenBest || b.scenBest) UI.mergeScore(a, b, "scenBest", 5); if (a.scen || b.scen) a.scen = true; a.done = a.done || b.done; } }
   const seen = new Set(state.tests.map(t => t.at));
   for (const t of (r.tests || [])) if (!seen.has(t.at)) state.tests.push(t);
   state.tests.sort((x, y) => x.at - y.at); state.tests = state.tests.slice(-60);
@@ -45,13 +45,31 @@ function openMod(i, t) {
   Hub.nav("permit-module-" + m.id, tab);
   app.replaceChildren(UI.modHead({
     kind: "permit", word: "Module", m, sub: `Module ${m.id} of ${N}, about ${m.minutes} minutes`, s, done: s.done, cur: tab, back: home, go: k => openMod(i, k),
-    tabs: [["lesson", "Lesson"], ["quiz", "Quiz", s.done]],
+    tabs: [["lesson", "Lesson"], ...(ACT[m.id] ? [["activity", "Activities", activityTab.done(m.id)]] : []), ...(m.scenario ? [["scenario", "Scenario", s.scen]] : []), ["quiz", "Quiz", s.done]],
     skip: () => { skip(i); i + 1 < N ? openMod(i + 1) : home(); }, unskip: () => { UI.setSkip(s, false); save(); openMod(i, tab); }
   }), body);
-  if (tab === "lesson") lesson(m, body, i); else quizTab(m, body, i);
+  if (tab === "activity" && ACT[m.id]) activityTab(m, body, i); else if (tab === "scenario" && m.scenario) scenario(m, body, i); else if (tab === "quiz") quizTab(m, body, i); else lesson(m, body, i);
+  if (Lesson.is(m)) addSides(m, body, i, tab, s);
   window.scrollTo(0, 0);
 }
+const activityTab = makeActivityTab({ ms, ACT, save, openMod });
+function scenario(m, body, i) { Scenario.run({ sc: m.scenario, s: ms(m.id), body, save, next: ["Next: quiz", () => openMod(i, "quiz")] }); }
+// Left: where you are on this page. Right: help that fits the page. Activities, scenario and quiz never show key words.
+function addSides(m, body, i, tab, s) {
+  const C = Lesson.card, act = ACT[m.id], kinds = [...body.querySelectorAll("[data-act]")], qs = [...body.querySelectorAll("fieldset.q")];
+  const turns = () => m.lesson.filter(c => (s.turn || {})[c.id]).length, acts = () => kinds.filter(x => (s.act || {})[x.dataset.act]).length;
+  const todo = () => C("This module", Lesson.checklist([[`Your turns: ${turns()} of ${m.lesson.length}`, turns() === m.lesson.length], ["Activities", activityTab.done(m.id)], ["Scenario", s.scen], ["Quiz", s.done]]), el("p", {}, "Passing the quiz finishes the module. The rest is practice."));
+  const P = {
+    lesson: { title: "In this lesson", parts: m.lesson.map(c => ({ label: c.heading, node: document.getElementById(Lesson.id("permit", m, c)), done: () => (s.turn || {})[c.id] })),
+      right: k => [C("Key words here", el("dl", { class: "rwords" }, m.lesson[k].terms.map(([w, d]) => el("div", {}, el("dt", {}, w), el("dd", {}, d))))), C("On the road", el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }), el("p", {}, m.lesson[k].cue)), C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done"))] },
+    activity: { title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong pick tells you why, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] },
+    scenario: { title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished.")), todo()] },
+    quiz: { title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.best ? el("p", {}, `Best so far: ${s.best} of ${s.bestOf || 8}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } }
+  };
+  Lesson.sides(body, Object.assign({ kind: "permit" }, P[tab] || P.lesson));
+}
 function lesson(m, body, i) {
+  if (Lesson.is(m)) { Lesson.render({ kind: "permit", m, body, s: ms(m.id), save, next: ["Next: activities", () => openMod(i, "activity")] }); return; }
   body.append(el("section", { class: "les first" }, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g)))));
   for (const sec of m.lesson) body.append(el("div", { class: "card" }, el("h3", {}, sec.heading), el("p", {}, sec.text), sec.key && sec.key.length ? el("div", { class: "key" }, el("b", {}, "Remember:"), el("ul", {}, sec.key.map(k => el("li", {}, k)))) : null));
   body.append(el("button", { onclick: () => openMod(i, "quiz") }, "Take the quiz"));

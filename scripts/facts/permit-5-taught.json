@@ -1,0 +1,57 @@
+{
+ "match": {
+  "protected turn": "arrows",
+  "5-sided sign": "signs",
+  "diamond-shaped sign": "signs",
+  "white rectangular sign": "signs",
+  "right-of-way": "who",
+  "unmarked crosswalk": "cross"
+ },
+ "sort": [
+  "who",
+  "who",
+  "round",
+  "who",
+  "who",
+  "who",
+  "cross",
+  "cross"
+ ],
+ "decide": [
+  "lights",
+  "signs",
+  "round",
+  "signs"
+ ],
+ "quiz": [
+  "lights",
+  "lights",
+  "lights",
+  "arrows",
+  "who",
+  "cross",
+  "round",
+  "cross",
+  "signs",
+  "walk"
+ ],
+ "scenario": [
+  [
+   "lights",
+   "cross"
+  ],
+  [
+   "arrows"
+  ],
+  [
+   "arrows"
+  ],
+  [
+   "who"
+  ],
+  [
+   "cross",
+   "who"
+  ]
+ ]
+}

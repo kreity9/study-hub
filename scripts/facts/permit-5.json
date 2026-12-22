@@ -1,0 +1,252 @@
+[
+ [
+  "Red means stop; right turn allowed after stopping unless a sign prohibits it",
+  "lights",
+  "After you stop, you may turn right, unless a sign says no."
+ ],
+ [
+  "Red arrow: stop and do not turn",
+  "lights",
+  "It means stop and do not turn."
+ ],
+ [
+  "Flashing red: stop, then go when safe",
+  "lights",
+  "A flashing red light means stop, then go when it is safe."
+ ],
+ [
+  "Yellow: caution, about to turn red, stop if you can do so safely",
+  "lights",
+  "The light is about to turn red, so stop if you can do so safely."
+ ],
+ [
+  "Flashing yellow: proceed with caution",
+  "lights",
+  "Flashing yellow means proceed with caution."
+ ],
+ [
+  "Flashing yellow: no stop needed",
+  "lights",
+  "You do not need to stop."
+ ],
+ [
+  "Green: go, but still stop for any vehicle, bicyclist or pedestrian in the intersection",
+  "lights",
+  "you must still stop for any vehicle, bicyclist or pedestrian in the intersection"
+ ],
+ [
+  "Green arrow: go in its direction, protected turn",
+  "arrows",
+  "A green arrow means go the way it points. It gives you a protected turn."
+ ],
+ [
+  "Oncoming vehicles face a red light",
+  "arrows",
+  "Oncoming vehicles face a red light while you turn."
+ ],
+ [
+  "Yellow arrow: protected time ending",
+  "arrows",
+  "A yellow arrow means the protected time is ending."
+ ],
+ [
+  "Finish the turn cautiously if you cannot stop safely",
+  "arrows",
+  "If you cannot stop safely, finish your turn with caution."
+ ],
+ [
+  "Flashing yellow arrow: turn left after yielding to oncoming traffic",
+  "arrows",
+  "you may turn left after yielding to oncoming traffic"
+ ],
+ [
+  "Light not working: stop as if STOP signs in all directions, then proceed carefully",
+  "arrows",
+  "stop as if there were STOP signs in all directions, and go on carefully"
+ ],
+ [
+  "WALK or walking person: may cross",
+  "walk",
+  "WALK, or the walking person, means you may cross."
+ ],
+ [
+  "DON'T WALK or raised hand: may not cross",
+  "walk",
+  "DON'T WALK, or the raised hand, means you may not cross."
+ ],
+ [
+  "Flashing DON'T WALK: do not start crossing, the light will change",
+  "walk",
+  "A flashing DON'T WALK means do not start crossing, because the light will change."
+ ],
+ [
+  "Drivers must still yield to pedestrians while it flashes",
+  "walk",
+  "Drivers must still yield to pedestrians while it flashes."
+ ],
+ [
+  "Numbers count down the seconds left",
+  "walk",
+  "They count down the seconds left to cross."
+ ],
+ [
+  "No pedestrian signals: obey the vehicle signals",
+  "walk",
+  "If there are no pedestrian signals, obey the vehicle signals."
+ ],
+ [
+  "Obey all warning signs regardless of shape or color",
+  "signs",
+  "Obey all warning signs, regardless of shape or color."
+ ],
+ [
+  "STOP: full stop before the crosswalk or limit line",
+  "signs",
+  "make a full stop before the crosswalk or limit line"
+ ],
+ [
+  "STOP: check traffic in all directions",
+  "signs",
+  "Then check traffic in all directions."
+ ],
+ [
+  "YIELD: slow down, be ready to stop",
+  "signs",
+  "A red YIELD sign means slow down and be ready to stop."
+ ],
+ [
+  "DO NOT ENTER and WRONG WAY: going against traffic",
+  "signs",
+  "DO NOT ENTER and WRONG WAY mean you are going against traffic."
+ ],
+ [
+  "Red reflectors at night tell you that",
+  "signs",
+  "red road reflectors in your headlights tell you the same thing"
+ ],
+ [
+  "Yellow and black round or X: railroad crossing",
+  "signs",
+  "round or shaped like an X means a railroad crossing ahead"
+ ],
+ [
+  "5-sided: near a school",
+  "signs",
+  "A 5-sided sign means you are near a school."
+ ],
+ [
+  "Diamond: warns of specific road conditions",
+  "signs",
+  "A diamond-shaped sign warns of specific road conditions"
+ ],
+ [
+  "White rectangle: rules you must obey",
+  "signs",
+  "A white rectangular sign gives a rule you must obey."
+ ],
+ [
+  "First to arrive has the right-of-way",
+  "who",
+  "The vehicle that arrives at the intersection first has the right-of-way."
+ ],
+ [
+  "Same time: give way to vehicle, pedestrian or bicyclist on your right",
+  "who",
+  "Give way to the vehicle, pedestrian or bicyclist on your right."
+ ],
+ [
+  "Four-way stop: stop first, then the same rule",
+  "who",
+  "At a four-way stop, everyone stops first. Then you use the same rule."
+ ],
+ [
+  "T intersection with no signs: through road first",
+  "who",
+  "At a T intersection with no signs, traffic on the through road has the right-of-way."
+ ],
+ [
+  "Turning left: give way to pedestrians and close approaching vehicles",
+  "who",
+  "When you turn left, give way to pedestrians. Also give way to approaching vehicles that are close enough to be dangerous."
+ ],
+ [
+  "Pedestrians always have the right-of-way",
+  "who",
+  "Pedestrians always have the right-of-way."
+ ],
+ [
+  "Roundabout: one direction around a central island",
+  "round",
+  "Traffic moves in one direction around a central island."
+ ],
+ [
+  "Counterclockwise",
+  "round",
+  "That direction is counterclockwise"
+ ],
+ [
+  "Slow down as you approach",
+  "round",
+  "Slow down as you approach."
+ ],
+ [
+  "Yield to all traffic already in it",
+  "round",
+  "Yield to all traffic already in the roundabout."
+ ],
+ [
+  "Enter when there is a big enough gap",
+  "round",
+  "Enter when there is a big enough gap."
+ ],
+ [
+  "Do not stop or pass inside",
+  "round",
+  "Do not stop or pass inside."
+ ],
+ [
+  "Signal when you change lanes or exit",
+  "round",
+  "Signal when you change lanes or exit."
+ ],
+ [
+  "Missed exit: continue around until you return to it",
+  "round",
+  "If you miss your exit, continue around until you return to it."
+ ],
+ [
+  "Right-of-way in marked or unmarked crosswalks",
+  "cross",
+  "That is true for marked ones, with paint, and unmarked ones, with no paint."
+ ],
+ [
+  "Must slow or stop for any pedestrian crossing",
+  "cross",
+  "You must slow or stop for any pedestrian who is crossing."
+ ],
+ [
+  "Do not pass a vehicle stopped at a crosswalk",
+  "cross",
+  "Do not pass a vehicle stopped at a crosswalk."
+ ],
+ [
+  "Guide dogs or white canes: right-of-way at all times",
+  "cross",
+  "They have the right-of-way at all times."
+ ],
+ [
+  "Do not honk at them or stop in the middle of a crosswalk",
+  "cross",
+  "Do not honk at them, and do not stop in the middle of a crosswalk."
+ ],
+ [
+  "Steep narrow road, neither can pass: uphill has the right-of-way",
+  "cross",
+  "The vehicle facing uphill has the right-of-way."
+ ],
+ [
+  "The downhill vehicle backs up",
+  "cross",
+  "The downhill vehicle backs up"
+ ]
+]

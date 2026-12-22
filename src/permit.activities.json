@@ -1,0 +1,163 @@
+{
+ "5": {
+  "match": {
+   "title": "Road words and signs",
+   "intro": "Tap a word or a sign, then tap what it means.",
+   "pairs": [
+    [
+     "protected turn",
+     "oncoming vehicles face a red light while you turn"
+    ],
+    [
+     "5-sided sign",
+     "you are near a school"
+    ],
+    [
+     "diamond-shaped sign",
+     "warns of road conditions, like a curve"
+    ],
+    [
+     "white rectangular sign",
+     "gives a rule you must obey"
+    ],
+    [
+     "right-of-way",
+     "who goes first"
+    ],
+    [
+     "unmarked crosswalk",
+     "a place to cross with no painted lines"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Whose turn is it?",
+   "intro": "You are the driver each time. Put every moment under the one who goes first.",
+   "groups": [
+    "You go first",
+    "The other driver goes first",
+    "The person on foot goes first"
+   ],
+   "items": [
+    {
+     "t": "You reach a four-way stop a few seconds before a delivery van does.",
+     "g": 0,
+     "why": "First to arrive goes first. You still make your full stop."
+    },
+    {
+     "t": "You are on the road that keeps going. A car waits on a small road that ends there. There are no signs.",
+     "g": 0,
+     "why": "At a T intersection with no signs, the through road has the right-of-way."
+    },
+    {
+     "t": "You are going around inside a roundabout. A car waits to come in.",
+     "g": 0,
+     "why": "Cars that want to enter must yield to traffic already in the roundabout."
+    },
+    {
+     "t": "Your road ends at a T with no signs. A car is coming along the other road.",
+     "g": 1,
+     "why": "The other car is on the through road, so it has the right-of-way."
+    },
+    {
+     "t": "You pull up to a four-way stop. A bus is already stopped on the left side.",
+     "g": 1,
+     "why": "The bus arrived first, so it goes first."
+    },
+    {
+     "t": "Your light is solid green and you want to turn left. A motorcycle is coming toward you, very close.",
+     "g": 1,
+     "why": "When you turn left, you give way to approaching vehicles that are close enough to be dangerous."
+    },
+    {
+     "t": "A woman with a guide dog steps into the road ahead of you.",
+     "g": 2,
+     "why": "People using guide dogs have the right-of-way at all times."
+    },
+    {
+     "t": "A runner crosses on painted lines in the middle of the block.",
+     "g": 2,
+     "why": "Painted lines make it a crosswalk, even away from a corner. Pedestrians have the right-of-way there."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do behind the wheel. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "Your lane has its own light, and it shows a red arrow to the right. You want to turn right, and the street is empty.",
+     "answer": 1,
+     "options": [
+      {
+       "t": "Stop, then turn right, since no one is coming.",
+       "why": "That works for a solid red light. A red arrow means stop and do not turn."
+      },
+      {
+       "t": "Stop, then wait until the red arrow goes away.",
+       "why": "A red arrow means stop and do not turn, even when the street is empty."
+      },
+      {
+       "t": "Slow down, then turn if the street stays empty.",
+       "why": "You skipped the stop. A red arrow means stop, and do not turn."
+      }
+     ]
+    },
+    {
+     "q": "Your street meets a bigger one at a red YIELD sign. A pickup is coming along the bigger street.",
+     "answer": 0,
+     "options": [
+      {
+       "t": "Slow down, and stop if the pickup needs to pass.",
+       "why": "A YIELD sign means slow down and be ready to stop. You let the pickup go first."
+      },
+      {
+       "t": "Keep your speed, so that the pickup can slow down.",
+       "why": "You have the YIELD sign, so you are the one who slows down, not the pickup."
+      },
+      {
+       "t": "Pull out first, since the sign is only a warning.",
+       "why": "The sign tells you to let others go first. You slow down and get ready to stop."
+      }
+     ]
+    },
+    {
+     "q": "You are inside a roundabout. The car in front of you is very slow, and your exit is two roads away.",
+     "answer": 2,
+     "options": [
+      {
+       "t": "Pass it on the inside, then move over for your exit.",
+       "why": "Do not pass inside a roundabout. Stay behind until you exit."
+      },
+      {
+       "t": "Stop for a moment, so a gap opens in front of you.",
+       "why": "Do not stop inside a roundabout. Cars behind you do not expect it."
+      },
+      {
+       "t": "Stay behind it, then signal when you come to your exit.",
+       "why": "You do not stop or pass inside. You signal when you exit."
+      }
+     ]
+    },
+    {
+     "q": "You come to a STOP sign on a quiet street. There is a painted crosswalk, and nobody is around.",
+     "answer": 0,
+     "options": [
+      {
+       "t": "Stop fully before the crosswalk, then look every way.",
+       "why": "A STOP sign means a full stop before the crosswalk or limit line, then a check in all directions."
+      },
+      {
+       "t": "Stop on top of the crosswalk, where you can see more.",
+       "why": "Your full stop comes before the crosswalk. People need that space to walk."
+      },
+      {
+       "t": "Slow to a crawl, then go on, since nobody is around.",
+       "why": "An empty street does not change the rule. A STOP sign always means a full stop."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

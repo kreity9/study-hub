@@ -185,6 +185,9 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px
 .words>div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .words dt{font-weight:700}.words dd{margin:0}
 .lfig{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sgn{display:flex;gap:16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.sgn svg{flex:none;width:68px;height:82px}.sgn b,.sgn span{display:block}.sgn span{margin-top:2px;font-size:16px}.signs.one{grid-template-columns:1fr}.signs.one .sgn{justify-content:center;font-size:21px}.signs.one svg{width:104px;height:125px}.roadpic{display:block;width:100%;height:auto;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.blink{animation:blink 1.6s steps(1) infinite}@keyframes blink{60%{opacity:.18}}}
+@media (max-width:640px){.signs{grid-template-columns:1fr}}
 .lfig figcaption{margin-top:12px;color:var(--mute);font-size:15px}
 .stab{display:grid;gap:8px}
 .shead,.sline{display:grid;grid-template-columns:84px 92px 1fr 54px;gap:12px;align-items:center}
@@ -258,9 +261,12 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .rail ul.rgoals{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:6px;margin-top:10px}
 .rail ol.rtry{list-style:decimal;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:8px}
 .sd-llm .side.l::before{background-image:url(img/side-llm-left-day.webp)}.sd-llm .side.r::before{background-image:url(img/side-llm-right-day.webp)}
+.sd-permit .side.l::before{background-image:url(img/side-permit-left-day.webp)}.sd-permit .side.r::before{background-image:url(img/side-permit-right-day.webp)}
 }
 @media (min-width:1300px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .sd-llm .side.l::before{background-image:url(img/side-llm-left-night.webp)}:root:not([data-theme=light]) .sd-llm .side.r::before{background-image:url(img/side-llm-right-night.webp)}}
+@media (min-width:1300px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .sd-permit .side.l::before{background-image:url(img/side-permit-left-night.webp)}:root:not([data-theme=light]) .sd-permit .side.r::before{background-image:url(img/side-permit-right-night.webp)}}
 @media (min-width:1300px){:root[data-theme=dark] .sd-llm .side.l::before{background-image:url(img/side-llm-left-night.webp)}:root[data-theme=dark] .sd-llm .side.r::before{background-image:url(img/side-llm-right-night.webp)}}
+@media (min-width:1300px){:root[data-theme=dark] .sd-permit .side.l::before{background-image:url(img/side-permit-left-night.webp)}:root[data-theme=dark] .sd-permit .side.r::before{background-image:url(img/side-permit-right-night.webp)}}
 @media (max-width:699px){
 .words>div{grid-template-columns:1fr;gap:2px}
 .steps{grid-template-columns:1fr 1fr}

@@ -47,14 +47,14 @@ def add_videos(course, folder):
 
 
 py, llm, permit = load("py.content.json"), load("llm.content.json"), load("permit.content.json")
-py_act, llm_act = load("py.activities.json"), load("llm.activities.json")
+py_act, llm_act, permit_act = load("py.activities.json"), load("llm.activities.json"), load("permit.activities.json")
 az, az_act = load("azure.content.json"), load("azure.activities.json")
 nv_py, nv_llm, nv_az = add_videos(py, "py"), add_videos(llm, "llm"), add_videos(az, "azure")
 
 pyengine_js = sub_once(read("pyengine.js"), {"__PY_HARNESS__": esc(read("pyharness.py"))})
 py_js = sub_once(read("py.js"), {"__PY_CONTENT__": esc(py), "__PY_ACT__": esc(py_act), "__GH_LIVE__": "true" if GH_LIVE else "false"})
 llm_js = sub_once(read("llm.js"), {"__LLM_CONTENT__": esc(llm), "__LLM_ACT__": esc(llm_act)})
-permit_js = sub_once(read("permit.js"), {"__PERMIT_CONTENT__": esc(permit)})
+permit_js = sub_once(read("permit.js"), {"__PERMIT_CONTENT__": esc(permit), "__PERMIT_ACT__": esc(permit_act)})
 azure_js = sub_once(read("azure.js"), {"__AZ_CONTENT__": esc(az), "__AZ_ACT__": esc(az_act)})
 
 out = sub_once(read("shell.html"), {
@@ -63,7 +63,9 @@ out = sub_once(read("shell.html"), {
     "/*UI_JS*/": read("ui.js"),
     "/*LESSON_JS*/": read("lesson.js"),
     "/*ACTIVITIES_JS*/": read("activities.js"),
+    "/*SIGNS_JS*/": read("signs.js"),
     "/*SCENARIO_JS*/": read("scenario.js"),
+    "/*STREET_JS*/": read("street.js"),
     "/*PYENGINE_JS*/": pyengine_js,
     "/*PY_JS*/": py_js,
     "/*LLM_JS*/": llm_js,

@@ -50,7 +50,7 @@ const TOY = {
   pick(t, box) {
     const out = el("div", {}), say = el("p", { class: "aft", role: "status" }), bs = t.picks.map((p, i) => el("button", { class: "alt", type: "button", "aria-pressed": "false", onclick: () => draw(i) }, p.label));
     const draw = i => { const p = t.picks[i]; bs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); out.replaceChildren(...[p.show ? p.show.map(x => el("p", { class: "slip" }, x)) : null, p.fig ? FIG[p.fig.kind](p.fig) : null].flat().filter(Boolean)); say.textContent = p.after; };
-    draw(0); box.append(el("div", { class: "row2 picks" }, bs), out, say, t.note ? el("small", {}, t.note) : null);
+    draw(0); box.append(el("div", { class: "row2 picks" }, bs), out, say, ...(t.note ? [el("small", {}, t.note)] : []));
   },
   // tick parts of a work order, watch what is left to guess
   build(t, box) {
@@ -160,5 +160,5 @@ document.addEventListener("hub:save", () => { if (on()) live.draw(); });
 const card = (h, ...k) => el("section", { class: "rcard" }, el("h2", {}, h), k);
 const meter = (n, of, what) => el("div", { class: "rmeter" }, el("p", {}, el("b", {}, `${n} of ${of}`), " " + what), el("div", { class: "bar" }, el("i", { style: `width:${of ? n / of * 100 : 0}%` })));
 const checklist = rows => el("ul", { class: "rlist" }, rows.map(([t, d]) => el("li", { class: d ? "did" : "" }, el("span", { class: "n" }, d ? UI.icon("check") : ""), t)));
-return { render, sides, card, meter, checklist, step: i => { if (on()) live.go(i); }, is: m => !!(m.lesson[0] && Array.isArray(m.lesson[0].idea)), id: sid };
+return { FIG, render, sides, card, meter, checklist, step: i => { if (on()) live.go(i); }, is: m => !!(m.lesson[0] && Array.isArray(m.lesson[0].idea)), id: sid };
 })();
