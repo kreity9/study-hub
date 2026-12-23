@@ -639,73 +639,105 @@
  },
  "7": {
   "match": {
-   "title": "Dictionary words",
-   "intro": "Match each dictionary word to what it means.",
+   "title": "Match the dictionary word to its job",
    "pairs": [
     [
      "key",
-     "the name you look up"
+     "The name you look something up by"
     ],
     [
      "value",
-     "the data stored under a key"
+     "What is stored under a name"
     ],
     [
      "get()",
-     "safe lookup that gives a default if missing"
+     "Looks something up and doesn't stop if it's missing"
     ],
     [
      "items()",
-     "loops over keys and values together"
+     "Gives both halves of each pair in a loop"
     ],
     [
      "del",
-     "removes an entry"
+     "Takes a pair out for good"
     ],
     [
      "KeyError",
-     "the error for asking for a missing key"
+     "What you see after asking for a name that isn't there"
     ]
    ]
   },
-  "order": {
-   "title": "The counting pattern",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Start with an empty dictionary called counts",
-    "Loop through the list of orders",
-    "Look up the drink's count with get() and a default of 0",
-    "Add 1 to that count",
-    "Store the new count back under the drink's key",
-    "Print counts to see the totals"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Write the pairs on paper, and change them as you go down the lines.",
    "items": [
     {
-     "before": "prices = {\"small\": 2.50, \"large\": 3.75}; print(prices[",
-     "answer": "\"large\"",
-     "after": "])",
-     "hint": "The key, in quotes"
+     "code": "fruit = {\"apple\": 2, \"pear\": 3}\nprint(fruit[\"apple\"] * 3 + fruit[\"pear\"])",
+     "hint": "Put in the numbers first: 2 times 3, plus 3.",
+     "why": "fruit[\"apple\"] is 2 and fruit[\"pear\"] is 3. So it's 6 plus 3.",
+     "output": "9"
     },
     {
-     "before": "stock = {\"mittens\": 3}; print(stock.",
-     "answer": "get",
-     "after": "(\"scarves\", 0))",
-     "hint": "Safe lookup method"
+     "code": "drawer = {\"pens\": 5}\ndrawer[\"pens\"] = drawer[\"pens\"] - 2\ndrawer[\"clips\"] = 10\nprint(drawer[\"pens\"])\nprint(len(drawer))",
+     "hint": "One value changes, and one new pair comes in.",
+     "why": "5 minus 2 is 3. With clips there are two pairs now.",
+     "output": "3\n2"
     },
     {
-     "before": "prices = {\"small\": 2, \"large\": 4}\nfor size, cost in prices.",
-     "answer": "items",
-     "after": "():\n    print(size, cost)",
-     "hint": "Gives key and value together"
+     "code": "team = {\"Al\": 4, \"Bea\": 7}\ntotal = 0\nfor points in team.values():\n    total = total + points\nprint(total)",
+     "hint": "values() leaves the names out.",
+     "why": "The loop sees 4 and then 7, and together that's 11.",
+     "output": "11"
     },
     {
-     "before": "A dictionary stores values under names called",
-     "answer": "keys",
-     "after": "and each one has a value.",
-     "hint": "Plural, like a keychain"
+     "code": "color = {\"Mo\": \"blue\"}\nprint(color.get(\"Mo\", \"none\"))\nprint(color.get(\"Li\", \"none\"))",
+     "hint": "Who is in there, and who isn't?",
+     "why": "Mo is there, so you get blue. Li is missing, so you get none.",
+     "output": "blue\nnone"
+    },
+    {
+     "code": "counts = {}\nfor word in [\"hi\", \"yo\", \"hi\"]:\n    counts[word] = counts.get(word, 0) + 1\nfor word, n in counts.items():\n    print(word, n)",
+     "hint": "Make a tally of the words. Each word gets one line at the end.",
+     "why": "hi was there twice and yo once. They come out in the order they first showed up.",
+     "output": "hi 2\nyo 1"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, look at what happens, and repair it.",
+   "items": [
+    {
+     "goal": "It should print the capital of Peru: Lima",
+     "code": "capital = {\"Peru\": \"Lima\", \"Kenya\": \"Nairobi\"}\nprint(capital[Peru])",
+     "tests": "assert __out__.strip() == \"Lima\", \"It should print Lima. It prints: \" + (__out__ or \"nothing\")\nassert \"capital[\" in __src__ or \"capital.get\" in __src__, \"Let the dictionary give the answer.\"\nprint(\"PASS\")",
+     "hint": "Without quotes, Python thinks Peru is a variable.",
+     "solution": "capital = {\"Peru\": \"Lima\", \"Kenya\": \"Nairobi\"}\nprint(capital[\"Peru\"])",
+     "why": "The key is text, so it needs quotes."
+    },
+    {
+     "goal": "It should print when the shop closes on Sunday: 4",
+     "code": "closes = {\"Saturday\": 6, \"Sunday\": 4}\nday = \"sunday\"\nprint(closes[day])",
+     "tests": "assert __out__.strip() == \"4\", \"It should print 4. It prints: \" + (__out__ or \"nothing\")\nassert \"closes[\" in __src__ or \"closes.get\" in __src__, \"Look the day up in the dictionary.\"\nprint(\"PASS\")",
+     "hint": "Compare the day and the key, letter by letter.",
+     "solution": "closes = {\"Saturday\": 6, \"Sunday\": 4}\nday = \"Sunday\"\nprint(closes[day])",
+     "why": "A key has to match exactly, capitals too. closes[day.title()] works as well."
+    },
+    {
+     "goal": "It should add up the bill: 21",
+     "code": "bill = {\"rent a boat\": 15, \"ice cream\": 6}\nowed = 0\nfor cost in bill:\n    owed = owed + cost\nprint(owed)",
+     "tests": "assert __out__.strip() == \"21\", \"It should print 21. It prints: \" + (__out__ or \"nothing\")\nassert \"15\" in __src__ and \"6\" in __src__ and \"bill\" in __src__.split(\"owed\", 1)[1], \"Keep the bill and let the program add it up.\"\nprint(\"PASS\")",
+     "hint": "What does a plain loop give you, the names or the numbers?",
+     "solution": "bill = {\"rent a boat\": 15, \"ice cream\": 6}\nowed = 0\nfor cost in bill.values():\n    owed = owed + cost\nprint(owed)",
+     "why": "The plain loop handed over the text rent a boat. values() hands over the numbers."
+    },
+    {
+     "goal": "It should count the votes: {'yes': 2, 'no': 1}",
+     "code": "votes = [\"yes\", \"no\", \"yes\"]\nfor v in votes:\n    result = {}\n    result[v] = result.get(v, 0) + 1\nprint(result)",
+     "tests": "assert result != {\"yes\": 1}, \"Only the last vote is left. What happens to result in every round?\"\nassert result == {\"yes\": 2, \"no\": 1}, \"There should be 2 yes and 1 no. It says: \" + str(result)\nassert __out__.strip(), \"Print the result at the end.\"\nassert \"for \" in __src__, \"Keep the loop and repair it.\"\nprint(\"PASS\")",
+     "hint": "The dictionary gets emptied in each round. Where should it be made?",
+     "solution": "votes = [\"yes\", \"no\", \"yes\"]\nresult = {}\nfor v in votes:\n    result[v] = result.get(v, 0) + 1\nprint(result)",
+     "why": "Make the empty dictionary once, above the loop. Then it remembers the votes from before."
     }
    ]
   }
