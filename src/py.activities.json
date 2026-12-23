@@ -530,73 +530,109 @@
  },
  "6": {
   "match": {
-   "title": "Function words",
-   "intro": "Match each function word to its meaning.",
+   "title": "Match the function word to what it means",
    "pairs": [
     [
      "def",
-     "the keyword that creates a function"
+     "Starts a new function"
+    ],
+    [
+     "call",
+     "Runs a function that is already made"
     ],
     [
      "parameter",
-     "a name inside the parentheses that receives a value"
+     "The empty box named on the def line"
     ],
     [
      "argument",
-     "the value you pass in when you call"
+     "The value you put in the brackets of a call"
     ],
     [
      "return",
-     "hands a value back to the caller"
+     "Hands the answer back and ends the function"
     ],
     [
      "default value",
-     "used when the caller leaves an argument out"
+     "Gets used if you leave something out"
     ],
     [
      "local variable",
-     "only exists while the function runs"
+     "Lives only while the function runs"
     ]
    ]
   },
-  "order": {
-   "title": "How double(3) runs",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "def creates the function double",
-    "The code calls double(3)",
-    "The value 3 goes into the parameter n",
-    "The function works out n * 2",
-    "return hands the answer 6 back",
-    "The caller stores or prints the 6"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Jump into the function at each call, and come back with the answer.",
    "items": [
     {
-     "before": "def double(n):\n    ",
-     "answer": "return",
-     "after": " n * 2\nprint(double(4))",
-     "hint": "Hand the value back"
+     "code": "def stamp(word):\n    return \"[\" + word + \"]\"\n\nprint(stamp(\"paid\"))\nprint(stamp(\"sent\") + \"ok\")",
+     "hint": "The function puts a bracket on each side. Then the last line glues ok to the answer.",
+     "why": "stamp(\"sent\") hands back [sent], and ok goes right behind it.",
+     "output": "[paid]\n[sent]ok"
     },
     {
-     "before": "def say_hello():\n    print(\"hi\")\n\n",
-     "answer": "say_hello",
-     "after": "()",
-     "hint": "Call it by its name"
+     "code": "def add(a, b):\n    return a + b\n\nx = add(2, 3)\nprint(add(x, 10))",
+     "hint": "What is in x? That goes into the first box of the next call.",
+     "why": "x is 5. Then 5 plus 10 is 15.",
+     "output": "15"
     },
     {
-     "before": "You create a function with the keyword",
-     "answer": "def",
-     "after": "and then call it later.",
-     "hint": "Three letters"
+     "code": "def bus(people, seats=40):\n    return seats - people\n\nprint(bus(10))\nprint(bus(10, 15))",
+     "hint": "How many seats are there if nobody says a number?",
+     "why": "The first call uses 40 seats, so 30 are free. The second one hands over 15, so 5 are free.",
+     "output": "30\n5"
     },
     {
-     "before": "A variable created inside a function is",
-     "answer": "local",
-     "after": "and cannot be seen outside.",
-     "hint": "The opposite of outside"
+     "code": "def size(n):\n    if n > 10:\n        return \"big\"\n    return \"small\"\n\nprint(size(10))\nprint(size(11))",
+     "hint": "Is 10 more than 10?",
+     "why": "10 is not more than 10, so the first call goes on to small. 11 is big.",
+     "output": "small\nbig"
+    },
+    {
+     "code": "def grow(n):\n    n = n + 1\n    return n\n\nn = 5\ngrow(n)\nprint(n)\nprint(grow(n))",
+     "hint": "The n inside is a different box. And does anybody save the answer of the first call?",
+     "why": "Nobody saves the first answer, so n outside is still 5. The last line prints the answer itself, 6.",
+     "output": "5\n6"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, look at what happens, and repair it.",
+   "items": [
+    {
+     "goal": "It should print: Doors open at 9",
+     "code": "def notice():\n    print(\"Doors open at 9\")\n\nnotice",
+     "tests": "assert __out__.strip(), \"Still nothing on the screen. The function is made, but is it called?\"\nassert __out__.strip() == \"Doors open at 9\", \"It should print: Doors open at 9. It prints: \" + __out__\nassert \"def notice\" in __src__, \"Keep the function and call it.\"\nprint(\"PASS\")",
+     "hint": "Look at the last line. What is missing after the name?",
+     "solution": "def notice():\n    print(\"Doors open at 9\")\n\nnotice()",
+     "why": "Only the brackets make a call. The name alone does nothing."
+    },
+    {
+     "goal": "It should print the size of a carpet that is 4 by 3: 12",
+     "code": "def area(wide, long):\n    wide * long\n\nprint(area(4, 3))",
+     "tests": "assert __out__.strip() != \"None\", \"It still prints None. The function does the math but doesn't hand it back.\"\nassert __out__.strip() == \"12\", \"It should print 12. It prints: \" + __out__\nassert area(5, 2) == 10, \"area(5, 2) should give back 10.\"\nprint(\"PASS\")",
+     "hint": "None means the function handed back nothing.",
+     "solution": "def area(wide, long):\n    return wide * long\n\nprint(area(4, 3))",
+     "why": "The math was right. Without return, the answer never left the function."
+    },
+    {
+     "goal": "It should print: Taxi for Jo",
+     "code": "taxi(\"Jo\")\n\ndef taxi(name):\n    print(\"Taxi for \" + name)",
+     "tests": "assert __out__.strip() == \"Taxi for Jo\", \"It should print: Taxi for Jo. It prints: \" + (__out__ or \"nothing\")\nassert \"def taxi\" in __src__, \"Keep the function. It only stands in the wrong place.\"\nprint(\"PASS\")",
+     "hint": "Python reads from top to bottom. Does it know taxi on line 1?",
+     "solution": "def taxi(name):\n    print(\"Taxi for \" + name)\n\ntaxi(\"Jo\")",
+     "why": "Make the function first, call it after. Now Python knows the name."
+    },
+    {
+     "goal": "It should add up all the points in the list: 12",
+     "code": "def add_points(points):\n    total = 0\n    for p in points:\n        total = total + p\n        return total\n\nprint(add_points([3, 4, 5]))",
+     "tests": "assert __out__.strip() != \"3\", \"It still stops after the first number. When does the function reach return?\"\nassert __out__.strip() == \"12\", \"It should print 12. It prints: \" + __out__\nassert add_points([1, 1, 1, 1]) == 4, \"It should work for other lists too. add_points([1, 1, 1, 1]) should be 4.\"\nprint(\"PASS\")",
+     "hint": "return ends the function, and it stands inside the loop.",
+     "solution": "def add_points(points):\n    total = 0\n    for p in points:\n        total = total + p\n    return total\n\nprint(add_points([3, 4, 5]))",
+     "why": "With return below the loop, all rounds are done before the answer goes out."
     }
    ]
   }
