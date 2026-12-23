@@ -158,7 +158,7 @@ print("PASS")''',
 ]
 
 QUIZ = [
- dict(q="What does print() do?", options=["Sends a page to a printer", "Shows something on the screen", "Saves a value for later", "Makes a comment"], answer=1, why="print() shows whatever is inside the brackets on the screen."),
+ dict(q="What does print() do?", options=["Sends a page to your printer", "Shows something on the screen", "Saves a value under a name", "Leaves a note Python will skip"], answer=1, why="print() shows whatever is inside the brackets on the screen."),
  dict(q="What does this print?", code='x = 5\ny = x + 2\nprint(y)', options=["5", "x + 2", "7", "y"], answer=2, why="x is 5, so x + 2 is 7. That goes in y, and print(y) shows what's in y."),
  dict(q="What does this print?", code='print("snow" + "man")', options=["snowman", "snow man", "snow + man", "Error"], answer=0, why="+ glues two strings together and adds no space."),
  dict(q="Which name is allowed for a variable?", options=["2snow", "snow-depth", "snow depth", "snow_depth"], answer=3, why="No number at the front, no dashes and no spaces. An underscore is fine."),
@@ -166,7 +166,7 @@ QUIZ = [
  dict(q="What does this print?", code='score = 10\nscore = score + 5\nscore = score + 5\nprint(score)', options=["10", "15", "20", "Error"], answer=2, why="10 becomes 15, and then 15 becomes 20. Python always uses the newest value."),
  dict(q="What does this print?", code='print("Go")\n# print("Stop")\nprint("Slow")', options=["Go, Slow", "Go, Stop, Slow", "Stop", "Go, # print(\"Stop\"), Slow"], answer=0, why="The line that starts with # is a comment, so Python skips it."),
  dict(q="What type is 28.5?", options=["str", "int", "bool", "float"], answer=3, why="It's a number with a decimal point, and that is a float."),
- dict(q="This program stops with an error. Why?", code='age = 19\nprint("Age: " + age)', options=["The name age is not allowed", "You can't glue text to a number. It needs str(age)", "print() can't show numbers", "The quotes should be single quotes"], answer=1, why="\"Age: \" is text and age is a number. str(age) turns the number into text so + works.", breaks=True),
+ dict(q="This program stops with an error. Why?", code='age = 19\nprint("Age: " + age)', options=["You can't use age as a name here", "You can't glue text to a number", "You can't show numbers with print()", "You can't have a space in quotes"], answer=1, why="\"Age: \" is text and age is a number. str(age) turns the number into text so + works.", breaks=True),
  dict(q="What does this print?", code='price = 75\nprint("price")', options=["75", "Error", "price", "\"price\""], answer=2, why="The quotes make it the word price. Take the quotes off to see what's in the box."),
 ]
 
@@ -188,3 +188,51 @@ ACT = dict(
   dict(goal="This should print: It's a powder day", code="print('It's a powder day')", tests='assert __out__.strip()=="It\'s a powder day", "It should print: It\'s a powder day"\nprint("PASS")', hint="The apostrophe ends the text too early. What other kind of quotes can you use?", solution='print("It\'s a powder day")', why="Inside double quotes, an apostrophe is just a letter.")]))
 
 MINUTES = 60
+PICTURE = dict(src="img/pic/py-1.webp", alt="A wooden message board on two posts in the snow, with a small roof, blank paper notes pinned to it and a lantern on the side",
+  text="A program is a list of instructions. The first one you learn puts a message on the screen, like a note on this board.")
+
+STORY = dict(title="The sign at the beginner hill",
+ setup=["Mateo teaches people who have never been on skis. Next to the small hill stands a big electric sign, and a few lines of Python decide what it says.",
+        "The person who wrote those lines has moved away. This morning the sign still shows last week's numbers, and new skiers keep walking to the wrong side of the hill.",
+        "Mateo knows you've started to learn Python. The first lesson begins in half an hour."],
+ needs="What the sign needs",
+ picture=dict(src="img/pic/py-1-story.webp", alt="A gentle snowy beginner hill with small colored flags, a row of short skis standing in the snow, and a big dark sign on two posts with no text"),
+ steps=[
+  dict(happened="The number of learners shows up in three places: at the top, next to the clock and at the bottom. Somebody has changed only two of them, so the sign says 9 and also 6.",
+   see=["The number is different every day", "All three places should always agree"], need="Change the number once, and all three places follow.",
+   ask="How should the program keep the number?",
+   options=[dict(t="Type it into all of the three print lines by hand", why="That's how it went wrong. Three places to change means that one day you'll forget one."),
+            dict(t="Save it in a variable and print that three times", why="You change one line, and every place that uses the name shows the new number."),
+            dict(t="Write it in a comment right above the three lines", why="Python skips comments. The three lines would never find out about the new number.")],
+   answer=1),
+  dict(happened="It works, and learners is 9. Then two more people come running with their boots still open. Mateo wants the program to work out the new number.",
+   see=["learners holds 9", "The next line of the program is print(learners)"], need="The sign should say 11.",
+   ask="Which line goes in between?", codeopts=True,
+   options=[dict(t="learners + 2", why="Python works out 11 and then throws it away. The box still holds 9, so the sign says 9."),
+            dict(t="learners = +2", why="This puts a plain 2 in the box. The 9 people from before are gone."),
+            dict(t="learners += 2", why="It takes the old number, adds 2 and saves it under the same name. Now the box holds 11.")],
+   answer=2, check=dict(code='learners = 9\n@@\nprint(learners)', tests='assert __out__=="11"\nprint("PASS")')),
+  dict(happened="Skis cost extra today, 5 dollars on top of the normal price. You add the 5, and the program stops with a TypeError.",
+   see=["The error is on line 2", "Line 1 ran without any trouble"], need="Find out why Python can't add the 5.",
+   code='price = "39.50"\nprint(price + 5)', breaks=True,
+   ask="What's wrong?",
+   options=[dict(t="The price has quotes around it, so it's text", why="Right. Text and a number don't go together with +. Take the quotes off, and 39.50 is a float."),
+            dict(t="The price has a decimal point, and 5 doesn't", why="That's no problem. Python can add a float and an int, so 39.50 + 5 works fine without the quotes."),
+            dict(t="The price must be saved again before adding", why="You can use a variable in math as often as you like. Saving is only needed if it should change.")],
+   answer=0),
+  dict(happened="The sign also says that the rope tow is closed. It's running today, but tomorrow it will be closed again. Mateo doesn't want to type that line a second time.",
+   see=["The line is print(\"Rope tow is closed\")", "The lines above and below it should stay"], need="Not on the sign today, but still in the code for tomorrow.",
+   ask="What do you turn the line into?", codeopts=True,
+   options=[dict(t='# print("Rope tow is closed")', why="Python skips the whole line now. Tomorrow Mateo takes the # away, and the line is back."),
+            dict(t='print("# Rope tow is closed")', why="Between quotes, # is a normal character. The message would show up with a # in front."),
+            dict(t='print(# "Rope tow is closed")', why="Python stops reading at the #. The closing bracket is gone too, so you get an error.")],
+   answer=0, check=dict(code='print("Welcome")\n@@\nprint("Ski slowly")', tests='assert __out__=="Welcome\\nSki slowly"\nassert "closed" in __src__\nprint("PASS")')),
+  dict(happened="Last one. The sign should tell people where to go. The gate changes every day, so its number is in a variable. Your first try said: Meet at gate3at 2",
+   see=["gate holds the number 3", "There are no spaces around the 3"], need="The sign should say: Meet at gate 3 at 2",
+   ask="What goes inside print()?", codeopts=True,
+   options=[dict(t='"Meet at gate" + " str(gate) " + "at 2"', why="With quotes around it, str(gate) is only text. The sign would show those letters, and not the 3."),
+            dict(t='"Meet at gate " + str(gate) + " at 2"', why="str() turns the 3 into text, and the two spaces inside the quotes keep the words apart."),
+            dict(t='"Meet at gate" + " " + gate + " at 2"', why="The spaces are right. But gate is a number, and you can't glue a number to text.")],
+   answer=1, check=dict(code='gate = 3\nprint(@@)', tests='assert __out__=="Meet at gate 3 at 2"\nprint("PASS")')),
+ ],
+ end="At nine o'clock, eleven people stand at gate 3 and not one is on the wrong side. Mateo looks up at the sign, then at you, and asks if you're free tomorrow.")
