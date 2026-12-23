@@ -320,73 +320,105 @@
  },
  "4": {
   "match": {
-   "title": "Loop vocabulary",
-   "intro": "Match each loop word to what it does.",
+   "title": "Match the loop word to its job",
    "pairs": [
     [
      "for loop",
-     "goes through items one at a time"
+     "Goes through items one at a time"
     ],
     [
      "while loop",
-     "repeats as long as its condition is True"
+     "Repeats as long as its question is True"
     ],
     [
      "range()",
-     "makes numbers up to, not including, the stop"
+     "Makes numbers, and leaves out the stop"
     ],
     [
      "break",
-     "ends the loop immediately"
+     "Ends the whole loop at once"
     ],
     [
      "continue",
-     "skips to the next round"
+     "Drops this round and starts the next"
     ],
     [
      "accumulator",
-     "a variable that builds up a total"
+     "A variable that builds up a total"
     ]
    ]
   },
-  "order": {
-   "title": "How a while loop runs (count = 3)",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Python checks the condition, count > 0",
-    "It is True, so the indented block runs",
-    "The block prints count",
-    "The block lowers count by 1",
-    "Python jumps back and checks the condition again",
-    "When the condition is False, the loop ends and the next line runs"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Go round by round, and type exactly what shows on the screen.",
    "items": [
     {
-     "before": "for i in range(",
-     "answer": "3",
-     "after": "):\n    print(i)",
-     "hint": "Repeats three times"
+     "code": "for i in range(4):\n    print(i * 2)",
+     "hint": "i is 0, then 1, then 2, then 3. Double each one.",
+     "why": "Four rounds that start at 0, so the doubles are 0, 2, 4 and 6.",
+     "output": "0\n2\n4\n6"
     },
     {
-     "before": "total = ",
-     "answer": "0",
-     "after": "\nfor n in [2, 5]:\n    total = total + n\nprint(total)",
-     "hint": "Where an accumulator starts"
+     "code": "for mile in range(2, 9, 3):\n    print(mile)",
+     "hint": "Start at 2 and jump by 3. Stop before 9.",
+     "why": "2, then 5, then 8. The next one would be 11, and that's past the stop.",
+     "output": "2\n5\n8"
     },
     {
-     "before": "for day in range(1, 8):\n    if day == 3:\n        ",
-     "answer": "continue",
-     "after": "\n    print(day)",
-     "hint": "Skip just this round"
+     "code": "n = 10\nwhile n > 1:\n    n = n // 2\n    print(n)",
+     "hint": "Cut n in half each round, and drop anything after the point. When is n not bigger than 1?",
+     "why": "10 becomes 5, then 2, then 1. Now 1 is not bigger than 1, so the loop ends.",
+     "output": "5\n2\n1"
     },
     {
-     "before": "A while loop that never stops is called an infinite",
-     "answer": "loop",
-     "after": "and you stop it with the stop button.",
-     "hint": "Another word for repeat"
+     "code": "for n in range(1, 7):\n    if n % 2 == 0:\n        continue\n    if n == 5:\n        break\n    print(n)\nprint(\"out\")",
+     "hint": "Even numbers get skipped. What happens at 5?",
+     "why": "1 and 3 print. 2 and 4 are skipped, and at 5 the loop is over before the print.",
+     "output": "1\n3\nout"
+    },
+    {
+     "code": "line = \"\"\nfor letter in \"tap\":\n    line = letter + line\nprint(line)",
+     "hint": "Each new letter goes in front of what is already there.",
+     "why": "First t, then at, then pat. Putting each letter in front turns the word around.",
+     "output": "pat"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, look at what happens, and repair it.",
+   "items": [
+    {
+     "goal": "It should light candles 1 to 6, one per line. The last line should be: Candle 6",
+     "code": "for candle in range(1, 6):\n    print(\"Candle\", candle)",
+     "tests": "L = __out__.split(\"\\n\")\nassert L[0] == \"Candle 1\", \"The first line should be Candle 1. It says: \" + L[0]\nassert L[-1] == \"Candle 6\", \"The last line should be Candle 6. It says: \" + L[-1]\nprint(\"PASS\")",
+     "hint": "The stop number is never included. What should it be?",
+     "solution": "for candle in range(1, 7):\n    print(\"Candle\", candle)",
+     "why": "With 7 as the stop, 6 is the last number you get."
+    },
+    {
+     "goal": "It should count an elevator down: 3, 2, 1, and then Lobby.",
+     "code": "level = 3\nwhile level > 0:\n    print(level)\nprint(\"Lobby\")",
+     "tests": "assert __out__.split() == [\"3\", \"2\", \"1\", \"Lobby\"], \"It should print 3, 2, 1, Lobby. It starts with: \" + \" \".join(__out__.split()[:5])\nprint(\"PASS\")",
+     "hint": "Does anything in the block ever change level?",
+     "solution": "level = 3\nwhile level > 0:\n    print(level)\n    level = level - 1\nprint(\"Lobby\")",
+     "why": "Now level gets smaller every round, so the question turns False at 0."
+    },
+    {
+     "goal": "It should add up the eggs from 4 hens, where each hen lays 2. The answer is 8.",
+     "code": "for hen in range(4):\n    eggs = eggs + 2\nprint(eggs)",
+     "tests": "assert __out__.strip() == \"8\", \"It should print 8 one time. It prints: \" + __out__\nassert \"for \" in __src__, \"Keep the loop and repair it.\"\nprint(\"PASS\")",
+     "hint": "Python has never heard of eggs in round one. What should it start with, and where?",
+     "solution": "eggs = 0\nfor hen in range(4):\n    eggs = eggs + 2\nprint(eggs)",
+     "why": "eggs has to exist before the loop, and it starts at 0."
+    },
+    {
+     "goal": "It should fill a jar one marble at a time, from 1 to 5, and then say Jar is full.",
+     "code": "marbles = 0\nwhile marbles > 5:\n    marbles = marbles + 1\n    print(marbles)\nprint(\"Jar is full\")",
+     "tests": "assert __out__.split(\"\\n\")[:-1] == [\"1\", \"2\", \"3\", \"4\", \"5\"], \"Above the last line it should print 1 to 5. It prints: \" + \" \".join(__out__.split(\"\\n\")[:-1][:8])\nprint(\"PASS\")",
+     "hint": "The loop never starts. Is 0 bigger than 5?",
+     "solution": "marbles = 0\nwhile marbles < 5:\n    marbles = marbles + 1\n    print(marbles)\nprint(\"Jar is full\")",
+     "why": "While there are fewer than 5 marbles, the loop goes on."
     }
    ]
   }

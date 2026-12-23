@@ -32,7 +32,7 @@ def _go(code, tests, stdin):
         j = os.path.join(d, "job.json"); json.dump(dict(code=code, tests=tests, stdin=stdin), open(j, "w", encoding="utf-8"))
         b = os.path.join(d, "boot.py"); open(b, "w").write(BOOT)
         try: p = subprocess.run([PY, "-I", b, j], cwd=w, input="", capture_output=True, text=True, timeout=5)
-        except subprocess.TimeoutExpired: return "", "EndlessLoop: this program never stops"
+        except subprocess.TimeoutExpired: return "", "EndlessLoop: this loop never stops"
     return p.stdout.rstrip("\n"), p.stderr.strip()
 def run(code, stdin=""): return _go(code, None, stdin)
 def graded(code, tests, stdin=""):
