@@ -4,7 +4,7 @@ story = {
  'setup': ["Lena repairs guitars, violins and other instruments. Her helpers write short notes about each job. An AI app turns those notes into a message for the customer.",
            "Two customers called today, and both were confused. Lena asked you to find out what the app is doing with the notes."],
  'needs': 'What Lena needs',
- 'alt': "A music repair shop. A gray robot stands beside a workbench where a guitar lies next to an open laptop and a page of notes. Guitars and a violin hang on the wall, and jars of pegs and strings stand on a shelf.",
+ 'alt': "A music repair shop. A gray robot stands beside a workbench with an open laptop, a page of notes and a guitar on a stand. Guitars and a violin hang on the wall, and jars of pegs and strings stand on a shelf.",
  'steps': [
   ("The note says, “Ben looked at the guitar with Mr. Cole. He must replace the strings.” The app sent this: “Mr. Cole, you must replace the strings.” But that was Ben's job.",
    ["Ben is the helper, and Mr. Cole is the customer.", "The note says “he” and does not say who that is.", "The rest of the message is correct."],

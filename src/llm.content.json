@@ -2742,7 +2742,7 @@
     "needs": "What Lena needs",
     "picture": {
      "src": "img/pic/llm-4-story.webp",
-     "alt": "A music repair shop. A gray robot stands beside a workbench where a guitar lies next to an open laptop and a page of notes. Guitars and a violin hang on the wall, and jars of pegs and strings stand on a shelf."
+     "alt": "A music repair shop. A gray robot stands beside a workbench with an open laptop, a page of notes and a guitar on a stand. Guitars and a violin hang on the wall, and jars of pegs and strings stand on a shelf."
     },
     "steps": [
      {

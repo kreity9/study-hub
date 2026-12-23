@@ -27,6 +27,7 @@ for i in range(26): box(-19.5+i*1.56,0,-.15,1.5,26,.3,plank,bev=.04)
 for i in range(22): box(-19.5+i*1.86,7.2,9,1.8,.3,18,wall if i%2 else wall2,bev=.06)
 box(0,6.95,.5,42,.3,1.,wood2,bev=.05)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'workshop_scenes.py')).read(),'scenes','exec'))
+if SCENE>30 and SCENE!=33: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'story_scenes.py')).read(),'stories','exec'))
 globals()['scene%d'%SCENE]()
 for lx in(-9,1.5,11): rod((lx,2,20),(lx,2,14.4),.05,dark); rod((lx,2,14.5),(lx,2,13.4),.35,dark,r2=1.2,seg=28); ball(lx,2,13.3,.5,glow); lamp((lx,1.2,12.2),900,.9,'#FFD9A0')
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']; bg.inputs[0].default_value=(*lin('#BBD3E2'),1); bg.inputs[1].default_value=.55
