@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Instruction permit": "permit",
+  "ID card": "license",
+  "Provisional license": "keep",
+  "Examiner": "testday",
+  "Restriction": "tests",
+  "Registration": "testday"
+ },
+ "sort": [
+  "papers",
+  "papers",
+  "papers",
+  "testday",
+  "testday",
+  "testday",
+  "testday",
+  "tests"
+ ],
+ "decide": [
+  "practice",
+  "testday",
+  "keep",
+  "keep"
+ ],
+ "quiz": [
+  "license",
+  "license",
+  "tests",
+  "testday",
+  "testday",
+  "tests",
+  "testday",
+  "keep",
+  "license",
+  "keep"
+ ],
+ "scenario": [
+  [
+   "permit"
+  ],
+  [
+   "papers"
+  ],
+  [
+   "tests"
+  ],
+  [
+   "practice"
+  ],
+  [
+   "testday"
+  ]
+ ]
+}

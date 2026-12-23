@@ -159,5 +159,166 @@
     }
    ]
   }
+ },
+ "1": {
+  "match": {
+   "title": "Match the word to its meaning",
+   "intro": "Tap a word, then tap what it means.",
+   "pairs": [
+    [
+     "Instruction permit",
+     "Lets you practice while a licensed driver sits near you"
+    ],
+    [
+     "ID card",
+     "Proves your name, and nothing more"
+    ],
+    [
+     "Provisional license",
+     "For drivers under 18, with limits on hours and passengers"
+    ],
+    [
+     "Examiner",
+     "Checks the car, then rides along and scores you"
+    ],
+    [
+     "Restriction",
+     "An extra rule on your license, such as wearing glasses"
+    ],
+    [
+     "Registration",
+     "The paper that shows a car is allowed on the road"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Pack for the right day",
+   "intro": "Put each thing under the day you need it. Some things must stay out of the test.",
+   "groups": [
+    "To apply for a permit",
+    "For the drive test",
+    "Not allowed in the test"
+   ],
+   "items": [
+    {
+     "t": "Two letters that show you live in California",
+     "g": 0,
+     "why": "Two proofs of residency are part of the application."
+    },
+    {
+     "t": "Your passport",
+     "g": 0,
+     "why": "It is proof of identity. You show it when you apply."
+    },
+    {
+     "t": "Your social security number",
+     "g": 0,
+     "why": "The application asks for it, unless you have an exception."
+    },
+    {
+     "t": "Proof of insurance for the car",
+     "g": 1,
+     "why": "The car needs valid insurance before you may drive it in the test."
+    },
+    {
+     "t": "The instruction permit you practiced with",
+     "g": 1,
+     "why": "You already have it by then, and you bring it to the drive test."
+    },
+    {
+     "t": "A car with seat belts that all work",
+     "g": 1,
+     "why": "You bring the car, and the examiner checks the seat belts."
+    },
+    {
+     "t": "A camera on the dashboard that is recording",
+     "g": 2,
+     "why": "Recording devices are not allowed during the drive test."
+    },
+    {
+     "t": "The handbook, open on your knees during the questions",
+     "g": 2,
+     "why": "No testing aids are allowed in the knowledge test."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "You are 17 and got your permit four months ago. You have 52 hours of practice, and 12 of them were at night. You feel ready.",
+     "options": [
+      {
+       "t": "Book the drive test for tomorrow.",
+       "why": "Your hours are fine. But a minor needs the permit for six months first, or has to turn 18."
+      },
+      {
+       "t": "Keep practicing for two more months.",
+       "why": "You have the hours. You still need the permit for six months, unless you turn 18 sooner."
+      },
+      {
+       "t": "Practice until you have 100 hours.",
+       "why": "50 hours is enough, with ten at night. The thing that is missing is time with the permit."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "It is the evening before your drive test. You press the foot brake, and the pedal goes almost to the floor.",
+     "options": [
+      {
+       "t": "Go anyway, and press the brake very early.",
+       "why": "The examiner checks this first. The pedal needs at least 1 inch left, so you would not start."
+      },
+      {
+       "t": "Go anyway, and tell the examiner about it.",
+       "why": "Being honest is good. But the car still fails the check, and the test gets rescheduled."
+      },
+      {
+       "t": "Use another car that is safe, or move the test.",
+       "why": "At least 1 inch must be left under the pedal. This car is not safe, for the test or for you."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You are 17 and got your license this spring. Two teammates, both 17, need a ride to practice at 4 p.m. Your grandmother is 70 and has a license. She offers to come.",
+     "options": [
+      {
+       "t": "Drive them there with her in the car.",
+       "why": "Your passengers are under 20. That is fine when a licensed driver of 25 or older rides along."
+      },
+      {
+       "t": "Drive them alone, since it is daytime.",
+       "why": "The night rule is not the problem. The passengers are under 20, and nobody aged 25 is there."
+      },
+      {
+       "t": "Take only one of them, to be careful.",
+       "why": "The rule does not count heads. Even one passenger under 20 needs the older driver in the car."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "You find your license in a drawer. It expired nine days ago. The store is two minutes away by car.",
+     "options": [
+      {
+       "t": "Drive there, since nine days is not long.",
+       "why": "One day is already too long. Driving with an expired license is illegal."
+      },
+      {
+       "t": "Drive there, and renew when you get back.",
+       "why": "The drive itself is the problem. The license is expired right now."
+      },
+      {
+       "t": "Walk today, and renew it before driving.",
+       "why": "It is illegal to drive with an expired license. Renew it first."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  }
  }
 }
