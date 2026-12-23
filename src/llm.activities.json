@@ -1231,18 +1231,18 @@
      "answer": 1
     },
     {
-     "q": "Your recipe helper passes 18 of 20 tests. You change one word in the prompt. A friend says you can skip the tests. What do you do?",
+     "q": "Your recipe helper passes 27 of 30 tests. You change one word in the prompt. A friend says you can skip the tests. What do you do?",
      "options": [
       {
        "t": "Skip them. One word is too small to matter.",
        "why": "One word can change many answers."
       },
       {
-       "t": "Run only the two tests that failed before.",
-       "why": "The other 18 could break now, and you would not see it."
+       "t": "Run only the three tests that failed before.",
+       "why": "The other 27 could break now, and you would not see it."
       },
       {
-       "t": "Run all 20 again, and compare the results.",
+       "t": "Run all 30 again, and compare the results.",
        "why": "Right. Then you see what got better and what got worse."
       }
      ],
