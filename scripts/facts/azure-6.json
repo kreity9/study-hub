@@ -1,0 +1,177 @@
+[
+[
+"entra",
+"entra",
+"It holds the users and the groups"
+],
+[
+"signin",
+"entra",
+"Azure, Microsoft 365 and many other apps"
+],
+[
+"ds",
+"entra",
+"domain join, Group Policy, LDAP and Kerberos"
+],
+[
+"AD",
+"entra",
+"They fit with Windows Server Active Directory"
+],
+[
+"no dcs",
+"entra",
+"You don't have to run your own domain controllers"
+],
+[
+"aws",
+"entra",
+"IAM and IAM Identity Center in AWS"
+],
+[
+"authn",
+"entra",
+"proving who you are"
+],
+[
+"authz",
+"entra",
+"what you are allowed to do"
+],
+[
+"sso",
+"signin",
+"one account and one sign-in for many apps"
+],
+[
+"mfa",
+"signin",
+"two or more proofs"
+],
+[
+"passwordless",
+"signin",
+"a phone app, a security key, your face or your finger"
+],
+[
+"external",
+"signin",
+"guests sign in with their own accounts"
+],
+[
+"engine",
+"conditional",
+"Zero Trust policy engine"
+],
+[
+"ifthen",
+"conditional",
+"If a user wants to open something, then they must do something first"
+],
+[
+"signals",
+"conditional",
+"the user or group, the place, the device, the app and the risk"
+],
+[
+"P1",
+"conditional",
+"Microsoft Entra ID P1"
+],
+[
+"examples",
+"conditional",
+"if someone opens Microsoft 365, then they must use MFA"
+],
+[
+"principal",
+"rbac",
+"a person, a group or an app"
+],
+[
+"scopes",
+"rbac",
+"management group, subscription, resource group, resource"
+],
+[
+"down",
+"rbac",
+"A role counts there and in everything below"
+],
+[
+"sum",
+"rbac",
+"Roles add up"
+],
+[
+"reader",
+"rbac",
+"Reader can only look"
+],
+[
+"contributor",
+"rbac",
+"Contributor can create and change things, but can't give access to others"
+],
+[
+"owner",
+"rbac",
+"Owner can do everything, and can give access too"
+],
+[
+"roles unconfirmed",
+"rbac",
+"are NOT CONFIRMED on the page about built-in roles"
+],
+[
+"never trust",
+"zero",
+"never trust, always verify"
+],
+[
+"verify",
+"zero",
+"verify explicitly. Check who it is, the device, the place and the risk."
+],
+[
+"least",
+"zero",
+"use least privilege access. Give only what is needed, and only as long as it is needed."
+],
+[
+"compromise",
+"zero",
+"assume compromise. Plan as if an attacker is already inside. Older guides call this assume breach."
+],
+[
+"layers",
+"zero",
+"buildings, identity, network, compute, app and data. This list is NOT CONFIRMED"
+],
+[
+"score",
+"defender",
+"a secure score"
+],
+[
+"workloads",
+"defender",
+"VMs, containers, storage and databases"
+],
+[
+"code",
+"defender",
+"check the way your code is built and shipped"
+],
+[
+"multi",
+"defender",
+"It can look at AWS and Google Cloud too"
+],
+[
+"free",
+"defender",
+"The basic checks are free. The extra Defender plans cost money."
+]
+]

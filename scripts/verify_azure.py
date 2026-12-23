@@ -3,8 +3,7 @@
 and that the VNet puzzle is solvable with NSG rules). Prints PASS or FAILED with reasons."""
 import json, os, re, sys, xml.etree.ElementTree as ET
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
-errs = []
-e = errs.append
+from checks import errs, e, new, check_new, check_story
 c = json.load(open(os.path.join(D, 'azure.content.json')))
 a = json.load(open(os.path.join(D, 'azure.activities.json')))
 TYPES = {1: 'sorter', 2: 'zonepicker', 3: 'clubpicker', 4: 'vnetbuilder', 5: 'redundancy', 6: 'rbacscope', 7: 'costest', 8: 'namematch'}
@@ -29,24 +28,22 @@ for m in mods:
     for k in ('title', 'area', 'goals', 'lesson', 'widget', 'scenario', 'quiz', 'recap'):
         if not m.get(k): e(p + 'missing ' + k)
     if not 4 <= len(m['lesson']) <= 6: e(p + 'lesson count')
-    if not any(s.get('figure') or s.get('table') for s in m['lesson']): e(p + 'no figure or table')
+    if not new(m): e(p + 'still in the old format'); continue
+    check_new(m, p, 'azure'); check_story(m['scenario'], p, os.path.join(D, '..'))
+    if not any(s.get('fig') or s.get('toy') for s in m['lesson']): e(p + 'no figure or toy')
     for s in m['lesson']:
-        if s.get('label') not in LABELS: e(p + f"section without label: {s['heading']}")
-        n = len(re.findall(r'[.!?](\s|$)', s['text']))
-        if n > 6: e(p + f"long section {s['heading']} ({n} sentences)")
-        if s.get('figure'):
+        if s.get('label') not in LABELS: e(p + f"part without label: {s['heading']}")
+        svg = (s.get('fig') or s['example'].get('fig') or {}).get('svg')
+        if svg:
             try:
-                r = ET.fromstring(s['figure'])
-                if r.get('viewBox') != '0 0 600 260' or '<script' in s['figure']: e(p + 'svg viewBox/script')
+                r = ET.fromstring(svg)
+                if r.get('viewBox') != '0 0 600 260' or '<script' in svg: e(p + 'svg viewBox/script')
                 if any(t.get('font-size') and int(t.get('font-size')) < 16 for t in r.iter()): e(p + 'svg font < 16')
             except Exception as x: e(p + f'svg parse {x}')
-    if len(m['quiz']) != 4: e(p + 'quiz count')
+    if len(m['quiz']) != 10: e(p + 'quiz count')
     for q in m['quiz']:
-        if len(q['options']) != 4 or not 0 <= q['answer'] < 4 or not q.get('why'): e(p + 'quiz item')
+        if len(q['options']) != 4 or len(set(q['options'])) != 4 or not 0 <= q['answer'] < 4 or not q.get('why'): e(p + 'quiz item')
     if len({q['answer'] for q in m['quiz']}) < 3: e(p + 'quiz answers not varied')
-    if len(m['scenario']['steps']) != 3: e(p + 'scenario steps')
-    for st in m['scenario']['steps']:
-        if len(st['options']) != 3 or sum(o['best'] for o in st['options']) != 1: e(p + 'scenario best')
     r = m['recap']
     if len(r['points']) < 4 or len(r['terms']) < 3 or not r['golf']: e(p + 'recap')
     w, d = m['widget'], m['widget']['data']
@@ -79,11 +76,7 @@ for m in mods:
     elif t == 'namematch':
         for x in d['pairs']:
             if len(x['wrong']) != 3 or x['az'] in x['wrong']: e(p + f"namematch {x['aws']}")
-    A = a.get(str(i))
-    if not A: e(p + 'no activities'); continue
-    if len(A['match']['pairs']) != 6: e(p + 'match pairs')
-    if not 4 <= len(A['order']['steps']) <= 6: e(p + 'order steps')
-    if len(A['fill']['items']) != 3 or any(' ' in str(x['answer']).strip() for x in A['fill']['items']): e(p + 'fill items')
+    if len(a[str(i)]['match']['pairs']) != 6: e(p + 'match pairs')
 for f in ('azure.js', 'azure.widgets.js'):
     n = sum(1 for _ in open(os.path.join(D, f)))
     if n > 500: e(f'{f} has {n} lines (> 500)')

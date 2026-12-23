@@ -645,130 +645,322 @@
  },
  "5": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it means.",
    "pairs": [
     [
      "Blob Storage",
-     "any file; object storage like S3"
+     "Keeps any kind of file, like S3"
     ],
     [
      "Azure Files",
-     "shared folders over SMB or NFS"
+     "A folder that many people can open"
     ],
     [
-     "Archive tier",
-     "offline; hours to rehydrate"
+     "Archive",
+     "The cheapest place, but you wait for hours"
     ],
     [
      "LRS",
-     "copies in one datacenter"
+     "All copies stay in one datacenter"
     ],
     [
      "ZRS",
-     "copies across zones"
+     "Copies in three or more zones"
     ],
     [
      "GZRS",
-     "zones plus a second region"
+     "Copies in zones, and also in a second region"
     ]
    ]
   },
-  "order": {
-   "title": "More places, more protection",
-   "prompt": "Order from least spread out to most spread out",
-   "steps": [
-    "LRS: one datacenter",
-    "ZRS: three or more zones",
-    "GRS: a second region too",
-    "GZRS: zones plus a second region"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Which tier?",
+   "intro": "How often is it needed, and how fast? Pick the best tier for the money.",
+   "groups": [
+    "Hot",
+    "Cool or cold",
+    "Archive"
+   ],
    "items": [
     {
-     "before": "To read the second region during an outage, choose the read",
-     "answer": "access",
-     "after": "version (RA-GRS).",
-     "hint": "one word"
+     "t": "Pictures on the front page of a shop. People see them all day.",
+     "g": 0,
+     "why": "Data that is used often belongs in hot."
     },
     {
-     "before": "The cool tier has a minimum of",
-     "answer": "30",
-     "after": "days.",
-     "hint": "a number"
+     "t": "Tax papers from eight years ago. The law says you must keep them. Nobody reads them.",
+     "g": 2,
+     "why": "Almost never read, and hours are fine. Archive is the cheapest to store."
     },
     {
-     "before": "Microsoft ships a Data",
-     "answer": "Box",
-     "after": "device for huge data moves.",
-     "hint": "one word"
+     "t": "Last year's school videos. Someone watches one every few months, and it must start at once.",
+     "g": 1,
+     "why": "Rarely touched, but needed at once."
+    },
+    {
+     "t": "The menu of a restaurant app. It is loaded for each guest.",
+     "g": 0,
+     "why": "It is read all the time."
+    },
+    {
+     "t": "Camera pictures from a car park. They stay for four months. The police ask for one now and then, and they can't wait.",
+     "g": 1,
+     "why": "Rarely needed, but fast, and four months is long enough for cool or cold."
+    },
+    {
+     "t": "A copy of an old hospital computer. It must stay for ten years, just in case.",
+     "g": 2,
+     "why": "Ten years, and almost never needed."
+    },
+    {
+     "t": "A file that a team changes every ten minutes.",
+     "g": 0,
+     "why": "It is used often, so hot is right. In other tiers, each read costs more."
+    },
+    {
+     "t": "Recordings of old concerts. A museum may ask for one, and next week is early enough.",
+     "g": 2,
+     "why": "If waiting is fine and nobody reads them, archive saves the most."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "A student stores homework drafts. They can be made again in an hour if they are lost. Which redundancy fits a small budget?",
+     "options": [
+      {
+       "t": "GZRS, because more copies are always better",
+       "why": "It is the strongest, and you pay for a second region. For drafts that is too much."
+      },
+      {
+       "t": "LRS, because it has the lowest cost of all",
+       "why": "Right. If a loss is not a big problem, the cheapest choice is fine."
+      },
+      {
+       "t": "RA-GRS, because the drafts can then be read",
+       "why": "You can read LRS data too. RA is about reading the second region."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A friend moves 2 TB of photos to archive. Next week they want to print a photo book from them. What do you say?",
+     "options": [
+      {
+       "t": "Wait with archive until the book is done",
+       "why": "Right. Reading needs hours and costs a lot, and leaving early costs a fee."
+      },
+      {
+       "t": "Archive is fine, since printing is offline",
+       "why": "Offline means that the files can't be read. The printer needs to read them."
+      },
+      {
+       "t": "Archive is fine, if you turn on ZRS too",
+       "why": "Copies in more zones don't make an archived file faster."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "You have to copy one folder into Azure, one time. You don't like typed commands. What do you take?",
+     "options": [
+      {
+       "t": "AzCopy, since it copies files",
+       "why": "It works, but with typed commands."
+      },
+      {
+       "t": "Data Box, since it is a real box",
+       "why": "A box in the mail for one folder is far too much."
+      },
+      {
+       "t": "Storage Explorer, since it is an app",
+       "why": "Right. You see the files and use the mouse."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A shop has customers, orders and products. All of them are linked with each other. What fits?",
+     "options": [
+      {
+       "t": "Queue Storage, for messages",
+       "why": "Messages wait there for a moment. It is not a place for linked data."
+      },
+      {
+       "t": "Azure SQL Database, for linked tables",
+       "why": "Right. A relational database is made for linked tables."
+      },
+      {
+       "t": "Archive, for data that must stay",
+       "why": "The shop reads orders all day. Archive is offline."
+      }
+     ],
+     "answer": 1
     }
    ]
   }
  },
  "6": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it means.",
    "pairs": [
     [
-     "Entra ID",
-     "cloud identity: users, groups, sign-in"
+     "Microsoft Entra ID",
+     "Holds users and groups, and controls the sign-in"
     ],
     [
      "MFA",
-     "two or more proofs of identity"
+     "Asks for two or more proofs"
     ],
     [
      "Conditional Access",
-     "if-then sign-in rules"
+     "If-then rules for a sign-in"
     ],
     [
-     "RBAC",
-     "role + principal + scope"
+     "Scope",
+     "The place where a role counts"
     ],
     [
      "Least privilege",
-     "only what's needed, only while needed"
+     "Only what you need, only as long as you need it"
     ],
     [
-     "Defender for Cloud",
-     "posture checks and secure score"
+     "Secure score",
+     "A number for how safe the setup is"
     ]
    ]
   },
-  "order": {
-   "title": "Where roles flow",
-   "prompt": "Order the RBAC scopes from widest to narrowest",
-   "steps": [
-    "Management group",
-    "Subscription",
-    "Resource group",
-    "Resource"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Which question is it?",
+   "intro": "Is it about who you are, what you may do, or a weak place in the setup?",
+   "groups": [
+    "Who are you? (sign-in)",
+    "What may you do? (role)",
+    "Is the setup safe? (Defender)"
+   ],
    "items": [
     {
-     "before": "A role assigned at a subscription flows",
-     "answer": "down",
-     "after": "to everything inside it.",
-     "hint": "one word"
+     "t": "A code arrives on your phone after the password.",
+     "g": 0,
+     "why": "It is a second proof of who you are."
     },
     {
-     "before": "'Assume compromise' used to be called assume",
-     "answer": "breach",
-     "after": "in older guides.",
-     "hint": "one word"
+     "t": "Sara can look at the bills, but she can't change them.",
+     "g": 1,
+     "why": "Her role lets her look only."
     },
     {
-     "before": "The role that can only look is",
-     "answer": "Reader",
-     "after": "(view only).",
-     "hint": "one word"
+     "t": "A report says that three databases are open to the internet.",
+     "g": 2,
+     "why": "Finding weak places is the job of Defender for Cloud."
+    },
+    {
+     "t": "A key opens the laptop with your finger, without a password.",
+     "g": 0,
+     "why": "Passwordless sign-in proves who you are."
+    },
+    {
+     "t": "A new worker should create VMs in one resource group.",
+     "g": 1,
+     "why": "You give a role at the scope of this group."
+    },
+    {
+     "t": "The boss asks for one number: how good is our protection today?",
+     "g": 2,
+     "why": "That number is the secure score."
+    },
+    {
+     "t": "An app gets the right to read one storage account.",
+     "g": 1,
+     "why": "A role can go to an app too, not only to a person."
+    },
+    {
+     "t": "A partner signs in with the account of their own company.",
+     "g": 0,
+     "why": "It is an external identity. It is about who the partner is."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "A student group shares one Azure account and one password. It is easy for them. What do you say?",
+     "options": [
+      {
+       "t": "Keep it, but make the password longer",
+       "why": "Nobody can see who did what, and one leak opens everything."
+      },
+      {
+       "t": "Keep it, but change it once a year",
+       "why": "For a whole year, every old member can still get in."
+      },
+      {
+       "t": "Give each person their own account",
+       "why": "Right. Then each one can have their own role, and you can close one account alone."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Your baker wants to read a price list on a public web page. A helper says: \"She needs MFA for that.\" What do you think?",
+     "options": [
+      {
+       "t": "No, a public page needs no sign-in",
+       "why": "Right. Protection should fit the thing. Everybody may read these prices."
+      },
+      {
+       "t": "Yes, MFA has to be on every page",
+       "why": "MFA proves who you are. On a public page nobody asks for that."
+      },
+      {
+       "t": "Yes, and she also needs a role",
+       "why": "Roles are for Azure resources. She only reads a page."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Kim left the team on Friday. Kim still has Contributor on two groups. What do you do on Monday?",
+     "options": [
+      {
+       "t": "Change the role to Reader for a while",
+       "why": "Kim doesn't work there any more, so looking is not needed either."
+      },
+      {
+       "t": "Take both of the roles away today",
+       "why": "Right. Access only as long as it is needed. Now it is not needed any more."
+      },
+      {
+       "t": "Wait to see if Kim signs in again",
+       "why": "Then you wait for the problem to happen."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A team's secure score is low. The list has 40 points. They have one hour. How do they start?",
+     "options": [
+      {
+       "t": "Close the hole with the most risk first",
+       "why": "Right. In a short time, fix what helps the most."
+      },
+      {
+       "t": "Start at the top and hope to finish",
+       "why": "In one hour they won't reach the end, and big holes may stay open."
+      },
+      {
+       "t": "Turn the score off until they have time",
+       "why": "The holes are still there. Now nobody sees them."
+      }
+     ],
+     "answer": 0
     }
    ]
   }

@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Microsoft Entra ID": "entra",
+  "MFA": "signin",
+  "Conditional Access": "conditional",
+  "Scope": "rbac",
+  "Least privilege": "zero",
+  "Secure score": "defender"
+ },
+ "sort": [
+  "signin",
+  "rbac",
+  "defender",
+  "signin",
+  "rbac",
+  "defender",
+  "rbac",
+  "signin"
+ ],
+ "decide": [
+  "rbac",
+  "entra",
+  "zero",
+  "defender"
+ ],
+ "quiz": [
+  "rbac",
+  "zero",
+  "conditional",
+  "entra",
+  "signin",
+  "rbac",
+  "zero",
+  "signin",
+  "defender",
+  "entra"
+ ],
+ "scenario": [
+  [
+   "entra"
+  ],
+  [
+   "rbac"
+  ],
+  [
+   "signin"
+  ],
+  [
+   "conditional"
+  ],
+  [
+   "defender"
+  ]
+ ]
+}

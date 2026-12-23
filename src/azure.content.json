@@ -1857,10 +1857,10 @@
      "why": "A short way means a quick answer. A law about the data can be another reason, but there is not always one."
     },
     {
-     "q": "A company has twelve subscriptions. It wants one rule for all of them. Where does it set the rule?",
+     "q": "A rule should count in every one of a bank's twelve subscriptions. Where do you put it?",
      "options": [
       "On the biggest resource group",
-      "On a management group above them",
+      "On a management group",
       "On each VM that is running",
       "On the region they are in"
      ],
@@ -3131,7 +3131,7 @@
       "right": "It means everybody can reach the address. They still need permission to read. A private endpoint takes the address off the internet too."
      },
      "turn": {
-      "q": "A database has a private endpoint in your VNet. Someone tries to reach that private address from a café. What happens?",
+      "q": "A database has a private endpoint in your VNet. A person in a café types in that address. Do they get in?",
       "options": [
        {
         "t": "They get to the database, but only slowly.",
@@ -3549,32 +3549,460 @@
    ],
    "lesson": [
     {
-     "heading": "Storage accounts and services",
+     "id": "account",
+     "heading": "Storage accounts",
      "label": "VERIFIED",
-     "text": "A storage account is one Azure resource that holds several storage services. Blob Storage keeps any kind of file or data, like photos, videos and backups (object storage, like AWS S3). Azure Files gives shared folders using the SMB or NFS protocols. Queue Storage passes messages between parts of an app, and Table Storage is a simple NoSQL store. VM disks are managed disks, which are not part of a storage account.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Storage account</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Blob · Files · Queue · Table</text></svg>"
+     "idea": [
+      "A storage account is one Azure resource. It holds several kinds of storage.",
+      "Blob Storage keeps any kind of file: photos, videos, backups. It is like S3 in AWS.",
+      "Azure Files gives you shared folders. Many people can open them, like a folder on an office network. It uses SMB or NFS, two common ways to share files.",
+      "Queue Storage passes messages between the parts of an app. Table Storage is a simple NoSQL store.",
+      "The disk of a VM is a managed disk. It is not part of a storage account."
+     ],
+     "terms": [
+      [
+       "Storage account",
+       "one Azure resource that holds several kinds of storage"
+      ],
+      [
+       "Blob Storage",
+       "keeps any kind of file"
+      ],
+      [
+       "Azure Files",
+       "shared folders in the cloud"
+      ],
+      [
+       "SMB and NFS",
+       "two common ways to share folders on a network"
+      ],
+      [
+       "Queue Storage",
+       "messages that wait for a part of an app"
+      ],
+      [
+       "Table Storage",
+       "a simple NoSQL store"
+      ],
+      [
+       "NoSQL",
+       "data that is not kept in linked tables"
+      ]
+     ],
+     "picture": "The storage room of the club has different places. There is a big box for anything, a shared shelf for the staff, and a tray for little notes.",
+     "example": {
+      "say": "One storage account, and what goes where.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Storage account</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Blob · Files · Queue · Table</text></svg>"
+      },
+      "after": "The same account can hold all four. You use the ones that you need."
+     },
+     "mistake": {
+      "wrong": "The disk of my VM is in my storage account.",
+      "right": "It is a managed disk, and that is a separate resource."
+     },
+     "turn": {
+      "q": "Five workers want to open the same folder from their Windows computers, like on the old office server. What fits?",
+      "options": [
+       {
+        "t": "Queue Storage",
+        "why": "It holds short messages for apps. People can't open a folder there."
+       },
+       {
+        "t": "Azure Files",
+        "why": "Right. It gives shared folders over SMB or NFS."
+       },
+       {
+        "t": "A managed disk",
+        "why": "That is the disk of a VM. It is not a shared folder for five computers."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Big box, shared shelf, tray for notes."
     },
     {
-     "heading": "Access tiers for blobs",
+     "id": "tiers",
+     "heading": "Access tiers",
      "label": "VERIFIED",
-     "text": "Blob data can sit in tiers. Hot is for data you use often. Cool is cheaper storage for data you rarely touch, with a 30-day minimum; cold is for data you rarely touch but still need in milliseconds, with a 90-day minimum. Archive is offline and cheapest to store but slowest and most costly to read: you must rehydrate the blob first, which takes hours, and data should stay 180 days. Moving or deleting data early from the lower tiers costs an early deletion fee.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Hot</text><text x=\"75.75\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">used often</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Cool</text><text x=\"225.25\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">30-day min</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Cold</text><text x=\"374.75\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">90-day min</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Archive</text><text x=\"524.25\" y=\"140\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">offline</text><text x=\"524.25\" y=\"164\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">180-day min</text></svg>"
+     "idea": [
+      "Blob data can sit in a tier. A tier decides what storing costs and what reading costs.",
+      "Hot is for data that you use often.",
+      "Cool is cheaper to store. It is for data that you rarely touch. The data should stay for at least 30 days.",
+      "Cold is for data that you rarely touch, but still need in milliseconds. It should stay for at least 90 days.",
+      "Archive is the cheapest to store. But it is offline. Before you can read a file, you have to rehydrate it. That takes hours, and reading costs the most. The data should stay for 180 days.",
+      "If you move or delete data too early, you pay an early deletion fee."
+     ],
+     "terms": [
+      [
+       "Tier",
+       "a level with its own price for storing and reading"
+      ],
+      [
+       "Offline",
+       "it can't be read right now"
+      ],
+      [
+       "Rehydrate",
+       "to bring a file back from the archive, so you can read it"
+      ],
+      [
+       "Early deletion fee",
+       "extra money if data leaves a tier too soon"
+      ]
+     ],
+     "picture": "The putter is in your hand. The umbrella is in the bag. The winter clothes are at home. The old trophies are in a warehouse, and somebody needs hours to bring them.",
+     "example": {
+      "say": "Four tiers. Read the table from the top to the bottom.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Tier",
+        "For data that you",
+        "Stay at least",
+        "Read it"
+       ],
+       "rows": [
+        [
+         "Hot",
+         "use often",
+         "No minimum here",
+         "At once"
+        ],
+        [
+         "Cool",
+         "rarely touch",
+         "30 days",
+         "At once"
+        ],
+        [
+         "Cold",
+         "rarely touch",
+         "90 days",
+         "In milliseconds"
+        ],
+        [
+         "Archive",
+         "almost never need",
+         "180 days",
+         "After hours"
+        ]
+       ]
+      },
+      "after": "Storing gets cheaper when you go down. Reading gets more expensive."
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "You have a photo from last year. Tap a tier and see what happens when you want to open it.",
+      "picks": [
+       {
+        "label": "Hot",
+        "after": "It opens at once. You paid the most to store it."
+       },
+       {
+        "label": "Cool",
+        "after": "It opens at once. Storing was cheaper, reading costs a bit more."
+       },
+       {
+        "label": "Cold",
+        "after": "It opens in milliseconds. It should stay there for 90 days."
+       },
+       {
+        "label": "Archive",
+        "after": "Please wait some hours. First it has to be rehydrated."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "Archive is the cheapest, so I put everything there.",
+      "right": "It is the cheapest to store. Reading takes hours and costs the most. Data that you need today should not be there."
+     },
+     "turn": {
+      "q": "A shop reads last month's bills about once in two months. When it needs one, the page must open at once. The bills are kept for a year. Which tier is wrong for them?",
+      "options": [
+       {
+        "t": "Cool, because it is for data you rarely touch.",
+        "why": "Cool would work: rarely touched, at once, and longer than 30 days."
+       },
+       {
+        "t": "Cold, because it needs at least 90 days.",
+        "why": "Cold would work too. The bills stay for a year."
+       },
+       {
+        "t": "Archive, because a bill needs hours to open.",
+        "why": "Right. Archive is offline, so the page can't open at once."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "In your hand, in the bag, at home, in the warehouse."
     },
     {
-     "heading": "Redundancy: how many places hold your data",
+     "id": "copies",
+     "heading": "Redundancy: how many places?",
      "label": "VERIFIED",
-     "text": "Azure Storage always keeps several copies of your data. LRS (locally redundant) keeps them inside one datacenter and is the lowest-cost option. ZRS (zone-redundant) copies across three or more availability zones in the region. GRS (geo-redundant) uses LRS in the primary region and also copies to a second region hundreds of miles away; GZRS uses ZRS in the primary plus a second region. Add RA- (read access), as in RA-GRS, if you need to read the second region's copy during an outage.",
-     "golf": "Keep spare balls in one pocket (LRS), in bags on three different carts (ZRS), or also mail a box to a friend in another city (GRS). A fire in the clubhouse only ruins the first plan."
+     "idea": [
+      "Azure Storage always keeps several copies of your data. You choose how far apart they are.",
+      "LRS keeps all copies inside one datacenter. It has the lowest cost.",
+      "ZRS puts copies in three or more availability zones of the region.",
+      "GRS works like LRS in your region, and it also copies to a second region. That region is hundreds of miles away.",
+      "GZRS works like ZRS in your region, and it also copies to a second region.",
+      "Do you want to read the second copy during an outage? Then add RA, for read access: RA-GRS or RA-GZRS."
+     ],
+     "terms": [
+      [
+       "Redundancy",
+       "extra copies in more places"
+      ],
+      [
+       "LRS",
+       "locally redundant: one datacenter"
+      ],
+      [
+       "ZRS",
+       "zone-redundant: three or more zones"
+      ],
+      [
+       "GRS",
+       "geo-redundant: one datacenter here, plus a second region"
+      ],
+      [
+       "GZRS",
+       "geo-zone-redundant: zones here, plus a second region"
+      ],
+      [
+       "RA",
+       "read access: you can read the second region during an outage"
+      ]
+     ],
+     "picture": "All spare balls in one pocket is LRS. Balls on three carts is ZRS. One pocket, and a box at a friend's house in another city, is GRS. A fire in the clubhouse only ruins the first plan.",
+     "example": {
+      "say": "What survives? Look at each line.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Choice",
+        "One datacenter is lost",
+        "The whole region is lost"
+       ],
+       "rows": [
+        [
+         "LRS",
+         "Not safe",
+         "Not safe"
+        ],
+        [
+         "ZRS",
+         "Safe",
+         "Not safe"
+        ],
+        [
+         "GRS",
+         "A copy is in the second region",
+         "A copy is in the second region"
+        ],
+        [
+         "GZRS",
+         "Safe",
+         "A copy is in the second region"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "LRS means only one copy.",
+      "right": "LRS has several copies too. But they are all in one datacenter, so a big fire there can take them all."
+     },
+     "turn": {
+      "q": "One zone of your region loses power for a day. Your photos must stay online, and you don't want to pay for a second region. What do you choose?",
+      "options": [
+       {
+        "t": "ZRS, with copies in three or more zones",
+        "why": "Right. The other zones still have your photos."
+       },
+       {
+        "t": "LRS, with copies in only one datacenter",
+        "why": "If that datacenter is in the dark zone, your photos are offline."
+       },
+       {
+        "t": "GRS, with copies in a second region",
+        "why": "It costs a second region. You said that you don't want to pay for one."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "One pocket, three carts, or a friend in another city."
     },
     {
-     "heading": "Moving data in and out",
+     "id": "move",
+     "heading": "Moving data",
      "label": "VERIFIED",
-     "text": "AzCopy is a command-line tool for copying files to and from storage. Azure Storage Explorer is a free desktop app for browsing and moving storage data. Azure File Sync keeps a local Windows file server cached and in sync with an Azure file share. Azure Migrate helps move whole servers and apps, and Azure Data Box is a physical device Microsoft ships to you for huge amounts of data. (The AzCopy, Storage Explorer and Azure Migrate descriptions are NOT CONFIRMED on a page read for this course.)"
+     "idea": [
+      "There are five tools for moving data.",
+      "AzCopy copies files with typed commands. Azure Storage Explorer is a free desktop app. You see your files and move them with the mouse.",
+      "Azure File Sync keeps a Windows file server in your office. It holds files there, and it keeps them the same as a shared folder in Azure.",
+      "Azure Migrate helps to move whole servers and apps.",
+      "Azure Data Box is a real box. Microsoft sends it to you. You use it for huge amounts of data."
+     ],
+     "terms": [
+      [
+       "AzCopy",
+       "a tool that copies files with typed commands"
+      ],
+      [
+       "Azure Storage Explorer",
+       "a free app to see and move your files"
+      ],
+      [
+       "Azure File Sync",
+       "keeps an office server and an Azure folder the same"
+      ],
+      [
+       "Azure Migrate",
+       "helps to move whole servers and apps"
+      ],
+      [
+       "Azure Data Box",
+       "a real box for huge amounts of data"
+      ]
+     ],
+     "picture": "You can carry one golf ball by hand. For a whole warehouse of golf balls, you call a truck. The Data Box is the truck.",
+     "notes": [
+      [
+       "Not checked",
+       "What this part says about AzCopy, Azure Storage Explorer and Azure Migrate is NOT CONFIRMED on a page read for this course."
+      ]
+     ],
+     "example": {
+      "say": "Start with the size of the job.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "A few files, with the mouse",
+         "Azure Storage Explorer"
+        ],
+        [
+         "Files every night, with a script",
+         "AzCopy"
+        ],
+        [
+         "The office server and the cloud stay the same",
+         "Azure File Sync"
+        ],
+        [
+         "Whole servers with their apps",
+         "Azure Migrate"
+        ],
+        [
+         "Huge data and a slow line",
+         "Azure Data Box"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "The internet is always the fastest way to move data.",
+      "right": "For huge amounts, a box on a truck can be faster than a slow line."
+     },
+     "turn": {
+      "q": "An office has a Windows file server. The workers want to keep it, and the same files should also be in Azure. What fits?",
+      "options": [
+       {
+        "t": "Azure Data Box",
+        "why": "It moves a lot of data one time. It does not keep two places the same."
+       },
+       {
+        "t": "Azure Migrate",
+        "why": "It helps to move the server away. The workers want to keep it."
+       },
+       {
+        "t": "Azure File Sync",
+        "why": "Right. The server stays, and it stays the same as the folder in Azure."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "By hand, by script, or by truck."
     },
     {
-     "heading": "Databases in one minute",
+     "id": "db",
+     "heading": "Databases",
      "label": "NOT CONFIRMED",
-     "text": "Azure also has managed databases. Azure SQL Database is a PaaS relational database, listed by Microsoft as a PaaS example. Azure Cosmos DB is a NoSQL database for global apps. Managed databases mean Microsoft handles patching and backups of the database engine, while you design the data and control who can read it. Databases are no longer a separate line in the July 2026 AZ-900 outline, so know the names but don't go deep yet."
+     "idea": [
+      "Azure also has managed databases. Managed means that Microsoft does the updates and the backups of the database program.",
+      "You decide what is in it, and who may read it.",
+      "Azure SQL Database is a relational database. Relational means tables that are linked with each other. It is PaaS.",
+      "Azure Cosmos DB is a NoSQL database. It is made for apps with users all over the world.",
+      "The AZ-900 outline of July 2026 has no separate line for databases any more. So know the names, but don't go deep yet."
+     ],
+     "terms": [
+      [
+       "Managed database",
+       "Microsoft updates it and backs it up"
+      ],
+      [
+       "Azure SQL Database",
+       "linked tables, as PaaS"
+      ],
+      [
+       "Azure Cosmos DB",
+       "a NoSQL database for apps all over the world"
+      ],
+      [
+       "Relational",
+       "tables that are linked with each other"
+      ]
+     ],
+     "picture": "The club has a scorekeeper. The scorekeeper looks after the book and makes the copies. You decide which scores go in, and who may look.",
+     "example": {
+      "say": "A small shop keeps customers and orders. Each order belongs to a customer.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Order",
+        "Customer number",
+        "Item"
+       ],
+       "rows": [
+        [
+         "1001",
+         "7",
+         "Gloves"
+        ],
+        [
+         "1002",
+         "7",
+         "Golf balls"
+        ]
+       ]
+      },
+      "after": "Customer 7 is in a second table, with a name and an address. The two tables are linked, so a relational database fits."
+     },
+     "mistake": {
+      "wrong": "In a managed database, Microsoft also decides who can see my data.",
+      "right": "Microsoft looks after the program. Who can read the data is your decision."
+     },
+     "turn": {
+      "q": "You rent Azure SQL Database. Who installs the updates of the database program?",
+      "options": [
+       {
+        "t": "Microsoft does it, because it is managed.",
+        "why": "Right. Updates and backups of the program are Microsoft's job."
+       },
+       {
+        "t": "You do it, because the data in it is yours.",
+        "why": "The data is yours, but the program is looked after by Microsoft."
+       },
+       {
+        "t": "Nobody does it, because it is in the cloud.",
+        "why": "Programs in the cloud need updates too. Here Microsoft does them."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "The scorekeeper looks after the book. You decide who may read it."
     }
    ],
    "widget": {
@@ -3695,77 +4123,156 @@
       }
      ],
      "source": "Based on Microsoft Learn: Data redundancy, outage scenario table (VERIFIED)."
-    }
+    },
+    "tries": [
+     "Start with LRS and lose one datacenter. What is left?",
+     "Which event breaks ZRS, but not GZRS?",
+     "Lose the whole region. Who can still read the data, and who has to wait?"
+    ]
    },
    "scenario": {
-    "title": "The club's photo archive and member files",
-    "setup": "The club stores tournament photos, a shared folder for staff, and 10 years of old scorecards it must keep but almost never opens.",
+    "title": "Twelve years of golf photos",
+    "setup": [
+     "Nadia takes photos at golf weddings and tournaments. Twelve years of pictures are on old hard disks in her cellar. In spring there was water on the floor.",
+     "Two people work for her. She wants everything in Azure before the next rain. You help her for a day."
+    ],
+    "needs": "Nadia wants her pictures safe, a shared folder for her team, and a bill that is not too big.",
+    "picture": {
+     "src": "img/pic/azure-5-story.webp",
+     "alt": "A photo studio cellar with a shelf of old hard disks and boxes, a camera, and a small puddle on the floor"
+    },
     "steps": [
      {
-      "situation": "Staff want a shared drive they can map like a normal network folder.",
+      "happened": "You count the disks. It is 90 TB of pictures. The house has a very slow internet line.",
+      "see": [
+       "You try one small folder. The upload needs all night.",
+       "At that speed, everything would need years.",
+       "Rain is coming next month."
+      ],
+      "need": "All of the pictures get to Azure soon.",
+      "ask": "How do you move them?",
       "options": [
        {
-        "text": "Azure Files (SMB share).",
-        "best": true,
-        "feedback": "Azure Files gives shared folders over SMB or NFS."
+        "t": "Order a Data Box and copy the disks onto it.",
+        "why": "Microsoft sends the box, you fill it, and it goes back. The slow line does not matter."
        },
        {
-        "text": "Queue Storage.",
-        "best": false,
-        "feedback": "Queues pass messages between apps; they aren't folders."
+        "t": "Use AzCopy, and let it run in the night.",
+        "why": "AzCopy is a good tool, but it still uses the slow line. It would need years."
        },
        {
-        "text": "A managed disk on one VM.",
-        "best": false,
-        "feedback": "A disk belongs to one VM; it isn't a shared drive."
+        "t": "Use Storage Explorer, and pick the best ones.",
+        "why": "It uses the same slow line, and she wants all of her pictures."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "The 10 years of scorecards are opened maybe once a year, and waiting hours is fine.",
+      "happened": "The pictures are there. Nadia has to choose how often Azure copies them, and where.",
+      "see": [
+       "She heard about a storm that hit a whole region.",
+       "Two years ago she had no copy. She does not want that again.",
+       "Waiting a day after a disaster would be fine for her."
+      ],
+      "need": "The pictures survive, even when a whole region is lost.",
+      "ask": "What do you choose?",
       "options": [
        {
-        "text": "Blob Storage, archive tier.",
-        "best": true,
-        "feedback": "Archive is the cheapest to store; hours of rehydration is acceptable here."
+        "t": "LRS, since it keeps several copies already.",
+        "why": "All of those copies are in one datacenter. A storm in that region can hit them."
        },
        {
-        "text": "Blob Storage, hot tier.",
-        "best": false,
-        "feedback": "Hot costs the most to store; it's for data used often."
+        "t": "ZRS, since it uses three or more zones.",
+        "why": "The zones are all in the same region. The storm hit a whole region."
        },
        {
-        "text": "Table Storage.",
-        "best": false,
-        "feedback": "Table is for structured NoSQL data, not archived files."
+        "t": "GRS, since it also uses a second region.",
+        "why": "One copy is hundreds of miles away. It is still there after the storm."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "The photo archive must survive even if the whole primary region is lost.",
+      "happened": "Now the bill. All 90 TB are in the hot tier. Nadia sees the price and gets quiet.",
+      "see": [
+       "Most pictures are older than five years.",
+       "A client asks for an old picture about once a year.",
+       "Then Nadia tells them: \"You get it in two days.\""
+      ],
+      "need": "The old pictures cost as little as possible to store.",
+      "ask": "Where do the old pictures go?",
       "options": [
        {
-        "text": "GRS or GZRS, which copy data to a second region.",
-        "best": true,
-        "feedback": "Only geo-redundant options protect against a region-wide outage."
+        "t": "To cool, because reading is still quick there.",
+        "why": "It would work, but nobody needs an old picture at once. There is a tier that costs less to store."
        },
        {
-        "text": "ZRS.",
-        "best": false,
-        "feedback": "ZRS survives a zone outage, but all its zones are in one region."
+        "t": "To archive, because two days is enough time.",
+        "why": "It is the cheapest to store. Bringing a picture back takes hours, and Nadia has two days."
        },
        {
-        "text": "LRS with a strong password.",
-        "best": false,
-        "feedback": "A password doesn't add copies in another place."
+        "t": "To a managed disk, because it is all one block.",
+        "why": "That is a disk for a VM. It is not a cheap place for old pictures."
        }
-      ]
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Her two helpers edit the new pictures. Today they send them to each other by email.",
+      "see": [
+       "Both have Windows computers.",
+       "They know shared folders from an old job.",
+       "They want to open a file, change it and save it."
+      ],
+      "need": "Both helpers work in one shared folder, like on an office network.",
+      "ask": "What do you set up?",
+      "options": [
+       {
+        "t": "A file share in Azure Files, for the team.",
+        "why": "It is a shared folder in the cloud. They open it over the network, like on their old job."
+       },
+       {
+        "t": "A queue in Queue Storage, for the new files.",
+        "why": "A queue is for short messages between parts of an app. Nobody can edit a picture there."
+       },
+       {
+        "t": "A table in Table Storage, with their names.",
+        "why": "Table Storage is a simple store for data. It is not a folder for pictures."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Before you leave, a helper has an idea. \"Let's put last week's wedding in the archive too. It saves money.\"",
+      "see": [
+       "The couple will pick their pictures this month.",
+       "After that, the pictures will be deleted from this folder.",
+       "Archive data should stay for 180 days."
+      ],
+      "need": "The couple sees their pictures at once, and there is no extra fee.",
+      "ask": "What do you answer?",
+      "options": [
+       {
+        "t": "Good idea, and we bring them back each evening.",
+        "why": "Each time takes hours and costs money. Taking them out early costs a fee too."
+       },
+       {
+        "t": "Good idea, if we turn on read access for them.",
+        "why": "RA lets you read a second region. It does not make the archive faster."
+       },
+       {
+        "t": "Let's keep them in hot until the couple is done.",
+        "why": "They are used a lot this month and are gone soon. That is what hot is for."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "A week later it rains, and the cellar is wet again. Nadia just drinks her tea. The pictures are in two regions, the old ones cost little, and the team has its folder."
    },
    "quiz": [
     {
-     "q": "Which redundancy option keeps all copies in one datacenter?",
+     "q": "Which choice keeps all copies in one datacenter?",
      "options": [
       "ZRS",
       "GZRS",
@@ -3773,21 +4280,21 @@
       "RA-GRS"
      ],
      "answer": 2,
-     "why": "Locally redundant storage replicates within a single datacenter."
+     "why": "LRS is locally redundant: several copies, all in one datacenter."
     },
     {
-     "q": "Which blob tier is offline, so you must rehydrate data before reading it?",
+     "q": "A file is in the archive tier. What do you have to do before you can read it?",
      "options": [
-      "Archive",
-      "Hot",
-      "Cool",
-      "Cold"
+      "Rehydrate it, which takes hours",
+      "Copy it to a VM, which is quick",
+      "Pay for a second region first",
+      "Nothing, it opens at once"
      ],
      "answer": 0,
-     "why": "Archive is offline; rehydration takes hours."
+     "why": "Archive is offline. You bring the file back first, and that takes hours."
     },
     {
-     "q": "Which service is Microsoft's match for AWS S3?",
+     "q": "Which Azure service is like S3 in AWS?",
      "options": [
       "Azure Files",
       "Queue Storage",
@@ -3795,18 +4302,84 @@
       "Blob Storage"
      ],
      "answer": 3,
-     "why": "Blob Storage is object storage, like S3."
+     "why": "Blob Storage keeps any kind of file, like S3."
     },
     {
-     "q": "You need to READ your data from the second region during a primary outage. Which option?",
+     "q": "Your region is down. You need to read the copy in the second region. Which choice lets you do that?",
      "options": [
-      "LRS",
-      "RA-GRS or RA-GZRS",
+      "GRS",
+      "RA-GRS",
       "ZRS",
-      "GRS without read access"
+      "LRS"
      ],
      "answer": 1,
-     "why": "Only the read-access (RA-) versions allow reading the secondary region."
+     "why": "RA means read access. GRS has the second copy, but without RA you can't just read it."
+    },
+    {
+     "q": "You put a file in the cool tier and delete it after five days. What happens?",
+     "options": [
+      "The file goes to the archive",
+      "It can't be deleted for 30 days",
+      "You pay an early deletion fee",
+      "You get some money back"
+     ],
+     "answer": 2,
+     "why": "Data in cool should stay for at least 30 days. If it leaves earlier, there is a fee."
+    },
+    {
+     "q": "Which tier is for data that you rarely touch but still need in milliseconds, for 90 days or more?",
+     "options": [
+      "Cold",
+      "Hot",
+      "Archive",
+      "Queue"
+     ],
+     "answer": 0,
+     "why": "That is the cold tier. Archive would need hours."
+    },
+    {
+     "q": "One part of an app has to leave small messages for a different part. Which storage is made for that?",
+     "options": [
+      "Azure Files",
+      "Queue Storage",
+      "Blob Storage",
+      "A managed disk"
+     ],
+     "answer": 1,
+     "why": "Queue Storage passes messages between the parts of an app."
+    },
+    {
+     "q": "A film company has a huge amount of video and a slow internet line. What helps to get it into Azure?",
+     "options": [
+      "Azure File Sync",
+      "Azure Cosmos DB",
+      "Table Storage",
+      "Azure Data Box"
+     ],
+     "answer": 3,
+     "why": "The Data Box is a real box that Microsoft sends to you. It is for huge amounts of data."
+    },
+    {
+     "q": "Where is the disk of a VM kept?",
+     "options": [
+      "In the Blob part of a storage account",
+      "In the queue of a storage account",
+      "On a managed disk, a separate resource",
+      "On a shared folder in Azure Files"
+     ],
+     "answer": 2,
+     "why": "VM disks are managed disks. They are not part of a storage account."
+    },
+    {
+     "q": "What does ZRS protect you from, when LRS does not?",
+     "options": [
+      "The loss of one datacenter",
+      "The loss of the whole region",
+      "A person who deletes a file",
+      "A password that was stolen"
+     ],
+     "answer": 0,
+     "why": "ZRS has copies in three or more zones, so the data is still there when one datacenter is lost."
     }
    ],
    "recap": {
@@ -3836,6 +4409,11 @@
      ]
     ],
     "golf": "Spare balls in one pocket, on three carts, or mailed to another city. How far you spread them decides which disaster you survive."
+   },
+   "picture": {
+    "src": "img/pic/azure-5.webp",
+    "alt": "A storage room of a golf club with a big crate of balls, a shared shelf with towels, and old trophies high up",
+    "text": "Some things are at hand, and some are high up and dusty. Good storage puts each thing in a place that fits how often you need it."
    }
   },
   {
@@ -3851,13 +4429,24 @@
    ],
    "lesson": [
     {
+     "id": "entra",
      "heading": "Microsoft Entra ID",
      "label": "VERIFIED",
-     "text": "Microsoft Entra ID is Microsoft's cloud identity service: it holds users and groups and controls sign-in to Azure, Microsoft 365 and many other apps. Microsoft maps it to AWS IAM and IAM Identity Center. Microsoft Entra Domain Services adds old-style domain features, such as domain join, Group Policy, LDAP and Kerberos, compatible with Windows Server Active Directory, without you running domain controllers.",
+     "idea": [
+      "Microsoft Entra ID is Microsoft's identity service in the cloud. It holds the users and the groups.",
+      "It controls the sign-in to Azure, Microsoft 365 and many other apps.",
+      "Two words sound alike. Authentication asks: who are you? Authorization asks: what may you do?",
+      "Microsoft Entra Domain Services adds the older office features: domain join, Group Policy, LDAP and Kerberos. They fit with Windows Server Active Directory. You don't have to run your own domain controllers.",
+      "Microsoft compares Entra ID to IAM and IAM Identity Center in AWS."
+     ],
      "terms": [
       [
        "Identity",
-       "who you are to a system, such as a user account"
+       "who you are for a system, for example a user account"
+      ],
+      [
+       "Microsoft Entra ID",
+       "the service that holds users and groups and controls the sign-in"
       ],
       [
        "Authentication",
@@ -3866,37 +4455,450 @@
       [
        "Authorization",
        "what you are allowed to do"
+      ],
+      [
+       "Domain controller",
+       "a server that checks sign-ins in an office network"
       ]
-     ]
+     ],
+     "picture": "At the gate you show your card. The guard sees who you are. That is authentication. Then the guard looks up which courses you may play. That is authorization.",
+     "example": {
+      "say": "Two things happen when Mia opens the storage account.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Who is it?",
+         "Mia signs in. Entra ID checks her. This is authentication."
+        ],
+        [
+         "May she do this?",
+         "Her role lets her read files. This is authorization."
+        ],
+        [
+         "Result",
+         "She can read the files, but not delete them."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "If I can sign in, I can do everything.",
+      "right": "Signing in only proves who you are. What you may do is a second question."
+     },
+     "turn": {
+      "q": "Tom signs in without a problem. Then he clicks on a database and sees \"access denied\". What is missing?",
+      "options": [
+       {
+        "t": "Authorization: he may not open the database.",
+        "why": "Right. Azure knows that he is Tom. But Tom has no role there."
+       },
+       {
+        "t": "Authentication: Azure doesn't know who he is.",
+        "why": "It does know. The sign-in worked."
+       },
+       {
+        "t": "A domain controller: every sign-in needs one.",
+        "why": "He is signed in already, and Entra ID works without your own domain controller."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Who are you? Then: what may you do?"
     },
     {
-     "heading": "Signing in: SSO, MFA, passwordless, external IDs",
+     "id": "signin",
+     "heading": "Ways to sign in",
      "label": "NOT CONFIRMED",
-     "text": "Single sign-on (SSO) means one account and sign-in opens many apps. Multifactor authentication (MFA) asks for two or more proofs, like a password plus a code on your phone, so a stolen password alone is not enough. Passwordless sign-in replaces the password with something like a phone app, a security key, or a face or fingerprint. External identities let guests, such as partners or customers, sign in with their own accounts. (These definitions are general knowledge, not read on a page for this course.)",
-     "golf": "MFA is like the gate checking your membership card AND your face. A lost card alone doesn't get anyone in."
+     "idea": [
+      "Single sign-on, or SSO, means one account and one sign-in for many apps.",
+      "Multifactor authentication, or MFA, asks for two or more proofs. For example, your password and a code on your phone. So a stolen password alone is not enough.",
+      "Passwordless means there is no password at all. You use a phone app, a security key, your face or your finger.",
+      "External identities let guests sign in with their own accounts. A guest can be a partner or a customer."
+     ],
+     "terms": [
+      [
+       "SSO",
+       "single sign-on: one sign-in for many apps"
+      ],
+      [
+       "MFA",
+       "multifactor authentication: two or more proofs"
+      ],
+      [
+       "Passwordless",
+       "signing in without a password"
+      ],
+      [
+       "External identity",
+       "a guest who signs in with their own account"
+      ]
+     ],
+     "picture": "MFA is a guard who looks at your card and at your face. Someone who finds your card on the street still can't get in.",
+     "example": {
+      "say": "A thief knows Leo's password. Look at what happens.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "Only a password",
+         "The thief types it and is in."
+        ],
+        [
+         "Password and phone code",
+         "The thief types it. Then the code goes to Leo's phone. The thief is stuck."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "SSO and MFA are the same thing.",
+      "right": "SSO is about comfort: one sign-in for many apps. MFA is about safety: more than one proof."
+     },
+     "turn": {
+      "q": "A golf club works with a printing company. Its designer should see one folder. The club does not want to make a new account for the designer. What fits?",
+      "options": [
+       {
+        "t": "Multifactor authentication",
+        "why": "It asks for a second proof. It does not decide which account a guest uses."
+       },
+       {
+        "t": "Single sign-on for all apps",
+        "why": "That is one sign-in for many apps. The designer needs only one folder."
+       },
+       {
+        "t": "An external identity",
+        "why": "Right. The designer signs in with their own account, as a guest."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Card and face."
     },
     {
+     "id": "conditional",
      "heading": "Conditional Access",
      "label": "VERIFIED",
-     "text": "Conditional Access is Microsoft's Zero Trust policy engine. Its policies are if-then statements: if a user wants to access a resource, then they must complete an action. For example: if someone opens Microsoft 365, they must do MFA; or block sign-ins from risky locations. It uses signals like the user or group, IP location, device, app and risk. It needs a Microsoft Entra ID P1 license.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Signals</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">user, place,</text><text x=\"100.66666666666667\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">device, app, risk</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Decide</text><text x=\"300.0\" y=\"140\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">if ... then ...</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Enforce</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">allow, require</text><text x=\"499.33333333333337\" y=\"166\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">MFA, or block</text></svg>"
+     "idea": [
+      "Conditional Access is a tool for sign-in rules. Microsoft calls it its Zero Trust policy engine.",
+      "Each rule is an if-then sentence. If a user wants to open something, then they must do something first.",
+      "For example: if someone opens Microsoft 365, then they must use MFA. Or: if a sign-in comes from a risky place, then block it.",
+      "The rule can look at signals: the user or group, the place, the device, the app and the risk.",
+      "You need the license Microsoft Entra ID P1 for it."
+     ],
+     "terms": [
+      [
+       "Conditional Access",
+       "if-then rules for signing in"
+      ],
+      [
+       "Policy",
+       "a rule that is always checked"
+      ],
+      [
+       "Signal",
+       "a fact about the sign-in, like the place or the device"
+      ],
+      [
+       "License",
+       "the paid right to use something"
+      ]
+     ],
+     "picture": "The guard has a small book. \"If a guest comes after 8 in the evening, then call the office first.\" The guard looks at the clock and at the card, and then does what the book says.",
+     "example": {
+      "say": "One rule, taken apart.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Signals</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">user, place,</text><text x=\"100.66666666666667\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">device, app, risk</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Decide</text><text x=\"300.0\" y=\"140\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">if ... then ...</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Enforce</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">allow, require</text><text x=\"499.33333333333337\" y=\"166\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">MFA, or block</text></svg>"
+      },
+      "after": "The first part is the \"if\". The last part is the \"then\"."
+     },
+     "mistake": {
+      "wrong": "Conditional Access asks everybody for the same thing.",
+      "right": "It looks at the signals. A sign-in from the office can be easier than one from a strange place."
+     },
+     "turn": {
+      "q": "Your workers sign in from the office. Now and then, somebody tries from a country where you have no workers. What rule do you write?",
+      "options": [
+       {
+        "t": "If a sign-in comes at all, then block it.",
+        "why": "Then your own workers can't get in either."
+       },
+       {
+        "t": "If it comes from that country, then block it.",
+        "why": "Right. The place is a signal, and blocking is the \"then\"."
+       },
+       {
+        "t": "If it comes from the office, then ask for two passwords.",
+        "why": "The office is not the problem. The strange place is."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "If this, then that."
     },
     {
-     "heading": "Azure RBAC: who can do what, where",
+     "id": "rbac",
+     "heading": "Roles: Azure RBAC",
      "label": "VERIFIED",
-     "text": "Azure role-based access control gives access by assigning a role to a security principal (a user, group or app) at a scope. Scopes are management group, subscription, resource group or resource, and a role given at a higher scope flows down to everything below. Permissions add up: your effective access is the sum of your role assignments. Common built-in roles are Owner (full access, including giving access to others), Contributor (create and manage resources, but not give access) and Reader (view only); these one-line summaries are NOT CONFIRMED on the built-in roles page.",
-     "caption": "A role assigned at an outer box applies to everything inside it.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Management group</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subscription</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource group</text><rect x=\"112\" y=\"114\" width=\"376\" height=\"32\" rx=\"14\" fill=\"#14281a\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"126\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource</text></svg>"
+     "idea": [
+      "Azure RBAC decides who may do what, and where. RBAC means role-based access control.",
+      "You give a role to a person, a group or an app. You give it at a scope. The scope is the place where the role counts.",
+      "There are four scopes, from big to small: management group, subscription, resource group, resource. A role counts there and in everything below.",
+      "Roles add up. If you have two roles, you may do what both of them allow.",
+      "Three common roles: Reader can only look. Contributor can create and change things, but can't give access to others. Owner can do everything, and can give access too."
+     ],
+     "terms": [
+      [
+       "RBAC",
+       "role-based access control: a role says what you may do"
+      ],
+      [
+       "Role",
+       "a list of things that somebody may do"
+      ],
+      [
+       "Scope",
+       "the place where a role counts"
+      ],
+      [
+       "Reader",
+       "can only look"
+      ],
+      [
+       "Contributor",
+       "can create and change, but can't give access"
+      ],
+      [
+       "Owner",
+       "can do everything, also give access"
+      ]
+     ],
+     "picture": "A pass for the whole resort opens every course. A pass for course 2 opens only course 2. The higher the pass is given, the more doors it opens.",
+     "notes": [
+      [
+       "Roles",
+       "The short lines about Owner, Contributor and Reader are NOT CONFIRMED on the page about built-in roles."
+      ]
+     ],
+     "example": {
+      "say": "The scopes are boxes inside each other.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Management group</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subscription</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource group</text><rect x=\"112\" y=\"114\" width=\"376\" height=\"32\" rx=\"14\" fill=\"#14281a\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"126\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource</text></svg>",
+       "cap": "A role assigned at an outer box applies to everything inside it."
+      },
+      "after": "A role on an outer box counts in every box inside it. It never goes up or to the side."
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Ben gets the role Reader. Tap the scope and see how far it goes.",
+      "picks": [
+       {
+        "label": "On one VM",
+        "after": "Ben can look at this one VM. Nothing else."
+       },
+       {
+        "label": "On a resource group",
+        "after": "Ben can look at everything in this group."
+       },
+       {
+        "label": "On the subscription",
+        "after": "Ben can look at every group in it, and at everything in the groups."
+       },
+       {
+        "label": "On a management group",
+        "after": "Ben can look at all the subscriptions under it. That is a lot."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "To be safe, I give everybody Owner. Then nobody has to ask.",
+      "right": "Then every stolen account can do everything. Give the smallest role that is enough, at the smallest scope that is enough."
+     },
+     "turn": {
+      "q": "Lea is Contributor on the resource group \"web\". What can she not do?",
+      "options": [
+       {
+        "t": "Create a new VM in the group \"web\"",
+        "why": "A Contributor can create things in that group."
+       },
+       {
+        "t": "Change the size of a VM in \"web\"",
+        "why": "A Contributor can change things in that group."
+       },
+       {
+        "t": "Give a friend access to \"web\"",
+        "why": "Right. Only a role like Owner can give access to others."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Who, what, where."
     },
     {
-     "heading": "Zero Trust and defense in depth",
+     "id": "zero",
+     "heading": "Zero Trust and layers",
      "label": "VERIFIED",
-     "text": "Zero Trust is often summed up as 'never trust, always verify'. Microsoft's three principles are: verify explicitly (decide using identity, device, location and risk signals), use least privilege access (only what is needed, only for as long as needed), and assume compromise (this used to be called 'assume breach'; design as if attackers are already inside). Defense in depth means layers of protection, such as physical security, identity, network, compute, app and data, so one failed layer doesn't expose everything (this layer list is NOT CONFIRMED on a page read for this course)."
+     "idea": [
+      "Zero Trust means: never trust, always verify. Nobody is trusted only because they are inside.",
+      "Microsoft names three rules. The first is: verify explicitly. Check who it is, the device, the place and the risk.",
+      "The second is: use least privilege access. Give only what is needed, and only as long as it is needed.",
+      "The third is: assume compromise. Plan as if an attacker is already inside. Older guides call this assume breach.",
+      "Defense in depth means many layers of protection. If one layer fails, the next one is still there."
+     ],
+     "terms": [
+      [
+       "Zero Trust",
+       "never trust, always verify"
+      ],
+      [
+       "Verify explicitly",
+       "check every time, with all the facts you have"
+      ],
+      [
+       "Least privilege",
+       "only the access that is needed, only as long as it is needed"
+      ],
+      [
+       "Assume compromise",
+       "plan as if an attacker is already inside"
+      ],
+      [
+       "Defense in depth",
+       "many layers of protection"
+      ]
+     ],
+     "picture": "The club has a gate, a guard, a locked office and a safe. A thief who climbs over the gate still can't get to the money.",
+     "notes": [
+      [
+       "Layers",
+       "Often named: buildings, identity, network, compute, app and data. This list is NOT CONFIRMED on a page read for this course."
+      ]
+     ],
+     "example": {
+      "say": "The three rules in one small club.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Rule",
+        "What the club does"
+       ],
+       "rows": [
+        [
+         "Verify explicitly",
+         "Checks the card at every door, not only at the gate"
+        ],
+        [
+         "Least privilege",
+         "The summer helper gets one key, until August"
+        ],
+        [
+         "Assume compromise",
+         "Keeps the safe locked, even at night when nobody is there"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "Someone on the office network is safe, because they are inside.",
+      "right": "An attacker can be inside too. With Zero Trust, everybody is checked, wherever they are."
+     },
+     "turn": {
+      "q": "An outside builder needs access to one server for two weeks. What does \"least privilege\" tell you?",
+      "options": [
+       {
+        "t": "Give access to that server, for two weeks.",
+        "why": "Right. Only what is needed, and only as long as it is needed."
+       },
+       {
+        "t": "Give access to all servers, for two weeks.",
+        "why": "The time is right, but the builder needs only one server."
+       },
+       {
+        "t": "Give access to that server, with no end date.",
+        "why": "The place is right. But after two weeks, the open door is only a risk."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Gate, guard, lock, safe."
     },
     {
+     "id": "defender",
      "heading": "Microsoft Defender for Cloud",
      "label": "VERIFIED",
-     "text": "Defender for Cloud is a cloud-native application protection platform. It checks your setup for weaknesses (cloud security posture management), protects workloads like VMs, containers, storage and databases from threats, and adds security to code pipelines. Its secure score summarizes your security posture, and it can also cover AWS and Google Cloud resources. Foundational posture features are free; extra Defender plans cost money."
+     "idea": [
+      "Defender for Cloud looks at your whole Azure setup and finds weak places.",
+      "It gives you a secure score. The score tells you how safe your setup is.",
+      "It also protects your workloads from attacks: VMs, containers, storage and databases. And it can check the way your code is built and shipped.",
+      "It can look at AWS and Google Cloud too.",
+      "The basic checks are free. The extra Defender plans cost money."
+     ],
+     "terms": [
+      [
+       "Defender for Cloud",
+       "finds weak places and protects your workloads"
+      ],
+      [
+       "Secure score",
+       "a number that shows how safe your setup is"
+      ],
+      [
+       "Workload",
+       "something you run, like a VM or a database"
+      ],
+      [
+       "Posture",
+       "how safe your setup is as a whole"
+      ]
+     ],
+     "picture": "An inspector walks over the whole resort with a list. At the end you get a score, and a list of doors that should be repaired.",
+     "example": {
+      "say": "A small company opens Defender for Cloud for the first time. The numbers are made up.",
+      "fig": {
+       "kind": "scores",
+       "rows": [
+        [
+         "Secure score today",
+         48
+        ],
+        [
+         "After MFA for all users",
+         63
+        ],
+        [
+         "After closing open ports",
+         78
+        ]
+       ],
+       "cap": "Made-up numbers."
+      },
+      "after": "The list says what to repair, so you can start with the big things."
+     },
+     "mistake": {
+      "wrong": "Defender for Cloud repairs everything by itself.",
+      "right": "It shows what is weak and says what to do. Your team decides and does the work."
+     },
+     "turn": {
+      "q": "A company has VMs in Azure and also in AWS. It wants to see the weak places of both in one tool. What do you tell them?",
+      "options": [
+       {
+        "t": "It works only for Azure, so take two tools.",
+        "why": "Defender for Cloud can look at AWS and Google Cloud too."
+       },
+       {
+        "t": "Defender for Cloud can look at both of them.",
+        "why": "Right. It also covers AWS and Google Cloud."
+       },
+       {
+        "t": "Move the VMs first, because AWS can't be checked.",
+        "why": "They don't have to move anything for that."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "An inspector with a list and a score."
     }
    ],
    "widget": {
@@ -3991,118 +4993,263 @@
        "why": "Contributor can manage the VM but can't grant access to others. That needs Owner or User Access Administrator."
       }
      ]
-    }
+    },
+    "tries": [
+     "Find the person first. Then find the box where the role was given.",
+     "Does the role flow down to this thing, or is it in a box next to it?",
+     "Is it about looking, changing, or giving access? Each needs a different role."
+    ]
    },
    "scenario": {
-    "title": "A new intern at the golf club",
-    "setup": "The club hires an intern to watch the booking website's VMs. You set up the intern's access.",
+    "title": "A new intern on Monday",
+    "setup": [
+     "Grace is the only IT person at a golf club. On Monday, Ivan starts as an intern. He is 19 and wants to learn Azure.",
+     "The members' data is in one resource group. The website is in another one, called \"web\". Last year, somebody stole a worker's password. This time Grace wants to do it right, and she asks you to help."
+    ],
+    "needs": "Grace wants the intern to learn a lot, and the club's data to stay safe.",
+    "picture": {
+     "src": "img/pic/azure-6-story.webp",
+     "alt": "A small IT desk at a golf club on a first work day: a welcome card, a new laptop, a visitor badge, and a plant"
+    },
     "steps": [
      {
-      "situation": "The intern only needs to look at the VMs in rg-web, never change them.",
+      "happened": "It is 8 o'clock. Ivan sits down. He needs a way to sign in.",
+      "see": [
+       "Grace says: \"Use my account today. It is quicker.\"",
+       "Ivan will stay for three months.",
+       "Entra ID holds the accounts of all the workers."
+      ],
+      "need": "Ivan can sign in, and everybody can see later who did what.",
+      "ask": "What do you do?",
       "options": [
        {
-        "text": "Assign Reader at the rg-web resource group.",
-        "best": true,
-        "feedback": "Least privilege: the smallest role at the smallest scope that does the job."
+        "t": "Let him use Grace's account for the first week only.",
+        "why": "Everything he does would have her name on it, and he would have all of her rights."
        },
        {
-        "text": "Assign Owner at the subscription.",
-        "best": false,
-        "feedback": "Far too much: they could change or delete everything and give access to others."
+        "t": "Let him use the account of the intern before him.",
+        "why": "That account belongs to a different person. It should have been closed long ago."
        },
        {
-        "text": "Share your own password.",
-        "best": false,
-        "feedback": "Never share accounts. Each person gets their own identity in Entra ID."
+        "t": "Make an account for him in Entra ID, with his name.",
+        "why": "Now he has his own identity. He can get his own role, and in three months you can close it."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "Someone stole a staff member's password last year. What stops that from happening again?",
+      "happened": "Ivan is signed in, but he sees nothing. His first job is to look at the website's VMs and write down what is there.",
+      "see": [
+       "The VMs are in the resource group \"web\".",
+       "He only has to look this week.",
+       "He asks: \"Can I also see the member data?\" His job doesn't need it."
+      ],
+      "need": "Ivan can look at the website's parts, and at nothing else.",
+      "ask": "Which role do you give him?",
       "options": [
        {
-        "text": "Require MFA, for example through a Conditional Access policy.",
-        "best": true,
-        "feedback": "With MFA, a stolen password alone isn't enough to sign in."
+        "t": "Reader on the resource group \"web\".",
+        "why": "He can look at everything in this group. He can't change it, and the other group stays closed."
        },
        {
-        "text": "Make passwords one character longer.",
-        "best": false,
-        "feedback": "It helps a little, but a stolen password still works."
+        "t": "Reader on the whole subscription.",
+        "why": "He could only look, but he would see the group with the member data as well."
        },
        {
-        "text": "Turn off all logins.",
-        "best": false,
-        "feedback": "Nobody could work. Verify explicitly instead."
+        "t": "Contributor on the group \"web\".",
+        "why": "The place is right. But he could change and delete things, and this week he only looks."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "The club wants one place that scores how secure its Azure setup is and suggests fixes.",
+      "happened": "In week two, a strange sign-in shows up. Someone used Ivan's password at 3 in the morning.",
+      "see": [
+       "Ivan was asleep. He used the same password on a game website.",
+       "The person got in with only the password.",
+       "Grace changes the password at once."
+      ],
+      "need": "Next time, a stolen password alone is not enough to get in.",
+      "ask": "What do you turn on for everybody?",
       "options": [
        {
-        "text": "Microsoft Defender for Cloud and its secure score.",
-        "best": true,
-        "feedback": "Defender for Cloud assesses posture and gives recommendations and a secure score."
+        "t": "A rule that passwords change each month.",
+        "why": "A new password can be stolen too, and it would again be enough to get in."
        },
        {
-        "text": "Azure DNS.",
-        "best": false,
-        "feedback": "DNS is for domain names."
+        "t": "MFA, so that a sign-in needs a second proof.",
+        "why": "The thief has the password, but not Ivan's phone. The sign-in stops there."
        },
        {
-        "text": "Blob Storage.",
-        "best": false,
-        "feedback": "Storage holds data; it doesn't assess security."
+        "t": "Single sign-on, so that they type less often.",
+        "why": "SSO makes life easier. But one stolen password would then open even more apps."
        }
-      ]
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Grace looks at the list of sign-ins. The strange one came from a country where nobody from the club lives.",
+      "see": [
+       "MFA is on now, and workers find it easy.",
+       "The club has the license Entra ID P1.",
+       "Workers sign in from this country only."
+      ],
+      "need": "Sign-ins from that country are stopped before they get anywhere.",
+      "ask": "What do you add?",
+      "options": [
+       {
+        "t": "An NSG rule, so that port 443 is closed there.",
+        "why": "NSG rules work on subnets and network interfaces. They don't control the sign-in to Entra ID."
+       },
+       {
+        "t": "A Reader role for that country, so it can only look.",
+        "why": "A role goes to a person, a group or an app. A stranger should not even look."
+       },
+       {
+        "t": "A Conditional Access rule that blocks this place.",
+        "why": "If the sign-in comes from there, then block it. The place is one of the signals."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "It is Ivan's last month. Grace asks: \"We fixed what we saw. But what did we not see?\"",
+      "see": [
+       "The club has VMs, storage and a database.",
+       "Nobody has time to check each setting by hand.",
+       "Grace wants a list, with the most important things on it."
+      ],
+      "need": "One place that shows the weak spots of the whole setup, and what to do.",
+      "ask": "What do you show her?",
+      "options": [
+       {
+        "t": "Defender for Cloud, with its secure score.",
+        "why": "It checks the whole setup, gives a score, and lists what to repair. The basic checks are free."
+       },
+       {
+        "t": "Entra Domain Services, with its Group Policy.",
+        "why": "That brings older office features to the cloud. It does not look for weak spots in Azure."
+       },
+       {
+        "t": "The list of RBAC roles, sorted by their names.",
+        "why": "Roles are one part of it. An open database or an old VM would not be on that list."
+       }
+      ],
+      "answer": 0
      }
-    ]
+    ],
+    "end": "In the last week, Ivan shows Grace the secure score. It went up. Then his account is closed, as planned, and Grace writes him a very good letter."
    },
    "quiz": [
     {
-     "q": "A role is assigned at a subscription. Where does it apply?",
+     "q": "A role is given on a subscription. Where does it count?",
      "options": [
-      "Only to the subscription object",
-      "To the subscription and everything inside it",
-      "To the parent management group",
-      "To other subscriptions too"
+      "Only on the subscription page",
+      "There and in everything inside it",
+      "In the management group above it",
+      "In all the other subscriptions too"
      ],
      "answer": 1,
-     "why": "Scopes are parent-child; access flows down."
+     "why": "A role flows down. It never goes up or to the side."
     },
     {
-     "q": "Which is one of Microsoft's three Zero Trust principles?",
+     "q": "Which one is a rule of Zero Trust?",
      "options": [
-      "Trust the internal network",
-      "Use the biggest role to save time",
+      "Trust the office network",
+      "Check a person one time",
       "Verify explicitly",
-      "Never use MFA"
+      "Give the biggest role"
      ],
      "answer": 2,
-     "why": "Verify explicitly, use least privilege access, and assume compromise (formerly assume breach)."
+     "why": "Verify explicitly, use least privilege access, assume compromise."
     },
     {
-     "q": "Conditional Access policies at their simplest are...",
+     "q": "What does a Conditional Access rule look like?",
      "options": [
-      "if-then statements",
-      "storage tiers",
-      "network routes",
-      "billing rules"
+      "An if-then sentence",
+      "A list of prices",
+      "A map of the network",
+      "A table of file names"
      ],
      "answer": 0,
-     "why": "If a user wants a resource, then they must complete an action, such as MFA."
+     "why": "If a user wants to open something, then they must do something first."
     },
     {
-     "q": "Which service is Microsoft's cloud identity service for users, groups and sign-in?",
+     "q": "Which service holds the users and groups and controls the sign-in to Azure?",
      "options": [
-      "Azure Monitor",
-      "Azure Policy",
-      "Azure Arc",
+      "Azure DNS",
+      "Defender for Cloud",
+      "Azure RBAC",
       "Microsoft Entra ID"
      ],
      "answer": 3,
-     "why": "Entra ID handles identities and sign-in."
+     "why": "Entra ID is the identity service. RBAC decides what you may do after the sign-in."
+    },
+    {
+     "q": "You type your password, and then a code from your phone. What is this?",
+     "options": [
+      "Single sign-on",
+      "Passwordless",
+      "Multifactor authentication",
+      "Authorization"
+     ],
+     "answer": 2,
+     "why": "Two proofs: something you know and something you have. That is MFA."
+    },
+    {
+     "q": "Nina is Reader on a resource group and Contributor on one VM in it. What may she do with this VM?",
+     "options": [
+      "Look at it and change it",
+      "Only look, since Reader is higher",
+      "Nothing, since two roles clash",
+      "Give other people access to it"
+     ],
+     "answer": 0,
+     "why": "Roles add up. Contributor lets her change the VM. Giving access would need a role like Owner."
+    },
+    {
+     "q": "What does \"assume compromise\" mean?",
+     "options": [
+      "Share a password only with friends",
+      "Plan as if an attacker is inside",
+      "Pay for the damage in advance",
+      "Trust the users who are signed in"
+     ],
+     "answer": 1,
+     "why": "You plan so that one attacker who got in can't reach everything."
+    },
+    {
+     "q": "You sign in one time in the morning. Then mail, files and the travel app all open. What is this called?",
+     "options": [
+      "Least privilege",
+      "Defense in depth",
+      "External identity",
+      "Single sign-on"
+     ],
+     "answer": 3,
+     "why": "One account and one sign-in for many apps: that is SSO."
+    },
+    {
+     "q": "What does the secure score in Defender for Cloud tell you?",
+     "options": [
+      "How fast your VMs are",
+      "How much you pay each month",
+      "How safe your setup is",
+      "How many users have signed in"
+     ],
+     "answer": 2,
+     "why": "The secure score sums up how safe your setup is."
+    },
+    {
+     "q": "An office wants to use Group Policy and Kerberos in Azure, but run no domain controllers. What fits?",
+     "options": [
+      "Entra Domain Services",
+      "Conditional Access",
+      "Azure RBAC",
+      "Secure score"
+     ],
+     "answer": 0,
+     "why": "Entra Domain Services gives you these older features, and you don't run the domain controllers."
     }
    ],
    "recap": {
@@ -4132,6 +5279,11 @@
      ]
     ],
     "golf": "Membership card plus photo check at the gate (MFA), and a pass that only opens the holes you paid for (least privilege)."
+   },
+   "picture": {
+    "src": "img/pic/azure-6.webp",
+    "alt": "A golf club entrance with a card reader, a camera, a key cabinet with labelled keys, and a barrier",
+    "text": "Show who you are, get only the key you need, and find another lock behind the first one. Azure security works like this entrance."
    }
   },
   {

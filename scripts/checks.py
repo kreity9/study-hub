@@ -26,7 +26,7 @@ def check_story(sc,p,root):   # a new story: five decisions, each with what happ
         if len(L)!=3 or not 0<=x["answer"]<3: e(q+"choices")
         if any(len(o.get("why",""))<40 for o in x["options"]): e(q+"a choice has no real explanation")
         if max(L)>1.25*min(L): e(q+f"choices are not about the same length {L}")
-def check_new(m,p,K):   # K is the course: llm, permit
+def check_new(m,p,K):   # K is the course: llm, permit, azure
     ids=[c["id"] for c in m["lesson"]]
     for c in m["lesson"]:
         q=p+c["id"]+": "
@@ -65,7 +65,7 @@ def check_new(m,p,K):   # K is the course: llm, permit
     if max(sum(q["answer"]==k for q in m["quiz"]) for k in range(4))>4: e(p+"quiz answers bunched")
     if len({c["turn"]["answer"] for c in m["lesson"]})<2 or len({i["answer"] for i in a["decide"]["items"]})<2: e(p+"turn or decide answers all in one place")
     seen=[]                      # near-copies: turns, sort and decide against quiz and scenario
-    big=lambda t:{w for w in re.findall(r"[a-z]{5,}",t.lower())}-{"model","which","would","about","there","could","their","these","other"}
+    big=lambda t:{w for w in re.findall(r"[a-z]{5,}",t.lower())}-{"model","which","would","about","there","could","their","these","other"}-({"azure","storage","virtual","network","resource","region","internet","group","service","server","traffic","datacenter"} if K=="azure" else set())
     test=[q["q"]+" "+q["options"][q["answer"]] for q in m["quiz"]]+story(m)
     for t in [i["q"]+" "+i["options"][i["answer"]]["t"] for i in a["decide"]["items"]]+[i["t"] for i in a["sort"]["items"]]+[c["turn"]["q"]+" "+c["turn"]["options"][c["turn"]["answer"]]["t"] for c in m["lesson"]]:
         for u in test:

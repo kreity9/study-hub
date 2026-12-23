@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Blob Storage": "account",
+  "Azure Files": "account",
+  "Archive": "tiers",
+  "LRS": "copies",
+  "ZRS": "copies",
+  "GZRS": "copies"
+ },
+ "sort": [
+  "tiers",
+  "tiers",
+  "tiers",
+  "tiers",
+  "tiers",
+  "tiers",
+  "tiers",
+  "tiers"
+ ],
+ "decide": [
+  "copies",
+  "tiers",
+  "move",
+  "db"
+ ],
+ "quiz": [
+  "copies",
+  "tiers",
+  "account",
+  "copies",
+  "tiers",
+  "tiers",
+  "account",
+  "move",
+  "account",
+  "copies"
+ ],
+ "scenario": [
+  [
+   "move"
+  ],
+  [
+   "copies"
+  ],
+  [
+   "tiers"
+  ],
+  [
+   "account"
+  ],
+  [
+   "tiers"
+  ]
+ ]
+}

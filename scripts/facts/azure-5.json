@@ -1,0 +1,147 @@
+[
+[
+"account",
+"account",
+"one Azure resource. It holds several kinds of storage."
+],
+[
+"blob",
+"account",
+"Blob Storage keeps any kind of file: photos, videos, backups. It is like S3 in AWS."
+],
+[
+"files",
+"account",
+"It uses SMB or NFS"
+],
+[
+"queue",
+"account",
+"Queue Storage passes messages between the parts of an app"
+],
+[
+"table",
+"account",
+"Table Storage is a simple NoSQL store"
+],
+[
+"disks",
+"account",
+"It is not part of a storage account"
+],
+[
+"hot",
+"tiers",
+"Hot is for data that you use often"
+],
+[
+"cool",
+"tiers",
+"The data should stay for at least 30 days"
+],
+[
+"cold",
+"tiers",
+"still need in milliseconds. It should stay for at least 90 days."
+],
+[
+"archive",
+"tiers",
+"you have to rehydrate it. That takes hours, and reading costs the most. The data should stay for 180 days."
+],
+[
+"cheapest",
+"tiers",
+"Archive is the cheapest to store. But it is offline."
+],
+[
+"fee",
+"tiers",
+"you pay an early deletion fee"
+],
+[
+"always copies",
+"copies",
+"Azure Storage always keeps several copies of your data"
+],
+[
+"LRS",
+"copies",
+"LRS keeps all copies inside one datacenter. It has the lowest cost."
+],
+[
+"ZRS",
+"copies",
+"three or more availability zones of the region"
+],
+[
+"GRS",
+"copies",
+"GRS works like LRS in your region, and it also copies to a second region. That region is hundreds of miles away."
+],
+[
+"GZRS",
+"copies",
+"GZRS works like ZRS in your region, and it also copies to a second region"
+],
+[
+"RA",
+"copies",
+"RA, for read access: RA-GRS or RA-GZRS"
+],
+[
+"azcopy",
+"move",
+"AzCopy copies files with typed commands"
+],
+[
+"explorer",
+"move",
+"Azure Storage Explorer is a free desktop app"
+],
+[
+"file sync",
+"move",
+"Azure File Sync keeps a Windows file server in your office"
+],
+[
+"migrate",
+"move",
+"Azure Migrate helps to move whole servers and apps"
+],
+[
+"data box",
+"move",
+"Azure Data Box is a real box. Microsoft sends it to you. You use it for huge amounts of data."
+],
+[
+"unconfirmed",
+"move",
+"AzCopy, Azure Storage Explorer and Azure Migrate is NOT CONFIRMED"
+],
+[
+"managed",
+"db",
+"Microsoft does the updates and the backups of the database program"
+],
+[
+"you",
+"db",
+"You decide what is in it, and who may read it"
+],
+[
+"sql",
+"db",
+"It is PaaS"
+],
+[
+"cosmos",
+"db",
+"Azure Cosmos DB is a NoSQL database"
+],
+[
+"outline",
+"db",
+"The AZ-900 outline of July 2026 has no separate line for databases any more"
+]
+]
