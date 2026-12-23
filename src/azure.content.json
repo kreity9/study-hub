@@ -799,9 +799,10 @@
     "title": "The bakery moves to the cloud",
     "setup": [
      "Rosa owns a small bakery. The golf club next door orders two hundred rolls for every tournament. The orders come in over her website.",
-     "The website runs on an old server in the back room, next to the flour. Last Saturday the server stopped, and the orders were lost. Rosa asks you for help."
+     "The website runs on an old server in the back room, next to the flour. Last Saturday the server stopped, and the orders were lost. Rosa asks you for help.",
+     "Rosa wants a website that works on busy days. She has little money to spend today, and nobody in the shop is a computer expert."
     ],
-    "needs": "Rosa wants a website that works on busy days. She has little money to spend today, and nobody in the shop is a computer expert.",
+    "needs": "What Rosa needs",
     "picture": {
      "src": "img/pic/azure-1-story.webp",
      "alt": "A bakery back room with an old computer server on a shelf next to flour bags, and a laptop on a table"
@@ -1631,9 +1632,10 @@
     "title": "The booking app that sleeps on Saturdays",
     "setup": [
      "Omar runs a golf club in Virginia. Members book their tee times with an app. An old company built it, and nobody knows much about it.",
-     "On the last two Saturdays the app was down at 7 in the morning. A long line of golfers stood at the desk. Omar gives you the Azure account and a cup of coffee."
+     "On the last two Saturdays the app was down at 7 in the morning. A long line of golfers stood at the desk. Omar gives you the Azure account and a cup of coffee.",
+     "Omar wants an app that stays up on Saturdays, a clear bill for each part of the club, and no mess left behind."
     ],
-    "needs": "Omar wants an app that stays up on Saturdays, a clear bill for each part of the club, and no mess left behind.",
+    "needs": "What Omar needs",
     "picture": {
      "src": "img/pic/azure-2-story.webp",
      "alt": "A golf club front desk with a tablet that shows an empty booking page, and golf bags lined up next to it"
@@ -2398,9 +2400,10 @@
     "title": "The live scoreboard",
     "setup": [
      "Priya plans a golf tournament for a children's hospital. It is one weekend each year. Families at home want to see the scores live.",
-     "She has a small budget and two helpers who can write some code. Nobody on the team wants to look after servers. You help her choose the right service for each job."
+     "She has a small budget and two helpers who can write some code. Nobody on the team wants to look after servers. You help her choose the right service for each job.",
+     "Priya wants a scoreboard that is fast all weekend, helpers that work by themselves, and no big bill in winter."
     ],
-    "needs": "Priya wants a scoreboard that is fast all weekend, helpers that work by themselves, and no big bill in winter.",
+    "needs": "What Priya needs",
     "picture": {
      "src": "img/pic/azure-3-story.webp",
      "alt": "A golf tournament tent with a big empty scoreboard screen, a laptop on a table, and trophies"
@@ -3250,9 +3253,10 @@
     "title": "The member portal opens",
     "setup": [
      "Elena is the manager of a golf club with 900 members. She paid for a new member portal. Members will book, pay and see their results there.",
-     "The portal runs on two VMs in Azure, and it has a database. Everything is in one VNet. Tomorrow morning at 8, all members get an email with the link. It is 4 in the afternoon, and you check the network."
+     "The portal runs on two VMs in Azure, and it has a database. Everything is in one VNet. Tomorrow morning at 8, all members get an email with the link. It is 4 in the afternoon, and you check the network.",
+     "Elena wants members to reach the portal, and nobody else to reach the member data."
     ],
-    "needs": "Elena wants members to reach the portal, and nobody else to reach the member data.",
+    "needs": "What Elena needs",
     "picture": {
      "src": "img/pic/azure-4-story.webp",
      "alt": "A golf club office at night with a network cabinet, a laptop on the desk, and a gate barrier outside the window"
@@ -4134,9 +4138,10 @@
     "title": "Twelve years of golf photos",
     "setup": [
      "Nadia takes photos at golf weddings and tournaments. Twelve years of pictures are on old hard disks in her cellar. In spring there was water on the floor.",
-     "Two people work for her. She wants everything in Azure before the next rain. You help her for a day."
+     "Two people work for her. She wants everything in Azure before the next rain. You help her for a day.",
+     "Nadia wants her pictures safe, a shared folder for her team, and a bill that is not too big."
     ],
-    "needs": "Nadia wants her pictures safe, a shared folder for her team, and a bill that is not too big.",
+    "needs": "What Nadia needs",
     "picture": {
      "src": "img/pic/azure-5-story.webp",
      "alt": "A photo studio cellar with a shelf of old hard disks and boxes, a camera, and a small puddle on the floor"
@@ -5008,9 +5013,10 @@
     "title": "A new intern on Monday",
     "setup": [
      "Grace is the only IT person at a golf club. On Monday, Ivan starts as an intern. He is 19 and wants to learn Azure.",
-     "The members' data is in one resource group. The website is in another one, called \"web\". Last year, somebody stole a worker's password. This time Grace wants to do it right, and she asks you to help."
+     "The members' data is in one resource group. The website is in another one, called \"web\". Last year, somebody stole a worker's password. This time Grace wants to do it right, and she asks you to help.",
+     "Grace wants the intern to learn a lot, and the club's data to stay safe."
     ],
-    "needs": "Grace wants the intern to learn a lot, and the club's data to stay safe.",
+    "needs": "What Grace needs",
     "picture": {
      "src": "img/pic/azure-6-story.webp",
      "alt": "A small IT desk at a golf club on a first work day: a welcome card, a new laptop, a visitor badge, and a plant"
@@ -5760,9 +5766,10 @@
     "title": "The surprise bill",
     "setup": [
      "Theo has a small travel agency for golf holidays. Four people build things in his Azure account. In May the bill was 400 dollars. In June it is 1,900.",
-     "It is Friday, and Theo has printed the bill. It has eleven pages. He puts it on your table and says: \"Please.\""
+     "It is Friday, and Theo has printed the bill. It has eleven pages. He puts it on your table and says: \"Please.\"",
+     "Theo wants to know what costs so much, and he never wants a surprise like this again."
     ],
-    "needs": "Theo wants to know what costs so much, and he never wants a surprise like this again.",
+    "needs": "What Theo needs",
     "picture": {
      "src": "img/pic/azure-7-story.webp",
      "alt": "A travel agency desk with a long printed bill hanging over the edge, a globe, a small model plane, and a calculator"
@@ -6797,9 +6804,10 @@
     "title": "Two clouds, one small shop",
     "setup": [
      "Hank repairs golf carts. His shop will move its website and its photos to Azure. His niece Lou helps him in the evening. She learned AWS at school, and she is good at it.",
-     "Lou opens the Azure portal and looks lost. \"Where is everything?\" You finished this course, so you sit down next to her."
+     "Lou opens the Azure portal and looks lost. \"Where is everything?\" You finished this course, so you sit down next to her.",
+     "Hank wants his shop to work in Azure, and Lou wants to help without breaking anything."
     ],
-    "needs": "Hank wants his shop to work in Azure, and Lou wants to help without breaking anything.",
+    "needs": "What Hank and Lou need",
     "picture": {
      "src": "img/pic/azure-8-story.webp",
      "alt": "A golf cart repair shop with a cart on a lift, tools on the wall, and a workbench with a laptop and two mugs, one orange and one blue"

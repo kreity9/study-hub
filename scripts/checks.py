@@ -11,6 +11,7 @@ def story(m):   # one line of text per decision, for the near-copy check. Old st
     return [x["happened"]+" "+x["options"][x["answer"]]["t"] if "happened" in x else x["situation"]+" "+next(o["text"] for o in x["options"] if o["best"]) for x in m["scenario"]["steps"]]
 def check_story(sc,p,root):   # a new story: five decisions, each with what happened, what you see, what is needed, three choices that each explain themselves
     if len(sc["steps"])!=5: e(p+"scenario needs 5 decisions")
+    if len(sc.get("needs",""))>30 or not sc.get("needs","").startswith("What "): e(p+"the needs label must be short, like What Rosa needs")
     if not isinstance(sc["setup"],list) or not sc.get("end"): e(p+"scenario setup or end")
     pics=[sc.get("picture")]+[x.get("picture") for x in sc["steps"]]
     if not pics[0] and not all(pics[1:]): e(p+"scenario has no picture")
