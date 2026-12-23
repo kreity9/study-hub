@@ -1,0 +1,57 @@
+{
+ "match": {
+  "No Zone": "nozone",
+  "Safety zone": "rail",
+  "Light rail": "rail",
+  "NEV": "slow",
+  "Siren": "siren",
+  "Work zone": "work",
+  "Tow truck": "work"
+ },
+ "sort": [
+  "nozone",
+  "rail",
+  "moto",
+  "work",
+  "nozone",
+  "rail",
+  "truck",
+  "work"
+ ],
+ "decide": [
+  "moto",
+  "moto",
+  "rail",
+  "slow"
+ ],
+ "quiz": [
+  "nozone",
+  "nozone",
+  "rail",
+  "siren",
+  "moto",
+  "bike",
+  "slow",
+  "work",
+  "rail",
+  "slow"
+ ],
+ "scenario": [
+  [
+   "work"
+  ],
+  [
+   "truck",
+   "nozone"
+  ],
+  [
+   "truck"
+  ],
+  [
+   "bike"
+  ],
+  [
+   "siren"
+  ]
+ ]
+}

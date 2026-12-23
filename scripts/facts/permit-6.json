@@ -1,0 +1,202 @@
+[
+ [
+  "No Zones",
+  "nozone",
+  "They are called No Zones."
+ ],
+ [
+  "No mirrors, not seen",
+  "nozone",
+  "If you can't see the truck's side mirrors, the driver can't see you."
+ ],
+ [
+  "Car 55 mph 300 feet",
+  "nozone",
+  "At 55 miles per hour, a normal car can stop within 300 feet."
+ ],
+ [
+  "Large vehicle 400 feet",
+  "nozone",
+  "A large vehicle at the same speed can take up to 400 feet."
+ ],
+ [
+  "No cutting in",
+  "nozone",
+  "never move in front of a truck and then suddenly slow down or stop"
+ ],
+ [
+  "Rear wheels shorter path",
+  "truck",
+  "The back wheels of a long truck take a shorter path than its front wheels."
+ ],
+ [
+  "Swing wide",
+  "truck",
+  "So the truck must swing wide to turn."
+ ],
+ [
+  "Watch signals",
+  "truck",
+  "Look at its turn signals before you pass."
+ ],
+ [
+  "Pass on the left, move ahead",
+  "truck",
+  "Always pass a large vehicle on the left. Then move ahead of it, and do not stay next to it."
+ ],
+ [
+  "No lane change in front, no tailgating",
+  "truck",
+  "Do not change lanes right in front of it, and do not follow too closely."
+ ],
+ [
+  "Looks slower",
+  "truck",
+  "Large trucks often look slower than they really are."
+ ],
+ [
+  "Safety zone",
+  "rail",
+  "A safety zone is a marked place where people wait for a bus or a streetcar. Never drive through it."
+ ],
+ [
+  "10 mph",
+  "rail",
+  "But do not go faster than 10 miles per hour there."
+ ],
+ [
+  "No passing on the left",
+  "rail",
+  "Do not pass a streetcar or light rail on its left side."
+ ],
+ [
+  "Three exceptions",
+  "rail",
+  "The tracks are too close to the right side, you are on a one-way street, or an officer tells you to."
+ ],
+ [
+  "No turn in front of light rail",
+  "rail",
+  "Never turn in front of a light rail train that is coming."
+ ],
+ [
+  "Same rights",
+  "moto",
+  "People on motorcycles have the same rights and duties as you."
+ ],
+ [
+  "Blind spots",
+  "moto",
+  "check your mirrors and your blind spots before you change lanes"
+ ],
+ [
+  "Three seconds",
+  "moto",
+  "Leave three seconds of space behind a motorcycle."
+ ],
+ [
+  "Full lane, not same lane",
+  "moto",
+  "Give it the full lane when you can. Never pass a motorcycle in the same lane."
+ ],
+ [
+  "Door",
+  "moto",
+  "Look for motorcycles before you open your car door next to traffic."
+ ],
+ [
+  "Right-of-way with siren",
+  "siren",
+  "Then the emergency vehicle has the right-of-way."
+ ],
+ [
+  "Right edge, stop",
+  "siren",
+  "Drive to the right edge of the road. Stop there until it has passed."
+ ],
+ [
+  "In an intersection",
+  "siren",
+  "Continue through, and then pull to the right when it is safe."
+ ],
+ [
+  "Standing emergency vehicle",
+  "siren",
+  "Then move over a lane, and slow down."
+ ],
+ [
+  "300 feet",
+  "siren",
+  "Never follow within 300 feet of an emergency vehicle that uses its siren or flashing lights."
+ ],
+ [
+  "Bicycle rights",
+  "bike",
+  "People on bicycles have the same rights and duties as drivers."
+ ],
+ [
+  "Three feet",
+  "bike",
+  "leave at least three feet between your car and the bicycle"
+ ],
+ [
+  "Bike lane 200 feet",
+  "bike",
+  "no more than 200 feet before it"
+ ],
+ [
+  "Helmet under 18",
+  "bike",
+  "Cyclists under 18 must wear a helmet."
+ ],
+ [
+  "Triangle",
+  "slow",
+  "Some vehicles carry an orange and red triangle on the back."
+ ],
+ [
+  "Maintenance 25",
+  "slow",
+  "Road maintenance vehicles usually go 25 miles per hour or less."
+ ],
+ [
+  "NEV 25, roads 35",
+  "slow",
+  "They reach 25 miles per hour at most. They may not use roads with a speed limit above 35."
+ ],
+ [
+  "Horses",
+  "slow",
+  "It is against the law to scare them on purpose."
+ ],
+ [
+  "Work zone: slow, space",
+  "work",
+  "Slow down, and leave extra space. Cars ahead may brake suddenly, and lanes may change."
+ ],
+ [
+  "Distractions",
+  "work",
+  "Put away everything that takes your eyes off the road."
+ ],
+ [
+  "Merge, cones",
+  "work",
+  "Merge as soon as it is safe, and do not drive through the cones."
+ ],
+ [
+  "$1,000 or more",
+  "work",
+  "can be $1,000 or more"
+ ],
+ [
+  "Doubled",
+  "work",
+  "Fines are doubled when workers are there. They are also doubled in special Double Fine Zones."
+ ],
+ [
+  "Tow trucks, road work vehicles",
+  "work",
+  "Move over, and slow down."
+ ]
+]

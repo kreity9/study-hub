@@ -814,5 +814,169 @@
     }
    ]
   }
+ },
+ "6": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "No Zone",
+     "The big blind spot of a truck"
+    ],
+    [
+     "Safety zone",
+     "Where riders wait for a streetcar"
+    ],
+    [
+     "Light rail",
+     "A small city train"
+    ],
+    [
+     "NEV",
+     "A tiny electric car that is not allowed on fast roads"
+    ],
+    [
+     "Siren",
+     "The loud warning sound of an ambulance"
+    ],
+    [
+     "Work zone",
+     "Where people repair the road"
+    ],
+    [
+     "Tow truck",
+     "It pulls broken cars"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Good idea or bad idea?",
+   "intro": "Each card shows what a driver does near other people on the road. Put it in the right group.",
+   "groups": [
+    "Good idea",
+    "Bad idea"
+   ],
+   "items": [
+    {
+     "t": "You leave extra room ahead of you when a heavy truck is behind you.",
+     "g": 0,
+     "why": "The truck needs more room to stop. With space ahead, you never have to brake suddenly."
+    },
+    {
+     "t": "You drive past a bus at a safety zone at 8 miles per hour.",
+     "g": 0,
+     "why": "Up to 10 miles per hour is allowed there."
+    },
+    {
+     "t": "You let a motorcycle have the whole lane for itself.",
+     "g": 0,
+     "why": "Give a motorcycle the full lane when you can."
+    },
+    {
+     "t": "You put your phone in the back when you see orange work signs.",
+     "g": 0,
+     "why": "In a work zone, your eyes must stay on the road."
+    },
+    {
+     "t": "You move in front of a truck, and then you brake for your exit.",
+     "g": 1,
+     "why": "It may need up to 400 feet to stop. Never cut in and then slow down."
+    },
+    {
+     "t": "You cut across an empty safety zone to save time.",
+     "g": 1,
+     "why": "Never drive through a safety zone, not even when it is empty."
+    },
+    {
+     "t": "You drive very close behind a truck to save gas.",
+     "g": 1,
+     "why": "You are in its No Zone, and you can't see what is ahead."
+    },
+    {
+     "t": "You drive around the cones to skip the line of cars.",
+     "g": 1,
+     "why": "Workers can be behind the cones. Merge where it is safe, and stay out."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "A slow motorcycle drives in front of you. It keeps to the left side of the lane, so the right half is free. The next lane is free too.",
+     "options": [
+      {
+       "t": "Pass it in the right half of the lane.",
+       "why": "Never pass a motorcycle in the same lane. It may move over at any time."
+      },
+      {
+       "t": "Change lanes, and pass it there.",
+       "why": "In the other lane you both have enough space."
+      },
+      {
+       "t": "Honk, so that it moves to the side.",
+       "why": "It has a right to the full lane. Use the free lane to pass."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "You parked next to a busy lane, and you want to get out on the traffic side.",
+     "options": [
+      {
+       "t": "Look for motorcycles, and then open.",
+       "why": "A motorcycle can be right beside your car. Look first."
+      },
+      {
+       "t": "Open the door fast, and get out.",
+       "why": "A rider could hit the door. Look before you open it."
+      },
+      {
+       "t": "Open it a little, and wait there.",
+       "why": "Even a door that is half open can hit a rider. Look first."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "You want to turn left across the tracks. A light rail train is coming toward you, one block away. Your light is green.",
+     "options": [
+      {
+       "t": "Turn now, because your light is green.",
+       "why": "Green does not make the train stop. Never turn in front of it."
+      },
+      {
+       "t": "Turn now, but do it very quickly.",
+       "why": "The train is faster than it looks, and it can't steer around you."
+      },
+      {
+       "t": "Wait, and turn after the train is gone.",
+       "why": "Never turn in front of a light rail train that is coming."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Two people ride horses on the side of a country road. One of the horses looks nervous.",
+     "options": [
+      {
+       "t": "Honk softly, so that they know you are there.",
+       "why": "A horn can scare a horse, even a soft one."
+      },
+      {
+       "t": "Slow down, and pass them quietly.",
+       "why": "Calm and quiet is best. Scaring horses on purpose is even against the law."
+      },
+      {
+       "t": "Drive by fast, so that it is over soon.",
+       "why": "Speed and noise scare the horse. Slow down."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  }
  }
 }

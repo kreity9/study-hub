@@ -4235,171 +4235,715 @@
    ],
    "lesson": [
     {
-     "heading": "Large trucks and No Zones",
-     "text": "Large vehicles have big blind spots called No Zones where your car can disappear from the driver's view. If you cannot see the truck's side mirrors, the driver cannot see you. A passenger vehicle at 55 mph can stop within 300 feet, but a large vehicle at the same speed can take up to 400 feet. Do not move in front of a truck and suddenly slow down or stop.",
-     "key": [
-      "No Zones = large blind spots; can't see their mirrors = they can't see you",
-      "55 mph: car about 300 feet, large vehicle up to 400 feet",
-      "Never cut in front of a truck then slow or stop"
-     ]
+     "id": "nozone",
+     "heading": "The big blind spots of a truck",
+     "idea": [
+      "Trucks and buses have very big blind spots. They are called No Zones.",
+      "In a No Zone, your car disappears. The driver has no idea that you are there.",
+      "Here is an easy test. If you can't see the truck's side mirrors, the driver can't see you.",
+      "Big vehicles also need more room to stop. At 55 miles per hour, a normal car can stop within 300 feet.",
+      "A large vehicle at the same speed can take up to 400 feet.",
+      "So never move in front of a truck and then suddenly slow down or stop."
+     ],
+     "terms": [
+      [
+       "No Zone",
+       "a big blind spot around a large vehicle"
+      ],
+      [
+       "Side mirrors",
+       "the mirrors on the left and right of the truck"
+      ]
+     ],
+     "picture": "It is like hide-and-seek. If you can't see the seeker's eyes, the seeker can't see you. On the road, you want to be found.",
+     "example": {
+      "say": "Both drive 55, and both brake as hard as they safely can.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "From 55 miles per hour",
+        "Room it needs to stop"
+       ],
+       "rows": [
+        [
+         "Normal car",
+         "Up to 300 feet"
+        ],
+        [
+         "Large vehicle",
+         "Up to 400 feet"
+        ]
+       ]
+      },
+      "after": "The truck needs up to 100 feet more. That is longer than six cars in a row."
+     },
+     "mistake": {
+      "wrong": "The truck driver sits up high, so the driver sees everything.",
+      "right": "Sitting high does not help with the sides and the back. Look for the mirrors."
+     },
+     "turn": {
+      "q": "You drive behind a big truck. You see only its back doors, and no mirrors. What do you do?",
+      "options": [
+       {
+        "t": "Drop back until you can see its mirrors.",
+        "why": "Right. When you see the mirrors, the driver can see you."
+       },
+       {
+        "t": "Turn on your high beams to be seen.",
+        "why": "Light does not reach into a blind spot. It only bothers the driver."
+       },
+       {
+        "t": "Stay there, because you are well protected.",
+        "why": "The driver does not know that you are there. Drop back."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "No mirrors, no eyes on me."
     },
     {
-     "heading": "Truck turns and passing",
-     "text": "The rear wheels of a long vehicle follow a shorter path than the front wheels, so large vehicles swing wide to turn. Watch the turn signals before you pass. Do not change lanes in front of a large vehicle, do not follow too closely, and do not drive next to one longer than needed. Always pass a large vehicle on the left, then move ahead of it. Large trucks often appear to be going slower than they are.",
-     "key": [
-      "Large vehicles swing wide to turn",
-      "Always pass a large vehicle on the left",
-      "Do not tailgate or stay beside a truck",
-      "Do not underestimate a truck's size and speed"
-     ]
+     "id": "truck",
+     "heading": "How trucks turn, and how to pass them",
+     "idea": [
+      "The back wheels of a long truck take a shorter path than its front wheels.",
+      "So the truck must swing wide to turn. It may move left first, just to turn right.",
+      "Look at its turn signals before you pass.",
+      "Always pass a large vehicle on the left. Then move ahead of it, and do not stay next to it.",
+      "Do not change lanes right in front of it, and do not follow too closely.",
+      "Large trucks often look slower than they really are."
+     ],
+     "terms": [
+      [
+       "Swing wide",
+       "use extra space on one side to turn"
+      ],
+      [
+       "Follow too closely",
+       "leave too little space to the vehicle ahead"
+      ]
+     ],
+     "picture": "Think of a long couch in a narrow hallway. You have to swing the front out, or the back gets stuck at the corner.",
+     "example": {
+      "say": "A long truck moves to the left at a corner, and its right signal is on. Kim is behind it, and she waits.",
+      "after": "The truck then turns right across the free space. A car in that space would be crushed."
+     },
+     "mistake": {
+      "wrong": "There is space on the right of that truck, so I can slip by.",
+      "right": "That space is there because the truck needs it for the turn."
+     },
+     "turn": {
+      "q": "You wait to turn left. A big truck comes toward you. It looks slow, and you think that you have time. What do you do?",
+      "options": [
+       {
+        "t": "Turn quickly, because trucks are slow.",
+        "why": "It only looks slow. It may be much faster than you think."
+       },
+       {
+        "t": "Turn halfway, and then look again.",
+        "why": "Then you stand in its way, and it needs a long way to stop."
+       },
+       {
+        "t": "Wait until the truck has gone by.",
+        "why": "Right. Trucks often look slower than they are."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Wide turns, left pass, no hanging around."
     },
     {
+     "id": "rail",
      "heading": "Buses, streetcars and light rail",
-     "text": "Safety zones are spaces for pedestrians waiting for buses, streetcars and trolleys. Do not drive through a safety zone under any condition. When a bus, streetcar or trolley is stopped at a safety zone or traffic light, you may pass at no more than 10 mph. Do not pass a light rail vehicle or streetcar on the left unless the tracks are too close to the right side, you are on a one-way street, or an officer directs you. Never turn in front of an approaching light rail vehicle.",
-     "key": [
-      "Never drive through a safety zone",
-      "Pass a stopped bus or streetcar at a safety zone or light at no more than 10 mph",
-      "Never turn in front of light rail"
-     ]
+     "idea": [
+      "A streetcar is a train that drives on a street. Light rail is a small city train.",
+      "A safety zone is a marked place where people wait for a bus or a streetcar. Never drive through it.",
+      "You may pass a bus or a streetcar that is stopped at a safety zone or a traffic light.",
+      "But do not go faster than 10 miles per hour there.",
+      "Do not pass a streetcar or light rail on its left side.",
+      "There are three exceptions. The tracks are too close to the right side, you are on a one-way street, or an officer tells you to.",
+      "Never turn in front of a light rail train that is coming."
+     ],
+     "terms": [
+      [
+       "Safety zone",
+       "a marked place where people wait for a bus or a streetcar"
+      ],
+      [
+       "Light rail",
+       "a small city train"
+      ],
+      [
+       "Streetcar",
+       "a train that drives on a street"
+      ]
+     ],
+     "picture": "A safety zone is like a small island. The people on it have no other place to go, so cars must stay off.",
+     "example": {
+      "say": "A streetcar stops next to a safety zone. Four people step off. Jon drives by at 8 miles per hour.",
+      "after": "That is legal, because he stays under 10. It also gives him time to stop for somebody who runs."
+     },
+     "mistake": {
+      "wrong": "The safety zone is empty, so I can drive over it.",
+      "right": "Never drive through it, even when nobody is standing there."
+     },
+     "turn": {
+      "q": "You drive behind a slow streetcar on a two-way street. There is a lot of space on its right. Where may you pass it?",
+      "options": [
+       {
+        "t": "On the left, like any other vehicle.",
+        "why": "Streetcars are different. On a two-way street with space on the right, you do not pass left."
+       },
+       {
+        "t": "On the right, where you have the space.",
+        "why": "Right. The left side is only for the three exceptions."
+       },
+       {
+        "t": "Nowhere, because nobody may pass a streetcar.",
+        "why": "You may pass it, but on the correct side."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Islands are for people. 10 past a stopped streetcar."
     },
     {
+     "id": "moto",
      "heading": "Motorcycles",
-     "text": "Motorcyclists have the same rights and responsibilities as other drivers. They are harder to see and can disappear in blind spots, so check mirrors and blind spots. Allow a three-second following distance, give them the full lane when possible, and never try to pass a motorcycle in the same lane. Check for motorcyclists before you open your door next to traffic.",
-     "key": [
-      "Following distance behind a motorcycle: three seconds",
-      "Never pass a motorcycle in the same lane",
-      "Check for motorcycles before changing lanes or opening your door"
-     ]
+     "idea": [
+      "People on motorcycles have the same rights and duties as you.",
+      "A motorcycle is small. It is hard to see, and it can vanish in your blind spot.",
+      "So check your mirrors and your blind spots before you change lanes.",
+      "Leave three seconds of space behind a motorcycle.",
+      "Give it the full lane when you can. Never pass a motorcycle in the same lane.",
+      "Look for motorcycles before you open your car door next to traffic."
+     ],
+     "terms": [
+      [
+       "Rights and duties",
+       "what you may do, and what you must do"
+      ],
+      [
+       "Full lane",
+       "the whole lane, from line to line"
+      ]
+     ],
+     "picture": "A motorcycle is like a mouse in a room full of elephants. It has the same right to be there, but you must look for it.",
+     "example": {
+      "say": "How do you measure three seconds?",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "The motorcycle passes a sign",
+        "You count: one thousand one, one thousand two, one thousand three",
+        "Now your car reaches the same sign"
+       ]
+      },
+      "after": "If you reach the sign before you finish counting, you are too close."
+     },
+     "mistake": {
+      "wrong": "A motorcycle is narrow, so we can share a lane.",
+      "right": "Never pass it in the same lane. It may move to the side to avoid a hole."
+     },
+     "turn": {
+      "q": "A moment ago you saw a motorcycle in your mirror. Now it is gone, and you want to change lanes. What does that tell you?",
+      "options": [
+       {
+        "t": "It turned off, so the lane is free now.",
+        "why": "Maybe, but you do not know. Look before you move."
+       },
+       {
+        "t": "It slowed down, so you have enough time.",
+        "why": "You can't tell that from an empty mirror. Look over your shoulder."
+       },
+       {
+        "t": "It could be in your blind spot, so look.",
+        "why": "Right. A motorcycle can vanish there completely."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Three seconds, a full lane, and look twice."
     },
     {
-     "heading": "Emergency vehicles",
-     "text": "Give the right-of-way to any law enforcement vehicle, fire engine, ambulance or other emergency vehicle using a siren and red lights. Drive to the right edge of the road and stop until it passes. If you are in an intersection, continue through, then pull right when it is safe. When you approach a stationary emergency vehicle with flashing lights, move over and slow down. It is against the law to follow within 300 feet of an emergency vehicle with its siren or flashing lights on.",
-     "key": [
-      "Siren and red lights: pull to the right edge and stop",
-      "In an intersection: continue through, then pull right",
-      "Stationary emergency vehicle flashing: move over and slow down",
-      "Do not follow within 300 feet of an emergency vehicle"
-     ]
+     "id": "siren",
+     "heading": "Sirens and flashing lights",
+     "idea": [
+      "An emergency vehicle is a police car, a fire engine or an ambulance.",
+      "You hear a siren and see red lights. Then the emergency vehicle has the right-of-way.",
+      "Drive to the right edge of the road. Stop there until it has passed.",
+      "Are you already in an intersection? Do not stop in it. Continue through, and then pull to the right when it is safe.",
+      "Sometimes an emergency vehicle stands at the side with flashing lights. Then move over a lane, and slow down.",
+      "Never follow within 300 feet of an emergency vehicle that uses its siren or flashing lights."
+     ],
+     "terms": [
+      [
+       "Emergency vehicle",
+       "a police car, a fire engine or an ambulance"
+      ],
+      [
+       "Siren",
+       "the loud warning sound"
+      ],
+      [
+       "Pull to the right",
+       "drive to the right edge"
+      ]
+     ],
+     "picture": "It is like a doctor running down a school hallway. Everybody steps to the same wall, so the middle is free.",
+     "example": {
+      "say": "Ana hears a siren behind her on a normal street. She signals, moves to the right edge, and stops.",
+      "after": "The ambulance goes by in the middle. Then she checks her mirrors, and drives on."
+     },
+     "mistake": {
+      "wrong": "When I hear a siren, I stop right where I am.",
+      "right": "Move to the right edge first. In the middle, you block the way."
+     },
+     "turn": {
+      "q": "A fire engine with a siren comes from behind. You are in the left lane of a street with two lanes in your direction. No intersection is near. What do you do?",
+      "options": [
+       {
+        "t": "Move to the right edge, and stop there.",
+        "why": "Right. The rule is the right edge, from every lane."
+       },
+       {
+        "t": "Stop in the left lane, and let it go around.",
+        "why": "You block the lane that it needs. Go to the right edge."
+       },
+       {
+        "t": "Speed up, so you do not slow it down.",
+        "why": "You can't know where it will turn. Go to the right, and stop."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Right edge, stop. Never inside an intersection."
     },
     {
-     "heading": "Slow vehicles, bicycles and animals",
-     "text": "Slow-moving vehicles may display an orange and red triangle, and road maintenance vehicles usually travel at 25 mph or less. NEVs and LSVs reach a maximum of 25 mph and are restricted from roads with speed limits above 35 mph. Bicyclists have the same rights and duties as drivers. When you cannot change lanes to pass a bicyclist, allow at least three feet. Bicyclists under 18 must wear a helmet. It is against the law to intentionally scare horses or livestock.",
-     "key": [
-      "Slow-moving vehicle sign: orange and red triangle",
-      "NEVs and LSVs: max 25 mph; not on roads above 35 mph",
-      "Give bicyclists at least 3 feet when passing",
-      "Enter a bike lane no more than 200 feet before a turn"
-     ]
+     "id": "bike",
+     "heading": "Bicycles",
+     "idea": [
+      "People on bicycles have the same rights and duties as drivers. They may use the road.",
+      "Can you change lanes to pass a cyclist? Then do that.",
+      "If you can't, leave at least three feet between your car and the bicycle.",
+      "Is there no room for three feet? Then wait behind the cyclist until there is.",
+      "You may enter a bike lane before a turn, but no more than 200 feet before it.",
+      "Cyclists under 18 must wear a helmet."
+     ],
+     "terms": [
+      [
+       "Cyclist",
+       "a person on a bicycle"
+      ],
+      [
+       "Helmet",
+       "a hard hat that protects the head"
+      ]
+     ],
+     "picture": "Three feet is about as long as a baseball bat. Imagine that somebody holds a bat between your car and the bicycle.",
+     "example": {
+      "say": "Lee drives behind a cyclist. The lane on the left is free, so Lee signals, changes lanes, and passes.",
+      "after": "That gives the cyclist much more than three feet. It is the best way to pass."
+     },
+     "mistake": {
+      "wrong": "The cyclist should get out of my way.",
+      "right": "A cyclist has the same right to the road as you. You wait for a safe place to pass."
+     },
+     "turn": {
+      "q": "Your cousin is 17, and he has a driver's license. He wants to ride his bicycle to a friend without a helmet. What is the rule?",
+      "options": [
+       {
+        "t": "He is fine, because he can already drive.",
+        "why": "The license changes nothing. The rule goes by age."
+       },
+       {
+        "t": "He must wear one, because he is under 18.",
+        "why": "Right. Every cyclist under 18 needs a helmet."
+       },
+       {
+        "t": "He needs one only on roads with traffic.",
+        "why": "The rule does not depend on the road. He is under 18."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Three feet, or wait."
     },
     {
-     "heading": "Road work zones",
-     "text": "Slow down, allow extra space, expect sudden slowing, watch for lane changes, and avoid distractions in work zones. Fines for violations in a work zone can be $1,000 or more, and fines are doubled in Safety Enhanced-Double Fine Zones and in work zones when workers are present. Drivers must move over and slow down for stationary emergency vehicles or tow trucks with flashing amber lights, and stopped road work vehicles.",
-     "key": [
-      "Work zone fines: $1,000 or more",
-      "Fines doubled in Double Fine Zones and when workers are present",
-      "Move over and slow down for flashing amber vehicles",
-      "Merge as soon as it is safe, without crossing cones"
-     ]
+     "id": "slow",
+     "heading": "Slow vehicles and animals",
+     "idea": [
+      "Some vehicles carry an orange and red triangle on the back. It means that they move slowly.",
+      "Road maintenance vehicles usually go 25 miles per hour or less. They repair and clean the roads.",
+      "You may also meet very small electric cars. They are called NEVs and LSVs.",
+      "They reach 25 miles per hour at most. They may not use roads with a speed limit above 35.",
+      "Horses and farm animals can be on the road too. It is against the law to scare them on purpose."
+     ],
+     "terms": [
+      [
+       "NEV and LSV",
+       "small electric cars that go 25 miles per hour at most"
+      ],
+      [
+       "Maintenance",
+       "repair and cleaning"
+      ]
+     ],
+     "picture": "The orange triangle is like a turtle sticker. It tells you to slow down long before you get there.",
+     "example": {
+      "say": "Learn this triangle. You will see it from far away.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg viewBox=\"0 0 320 150\" role=\"img\" aria-label=\"An orange triangle with a dark red border and cut corners\"><path d=\"M160 12 L172 12 L246 128 L238 140 L82 140 L74 128 L148 12z\" fill=\"#b3202a\"/><path d=\"M160 40 L212 122 L108 122z\" fill=\"#ff7f1f\"/></svg>"
+      },
+      "after": "You find it on tractors, on road machines and on wagons with horses."
+     },
+     "mistake": {
+      "wrong": "I see the triangle, but I have time to brake later.",
+      "right": "You drive 55, and it drives 15. The space between you is gone in seconds."
+     },
+     "turn": {
+      "q": "You go 50 on a country road. Far ahead you see a vehicle with an orange and red triangle. How fast will it probably be?",
+      "options": [
+       {
+        "t": "About 25, so slow down early.",
+        "why": "Right. The triangle means a slow vehicle, usually 25 or less."
+       },
+       {
+        "t": "About 40, so there is no hurry.",
+        "why": "Vehicles with this triangle are much slower than that."
+       },
+       {
+        "t": "It is parked, so drive around it.",
+        "why": "The triangle means slow, not parked. It is moving in your lane."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Triangle means turtle."
+    },
+    {
+     "id": "work",
+     "heading": "Road work",
+     "idea": [
+      "A work zone is a place where people repair the road.",
+      "Slow down, and leave extra space. Cars ahead may brake suddenly, and lanes may change.",
+      "Put away everything that takes your eyes off the road.",
+      "Is your lane closed? Merge as soon as it is safe, and do not drive through the cones.",
+      "A fine for breaking a rule in a work zone can be $1,000 or more.",
+      "Fines are doubled when workers are there. They are also doubled in special Double Fine Zones.",
+      "Do you see a tow truck with flashing yellow lights, or a stopped road work vehicle? Move over, and slow down."
+     ],
+     "terms": [
+      [
+       "Work zone",
+       "a place where people repair the road"
+      ],
+      [
+       "Fine",
+       "money that you pay for breaking a rule"
+      ],
+      [
+       "Tow truck",
+       "a truck that pulls broken cars"
+      ]
+     ],
+     "picture": "A work zone is somebody's office. You are driving through it while they are at their desk.",
+     "example": {
+      "say": "The sign says ROAD WORK AHEAD. Sam slows down, puts the phone away, and leaves more space.",
+      "after": "The car ahead brakes hard for a machine. Sam has time to stop."
+     },
+     "mistake": {
+      "wrong": "Nobody is working today, so the rules do not count.",
+      "right": "The rules still count, and the lanes may still be narrow. With workers there, the fine is double."
+     },
+     "turn": {
+      "q": "A sign tells you that your lane is closed ahead. The lane beside you has a safe space right now. The cones start in 500 feet. What do you do?",
+      "options": [
+       {
+        "t": "Drive up to the cones, and then squeeze in.",
+        "why": "Then you must stop or push in. Merge while you have a safe space."
+       },
+       {
+        "t": "Drive between the cones, slowly.",
+        "why": "Never cross the cones. Workers can be behind them."
+       },
+       {
+        "t": "Merge now, while there is a safe space.",
+        "why": "Right. Merge as soon as it is safe."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Slow, space, eyes up. $1,000 or more."
     }
    ],
    "quiz": [
     {
-     "q": "You cannot see a truck driver's side mirrors. What does this mean?",
+     "q": "How far can a large vehicle travel before it stops from 55 miles per hour?",
      "options": [
-      "The truck driver cannot see you",
-      "The driver can see you in the rear mirror",
-      "You are safe",
-      "You are in front of the truck"
-     ],
-     "answer": 0,
-     "why": "If you cannot see the truck's side mirrors, the truck driver cannot see you.",
-     "ref": "Section 7: Sharing the Road"
-    },
-    {
-     "q": "At 55 mph, a large vehicle can take up to how far to stop?",
-     "options": [
-      "100 feet",
-      "400 feet",
-      "200 feet",
-      "300 feet"
+      "Up to 200 feet",
+      "Up to 400 feet",
+      "Up to 100 feet",
+      "Up to 300 feet"
      ],
      "answer": 1,
-     "why": "An average passenger vehicle at 55 mph can stop within 300 feet; a large vehicle can take up to 400 feet.",
+     "why": "A large vehicle can take up to 400 feet. A normal car can stop within 300 feet.",
      "ref": "Section 7: Sharing the Road"
     },
     {
-     "q": "You want to pass a large truck. What should you do?",
+     "q": "You drive next to a truck, and you can't see its side mirrors. What does that mean?",
      "options": [
-      "Pass on the left and move ahead of it",
-      "Pass on the right",
-      "Stay alongside",
-      "Pass slowly in its blind spot"
+      "The driver can't see you",
+      "The driver sees only your roof",
+      "The mirrors are folded in",
+      "The truck is about to turn"
      ],
      "answer": 0,
-     "why": "Always pass a large vehicle on the left, then move ahead of it. Driving alongside makes it hard for the driver.",
+     "why": "No mirrors for you means no view for the driver. You are in the No Zone.",
      "ref": "Section 7: Sharing the Road"
     },
     {
-     "q": "What following distance should you allow behind a motorcycle?",
+     "q": "A streetcar stands at a safety zone. What is the highest speed at which you may pass it?",
      "options": [
-      "One second",
-      "Two feet",
-      "At least three seconds",
-      "One car length"
+      "5 miles per hour",
+      "15 miles per hour",
+      "25 miles per hour",
+      "10 miles per hour"
+     ],
+     "answer": 3,
+     "why": "You may pass a stopped streetcar or bus at a safety zone at no more than 10 miles per hour.",
+     "ref": "Section 7: Sharing the Road"
+    },
+    {
+     "q": "A fire engine races by with its siren on. You go the same way. How far behind it must you stay?",
+     "options": [
+      "More than 50 feet",
+      "More than 100 feet",
+      "More than 300 feet",
+      "More than 200 feet"
      ],
      "answer": 2,
-     "why": "Allow a safe three-second following distance.",
+     "why": "It is against the law to follow within 300 feet of an emergency vehicle with its siren or flashing lights on.",
      "ref": "Section 7: Sharing the Road"
     },
     {
-     "q": "A fire engine with siren and red lights comes up behind you. What do you do?",
+     "q": "How much space do you leave behind a motorcycle?",
      "options": [
-      "Drive to the right edge of the road and stop",
-      "Stop in your lane",
-      "Speed up to clear the way",
-      "Pull left"
+      "Three seconds",
+      "One second",
+      "One car length",
+      "Three feet"
      ],
      "answer": 0,
-     "why": "Drive to the right edge of the road and stop until the emergency vehicles have passed.",
+     "why": "Leave three seconds. A motorcycle can stop or swerve suddenly.",
      "ref": "Section 7: Sharing the Road"
     },
     {
-     "q": "How close may you follow a fire engine with its siren on?",
-     "options": [
-      "No closer than 100 feet",
-      "No closer than 300 feet",
-      "No closer than 50 feet",
-      "Any distance if you stay in your lane"
-     ],
-     "answer": 1,
-     "why": "It is against the law to follow within 300 feet of an emergency vehicle when its siren or flashing lights are on.",
-     "ref": "Section 7: Sharing the Road"
-    },
-    {
-     "q": "You cannot change lanes to pass a bicyclist. What is the minimum space you must give?",
+     "q": "You must pass a cyclist, but you can't change lanes. How much space is the least that you must leave?",
      "options": [
       "One foot",
+      "Two feet",
       "Three feet",
-      "Six inches",
-      "Ten feet"
+      "Six feet"
      ],
-     "answer": 1,
-     "why": "Allow at least three feet. If you cannot, do not pass until you can.",
+     "answer": 2,
+     "why": "At least three feet. If you do not have that much, wait behind the cyclist.",
      "ref": "Section 7: Sharing the Road"
     },
     {
-     "q": "Fines for traffic violations in a work zone can be at least how much?",
+     "q": "What does an orange and red triangle on the back of a vehicle tell you?",
      "options": [
-      "$25",
-      "$100",
-      "$1,000",
-      "$500"
+      "It has a heavy load",
+      "It moves slowly",
+      "It makes wide turns",
+      "It stops very often"
+     ],
+     "answer": 1,
+     "why": "This triangle marks slow-moving vehicles.",
+     "ref": "Section 7: Sharing the Road"
+    },
+    {
+     "q": "How high can a fine for breaking a traffic rule in a work zone be?",
+     "options": [
+      "Up to $100",
+      "Up to $250",
+      "Up to $500",
+      "$1,000 or more"
+     ],
+     "answer": 3,
+     "why": "A fine in a work zone can be $1,000 or more, and it is doubled when workers are there.",
+     "ref": "Section 7: Road Workers and Work Zones"
+    },
+    {
+     "q": "What is a safety zone on a street with streetcars?",
+     "options": [
+      "A lane just for city buses",
+      "A place where cars may wait",
+      "A place where riders wait",
+      "A spot for broken cars"
      ],
      "answer": 2,
-     "why": "Fines for traffic violations in a work zone can be $1,000 or more.",
-     "ref": "Section 7: Road Workers and Work Zones"
+     "why": "People stand there while they wait for a bus or a streetcar. Never drive through it.",
+     "ref": "Section 7: Sharing the Road"
+    },
+    {
+     "q": "Your aunt has a small electric NEV that goes 25 miles per hour. Which road may she NOT use with it?",
+     "options": [
+      "A road with a 45 limit",
+      "A road with a 25 limit",
+      "A road with a 30 limit",
+      "A road with a 35 limit"
+     ],
+     "answer": 0,
+     "why": "NEVs and LSVs may not use roads with a speed limit above 35.",
+     "ref": "Section 7: Sharing the Road"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-6.webp",
+    "alt": "A snowy city street with a truck, a bus, a motorcycle, a person on a bicycle and small cars",
+    "text": "Everybody on this street has a right to be here. In this module you learn how much space each of them needs."
+   },
+   "scenario": {
+    "title": "Biscuit goes to the vet",
+    "setup": [
+     "Your neighbor Mr. Ito has a broken arm, so he can't drive. His cat Biscuit has a sore paw. You drive both of them to the animal doctor.",
+     "Biscuit sits in a box on the back seat, and he complains loudly. It gets dark already, and the visit is at half past five. You have to cross the freeway and then the whole town."
+    ],
+    "needs": "What the ride needs",
+    "picture": {
+     "src": "img/pic/permit-6-story.webp",
+     "alt": "At dusk, a small teal car drives on a snowy freeway. Ahead, a tow truck with yellow lights stands on the shoulder."
+    },
+    "steps": [
+     {
+      "happened": "You drive on the freeway in the right lane. Ahead on the shoulder, a tow truck loads a broken car.",
+      "see": [
+       "Its yellow lights are flashing.",
+       "A worker stands beside the truck.",
+       "The lane on your left is free."
+      ],
+      "need": "The worker has to stay safe while you go by.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Stay in your lane, because it is no police car.",
+        "why": "The rule is also for tow trucks with flashing yellow lights."
+       },
+       {
+        "t": "Stop in your lane until the worker is finished.",
+        "why": "Stopping on a freeway is dangerous. You have a free lane next to you."
+       },
+       {
+        "t": "Move over to the left lane, and slow down too.",
+        "why": "Do both. The free lane gives the worker space, and less speed gives everybody time."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Now you are in the left lane. A long truck drives in the right lane, and you are next to its back wheels.",
+      "see": [
+       "You go a little faster than the truck.",
+       "The road ahead of you is free.",
+       "Your exit is still four miles away."
+      ],
+      "need": "The truck driver should not lose sight of you.",
+      "ask": "How do you go on?",
+      "options": [
+       {
+        "t": "Pass it now, and move in when you are well ahead.",
+        "why": "Pass on the left without staying beside it, and leave space before you move in."
+       },
+       {
+        "t": "Match its speed, so that the driver gets used to you.",
+        "why": "Next to the truck you are in its No Zone. Do not stay there."
+       },
+       {
+        "t": "Pass it, move in right away, and slow down after it.",
+        "why": "The truck needs a long way to stop. Never cut in and slow down."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "You are in town. A delivery truck in front of you stops at a corner, and then it moves to the left.",
+      "see": [
+       "Its right turn signal is on.",
+       "There is free space on its right side.",
+       "Mr. Ito says that you could fit through."
+      ],
+      "need": "You want to get by without being hit.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Drive past it on the right, through the free space.",
+        "why": "The truck turns right, straight into that space. It needs it."
+       },
+       {
+        "t": "Stay behind it until it has finished the turn.",
+        "why": "It moves left to swing wide. When it is gone, your way is free."
+       },
+       {
+        "t": "Drive past it on the left, over the yellow line.",
+        "why": "Then you drive toward oncoming cars, right next to a turning truck."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "The street gets narrow. A girl on a bicycle rides in front of you, and there is only one lane on your side.",
+      "see": [
+       "A line of cars comes toward you.",
+       "You could leave about one foot of space.",
+       "She rides at 10 miles per hour."
+      ],
+      "need": "You are in a hurry, but the girl needs her space.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Honk, so that she rides on the sidewalk.",
+        "why": "She has the same right to the road as you do."
+       },
+       {
+        "t": "Pass her slowly, with the one foot you have.",
+        "why": "Slow is not enough. You need at least three feet."
+       },
+       {
+        "t": "Stay behind her until you have three feet.",
+        "why": "If you can't leave three feet, you do not pass yet."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Two blocks before the vet, you hear a siren. A second later, you see an ambulance behind you.",
+      "see": [
+       "You are in the middle of an intersection.",
+       "The road after it has space on the right.",
+       "The cars around you slow down."
+      ],
+      "need": "The ambulance needs a free way through.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Drive out of the intersection, then stop on the right.",
+        "why": "Continue through, and then pull to the right edge. So the crossing stays free."
+       },
+       {
+        "t": "Stop right here, because every car must stop at once.",
+        "why": "In the intersection you block the ambulance from every side."
+       },
+       {
+        "t": "Back up out of the intersection, and stop behind it.",
+        "why": "Backing up into traffic is dangerous, and the ambulance is behind you."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "At 5:28 you stop in front of the vet. It was only a small splinter, and Biscuit gets a treat. On the way home he sleeps, and Mr. Ito tells you that you drive better than his son."
+   }
   },
   {
    "id": 7,
