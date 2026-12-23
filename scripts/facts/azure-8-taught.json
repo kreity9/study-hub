@@ -1,0 +1,57 @@
+{
+ "match": {
+  "EC2": "names",
+  "S3": "names",
+  "Lambda": "names",
+  "VPC": "names",
+  "Direct Connect": "names",
+  "CloudWatch": "names"
+ },
+ "sort": [
+  "same",
+  "differences",
+  "differences",
+  "differences",
+  "same",
+  "differences",
+  "same",
+  "names"
+ ],
+ "decide": [
+  "exam",
+  "worth",
+  "practice",
+  "names"
+ ],
+ "quiz": [
+  "names",
+  "differences",
+  "exam",
+  "exam",
+  "names",
+  "differences",
+  "names",
+  "exam",
+  "differences",
+  "same"
+ ],
+ "scenario": [
+  [
+   "names"
+  ],
+  [
+   "differences"
+  ],
+  [
+   "differences"
+  ],
+  [
+   "differences",
+   "names"
+  ],
+  [
+   "worth",
+   "exam"
+  ]
+ ]
+}

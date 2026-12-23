@@ -1,0 +1,142 @@
+[
+[
+"factors",
+"bill",
+"The kind and the size of a resource. How much you use, and for how long. The region. The data that leaves Azure. And your subscription or your discounts."
+],
+[
+"reservations",
+"bill",
+"With Reservations and savings plans, you promise steady use"
+],
+[
+"spot",
+"bill",
+"Spot is spare capacity. It is cheap, but Azure can take it back at any time."
+],
+[
+"mixed labels",
+"bill",
+"general knowledge and NOT CONFIRMED on a page. Reservations, savings plans and Spot are named on the Microsoft Learn page (VERIFIED)."
+],
+[
+"calculator",
+"money",
+"before you build it. It is an estimate."
+],
+[
+"cost mgmt",
+"money",
+"You can also set a budget there"
+],
+[
+"tag",
+"money",
+"a small label with a name and a value, like team=web"
+],
+[
+"TCO",
+"money",
+"It is not in the AZ-900 outline of July 2026"
+],
+[
+"policy",
+"rules",
+"only these regions. Or: every resource needs a tag for its cost center."
+],
+[
+"repair",
+"rules",
+"which resources break a rule, and it can repair some of them"
+],
+[
+"inherit",
+"rules",
+"If you set a rule on a management group, it counts for every subscription below"
+],
+[
+"delete lock",
+"rules",
+"A Delete lock lets you change a resource, but not delete it"
+],
+[
+"read-only",
+"rules",
+"A Read-only lock stops changes and deleting"
+],
+[
+"owners",
+"rules",
+"Locks count for everybody, even for an Owner. Everything inside gets the lock too."
+],
+[
+"names",
+"rules",
+"(CanNotDelete)"
+],
+[
+"names2",
+"rules",
+"(ReadOnly)"
+],
+[
+"purview",
+"rules",
+"find, protect and manage its data, wherever it is"
+],
+[
+"portal",
+"tools",
+"The Azure portal is a website"
+],
+[
+"shell",
+"tools",
+"You can choose Bash or PowerShell"
+],
+[
+"cli",
+"tools",
+"az vm create"
+],
+[
+"iac",
+"tools",
+"infrastructure as code, or IaC. ARM templates are written in JSON. Bicep is easier to read, and it is turned into an ARM template."
+],
+[
+"arc",
+"tools",
+"They can be in your office or in a different cloud"
+],
+[
+"advisor",
+"watch",
+"reliability, security, cost, operations and performance"
+],
+[
+"status",
+"watch",
+"Azure status shows problems all over the world"
+],
+[
+"service health",
+"watch",
+"problems and planned work for the services and regions that you use"
+],
+[
+"resource health",
+"watch",
+"Resource Health is about one single thing, like your VM"
+],
+[
+"monitor",
+"watch",
+"Azure Monitor collects data from Azure and from your own servers"
+],
+[
+"parts",
+"watch",
+"Log Analytics searches the logs. Alerts tell you when something is wrong. Application Insights shows how an app is doing."
+]
+]

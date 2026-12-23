@@ -967,73 +967,169 @@
  },
  "7": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it does.",
    "pairs": [
     [
      "Pricing calculator",
-     "estimate costs before building"
+     "Gives a price before you build"
     ],
     [
      "Cost Management",
-     "track spending and budgets"
-    ],
-    [
-     "Tag",
-     "name=value label on a resource"
+     "Shows what you spend now"
     ],
     [
      "Azure Policy",
-     "rules resources must follow"
+     "Rules for how resources have to look"
     ],
     [
-     "Resource lock",
-     "blocks delete or change"
+     "Delete lock",
+     "You can change it, but not remove it"
     ],
     [
      "Azure Advisor",
-     "best-practice recommendations"
+     "Tips to make your setup better"
+    ],
+    [
+     "Azure Monitor",
+     "Collects data and can send alerts"
     ]
    ]
   },
-  "order": {
-   "title": "The cost loop",
-   "prompt": "Put the cost-control steps in order",
-   "steps": [
-    "Estimate with the pricing calculator",
-    "Build the resources, with tags",
-    "Track spending in Cost Management",
-    "Act on Advisor tips to save money"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Rule, lock or role?",
+   "intro": "You know roles from Module 6. What fits here?",
+   "groups": [
+    "Azure Policy",
+    "Resource lock",
+    "Role (RBAC)"
+   ],
    "items": [
     {
-     "before": "Bicep compiles into an",
-     "answer": "ARM",
-     "after": "template.",
-     "hint": "3 letters"
+     "t": "\"Only small VM sizes are allowed in our whole company.\"",
+     "g": 0,
+     "why": "It is a rule for how resources have to look."
     },
     {
-     "before": "A CanNotDelete lock is called",
-     "answer": "Delete",
-     "after": "in the portal.",
-     "hint": "one word"
+     "t": "\"Nobody should be able to remove the payment system by mistake.\"",
+     "g": 1,
+     "why": "A lock protects one thing from accidents, for everybody."
     },
     {
-     "before": "Resource Health is part of Azure Service",
-     "answer": "Health",
-     "after": "(the umbrella service).",
-     "hint": "one word"
+     "t": "\"Jana may look at the invoices, but not change them.\"",
+     "g": 2,
+     "why": "It is about what one person may do."
+    },
+    {
+     "t": "\"New storage has to be in Europe.\"",
+     "g": 0,
+     "why": "The place is a rule for the resource. It doesn't matter who creates it."
+    },
+    {
+     "t": "\"This network is finished. For two weeks, no one touches it.\"",
+     "g": 1,
+     "why": "A Read-only lock stops changes and deleting."
+    },
+    {
+     "t": "\"The night team should be able to restart the servers.\"",
+     "g": 2,
+     "why": "A group of people gets a right."
+    },
+    {
+     "t": "\"Tell me which resources have no cost-center label.\"",
+     "g": 0,
+     "why": "Policy can show which resources break a rule."
+    },
+    {
+     "t": "\"Even I, the boss, could click the wrong button. Protect the database from me.\"",
+     "g": 1,
+     "why": "Locks count for Owners too."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "You learn Azure at home with one small VM. A friend says: \"You need ten policies and a lock first.\" What do you do?",
+     "options": [
+      {
+       "t": "Set a budget, and turn the VM off after use",
+       "why": "Right. For one small VM, this protects your money. Big rules are for big teams."
+      },
+      {
+       "t": "Set up ten policies, since a friend said so",
+       "why": "Policies help with many people and many resources. You have one VM."
+      },
+      {
+       "t": "Wait with Azure until the rules are written",
+       "why": "Then you learn nothing. Start small, with a budget."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The bill has doubled. Nobody knows why. None of the resources have tags. What is a good first step?",
+     "options": [
+      {
+       "t": "Delete the newest resource and wait a month",
+       "why": "You could delete something important, and you still don't know the reason."
+      },
+      {
+       "t": "Look at Cost Management, then add the tags",
+       "why": "Right. First see which service costs more. With tags, you will also know which team."
+      },
+      {
+       "t": "Buy a reservation, because it lowers prices",
+       "why": "Don't promise more use before you know what costs so much."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Your app is slow. Your team wants to work all night on the code. What do you check first?",
+     "options": [
+      {
+       "t": "Azure Policy, to see which rules are set",
+       "why": "Rules for resources don't make a running app slow."
+      },
+      {
+       "t": "The price list, to buy a bigger VM now",
+       "why": "A bigger VM costs money, and you don't know the reason yet."
+      },
+      {
+       "t": "Service Health, to see if Azure has a problem",
+       "why": "Right. If the problem is in your region, the code is not the reason."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You need to create one resource group, one time. How do you do it?",
+     "options": [
+      {
+       "t": "With clicks in the portal",
+       "why": "Right. For one small thing, clicking is quick and fine."
+      },
+      {
+       "t": "With a new Bicep project",
+       "why": "It works, but files help most when you build things again and again."
+      },
+      {
+       "t": "With Azure Arc",
+       "why": "Arc is for servers outside Azure."
+      }
+     ],
+     "answer": 0
     }
    ]
   }
  },
  "8": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "AWS to Azure",
+   "intro": "Pick the AWS name, then the Azure name.",
    "pairs": [
     [
      "EC2",
@@ -1041,7 +1137,7 @@
     ],
     [
      "S3",
-     "Blob Storage"
+     "Azure Blob Storage"
     ],
     [
      "Lambda",
@@ -1049,11 +1145,11 @@
     ],
     [
      "VPC",
-     "Virtual Network"
+     "Azure Virtual Network"
     ],
     [
      "Direct Connect",
-     "ExpressRoute"
+     "Azure ExpressRoute"
     ],
     [
      "CloudWatch",
@@ -1061,36 +1157,132 @@
     ]
    ]
   },
-  "order": {
-   "title": "A smart exam plan",
-   "prompt": "Put the steps in a sensible order",
-   "steps": [
-    "Finish this course",
-    "Take Microsoft's free practice assessment",
-    "Review the areas you missed",
-    "Decide if paying for the exam helps you"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "AWS, Azure or both?",
+   "intro": "Where is this sentence true?",
+   "groups": [
+    "Only AWS",
+    "Only Azure",
+    "Both clouds"
+   ],
    "items": [
     {
-     "before": "You need a score of",
-     "answer": "700",
-     "after": "to pass AZ-900.",
-     "hint": "a number"
+     "t": "You can rent a computer for one hour.",
+     "g": 2,
+     "why": "EC2 and Azure Virtual Machines both do this."
     },
     {
-     "before": "The AZ-900 exam lasts",
-     "answer": "45",
-     "after": "minutes.",
-     "hint": "a number"
+     "t": "A subnet sits in exactly one zone.",
+     "g": 0,
+     "why": "In Azure, a subnet covers all the zones."
     },
     {
-     "before": "An AWS account is most like an Azure",
-     "answer": "subscription",
-     "after": "(Microsoft's comparison).",
-     "hint": "one word"
+     "t": "Every resource has to be in a resource group.",
+     "g": 1,
+     "why": "Resource groups for everything are an Azure idea."
+    },
+    {
+     "t": "One service, Route 53, has the names and also sends users to places.",
+     "g": 0,
+     "why": "Azure uses two services for these jobs."
+    },
+    {
+     "t": "You can build a private network for your servers.",
+     "g": 2,
+     "why": "It is called VPC in AWS and Virtual Network in Azure."
+    },
+    {
+     "t": "Who you are is in Entra ID. What you may do is in RBAC.",
+     "g": 1,
+     "why": "In AWS, IAM does both of these jobs."
+    },
+    {
+     "t": "Files like photos have a cheap place to live.",
+     "g": 2,
+     "why": "It is S3 in AWS and Blob Storage in Azure."
+    },
+    {
+     "t": "The files for infrastructure as code are written in Bicep.",
+     "g": 1,
+     "why": "In AWS, CloudFormation does this job."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "A video says: \"This exam costs 60 dollars, buy it here!\" The link goes to a page that you don't know. What do you do?",
+     "options": [
+      {
+       "t": "Buy it, because the price sounds good",
+       "why": "You don't know who gets your money."
+      },
+      {
+       "t": "Look at the exam page of Microsoft",
+       "why": "Right. The price depends on your country, and the official page shows it."
+      },
+      {
+       "t": "Ask in the comments if the link is good",
+       "why": "Strangers can say anything, and some of them may be the seller."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A job ad for an AI helper says: \"Shows us something you have built.\" You have one free weekend. What helps more?",
+     "options": [
+      {
+       "t": "Read the exam facts one more time",
+       "why": "Exam facts don't show that you can build."
+      },
+      {
+       "t": "Order the names of 29 services",
+       "why": "Names help in a talk, but the ad asks for something you built."
+      },
+      {
+       "t": "Put a small project on GitHub",
+       "why": "Right. The ad asks for it, and employers look at real projects."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You want to try your first VM. You have read the rules of the free account. What comes next?",
+     "options": [
+      {
+       "t": "Set a budget with a warning, then build",
+       "why": "Right. With a limit, you can try things without fear. Then clean up."
+      },
+      {
+       "t": "Wait until you know all of Azure",
+       "why": "You learn by building. With a budget, the risk is small."
+      },
+      {
+       "t": "Build ten big VMs to see the speed",
+       "why": "The free amounts are for small things. Ten big VMs can cost a lot."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "In a job talk, somebody asks: \"Do you know CloudFront?\" You know only Azure Front Door. What do you say?",
+     "options": [
+      {
+       "t": "\"Yes, I use it a lot,\" and hope for the best",
+       "why": "The next question will show that it is not true."
+      },
+      {
+       "t": "\"I know its match in Azure, Front Door\"",
+       "why": "Right. It is honest, and it shows that you know the idea."
+      },
+      {
+       "t": "\"No,\" and wait for the next question",
+       "why": "It is honest too. But you know the idea, so say it."
+      }
+     ],
+     "answer": 1
     }
    ]
   }

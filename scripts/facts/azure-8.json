@@ -1,0 +1,142 @@
+[
+[
+"ideas",
+"same",
+"VMs, object storage, private networks, sign-in and monitoring"
+],
+[
+"organised",
+"same",
+"often sort them in a different way"
+],
+[
+"no exact",
+"same",
+"Not every service has an exact match"
+],
+[
+"uncle",
+"same",
+"AWS first and then Azure"
+],
+[
+"source",
+"names",
+"Microsoft's pages for people who know AWS. The pairs are close matches, not perfect copies."
+],
+[
+"account",
+"names",
+"an AWS account is like an Azure subscription. Organizations is like management groups."
+],
+[
+"subnets",
+"differences",
+"an Azure subnet covers all the zones of a region. An AWS subnet sits in one zone."
+],
+[
+"route53",
+"differences",
+"Azure DNS for names, and Traffic Manager"
+],
+[
+"lb",
+"differences",
+"Load Balancer for layer 4 and Application Gateway for layer 7"
+],
+[
+"iam",
+"differences",
+"Microsoft Entra ID is for who you are. Azure RBAC is for what you may do."
+],
+[
+"rg",
+"differences",
+"Every resource is in one"
+],
+[
+"areas",
+"exam",
+"Cloud concepts is 25-30 percent. Architecture and services is 35-40 percent. Management and governance is 30-35 percent. This is the list of July 20, 2026."
+],
+[
+"45",
+"exam",
+"You have 45 minutes, and somebody watches the exam. You need 700 points or more to pass."
+],
+[
+"retake",
+"exam",
+"you can try again after 24 hours"
+],
+[
+"certiport",
+"exam",
+"Students can book through Certiport"
+],
+[
+"ace",
+"exam",
+"may be able to get ACE college credit"
+],
+[
+"free test",
+"exam",
+"a free practice test and a demo of the exam screen"
+],
+[
+"price",
+"exam",
+"The exact price is NOT CONFIRMED here. It depends on the country where you take the exam."
+],
+[
+"opinion",
+"worth",
+"an honest opinion, not a fact"
+],
+[
+"knowledge",
+"worth",
+"worth more than the badge"
+],
+[
+"when to pay",
+"worth",
+"if you score well, or if a school or a boss pays, or if a job ad asks for it"
+],
+[
+"github",
+"worth",
+"real projects on GitHub"
+],
+[
+"no account",
+"practice",
+"You need no account for this course"
+],
+[
+"12 months",
+"practice",
+"for new customers. You get 12 months of free amounts of popular services. More than 65 services are always free."
+],
+[
+"30 days",
+"practice",
+"free for up to 30 days"
+],
+[
+"100",
+"practice",
+"100 dollars of credit"
+],
+[
+"steps",
+"practice",
+"Read the rules yourself. Set a budget with a warning. Delete the resource group after each lab."
+],
+[
+"not confirmed",
+"practice",
+"Who can get Azure for Students, and the exact credit of the free account, are NOT CONFIRMED here"
+]
+]

@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Pricing calculator": "money",
+  "Cost Management": "money",
+  "Azure Policy": "rules",
+  "Delete lock": "rules",
+  "Azure Advisor": "watch",
+  "Azure Monitor": "watch"
+ },
+ "sort": [
+  "rules",
+  "rules",
+  "rules",
+  "rules",
+  "rules",
+  "rules",
+  "rules",
+  "rules"
+ ],
+ "decide": [
+  "money",
+  "money",
+  "watch",
+  "tools"
+ ],
+ "quiz": [
+  "money",
+  "rules",
+  "tools",
+  "watch",
+  "bill",
+  "money",
+  "rules",
+  "tools",
+  "watch",
+  "rules"
+ ],
+ "scenario": [
+  [
+   "money"
+  ],
+  [
+   "bill"
+  ],
+  [
+   "rules"
+  ],
+  [
+   "rules"
+  ],
+  [
+   "money"
+  ]
+ ]
+}

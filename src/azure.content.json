@@ -1857,15 +1857,15 @@
      "why": "A short way means a quick answer. A law about the data can be another reason, but there is not always one."
     },
     {
-     "q": "A rule should count in every one of a bank's twelve subscriptions. Where do you put it?",
+     "q": "A bank has twelve subscriptions. Which thing sits above all of them and can hold them together?",
      "options": [
-      "On the biggest resource group",
-      "On a management group",
-      "On each VM that is running",
-      "On the region they are in"
+      "The biggest resource group",
+      "A management group",
+      "The region they are in",
+      "A zone-redundant resource"
      ],
      "answer": 1,
-     "why": "Settings on a management group flow down to every subscription under it."
+     "why": "Management groups sit above subscriptions. What you set there flows down to all of them."
     },
     {
      "q": "What is a sovereign region?",
@@ -4857,10 +4857,14 @@
      "example": {
       "say": "A small company opens Defender for Cloud for the first time. The numbers are made up.",
       "fig": {
-       "kind": "scores",
+       "kind": "bars",
+       "head": [
+        "When",
+        "Secure score"
+       ],
        "rows": [
         [
-         "Secure score today",
+         "Today",
          48
         ],
         [
@@ -5230,12 +5234,12 @@
      "why": "One account and one sign-in for many apps: that is SSO."
     },
     {
-     "q": "What does the secure score in Defender for Cloud tell you?",
+     "q": "A team works on its list all week. Now the secure score is 71, and it was 52. What got better?",
      "options": [
-      "How fast your VMs are",
-      "How much you pay each month",
-      "How safe your setup is",
-      "How many users have signed in"
+      "The speed of the VMs",
+      "The price for each month",
+      "The safety of the setup",
+      "The number of sign-ins"
      ],
      "answer": 2,
      "why": "The secure score sums up how safe your setup is."
@@ -5300,43 +5304,414 @@
    ],
    "lesson": [
     {
+     "id": "bill",
      "heading": "What changes the bill",
      "label": "NOT CONFIRMED",
-     "text": "Your bill depends on the resource type and size, how much and how long you use it, the region, data leaving Azure over the network, and your subscription type or discounts. The Microsoft Learn cost module also covers ways to save: Reservations and savings plans (commit to steady use for a lower rate) and Spot pricing (cheap spare capacity that can be taken back). The factor list here is general knowledge; the savings options are named on the Learn module page (VERIFIED).",
-     "golf": "Green fees change with the course, the time of day and how many holes you play. Cloud prices change the same way: which service, where, and how long."
-    },
-    {
-     "heading": "Pricing calculator, Cost Management and tags",
-     "label": "VERIFIED",
-     "text": "The Azure pricing calculator estimates costs before you build anything. Microsoft Cost Management helps you understand the bill, monitor and control spending, and set budgets. Tags are name=value labels on resources, like env=prod or team=web, used to group and report costs. Note: the July 2026 AZ-900 outline lists the pricing calculator only; older study guides also listed a total cost of ownership (TCO) calculator, which is not in the current outline.",
+     "idea": [
+      "Five things change your bill. The kind and the size of a resource. How much you use, and for how long. The region. The data that leaves Azure. And your subscription or your discounts.",
+      "There are also ways to save.",
+      "With Reservations and savings plans, you promise steady use. Then the price is lower.",
+      "Spot is spare capacity. It is cheap, but Azure can take it back at any time."
+     ],
      "terms": [
       [
-       "Tag",
-       "a name=value label on a resource"
+       "Reservation and savings plan",
+       "you promise steady use and pay less"
+      ],
+      [
+       "Spot",
+       "cheap spare capacity that can be taken back"
+      ],
+      [
+       "Capacity",
+       "how much room or power there is"
+      ]
+     ],
+     "picture": "The price of a round changes with the course, the time of day and the number of holes. A member who promises a full year pays less. Someone who takes a free place at the last minute pays very little, but can be sent away.",
+     "notes": [
+      [
+       "Labels",
+       "The list of five things is general knowledge and NOT CONFIRMED on a page. Reservations, savings plans and Spot are named on the Microsoft Learn page (VERIFIED)."
+      ]
+     ],
+     "example": {
+      "say": "Three jobs, and what saves money for each of them.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Job",
+        "How it runs",
+        "What saves money"
+       ],
+       "rows": [
+        [
+         "Website",
+         "All day, all year",
+         "A savings plan or a reservation"
+        ],
+        [
+         "Test VM",
+         "Only in office hours",
+         "Turn it off at night"
+        ],
+        [
+         "Counting old scores",
+         "Can stop and start again",
+         "Spot"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "Spot is the cheapest, so my shop's website should use it.",
+      "right": "Azure can take Spot back at any time. Then the shop is closed. Use it for work that can stop and start again."
+     },
+     "turn": {
+      "q": "A server has to run day and night for the next three years. What saves money?",
+      "options": [
+       {
+        "t": "Spot, because it is always the cheapest one.",
+        "why": "It can be taken back. This server must not stop."
+       },
+       {
+        "t": "A reservation, because the use is steady.",
+        "why": "Right. You know that you need it, so you can promise it and pay less."
+       },
+       {
+        "t": "Turning it off, because off costs less.",
+        "why": "It has to run day and night."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The course, the time, the holes, and what you promise."
+    },
+    {
+     "id": "money",
+     "heading": "Plan it, watch it, sort it",
+     "label": "VERIFIED",
+     "idea": [
+      "The pricing calculator tells you what something will cost, before you build it. It is an estimate.",
+      "Microsoft Cost Management shows you what you spend now. You can also set a budget there.",
+      "A tag is a small label with a name and a value, like team=web. You put tags on resources. Then you can sort the costs by team or by project."
+     ],
+     "terms": [
+      [
+       "Pricing calculator",
+       "tells you the price before you build"
+      ],
+      [
+       "Cost Management",
+       "shows and controls what you spend"
       ],
       [
        "Budget",
-       "a spending limit that sends alerts"
+       "a limit that you set; it sends you a warning"
+      ],
+      [
+       "Tag",
+       "a label with a name and a value on a resource"
       ]
-     ]
+     ],
+     "picture": "Before the trip, you look up the prices. That is the calculator. During the trip, you look at your wallet. That is Cost Management. A tag is the name on each receipt.",
+     "notes": [
+      [
+       "Exam",
+       "Older study guides also have a TCO calculator (total cost of ownership). It is not in the AZ-900 outline of July 2026."
+      ]
+     ],
+     "example": {
+      "say": "The same four resources, first without tags and then sorted by tag. The numbers are made up.",
+      "fig": {
+       "kind": "bars",
+       "head": [
+        "Tag",
+        "Part of the bill"
+       ],
+       "rows": [
+        [
+         "team=web",
+         55
+        ],
+        [
+         "team=photos",
+         30
+        ],
+        [
+         "team=test",
+         15
+        ]
+       ],
+       "cap": "Made-up numbers."
+      },
+      "after": "Without tags, you only see one big number."
+     },
+     "mistake": {
+      "wrong": "A budget stops my resources when the money is gone.",
+      "right": "A budget sends you a warning. The resources keep running until somebody does something."
+     },
+     "turn": {
+      "q": "Your boss asks: \"What will a second VM cost us?\" You have not built it yet. Where do you look?",
+      "options": [
+       {
+        "t": "In Cost Management, in the bill of last month.",
+        "why": "It shows what you already spend. The second VM is not there yet."
+       },
+       {
+        "t": "On the tags of the first VM.",
+        "why": "Tags sort the costs of things that exist. They are not prices."
+       },
+       {
+        "t": "In the pricing calculator.",
+        "why": "Right. It gives an estimate before you build."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Look up the price, look at the wallet, write names on receipts."
     },
     {
-     "heading": "Governance: Policy, locks, Purview",
+     "id": "rules",
+     "heading": "Policy, locks and Purview",
      "label": "VERIFIED",
-     "text": "Azure Policy sets rules that resources must follow, like 'only these regions' or 'every resource needs a cost-center tag', and it can report or fix resources that break them. A rule set on a management group flows to every subscription below. Resource locks stop accidents: a Delete lock (CanNotDelete) allows changes but blocks deleting; a Read-only lock (ReadOnly) blocks changes and deletes. Locks apply to everyone, even owners, and child resources inherit them. Microsoft Purview helps an organization govern, protect and manage its data wherever it lives.",
-     "golf": "Policy is the course rulebook that applies to every player. A lock is the 'do not touch' sign on the green the greenkeeper just finished.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Azure Policy</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">rules resources</text><text x=\"100.66666666666667\" y=\"165\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">must follow</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Resource lock</text><text x=\"300.0\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">stop delete</text><text x=\"300.0\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">or change</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Purview</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">govern and</text><text x=\"499.33333333333337\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">protect data</text></svg>"
+     "idea": [
+      "Azure Policy sets rules for your resources. For example: only these regions. Or: every resource needs a tag for its cost center.",
+      "Policy can tell you which resources break a rule, and it can repair some of them. If you set a rule on a management group, it counts for every subscription below.",
+      "A lock protects against accidents. A Delete lock lets you change a resource, but not delete it. A Read-only lock stops changes and deleting.",
+      "Locks count for everybody, even for an Owner. Everything inside gets the lock too.",
+      "Microsoft Purview is about data. It helps a company to find, protect and manage its data, wherever it is."
+     ],
+     "terms": [
+      [
+       "Azure Policy",
+       "rules that resources have to follow"
+      ],
+      [
+       "Delete lock",
+       "changes are fine, deleting is not (CanNotDelete)"
+      ],
+      [
+       "Read-only lock",
+       "no changes and no deleting (ReadOnly)"
+      ],
+      [
+       "Microsoft Purview",
+       "helps to protect and manage data"
+      ],
+      [
+       "Governance",
+       "the rules for how a company uses the cloud"
+      ]
+     ],
+     "picture": "Policy is the rule book of the club. It counts for every player. A lock is the sign \"Do not touch\" on a green that was just repaired.",
+     "example": {
+      "say": "Choose by the question: rule, sign, or data?",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Azure Policy</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">rules resources</text><text x=\"100.66666666666667\" y=\"165\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">must follow</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Resource lock</text><text x=\"300.0\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">stop delete</text><text x=\"300.0\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">or change</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Purview</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">govern and</text><text x=\"499.33333333333337\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">protect data</text></svg>"
+      },
+      "after": "RBAC from Module 6 says what a person may do. Policy says how a resource has to look."
+     },
+     "mistake": {
+      "wrong": "I am the Owner, so a lock does not count for me.",
+      "right": "Locks count for everybody. An Owner can remove the lock first, but nobody deletes by accident."
+     },
+     "turn": {
+      "q": "A database is finished. For the audit week, nobody may change it and nobody may delete it. What do you set?",
+      "options": [
+       {
+        "t": "A Read-only lock",
+        "why": "Right. It stops changes and deleting."
+       },
+       {
+        "t": "A Delete lock",
+        "why": "It stops deleting, but changes would still be possible."
+       },
+       {
+        "t": "A budget",
+        "why": "A budget is about money. It does not protect the database."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "The rule book, and the sign \"Do not touch\"."
     },
     {
-     "heading": "Tools to manage Azure",
+     "id": "tools",
+     "heading": "Tools to work with Azure",
      "label": "VERIFIED",
-     "text": "The Azure portal is the website for building and managing resources by clicking. Azure Cloud Shell is a browser-based shell where you choose Bash or PowerShell. Azure CLI (commands like az vm create) and Azure PowerShell let you script tasks. Infrastructure as code (IaC) means describing resources in files: ARM templates are JSON, and Bicep is Azure's simpler IaC language that compiles into an ARM template. Azure Arc brings servers, Kubernetes clusters and databases outside Azure, on-premises or in other clouds, under Azure management.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Portal</text><text x=\"75.75\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">click</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"16\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">CLI / PowerShell</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">type commands</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Bicep / ARM</text><text x=\"374.75\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">describe in files</text><text x=\"374.75\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">(IaC)</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"16\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Resource Manager</text><text x=\"524.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">one front door</text><text x=\"524.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">for all</text></svg>"
+     "idea": [
+      "The Azure portal is a website. You build and change things with clicks.",
+      "Azure Cloud Shell is a command window in your browser. You can choose Bash or PowerShell.",
+      "Azure CLI and Azure PowerShell are for typed commands and scripts. One CLI command starts like this: az vm create.",
+      "You can also write your resources down in a file. This is called infrastructure as code, or IaC. ARM templates are written in JSON. Bicep is easier to read, and it is turned into an ARM template.",
+      "Azure Arc brings servers from other places into Azure's tools. They can be in your office or in a different cloud."
+     ],
+     "terms": [
+      [
+       "Azure portal",
+       "the website for Azure"
+      ],
+      [
+       "Cloud Shell",
+       "a command window in the browser"
+      ],
+      [
+       "Azure CLI",
+       "typed commands that start with az"
+      ],
+      [
+       "IaC",
+       "infrastructure as code: resources written in a file"
+      ],
+      [
+       "ARM template",
+       "resources written in a JSON file"
+      ],
+      [
+       "Bicep",
+       "an easier language that becomes an ARM template"
+      ],
+      [
+       "Azure Arc",
+       "manages servers that are not in Azure"
+      ]
+     ],
+     "picture": "You can build a golf hole by walking around and pointing. Or you draw a plan. With the plan, a second team can build the same hole again, and again.",
+     "example": {
+      "say": "Three ways to make the same VM.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Portal</text><text x=\"75.75\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">click</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"16\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">CLI / PowerShell</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">type commands</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Bicep / ARM</text><text x=\"374.75\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">describe in files</text><text x=\"374.75\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">(IaC)</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"16\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Resource Manager</text><text x=\"524.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">one front door</text><text x=\"524.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">for all</text></svg>"
+      },
+      "after": "One time? Click. Ten times? Write a file."
+     },
+     "mistake": {
+      "wrong": "Bicep is a new tool that takes the place of ARM.",
+      "right": "Bicep is only a way to write. The file becomes an ARM template, and ARM does the work."
+     },
+     "turn": {
+      "q": "You built a test setup with clicks. Now you need the same setup five more times. What saves work and mistakes?",
+      "options": [
+       {
+        "t": "Click it five more times, very slowly and carefully.",
+        "why": "It takes long, and one forgotten click makes a different setup."
+       },
+       {
+        "t": "Write it in a Bicep file and use it five times.",
+        "why": "Right. The same file gives the same setup each time."
+       },
+       {
+        "t": "Connect it to Azure Arc, and copy it there.",
+        "why": "Arc manages servers outside Azure. It does not copy a setup."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Pointing works once. A plan works again and again."
     },
     {
-     "heading": "Watching your course: monitoring",
+     "id": "watch",
+     "heading": "Watching what happens",
      "label": "VERIFIED",
-     "text": "Azure Advisor gives recommendations on reliability, security, cost, operations and performance. Azure Service Health combines Azure status (the worldwide outage page), Service Health (issues and maintenance for the services and regions you use) and Resource Health (one specific resource, like your VM). Azure Monitor collects and analyzes data from Azure and on-premises systems; it includes Log Analytics for querying logs, alerts that notify you, and Application Insights for watching app performance."
+     "idea": [
+      "Azure Advisor gives you tips. They are about reliability, security, cost, operations and performance.",
+      "Azure Service Health has three parts. Azure status shows problems all over the world. Service Health shows problems and planned work for the services and regions that you use. Resource Health is about one single thing, like your VM.",
+      "Azure Monitor collects data from Azure and from your own servers.",
+      "It has three helpers. Log Analytics searches the logs. Alerts tell you when something is wrong. Application Insights shows how an app is doing."
+     ],
+     "terms": [
+      [
+       "Azure Advisor",
+       "tips to make your setup better"
+      ],
+      [
+       "Azure Service Health",
+       "tells you about problems on Azure's side"
+      ],
+      [
+       "Resource Health",
+       "the health of one single resource"
+      ],
+      [
+       "Azure Monitor",
+       "collects data and can send alerts"
+      ],
+      [
+       "Log",
+       "a list of things that happened"
+      ],
+      [
+       "Application Insights",
+       "shows how an app is doing"
+      ]
+     ],
+     "picture": "Advisor is a coach who gives you tips. Service Health is the weather report. Monitor is the camera on every green.",
+     "example": {
+      "say": "Your website is slow. Ask three questions.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Is it Azure?",
+         "Look at Service Health. Is there a problem in your region?"
+        ],
+        [
+         "Is it my VM?",
+         "Look at Resource Health for this one VM."
+        ],
+        [
+         "What happened?",
+         "Look at the data and the logs in Azure Monitor."
+        ]
+       ]
+      }
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Something happens. Tap it and see which tool helps.",
+      "picks": [
+       {
+        "label": "Azure has a problem in your region",
+        "after": "Service Health. It shows problems for the services and regions that you use."
+       },
+       {
+        "label": "One VM does not answer",
+        "after": "Resource Health. It is about one single thing."
+       },
+       {
+        "label": "You want to pay less",
+        "after": "Advisor. Cost is one of the things it gives tips about."
+       },
+       {
+        "label": "You want to search the logs",
+        "after": "Azure Monitor, with Log Analytics."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "Advisor tells me when my website is down.",
+      "right": "Advisor gives tips. For a message when something breaks, you use an alert in Azure Monitor."
+     },
+     "turn": {
+      "q": "You want a message on your phone when a VM uses more than 90 percent of its power. What do you set up?",
+      "options": [
+       {
+        "t": "A tip in Azure Advisor",
+        "why": "Advisor gives tips about your setup. It does not watch this number for you."
+       },
+       {
+        "t": "A page in Azure status",
+        "why": "It shows problems of Azure all over the world, not your one VM."
+       },
+       {
+        "t": "An alert in Azure Monitor",
+        "why": "Right. Monitor collects the numbers, and an alert tells you."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "A coach, a weather report, and a camera."
     }
    ],
    "widget": {
@@ -5374,118 +5749,263 @@
       }
      ],
      "tip": "Tags let you see that dev costs as much as prod here. Turning dev off at night is a classic saving. In real Azure you would estimate with the pricing calculator and track with Cost Management."
-    }
+    },
+    "tries": [
+     "Move one slider at a time. Which one changes the bill the most?",
+     "Look at the two tags. Which team pays for what?",
+     "Turn the test VMs off at night. How much is left of their cost?"
+    ]
    },
    "scenario": {
     "title": "The surprise bill",
-    "setup": "The golf club's first Azure bill is higher than expected. Nobody knows which team caused it.",
+    "setup": [
+     "Theo has a small travel agency for golf holidays. Four people build things in his Azure account. In May the bill was 400 dollars. In June it is 1,900.",
+     "It is Friday, and Theo has printed the bill. It has eleven pages. He puts it on your table and says: \"Please.\""
+    ],
+    "needs": "Theo wants to know what costs so much, and he never wants a surprise like this again.",
+    "picture": {
+     "src": "img/pic/azure-7-story.webp",
+     "alt": "A travel agency desk with a long printed bill hanging over the edge, a globe, a small model plane, and a calculator"
+    },
     "steps": [
      {
-      "situation": "How do you find out which team's resources cost the most?",
+      "happened": "You open Cost Management. You see VMs, storage and a database. But you can't see who they belong to.",
+      "see": [
+       "The names are \"vm1\", \"new-vm\" and \"test-final-2\".",
+       "Four people create things. They work for two teams.",
+       "No resource has a label."
+      ],
+      "need": "Theo can see the cost of each team, this month and later.",
+      "ask": "What do you do?",
       "options": [
        {
-        "text": "Tag resources (team=..., env=...) and group costs by tag in Cost Management.",
-        "best": true,
-        "feedback": "Tags plus Cost Management show spending by team or environment."
+        "t": "Ask the four people to write down what they remember.",
+        "why": "People forget things, and next month you would have to ask again."
        },
        {
-        "text": "Guess from the resource names.",
-        "best": false,
-        "feedback": "Guessing doesn't scale. Tags make it measurable."
+        "t": "Put a team tag on each resource, and group by it.",
+        "why": "Now Cost Management can sort the costs by team, and it works next month too."
        },
        {
-        "text": "Delete the newest resources.",
-        "best": false,
-        "feedback": "You might delete something important. Measure first."
+        "t": "Give the resources nicer names, sorted by the alphabet.",
+        "why": "Nice names help people. But Cost Management groups by tags, and names are easy to get wrong."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "The club wants to make sure nobody can ever create resources outside the US.",
+      "happened": "With the tags you find it. Six big VMs belong to the team \"test\". They run day and night.",
+      "see": [
+       "The team tests from Monday to Friday, from 9 to 5.",
+       "They have not used three of the VMs since May.",
+       "The other three are needed next week."
+      ],
+      "need": "The test team can work, and nobody pays for VMs that do nothing.",
+      "ask": "What do you suggest?",
       "options": [
        {
-        "text": "Assign an Azure Policy of allowed locations at the management group or subscription.",
-        "best": true,
-        "feedback": "Policy enforces rules on every resource below where it's assigned."
+        "t": "Buy a reservation for the six VMs, for three years.",
+        "why": "You would promise to pay for VMs that nobody needs at night, or at all."
        },
        {
-        "text": "Put a Read-only lock on the subscription.",
-        "best": false,
-        "feedback": "That would stop all changes, not just the wrong regions."
+        "t": "Move the six VMs to Spot, so each hour costs less.",
+        "why": "Azure could take them back in the middle of a test, and three of them are not needed anyway."
        },
        {
-        "text": "Send everyone an email.",
-        "best": false,
-        "feedback": "Emails are reminders; Policy is enforcement."
+        "t": "Remove the three old ones, and stop the rest at night.",
+        "why": "This stops the waste where it is. The team still has its VMs in working hours."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "The production database must never be deleted by accident, but admins still change settings.",
+      "happened": "You find one more thing. Somebody created a database in a far region. It is slow, and data travels a long way.",
+      "see": [
+       "All of the customers are in the US.",
+       "All four people can create things.",
+       "Theo says: \"From now on, only US regions. For everybody.\""
+      ],
+      "need": "Nobody can create something outside the US by mistake.",
+      "ask": "How do you make sure?",
       "options": [
        {
-        "text": "Add a Delete (CanNotDelete) lock.",
-        "best": true,
-        "feedback": "Changes are allowed; deletion is blocked, even for owners, until the lock is removed."
+        "t": "With an Azure Policy that allows only US regions.",
+        "why": "The rule looks at each new resource, no matter who creates it."
        },
        {
-        "text": "Add a Read-only lock.",
-        "best": false,
-        "feedback": "Read-only would also block the settings changes the admins need."
+        "t": "With a Read-only lock on the whole subscription.",
+        "why": "Then nobody can create or change anything, also not in the US."
        },
        {
-        "text": "Give everyone Reader.",
-        "best": false,
-        "feedback": "Then the admins couldn't do their jobs either."
+        "t": "With a friendly email to all four of the people.",
+        "why": "An email is easy to forget. On a busy day, someone clicks on the wrong region again."
        }
-      ]
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Theo is happy. He wants to clean up himself. You see his mouse move over the booking database.",
+      "see": [
+       "All of the holidays for the summer are in it.",
+       "The team changes its settings each week.",
+       "Theo is the Owner of everything."
+      ],
+      "need": "The team can still change settings, but nobody can delete the database by accident.",
+      "ask": "What do you set, quickly?",
+      "options": [
+       {
+        "t": "A Read-only lock on the booking database.",
+        "why": "It would stop the deleting. But the team could not change the settings any more."
+       },
+       {
+        "t": "A Delete lock on the booking database.",
+        "why": "Changes still work, but deleting is stopped. It counts for the Owner too."
+       },
+       {
+        "t": "The role Reader for Theo, on the database.",
+        "why": "It is his company, and he needs his rights. And the others could still delete it."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "It is 5 o'clock. Theo has one last question. \"How will I know if it happens again? I don't want to wait for page eleven.\"",
+      "see": [
+       "The normal bill is now about 450 dollars.",
+       "Theo reads his email each day.",
+       "He will not open Azure each day."
+      ],
+      "need": "Theo hears about it early, without looking for it.",
+      "ask": "What do you set up?",
+      "options": [
+       {
+        "t": "A look into the pricing calculator each Monday.",
+        "why": "The calculator gives a price for things you plan. It does not know what he really spends."
+       },
+       {
+        "t": "A Bicep file with the prices of all resources.",
+        "why": "Bicep describes resources. It does not watch the money."
+       },
+       {
+        "t": "A budget in Cost Management, with a warning.",
+        "why": "When the costs come close to the limit, Theo gets a message. He does not have to look for it."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "In July the bill is 440 dollars. It has two pages. Theo puts it on the wall, next to a photo of a very green golf course."
    },
    "quiz": [
     {
-     "q": "Which tool estimates Azure costs before you build anything?",
+     "q": "Which tool tells you the price before you build something?",
      "options": [
-      "Azure pricing calculator",
+      "The pricing calculator",
       "Azure Service Health",
-      "Resource locks",
+      "A resource lock",
       "Azure Arc"
      ],
      "answer": 0,
-     "why": "The pricing calculator estimates costs ahead of time."
+     "why": "The pricing calculator gives you an estimate before you build."
     },
     {
-     "q": "Which lock lets admins change a resource but not delete it?",
+     "q": "Which lock lets people change a resource, but not delete it?",
      "options": [
-      "Read-only (ReadOnly)",
-      "There is no such lock",
-      "Delete (CanNotDelete)",
-      "Policy lock"
+      "The Read-only lock",
+      "The Policy lock",
+      "The Delete lock",
+      "The Owner lock"
      ],
      "answer": 2,
-     "why": "CanNotDelete (Delete in the portal) blocks deletion only."
+     "why": "The Delete lock stops only deleting. Read-only stops changes too."
     },
     {
-     "q": "Bicep files are compiled into what before deployment?",
+     "q": "What does a Bicep file become before it is used?",
      "options": [
-      "PowerShell scripts",
-      "An ARM template (JSON)",
-      "A container image",
+      "A PowerShell script",
+      "An ARM template",
+      "A container",
       "A Python file"
      ],
      "answer": 1,
-     "why": "Bicep compiles into an Azure Resource Manager JSON template."
+     "why": "Bicep is an easier way to write. It is turned into an ARM template."
     },
     {
-     "q": "Which part of Service Health tells you about ONE specific resource, like your VM?",
+     "q": "Azure works fine everywhere, but one of your VMs is not healthy. Where do you see this?",
      "options": [
-      "Azure status",
-      "Azure Advisor",
-      "Cost Management",
-      "Resource Health"
+      "In Azure status",
+      "In the pricing calculator",
+      "In Microsoft Purview",
+      "In Resource Health"
      ],
      "answer": 3,
-     "why": "Resource Health covers individual resources; Azure status is the global view."
+     "why": "Resource Health is about one single resource. Azure status is about the whole world."
+    },
+    {
+     "q": "Which work is a good fit for Spot?",
+     "options": [
+      "The payment page of a big shop",
+      "A phone line for emergencies",
+      "A job that can stop and start again",
+      "A database that is used all day"
+     ],
+     "answer": 2,
+     "why": "Azure can take Spot back at any time. The job has to live with that."
+    },
+    {
+     "q": "What is team=web on a resource?",
+     "options": [
+      "A tag",
+      "A lock",
+      "A region",
+      "An alert"
+     ],
+     "answer": 0,
+     "why": "A tag is a label with a name and a value. It helps you to sort the costs."
+    },
+    {
+     "q": "An Owner tries to delete a VM with a Delete lock on it. What happens?",
+     "options": [
+      "The VM is deleted, as for any Owner",
+      "The lock stops the Owner too",
+      "The VM is deleted one day later",
+      "The lock is moved to a different VM"
+     ],
+     "answer": 1,
+     "why": "Locks count for everybody. The lock has to be removed first."
+    },
+    {
+     "q": "A company has servers in its own office. It wants to manage them with Azure's tools. What helps?",
+     "options": [
+      "Azure Advisor",
+      "A savings plan",
+      "The Azure portal alone",
+      "Azure Arc"
+     ],
+     "answer": 3,
+     "why": "Azure Arc brings servers from other places into Azure's tools."
+    },
+    {
+     "q": "Who gives you tips about cost, security and performance for your own setup?",
+     "options": [
+      "Azure Advisor",
+      "Azure status",
+      "Cloud Shell",
+      "Azure CLI"
+     ],
+     "answer": 0,
+     "why": "Advisor looks at your setup and gives you tips."
+    },
+    {
+     "q": "Which sentence is a job for Azure Policy?",
+     "options": [
+      "Tom may restart this one VM",
+      "Send an email when it is slow",
+      "Every resource must have a tag",
+      "Show what we spent in May"
+     ],
+     "answer": 2,
+     "why": "Policy sets rules for resources. What Tom may do is a role (RBAC)."
     }
    ],
    "recap": {
@@ -5515,6 +6035,11 @@
      ]
     ],
     "golf": "Rulebook for everyone (Policy), 'keep off' signs (locks), a scorecard per player (tags), and a course marshal who warns you early (Monitor and Advisor)."
+   },
+   "picture": {
+    "src": "img/pic/azure-7.webp",
+    "alt": "A golf club office wall with a rule book on a chain, a lock on a small gate, tagged keys, and a wall clock",
+    "text": "A rule book for everybody, a lock against accidents, and a label on each key. The same three ideas keep a cloud account in order."
    }
   },
   {
@@ -5530,158 +6055,607 @@
    ],
    "lesson": [
     {
+     "id": "same",
      "heading": "Same ideas, different names",
      "label": "VERIFIED",
-     "text": "Your uncle's order, AWS first then Azure, works well because the clouds share most ideas: VMs, object storage, private networks, identity and monitoring. Microsoft itself says the capabilities are similar but often organized differently, and that not every service has an exact match. So learn the idea once, then learn each cloud's name for it."
-    },
-    {
-     "heading": "AWS to Azure name table",
-     "label": "VERIFIED",
-     "text": "These pairs come from Microsoft's 'Azure for AWS professionals' comparison pages. They are close matches, not perfect copies.",
-     "table": {
-      "head": [
+     "idea": [
+      "Azure and AWS share most of their ideas. Both have VMs, object storage, private networks, sign-in and monitoring.",
+      "The names are different. Microsoft says that the two can do similar things, but often sort them in a different way.",
+      "Not every service has an exact match.",
+      "So learn the idea one time. Then learn the name in each cloud. Your uncle's order, AWS first and then Azure, works well for this."
+     ],
+     "terms": [
+      [
        "AWS",
-       "Azure"
+       "Amazon Web Services, the cloud of Amazon"
       ],
-      "rows": [
-       [
-        "Account",
-        "Subscription"
-       ],
-       [
-        "Organizations",
-        "Management groups"
-       ],
-       [
-        "EC2",
-        "Virtual Machines"
-       ],
-       [
-        "Auto Scaling",
-        "VM Scale Sets (or App Service autoscale)"
-       ],
-       [
-        "Lambda",
-        "Functions"
-       ],
-       [
-        "Elastic Beanstalk",
-        "App Service"
-       ],
-       [
-        "ECS",
-        "Container Apps"
-       ],
-       [
-        "EKS",
-        "Kubernetes Service (AKS)"
-       ],
-       [
-        "S3",
-        "Blob Storage"
-       ],
-       [
-        "EBS",
-        "Managed disks"
-       ],
-       [
-        "EFS",
-        "Azure Files"
-       ],
-       [
-        "S3 Glacier Flexible / Deep Archive",
-        "Blob archive tier"
-       ],
-       [
-        "VPC",
-        "Virtual Network"
-       ],
-       [
-        "Security groups",
-        "Network security groups"
-       ],
-       [
-        "VPC Peering",
-        "Virtual network peering"
-       ],
-       [
-        "Site-to-Site VPN",
-        "VPN Gateway"
-       ],
-       [
-        "Direct Connect",
-        "ExpressRoute"
-       ],
-       [
-        "Route 53",
-        "Azure DNS + Traffic Manager"
-       ],
-       [
-        "Network Load Balancer",
-        "Load Balancer"
-       ],
-       [
-        "Application Load Balancer",
-        "Application Gateway"
-       ],
-       [
-        "CloudFront",
-        "Front Door"
-       ],
-       [
-        "IAM",
-        "Entra ID + Azure RBAC"
-       ],
-       [
-        "CloudWatch",
-        "Azure Monitor"
-       ],
-       [
-        "CloudTrail",
-        "Activity log"
-       ],
-       [
-        "Trusted Advisor",
-        "Advisor"
-       ],
-       [
-        "Config",
-        "Azure Policy"
-       ],
-       [
-        "CloudFormation",
-        "Resource Manager / Bicep"
-       ],
-       [
-        "Cost Explorer",
-        "Cost Management"
-       ],
-       [
-        "Management Console",
-        "Azure portal"
-       ]
+      [
+       "Object storage",
+       "a place for files like photos and videos"
+      ],
+      [
+       "Match",
+       "a service that does nearly the same job in the other cloud"
       ]
-     }
+     ],
+     "picture": "Every golf course has 18 holes, a clubhouse and flags. On a new course, only the names on the signs are different. You still know how to play.",
+     "example": {
+      "say": "The same small website in both clouds.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "The idea",
+        "AWS",
+        "Azure"
+       ],
+       "rows": [
+        [
+         "A computer in the cloud",
+         "EC2",
+         "Virtual Machines"
+        ],
+        [
+         "A place for photos",
+         "S3",
+         "Blob Storage"
+        ],
+        [
+         "A private network",
+         "VPC",
+         "Virtual Network"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "I know AWS, so in Azure I have to start from zero.",
+      "right": "You already know the ideas. You learn new names and a few real differences."
+     },
+     "turn": {
+      "q": "You know how to use one cloud. Next week you start a job with the other cloud. What is the best way to begin?",
+      "options": [
+       {
+        "t": "Learn all the new names by heart, in ABC order.",
+        "why": "A name without an idea is hard to remember, and it doesn't help you to build."
+       },
+       {
+        "t": "Take each idea you know and look up its new name.",
+        "why": "Right. The ideas stay. You only need the new word, and then the differences."
+       },
+       {
+        "t": "Do it as before, since each service has a twin.",
+        "why": "Many have a close match, but not every service has an exact one."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The same game. New signs."
     },
     {
-     "heading": "Differences that matter",
+     "id": "names",
+     "heading": "The name table",
      "label": "VERIFIED",
-     "text": "Azure subnets span all availability zones in a region, while each AWS subnet sits in one zone. Route 53 does two jobs that Azure splits between Azure DNS (names) and Traffic Manager (DNS-based routing). AWS Elastic Load Balancing maps to two Azure services: Load Balancer (layer 4) and Application Gateway (layer 7). AWS IAM maps to Microsoft Entra ID for identities plus Azure RBAC for permissions. And Azure adds resource groups as a container for every resource."
+     "idea": [
+      "This table comes from Microsoft's pages for people who know AWS. The pairs are close matches, not perfect copies.",
+      "Don't learn all rows today. Start with five: EC2, S3, Lambda, VPC and IAM.",
+      "Lambda is Azure Functions: small pieces of code that run when something happens.",
+      "For the names of accounts: an AWS account is like an Azure subscription. Organizations is like management groups.",
+      "Direct Connect is ExpressRoute: a private line to the cloud. CloudWatch is Azure Monitor."
+     ],
+     "terms": [
+      [
+       "EC2",
+       "VMs in AWS"
+      ],
+      [
+       "S3",
+       "object storage in AWS, like Blob Storage"
+      ],
+      [
+       "Lambda",
+       "code that runs when something happens, like Azure Functions"
+      ],
+      [
+       "VPC",
+       "a private network in AWS, like a Virtual Network"
+      ],
+      [
+       "Direct Connect",
+       "a private line to AWS, like ExpressRoute"
+      ],
+      [
+       "CloudWatch",
+       "watches your things in AWS, like Azure Monitor"
+      ]
+     ],
+     "picture": "It is a small travel dictionary. You don't read it from A to Z. You look up a word when you need it.",
+     "example": {
+      "say": "Look for a word that you know from this course. Then read the AWS name next to it.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "AWS",
+        "Azure"
+       ],
+       "rows": [
+        [
+         "Account",
+         "Subscription"
+        ],
+        [
+         "Organizations",
+         "Management groups"
+        ],
+        [
+         "EC2",
+         "Virtual Machines"
+        ],
+        [
+         "Auto Scaling",
+         "VM Scale Sets (or App Service autoscale)"
+        ],
+        [
+         "Lambda",
+         "Functions"
+        ],
+        [
+         "Elastic Beanstalk",
+         "App Service"
+        ],
+        [
+         "ECS",
+         "Container Apps"
+        ],
+        [
+         "EKS",
+         "Kubernetes Service (AKS)"
+        ],
+        [
+         "S3",
+         "Blob Storage"
+        ],
+        [
+         "EBS",
+         "Managed disks"
+        ],
+        [
+         "EFS",
+         "Azure Files"
+        ],
+        [
+         "S3 Glacier Flexible / Deep Archive",
+         "Blob archive tier"
+        ],
+        [
+         "VPC",
+         "Virtual Network"
+        ],
+        [
+         "Security groups",
+         "Network security groups"
+        ],
+        [
+         "VPC Peering",
+         "Virtual network peering"
+        ],
+        [
+         "Site-to-Site VPN",
+         "VPN Gateway"
+        ],
+        [
+         "Direct Connect",
+         "ExpressRoute"
+        ],
+        [
+         "Route 53",
+         "Azure DNS + Traffic Manager"
+        ],
+        [
+         "Network Load Balancer",
+         "Load Balancer"
+        ],
+        [
+         "Application Load Balancer",
+         "Application Gateway"
+        ],
+        [
+         "CloudFront",
+         "Front Door"
+        ],
+        [
+         "IAM",
+         "Entra ID + Azure RBAC"
+        ],
+        [
+         "CloudWatch",
+         "Azure Monitor"
+        ],
+        [
+         "CloudTrail",
+         "Activity log"
+        ],
+        [
+         "Trusted Advisor",
+         "Advisor"
+        ],
+        [
+         "Config",
+         "Azure Policy"
+        ],
+        [
+         "CloudFormation",
+         "Resource Manager / Bicep"
+        ],
+        [
+         "Cost Explorer",
+         "Cost Management"
+        ],
+        [
+         "Management Console",
+         "Azure portal"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "The pairs in the table are the same thing with a new sign.",
+      "right": "They are close matches. Before you build, read how the new one works."
+     },
+     "turn": {
+      "q": "A friend says: \"In AWS, I put my photos in S3, and a Lambda makes them small.\" How do you say this in Azure?",
+      "options": [
+       {
+        "t": "The photos are in Blob Storage, and Azure Functions makes them small.",
+        "why": "Right. S3 is like Blob Storage, and Lambda is like Azure Functions."
+       },
+       {
+        "t": "The photos are in Azure Files, and a VM scale set makes them small.",
+        "why": "Azure Files is like EFS, and scale sets are like Auto Scaling."
+       },
+       {
+        "t": "The photos are on managed disks, and Azure Policy makes them small.",
+        "why": "Managed disks are like EBS, and Azure Policy is like Config."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "A dictionary: look it up."
     },
     {
-     "heading": "AZ-900 facts",
+     "id": "differences",
+     "heading": "Where they are really different",
      "label": "VERIFIED",
-     "text": "AZ-900 is Microsoft's beginner exam for the Azure Fundamentals certification, with three areas: cloud concepts (25-30%), architecture and services (35-40%), and management and governance (30-35%), as of July 20, 2026. Official page facts: 45 minutes, proctored, a score of 700 or more to pass, and a retake allowed 24 hours after a first failed try. Students can schedule through Certiport, and passing may be eligible for ACE college credit. There is a free practice assessment and an exam sandbox demo. Price: the page only says it is based on the country where you take the exam, so the exact price is NOT CONFIRMED here."
+     "idea": [
+      "Five things are not only new names.",
+      "Subnets: an Azure subnet covers all the zones of a region. An AWS subnet sits in one zone.",
+      "Route 53 does two jobs in AWS. In Azure, two services do them: Azure DNS for names, and Traffic Manager to send users to the right place.",
+      "Load balancing: AWS has one family, Elastic Load Balancing. Azure has Load Balancer for layer 4 and Application Gateway for layer 7.",
+      "AWS IAM is also split. Microsoft Entra ID is for who you are. Azure RBAC is for what you may do.",
+      "And Azure has resource groups. Every resource is in one."
+     ],
+     "terms": [
+      [
+       "Route 53",
+       "in AWS: names, and sending users to the right place"
+      ],
+      [
+       "Traffic Manager",
+       "in Azure: sends users to the right place with DNS"
+      ],
+      [
+       "Layer 4 and layer 7",
+       "layer 4 sees addresses and ports; layer 7 can read web addresses"
+      ],
+      [
+       "IAM",
+       "in AWS: who you are and what you may do"
+      ]
+     ],
+     "picture": "On the old course, one person sells tickets and shows the way. On the new course, there are two desks. If you stand at the wrong desk, you wait for nothing.",
+     "example": {
+      "say": "One box in AWS, two boxes in Azure.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "In AWS",
+        "In Azure, job 1",
+        "In Azure, job 2"
+       ],
+       "rows": [
+        [
+         "Route 53",
+         "Azure DNS: names",
+         "Traffic Manager: where users go"
+        ],
+        [
+         "Elastic Load Balancing",
+         "Load Balancer: layer 4",
+         "Application Gateway: layer 7"
+        ],
+        [
+         "IAM",
+         "Entra ID: who you are",
+         "Azure RBAC: what you may do"
+        ]
+       ]
+      }
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Your friend knows only AWS. Tap a sentence and check it.",
+      "picks": [
+       {
+        "label": "My subnet sits in one zone.",
+        "after": "True in AWS. In Azure, a subnet covers all the zones of the region."
+       },
+       {
+        "label": "I need one service for names and for sending users.",
+        "after": "In AWS that is Route 53. In Azure you need Azure DNS and Traffic Manager."
+       },
+       {
+        "label": "I don't have to put my VM into a group.",
+        "after": "In Azure, every resource is in a resource group."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "I need one subnet for each zone, like in AWS.",
+      "right": "In Azure, one subnet covers all zones of the region. You choose the zone for the VM, not for the subnet."
+     },
+     "turn": {
+      "q": "In AWS, you gave a worker a user and rights in one place, IAM. Now you do the same job in Azure. What do you need?",
+      "options": [
+       {
+        "t": "Only Azure RBAC, because it gives the rights",
+        "why": "Rights need somebody to give them to. The user comes from Entra ID."
+       },
+       {
+        "t": "Only Entra ID, because it holds the users",
+        "why": "Then the worker can sign in, but may do nothing in your resources."
+       },
+       {
+        "t": "Entra ID for the user, and RBAC for the rights",
+        "why": "Right. Azure splits the job of IAM into two parts."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "One desk there, two desks here."
     },
     {
+     "id": "exam",
+     "heading": "The AZ-900 exam",
+     "label": "VERIFIED",
+     "idea": [
+      "AZ-900 is Microsoft's exam for beginners. If you pass, you get the certification Azure Fundamentals.",
+      "It has three areas. Cloud concepts is 25-30 percent. Architecture and services is 35-40 percent. Management and governance is 30-35 percent. This is the list of July 20, 2026.",
+      "You have 45 minutes, and somebody watches the exam. You need 700 points or more to pass.",
+      "If you don't pass the first time, you can try again after 24 hours.",
+      "Students can book through Certiport. If you pass, you may be able to get ACE college credit.",
+      "Microsoft has a free practice test and a demo of the exam screen."
+     ],
+     "terms": [
+      [
+       "AZ-900",
+       "the exam for Microsoft Azure Fundamentals"
+      ],
+      [
+       "Practice assessment",
+       "Microsoft's free practice test"
+      ],
+      [
+       "Certiport",
+       "a company where students can book the exam"
+      ],
+      [
+       "ACE credit",
+       "points that some colleges accept"
+      ]
+     ],
+     "picture": "It is like a club test before you may play on the big course. The practice round is free, and you can play it as often as you need.",
+     "notes": [
+      [
+       "Price",
+       "The exact price is NOT CONFIRMED here. It depends on the country where you take the exam."
+      ]
+     ],
+     "example": {
+      "say": "Where the points come from.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Area",
+        "Share",
+        "In this course"
+       ],
+       "rows": [
+        [
+         "Cloud concepts",
+         "25-30%",
+         "Module 1"
+        ],
+        [
+         "Architecture and services",
+         "35-40%",
+         "Modules 2 to 6"
+        ],
+        [
+         "Management and governance",
+         "30-35%",
+         "Module 7"
+        ]
+       ]
+      },
+      "after": "No area is small. You need all three."
+     },
+     "mistake": {
+      "wrong": "The exam always costs the same. I saw a number in a video.",
+      "right": "The official page says that the price depends on the country where you take the exam. Look at the page when you book."
+     },
+     "turn": {
+      "q": "A friend did not pass on Monday at 10. It was the first try. When is the next chance, at the earliest?",
+      "options": [
+       {
+        "t": "On Monday, one hour later",
+        "why": "The page says 24 hours after a first try."
+       },
+       {
+        "t": "On Tuesday, after 10 o'clock",
+        "why": "Right. After a first try, you wait 24 hours."
+       },
+       {
+        "t": "In a new year, with a new list",
+        "why": "The list changes from time to time, but you don't have to wait for that."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "45 minutes. 700 points. 24 hours."
+    },
+    {
+     "id": "worth",
      "heading": "Is it worth it for you?",
      "label": "NOT CONFIRMED",
-     "text": "Honest opinion, not a fact: the knowledge is worth more than the badge. For an AI engineer path, cloud skills matter because models get trained and served in the cloud. If your uncle's plan is AWS first, a fair path is: finish this course, take Microsoft's free practice assessment, and only pay for the exam if you score well, a school or employer pays, or a job post asks for it. Pair it with real projects on GitHub, which employers look at more than a beginner badge."
+     "idea": [
+      "This part is an honest opinion, not a fact.",
+      "What you know is worth more than the badge. AI models learn and run in the cloud. So an AI engineer needs cloud skills.",
+      "A fair plan has three steps. Finish this course. Take the free practice test. Then decide about the exam.",
+      "Pay for it only if you score well, or if a school or a boss pays, or if a job ad asks for it.",
+      "Also show real projects on GitHub. Employers look at them more than at a badge for beginners."
+     ],
+     "terms": [
+      [
+       "Badge",
+       "a sign that you passed an exam"
+      ],
+      [
+       "GitHub",
+       "a website where you can show your code"
+      ]
+     ],
+     "picture": "A nice golf bag does not make you a good player. People watch how you play.",
+     "example": {
+      "say": "A fair order. Each step tells you if the next one makes sense.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Finish the course",
+         "All eight modules"
+        ],
+        [
+         "Free practice test",
+         "See where you are weak"
+        ],
+        [
+         "Learn the weak parts",
+         "Go back to these modules"
+        ],
+        [
+         "Decide",
+         "Pay only if it helps you"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "With this badge, I will get a job as an AI engineer.",
+      "right": "It shows that you know the basics. Projects show that you can build something."
+     },
+     "turn": {
+      "q": "Your practice score is low. The exam is not paid yet. What is a fair next step?",
+      "options": [
+       {
+        "t": "Book the exam now, so that you have to learn",
+        "why": "Then you pay before you are ready. The practice test showed you the gaps for free."
+       },
+       {
+        "t": "Give up Azure, because the score was low",
+        "why": "A low score only shows what to learn next."
+       },
+       {
+        "t": "Go back to the weak parts, then test again",
+        "why": "Right. It costs nothing, and you know exactly where to look."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Know it, test it, then decide."
     },
     {
-     "heading": "Free practice later (optional, your choice)",
+     "id": "practice",
+     "heading": "Free practice later, if you want",
      "label": "VERIFIED",
-     "text": "This course never needs an account. If you want real practice later: Microsoft Learn's practice assessment is free. Azure's free account gives 12 months of free amounts of popular services to new customers only, plus 65+ always-free services, and Learn says you can try Azure free for up to 30 days. The page mentions a $100 credit for Azure for Students; eligibility and the exact free-account credit are NOT CONFIRMED here. Before any signup, read the terms yourself, set a budget alert, and delete resource groups after each lab."
+     "idea": [
+      "You need no account for this course. This part is only for later, and it is your choice.",
+      "Azure has a free account for new customers. You get 12 months of free amounts of popular services. More than 65 services are always free.",
+      "Microsoft Learn says that you can try Azure free for up to 30 days. For students, the page names 100 dollars of credit.",
+      "Do three things before and after you practice. Read the rules yourself. Set a budget with a warning. Delete the resource group after each lab."
+     ],
+     "terms": [
+      [
+       "Free account",
+       "an account with some free services"
+      ],
+      [
+       "Credit",
+       "money that you can use only in Azure"
+      ],
+      [
+       "Lab",
+       "a small practice project"
+      ]
+     ],
+     "picture": "You may hit a bucket of balls for free. But read the sign first. It says how many balls, and until when.",
+     "notes": [
+      [
+       "Students and credit",
+       "Who can get Azure for Students, and the exact credit of the free account, are NOT CONFIRMED here."
+      ]
+     ],
+     "example": {
+      "say": "Why the last step is so easy.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Before",
+         "Make one resource group for the lab"
+        ],
+        [
+         "During",
+         "Put everything into it"
+        ],
+        [
+         "After",
+         "Delete the group, and everything in it is gone"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "It is a free account, so nothing can cost money.",
+      "right": "Only some amounts are free, and some only for a time. That is why you set a budget and delete the lab."
+     },
+     "turn": {
+      "q": "Your lab is done. It had a VM, a disk and a network in one resource group. What do you do now?",
+      "options": [
+       {
+        "t": "Delete the whole resource group",
+        "why": "Right. The VM, the disk and the network go with it. Nothing is forgotten."
+       },
+       {
+        "t": "Delete the VM and close the browser",
+        "why": "The disk is still there, and it can still cost money."
+       },
+       {
+        "t": "Leave it, because the account is free",
+        "why": "Free amounts end. Then a forgotten lab costs money."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Read the sign, set a limit, clean up."
     }
    ],
    "widget": {
@@ -5812,77 +6786,156 @@
       }
      ],
      "source": "All pairs from Microsoft Learn, Azure for AWS professionals (VERIFIED)."
-    }
+    },
+    "tries": [
+     "Say the job in your own words first: a computer, a place for files, a network. Then pick.",
+     "Read the note after each card. Is there a real difference?",
+     "Do the cards again tomorrow. The names stay better after a night."
+    ]
    },
    "scenario": {
-    "title": "Talking to your uncle",
-    "setup": "Your uncle, who works in IT, asks what you learned. He uses AWS at work.",
+    "title": "Two clouds, one small shop",
+    "setup": [
+     "Hank repairs golf carts. His shop will move its website and its photos to Azure. His niece Lou helps him in the evening. She learned AWS at school, and she is good at it.",
+     "Lou opens the Azure portal and looks lost. \"Where is everything?\" You finished this course, so you sit down next to her."
+    ],
+    "needs": "Hank wants his shop to work in Azure, and Lou wants to help without breaking anything.",
+    "picture": {
+     "src": "img/pic/azure-8-story.webp",
+     "alt": "A golf cart repair shop with a cart on a lift, tools on the wall, and a workbench with a laptop and two mugs, one orange and one blue"
+    },
     "steps": [
      {
-      "situation": "He asks: 'So what's a VNet?'",
+      "happened": "Lou starts with the photos. \"There are 3,000 pictures of carts. In AWS, I would take S3. I can't find it here.\"",
+      "see": [
+       "The photos are normal picture files.",
+       "The website shows them to customers.",
+       "Lou has a list with many Azure names in front of her."
+      ],
+      "need": "The photos go to a service that does the same job as S3.",
+      "ask": "Which name do you show her?",
       "options": [
        {
-        "text": "Azure's version of a VPC: an isolated private network, but Azure subnets span all zones in a region.",
-        "best": true,
-        "feedback": "Exactly the verified comparison, with the key difference."
+        "t": "Azure Files, since photos are files too.",
+        "why": "Azure Files is like EFS: a shared folder for computers. For S3, there is a closer match."
        },
        {
-        "text": "A kind of VM.",
-        "best": false,
-        "feedback": "A VNet is a network, not a computer."
+        "t": "Managed disks, since they hold data.",
+        "why": "Managed disks are like EBS. A disk belongs to a VM."
        },
        {
-        "text": "Azure's name for S3.",
-        "best": false,
-        "feedback": "S3 maps to Blob Storage."
+        "t": "Blob Storage, for objects like photos.",
+        "why": "It is the closest match for S3. Both are object storage."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "He asks: 'What does the AZ-900 cost?'",
+      "happened": "Next is the network. Lou draws three subnets on paper. \"One for each zone,\" she says. \"I always do it like this.\"",
+      "see": [
+       "She wants to put three web VMs into three zones.",
+       "All of the VMs do the same job.",
+       "She is right for AWS."
+      ],
+      "need": "Three VMs in three zones, with no extra work.",
+      "ask": "What do you tell her?",
       "options": [
        {
-        "text": "The official page says the price depends on the country, so I'll check the price when I schedule.",
-        "best": true,
-        "feedback": "Honest: the number isn't on the page we read, so it is NOT CONFIRMED."
+        "t": "One subnet is enough, because here it covers all zones.",
+        "why": "An Azure subnet covers the whole region. She chooses the zone for each VM."
        },
        {
-        "text": "Say a number you saw in a video.",
-        "best": false,
-        "feedback": "Prices change and differ by country. Don't repeat an unverified number."
+        "t": "Three subnets are right, because it is the same here.",
+        "why": "It would work, but the reason is wrong. An Azure subnet does not sit in one zone."
        },
        {
-        "text": "It's free for everyone.",
-        "best": false,
-        "feedback": "The practice assessment is free; the exam itself has a price."
+        "t": "Zones are only in AWS, so she can forget about them.",
+        "why": "Azure has zones too. Many regions have three of them."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "He says 'cloud network is king.' Which skill from this course backs that up best?",
+      "happened": "Hank wants to give Lou her own access. Lou asks: \"Where is IAM? I need a user, and I need rights for the website.\"",
+      "see": [
+       "Lou has used Hank's sign-in until now.",
+       "She works only on the website's resource group.",
+       "In AWS, she did both things in IAM."
+      ],
+      "need": "Lou has her own user, and rights for only the website.",
+      "ask": "What do you set up?",
       "options": [
        {
-        "text": "Designing subnets and NSG rules, and knowing VPN vs ExpressRoute.",
-        "best": true,
-        "feedback": "Networking is how everything else in the cloud is reached and protected."
+        "t": "A user in Entra ID. The rights come with it.",
+        "why": "The user can sign in, but has no rights on the website yet."
        },
        {
-        "text": "Memorizing exam percentages.",
-        "best": false,
-        "feedback": "Useful for the exam, not the core skill."
+        "t": "A user in Entra ID, and a role with RBAC.",
+        "why": "Azure splits the job. Entra ID knows who she is, and RBAC says what she may do."
        },
        {
-        "text": "Knowing the portal's colours.",
-        "best": false,
-        "feedback": "Tools change; network design lasts."
+        "t": "A role with RBAC for Hank's user, for both.",
+        "why": "Then they still share one sign-in, and nobody sees who did what."
        }
-      ]
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "The site gets busy. Lou wants something in front of the three VMs. \"Addresses with /shop go to one VM, and /repair to the others.\"",
+      "see": [
+       "In AWS, she used an Application Load Balancer.",
+       "The rule needs to read the web address.",
+       "All the VMs are in one region."
+      ],
+      "need": "The right VMs answer, and the rule looks at the web address.",
+      "ask": "Which service fits?",
+      "options": [
+       {
+        "t": "Azure Load Balancer, because the names are so close.",
+        "why": "It works on layer 4. It sees addresses and ports, but not /shop or /repair."
+       },
+       {
+        "t": "Azure DNS, because it knows about web addresses.",
+        "why": "It turns names into IP addresses. It doesn't see what comes after the slash."
+       },
+       {
+        "t": "Application Gateway, because it works on layer 7.",
+        "why": "Layer 7 can read the web address. It is the match for the Application Load Balancer."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "It works! Lou is proud. \"I want the AZ-900 now. I'll pay for it tonight.\" Hank looks at you.",
+      "see": [
+       "Lou has known Azure for two weeks.",
+       "She has not looked at costs and governance yet.",
+       "Nobody asked her for the exam. She has a job talk in spring."
+      ],
+      "need": "Lou finds out if she is ready before she spends money.",
+      "ask": "What do you say to her?",
+      "options": [
+       {
+        "t": "\"Take the free practice test first, then decide.\"",
+        "why": "It costs nothing and shows her gaps. Costs and governance alone are 30-35 percent."
+       },
+       {
+        "t": "\"Pay tonight, since you know AWS so well.\"",
+        "why": "AWS helps with the ideas. But the exam asks about Azure, and she has not learned one of its areas."
+       },
+       {
+        "t": "\"Forget the exam. No one needs it at all.\"",
+        "why": "For some job ads it can help. A practice test is a fair way to find out more."
+       }
+      ],
+      "answer": 0
      }
-    ]
+    ],
+    "end": "Lou takes the practice test on Sunday. She misses the questions about costs, and laughs. On Monday she asks Hank for his Azure bill, \"to learn\"."
    },
    "quiz": [
     {
-     "q": "Which Azure service is Microsoft's match for AWS Lambda?",
+     "q": "Your uncle runs small code with AWS Lambda. What is the closest service in Azure?",
      "options": [
       "App Service",
       "Azure Functions",
@@ -5890,40 +6943,106 @@
       "Azure Arc"
      ],
      "answer": 1,
-     "why": "Both are serverless, event-driven code."
+     "why": "Both run small pieces of code when something happens."
     },
     {
-     "q": "Route 53's jobs are split in Azure between...",
+     "q": "Which two services in Azure do the jobs of Route 53?",
      "options": [
       "Azure DNS and Traffic Manager",
-      "Load Balancer and NSGs",
-      "Blob and Files",
-      "Policy and locks"
+      "Load Balancer and an NSG",
+      "Blob Storage and Azure Files",
+      "Azure Policy and a lock"
      ],
      "answer": 0,
-     "why": "Azure DNS manages names; Traffic Manager does DNS-based routing."
+     "why": "Azure DNS is for names. Traffic Manager sends users to the right place."
     },
     {
-     "q": "According to the official page, what score do you need to pass AZ-900?",
+     "q": "How many points do you need to pass AZ-900?",
      "options": [
-      "500",
-      "600",
-      "800",
-      "700 or greater"
+      "500 or more",
+      "600 or more",
+      "850 or more",
+      "700 or more"
      ],
      "answer": 3,
-     "why": "A score of 700 or greater is required to pass."
+     "why": "The official page says 700 or more."
     },
     {
-     "q": "Which statement about the AZ-900 price is honest, based on the official page?",
+     "q": "What does the official page say about the price of AZ-900?",
      "options": [
-      "It is always $99",
-      "It is free",
-      "It depends on the country where the exam is proctored",
-      "It is included with every free account"
+      "It is 99 dollars for everybody",
+      "It is free with a free account",
+      "It depends on the country",
+      "It goes down after each try"
      ],
      "answer": 2,
-     "why": "The page says the price is based on the country or region where you take the exam."
+     "why": "The price depends on the country where you take the exam. Look at the page when you book."
+    },
+    {
+     "q": "What is an AWS account most like in Azure?",
+     "options": [
+      "A subscription",
+      "A region",
+      "A storage account",
+      "A resource lock"
+     ],
+     "answer": 0,
+     "why": "Microsoft compares an AWS account to an Azure subscription."
+    },
+    {
+     "q": "What is true for a subnet in Azure?",
+     "options": [
+      "It sits in one zone, as in AWS",
+      "It covers two regions at once",
+      "It covers all zones of its region",
+      "It can hold only one VM"
+     ],
+     "answer": 2,
+     "why": "In AWS, a subnet sits in one zone. In Azure, it covers all the zones of the region."
+    },
+    {
+     "q": "In AWS, a company has a private line called Direct Connect. What is it called in Azure?",
+     "options": [
+      "VPN Gateway",
+      "ExpressRoute",
+      "Azure Files",
+      "Front Door"
+     ],
+     "answer": 1,
+     "why": "ExpressRoute is the private line. VPN Gateway goes through the internet, like Site-to-Site VPN."
+    },
+    {
+     "q": "Which area gives the most points in AZ-900?",
+     "options": [
+      "Cloud concepts",
+      "Management and governance",
+      "Prices and discounts",
+      "Architecture and services"
+     ],
+     "answer": 3,
+     "why": "Architecture and services is 35-40 percent. That is the biggest area."
+    },
+    {
+     "q": "Elastic Load Balancing is one family in AWS. What do you find in Azure?",
+     "options": [
+      "Two services, for layer 4 and layer 7",
+      "One family with exactly the same name",
+      "No service that can share the work",
+      "A setting inside each resource group"
+     ],
+     "answer": 0,
+     "why": "Azure has Load Balancer for layer 4 and Application Gateway for layer 7."
+    },
+    {
+     "q": "What does Microsoft say about the matches between AWS and Azure?",
+     "options": [
+      "Each service has a perfect twin",
+      "Only the prices are different",
+      "Most are close, but some have no match",
+      "There are no matches at all"
+     ],
+     "answer": 2,
+     "why": "They are close matches. Not every service has an exact one."
     }
    ],
    "recap": {
@@ -5949,6 +7068,11 @@
      ]
     ],
     "golf": "You learned one course's layout (Azure). The next course (AWS) has the same kind of holes, just with different names on the signs."
+   },
+   "picture": {
+    "src": "img/pic/azure-8.webp",
+    "alt": "Two golf courses side by side with the same kind of holes, one with orange signs and one with blue signs, and a player with a map between them",
+    "text": "The holes are the same. Only the signs have a different color. If you can play one course, you can find your way on the other one."
    }
   }
  ],
