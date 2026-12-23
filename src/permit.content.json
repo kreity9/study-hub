@@ -6044,7 +6044,7 @@
       "In thick fog or smoke, wait with your trip if you can.",
       "Must you drive? Go slowly, use low beams, and leave more space.",
       "Never use only parking lights or only fog lights. Do not change lanes or pass if you do not have to.",
-      "Is the fog too thick to drive? Pull off the road, and turn on your emergency flashers.",
+      "Is the fog too thick to drive? Think about pulling completely off the road, and turn on your emergency flashers.",
       "Sometimes a police car drives in front of all cars and swings from side to side. This is a traffic break. It slows everybody down.",
       "Then turn on your flashers, and slow down to the speed of the police car. Do not pass it."
      ],
@@ -6551,7 +6551,7 @@
       "options": [
        {
         "t": "Turn into the lot, and wait with flashers on.",
-        "why": "When it is too thick to drive, get off the road, and use your emergency flashers."
+        "why": "When it is too thick to drive, think about pulling completely off the road, with your emergency flashers on."
        },
        {
         "t": "Drive on slowly, with your high beams on.",
@@ -6846,7 +6846,7 @@
       "Who drives in California has already said yes to a test. It can be a breath, blood or urine test, if an officer thinks that it is a DUI.",
       "Do you refuse the blood or urine test? Then DMV takes away your license for one year.",
       "After an arrest, you get a paper license that is good for 30 days. You can ask DMV for a hearing within 10 days.",
-      "Does a court say that you are guilty? Then you lose your license for one year, and you must take a DUI class.",
+      "Does a court say that you are guilty? Then DMV takes away your license, and you must take a DUI class.",
       "You also need a special insurance paper, called SR 22 or SR 1P. You may need a lock in your car that tests your breath.",
       "You can go to jail for up to six months. The DUI stays on your record for 10 years."
      ],
@@ -6892,7 +6892,7 @@
         ],
         [
          "1 year",
-         "How long you lose your license"
+         "How long you lose your license if you refuse the test"
         ],
         [
          "10 years",
