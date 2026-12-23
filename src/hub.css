@@ -173,6 +173,7 @@ td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertic
  .band .in{min-height:280px;padding-top:26px;padding-bottom:150px}.band .in>h1,.band .in>p{max-width:none}.band .scene{top:auto;height:190px;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}.band.small .scene{height:130px;bottom:0}.band.small .in{padding-top:10px;min-height:0}.band.small .in>p{margin-bottom:66px}
  .tabs{margin:0 -18px;padding:0 10px;width:calc(100% + 36px)}.tab{position:relative;padding:11px 5px 9px;font-size:15px;letter-spacing:-.01em;flex:1 0 auto}.tabs{gap:3px;padding:0 6px}.tab .ic{position:absolute;top:4px;right:3px;width:13px;height:13px}
  .sec-azure .tabs{gap:2px;padding:0 3px}.sec-azure .tab{padding:11px 2px 9px;font-size:clamp(12.5px,3.75vw,15px);letter-spacing:-.025em}
+ .tab{font-size:clamp(12.5px,3.95vw,15px)}.tabs{gap:clamp(1px,.7vw,3px);padding:0 clamp(2px,1.4vw,6px)}
  .station{padding-left:calc(var(--k)*26px);gap:15px}.two{grid-template-columns:1fr;gap:4px}.turn{margin-inline:-8px;padding:18px 14px 10px}
  .gut{padding-left:9px}.prow .w{width:84px}.idea{font-size:18px}.toprow{justify-content:space-between}
 }
