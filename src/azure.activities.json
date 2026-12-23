@@ -283,37 +283,37 @@
      "answer": 0
     },
     {
-     "q": "Two teams share one subscription. The boss wants a separate bill for each team. What fits?",
+     "q": "Your app runs in both regions of a pair. Tomorrow Azure does a planned update in one of them. What do you tell your team?",
      "options": [
       {
-       "t": "Put each team in its own zone",
-       "why": "Zones are about power and buildings, not about bills."
+       "t": "Both regions stop, since a pair is one thing",
+       "why": "A pair is two regions. Azure updates them at different times."
       },
       {
-       "t": "Give each team its own root",
-       "why": "There is only one root management group in a directory."
+       "t": "The app has to move to a third region",
+       "why": "It already runs in a second one, and that one is not updated tomorrow."
       },
       {
-       "t": "Give each team its own subscription",
-       "why": "Right. A subscription is a line for billing."
+       "t": "The other region is not updated at that time",
+       "why": "Right. Azure updates the two regions of a pair at different times."
       }
      ],
      "answer": 2
     },
     {
-     "q": "Your region has three zones. You have money for two copies. Where do you put them?",
+     "q": "You work alone and have one subscription. A video says: \"First build six levels of management groups.\" What do you do?",
      "options": [
       {
-       "t": "Both in the zone that is closest",
-       "why": "One power cut would stop both of them."
+       "t": "Build all six, since a tree needs six levels",
+       "why": "Six is the most you can have. It is not a must."
       },
       {
-       "t": "In two different zones",
-       "why": "Right. If one zone goes down, the other copy keeps running."
+       "t": "Skip them, since you have one subscription",
+       "why": "Right. They help when one rule has to count for many subscriptions."
       },
       {
-       "t": "In the pair of the zone",
-       "why": "Regions can have pairs. Zones do not."
+       "t": "Build one level for each of your VMs",
+       "why": "Management groups sit above subscriptions. They are not for single VMs."
       }
      ],
      "answer": 1
@@ -377,9 +377,9 @@
      "why": "App Service runs web apps, and Microsoft looks after the servers."
     },
     {
-     "t": "A program from 2005 must be installed from an old Windows setup file.",
+     "t": "A shop tests if its program also works on a different version of Windows.",
      "g": 0,
-     "why": "Old software that expects a normal server goes on a VM."
+     "why": "With a VM, you choose the operating system yourself."
     },
     {
      "t": "Every Monday at 6, a report is sent. It takes five seconds.",
@@ -748,19 +748,19 @@
      "answer": 1
     },
     {
-     "q": "A friend moves 2 TB of photos to archive. Next week they want to print a photo book from them. What do you say?",
+     "q": "An office has twelve servers with apps on them. All of it should move to Azure. Which tool do you look at first?",
      "options": [
       {
-       "t": "Wait with archive until the book is done",
-       "why": "Right. Reading needs hours and costs a lot, and leaving early costs a fee."
+       "t": "Azure Migrate, for whole servers and apps",
+       "why": "Right. It helps to move servers together with their apps."
       },
       {
-       "t": "Archive is fine, since printing is offline",
-       "why": "Offline means that the files can't be read. The printer needs to read them."
+       "t": "Storage Explorer, for files and folders",
+       "why": "It moves files. A server with its apps is more than files."
       },
       {
-       "t": "Archive is fine, if you turn on ZRS too",
-       "why": "Copies in more zones don't make an archived file faster."
+       "t": "Azure File Sync, for one shared folder",
+       "why": "It keeps files the same in two places. The apps would stay in the office."
       }
      ],
      "answer": 0
@@ -1021,9 +1021,9 @@
      "why": "It is about what one person may do."
     },
     {
-     "t": "\"New storage has to be in Europe.\"",
+     "t": "\"If something breaks our company rule, Azure should try to repair it.\"",
      "g": 0,
-     "why": "The place is a rule for the resource. It doesn't matter who creates it."
+     "why": "Policy can repair some of the resources that break a rule."
     },
     {
      "t": "\"This network is finished. For two weeks, no one touches it.\"",
@@ -1041,9 +1041,9 @@
      "why": "Policy can show which resources break a rule."
     },
     {
-     "t": "\"Even I, the boss, could click the wrong button. Protect the database from me.\"",
+     "t": "\"One setting on this group should save all ten things in it from accidents.\"",
      "g": 1,
-     "why": "Locks count for Owners too."
+     "why": "Everything inside a locked group gets the lock too."
     }
    ]
   },
@@ -1070,19 +1070,19 @@
      "answer": 0
     },
     {
-     "q": "The bill has doubled. Nobody knows why. None of the resources have tags. What is a good first step?",
+     "q": "A clinic keeps data in many places. Nobody knows where all the patient files are. What helps?",
      "options": [
       {
-       "t": "Delete the newest resource and wait a month",
-       "why": "You could delete something important, and you still don't know the reason."
+       "t": "Azure Monitor, because it collects data",
+       "why": "It collects numbers and logs about systems. It does not look for patient files."
       },
       {
-       "t": "Look at Cost Management, then add the tags",
-       "why": "Right. First see which service costs more. With tags, you will also know which team."
+       "t": "Microsoft Purview, because it finds data",
+       "why": "Right. Purview helps you to find, protect and manage your data."
       },
       {
-       "t": "Buy a reservation, because it lowers prices",
-       "why": "Don't promise more use before you know what costs so much."
+       "t": "A Delete lock on all of the patient files",
+       "why": "A lock stops deleting. It does not tell you where the files are."
       }
      ],
      "answer": 1
