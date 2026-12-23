@@ -34,5 +34,24 @@
   "map",
   "numbers",
   "map"
+ ],
+ "scenario": [
+  [
+   "vocab",
+   "bricks"
+  ],
+  [
+   "bricks"
+  ],
+  [
+   "numbers"
+  ],
+  [
+   "care"
+  ],
+  [
+   "care",
+   "map"
+  ]
  ]
 }

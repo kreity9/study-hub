@@ -250,15 +250,15 @@
      "q": "A sign maker charges by the letter. You need the letter count of your shop's long name. What do you do?",
      "options": [
       {
-       "t": "Ask a chatbot. It is great with words.",
+       "t": "Ask a chatbot, since it is good with words.",
        "why": "It is good with language, but it sees chunks. Letter counts are a weak spot."
       },
       {
-       "t": "Count the letters yourself.",
+       "t": "Count the letters yourself, one at a time.",
        "why": "Yes. The model sees chunks, not letters, so check this one by hand."
       },
       {
-       "t": "Ask a chatbot for the token count and use that.",
+       "t": "Ask a chatbot for the number of tokens.",
        "why": "Tokens are not letters. One token can hold many letters."
       }
      ],
@@ -268,11 +268,11 @@
      "q": "A form takes at most 1,000 tokens. Your text is 990 words. What is the best move?",
      "options": [
       {
-       "t": "Send it. 990 is under 1,000.",
+       "t": "Send it as it is, since 990 is under 1,000.",
        "why": "That compares words with tokens. Tokens usually run a bit higher than words."
       },
       {
-       "t": "Remove all the commas, then send it.",
+       "t": "Take out all of the commas, and then send it.",
        "why": "That may save a few tokens, but you still would not know the real count."
       },
       {
@@ -290,12 +290,12 @@
        "why": "Yes. The two names mean nearly the same, so their vectors are close."
       },
       {
-       "t": "Make the letters on the card bigger.",
-       "why": "The search does not care how big the letters are."
+       "t": "Search by token ID, not by the words.",
+       "why": "“Supper” and “dinner” have different IDs, and the IDs say nothing about meaning."
       },
       {
-       "t": "Sort the cards from A to Z.",
-       "why": "Sorting does not connect \"supper\" with \"dinner\"."
+       "t": "Sort all of the cards from A to Z.",
+       "why": "Sorting does not connect “supper” with “dinner”."
       }
      ],
      "answer": 0
@@ -308,7 +308,7 @@
        "why": "Nothing in this lesson says that. Think about how the text gets cut up."
       },
       {
-       "t": "The translation must be full of mistakes.",
+       "t": "The translation must be full of small mistakes.",
        "why": "A perfect translation can cost more too. Look at the chunks."
       },
       {
@@ -572,15 +572,15 @@
      "q": "A classmate drew an attention map for one word: 60, 30 and 25 percent. What do you tell them?",
      "options": [
       {
-       "t": "Looks fine. Bigger numbers mean more attention.",
+       "t": "It looks fine. Bigger numbers mean more attention.",
        "why": "Bigger does mean more. But add these three up first."
       },
       {
-       "t": "Check it again. That adds up to 115.",
+       "t": "Check it again. Those numbers add up to 115.",
        "why": "Right. The weights for one word have to add up to 100 percent."
       },
       {
-       "t": "Add one more word with 40 percent.",
+       "t": "Add one more word to the map, with 40 percent.",
        "why": "That makes the total even bigger. It has to be 100."
       }
      ],
@@ -590,12 +590,12 @@
      "q": "Someone builds a small Transformer and forgets the position information. \"Dog bites man\" and \"Man bites dog\" give the same result. What is the fix?",
      "options": [
       {
-       "t": "Add more layers, so the model can think for longer.",
+       "t": "Add more layers, so it can work for longer.",
        "why": "More layers still would not know which word came first."
       },
       {
-       "t": "Use longer sentences.",
-       "why": "A longer sentence without an order is a bigger pile of words."
+       "t": "Add more heads, so it can see more links.",
+       "why": "More heads would look at the same pile of words. None of them knows the order."
       },
       {
        "t": "Add each word's place to its embedding.",
@@ -608,15 +608,15 @@
      "q": "An attention map for \"it\" shows 45 percent on \"lamp\" and 45 percent on \"table\". What does that tell you?",
      "options": [
       {
-       "t": "The sentence may be unclear about what \"it\" is.",
+       "t": "The text may not make clear what “it” is.",
        "why": "Right. The focus is split, so the text may fit both words."
       },
       {
-       "t": "The model is broken, because it should pick one.",
+       "t": "The model is broken. It has to pick one word.",
        "why": "Attention does not have to pick one. It can be split between words."
       },
       {
-       "t": "Lamp and table must be the same token.",
+       "t": "“Lamp” and “table” must be the same token.",
        "why": "They are two different words. They just got equal attention."
       }
      ],
@@ -626,15 +626,15 @@
      "q": "Your team wants a model that follows grammar and also follows who did what. Someone wants to delete all heads but one, to keep it simple. What do you say?",
      "options": [
       {
-       "t": "Keep several heads. Each can follow a different kind of link.",
+       "t": "Keep several. Each can follow its own kind of link.",
        "why": "Yes. One pass can track only one kind of link."
       },
       {
-       "t": "Delete them. One head can follow everything.",
-       "why": "One pass can track only one kind of link."
+       "t": "Keep one. It can switch between grammar and people.",
+       "why": "One pass can track only one kind of link. It does not switch."
       },
       {
-       "t": "Delete all of them. Layers do the same job.",
+       "t": "Keep none. The stack of layers does the same work.",
        "why": "Each layer needs its attention heads. They are part of the layer."
       }
      ],

@@ -835,12 +835,12 @@
       "q": "Which of these probably needs the most tokens?",
       "options": [
        {
-        "t": "the",
-        "why": "It is short and very common, so it often fits on one block."
+        "t": "strawberry",
+        "why": "It is a common word, so it needs only a block or a few."
        },
        {
-        "t": "dog",
-        "why": "It is a short common word. One block is often enough."
+        "t": "umbrella",
+        "why": "It is a common word. One or two blocks are often enough."
        },
        {
         "t": "electroencephalogram",
@@ -909,7 +909,7 @@
         "why": "Right. Ordinary English is somewhat under one word per token, so tokens run a bit higher."
        },
        {
-        "t": "Exactly 300, one for each word",
+        "t": "Exactly 300, one per word",
         "why": "Some words split into pieces, and punctuation counts too."
        },
        {
@@ -997,16 +997,16 @@
       "q": "What does the model use to tell that \"boat\" and \"ship\" are alike?",
       "options": [
        {
-        "t": "Their token IDs, which are next to each other.",
+        "t": "Their token IDs, which sit side by side",
         "why": "IDs are just list numbers. Two words that mean the same can have IDs far apart."
        },
        {
-        "t": "Their embeddings, which are close.",
+        "t": "Their embeddings, which are close",
         "why": "Yes. Similar meanings tend to get vectors close to each other."
        },
        {
-        "t": "Their length. Both words have four letters.",
-        "why": "Length says nothing about meaning. \"Boat\" and \"lamp\" have four letters too."
+        "t": "Their length, which is four letters each",
+        "why": "Length says nothing about meaning. “Boat” and “lamp” have four letters too."
        }
       ],
       "answer": 1
@@ -1104,15 +1104,15 @@
       "q": "A new pin goes up for \"hammer\". Where does it belong?",
       "options": [
        {
-        "t": "Next to kitten, because both have six letters.",
+        "t": "Near kitten, as both have six letters",
         "why": "Spelling and length do not matter on this map."
        },
        {
-        "t": "Alone in a corner, because it is new.",
+        "t": "In a corner, as the pin is brand new",
         "why": "New or old does not matter. Its meaning decides the place."
        },
        {
-        "t": "Near wrench and spanner.",
+        "t": "Near wrench and spanner",
         "why": "Yes. They are all hand tools, so their meanings are related."
        }
       ],
@@ -1153,15 +1153,15 @@
       "q": "Someone searches a library list for \"books about being brave\". Which search can find a book tagged \"courage\"?",
       "options": [
        {
-        "t": "One that looks for the exact word \"brave\".",
-        "why": "The tag says \"courage\", so an exact match finds nothing."
+        "t": "One that looks for the word “brave”",
+        "why": "The tag says “courage”, so an exact match finds nothing."
        },
        {
-        "t": "One that compares embeddings.",
+        "t": "One that compares the embeddings",
         "why": "Right. Brave and courage mean similar things, so their vectors are close."
        },
        {
-        "t": "One that sorts the books by length.",
+        "t": "One that sorts the books by length",
         "why": "Length says nothing about what a book is about."
        }
       ],
@@ -1188,90 +1188,164 @@
     ]
    },
    "scenario": {
-    "title": "The chatbot bill that doubled",
-    "setup": "You help a small online parts store that added an AI chat assistant. Their monthly bill is higher than expected and they ask you to find out why.",
+    "title": "The surprise bill at Teo's parts store",
+    "setup": [
+     "Teo sells bike and cart parts online from his garage. A month ago he added an AI helper to his site. It answers questions from customers, and Teo pays for the text that goes in and out.",
+     "The first bill is higher than he planned. You offered to sit down with him and look at it, one line at a time."
+    ],
+    "needs": "What Teo needs",
+    "picture": {
+     "src": "img/pic/llm-2-story.webp",
+     "alt": "A garage used as an online parts store. A gray robot stands beside a packing table with an open laptop, a long paper bill and brown boxes. Shelves of small colored bins stand on the left, and a board with parts on hooks hangs on the right."
+    },
     "steps": [
      {
-      "situation": "The owner thinks they are billed per word. How do you explain it?",
+      "happened": "Teo points at the bill. “It says 120,000 tokens. My own counter says 95,000 words went through. They charged me for 25,000 words that nobody wrote!”",
+      "see": [
+       "The bill has a price for each 1,000 tokens.",
+       "The messages are ordinary English.",
+       "His counter counts words, and nothing else."
+      ],
+      "need": "He is about to write an angry email. He wants to know if the bill is wrong.",
+      "ask": "What do you tell him?",
       "options": [
        {
-        "text": "Usage is typically measured in tokens, which are chunks of text. Long or rare words and long pasted documents add up.",
-        "best": true,
-        "feedback": "Correct. Providers count tokens, and both input and output count."
+        "t": "The bill is wrong. Each word should count as one token.",
+        "why": "Only some words are one token. Longer ones are cut into pieces, and commas count as well."
        },
        {
-        "text": "It is per chat, so length does not matter.",
-        "best": false,
-        "feedback": "Longer inputs and outputs use more tokens."
+        "t": "The bill looks normal. Tokens run higher than the words.",
+        "why": "Ordinary English is somewhat under one word per token. So the token count comes out a bit above the word count."
        },
        {
-        "text": "It is per letter typed.",
-        "best": false,
-        "feedback": "Billing is by tokens, not letters."
+        "t": "The bill counts letters. Shorter words would lower it.",
+        "why": "It does not count letters. A long common word can still fit on one block."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "Product part numbers like XJ-77-ALPHA-9 are in every prompt. What do you expect?",
+      "happened": "Teo drops the email. Now he wants a smaller bill. You open one message and see what the site sends to the AI each time.",
+      "see": [
+       "A short greeting: “Hi! How can I help you today?”",
+       "A list of 300 part numbers, such as XJ-77-ALPHA-9.",
+       "The question from the customer, about ten words long."
+      ],
+      "need": "He can change one thing today, and it should save as much as possible.",
+      "ask": "What should he change first?",
       "options": [
        {
-        "text": "They always cost exactly one token each.",
-        "best": false,
-        "feedback": "Unusual strings usually need several tokens."
+        "t": "Take out the greeting, since it goes out in each message.",
+        "why": "It does go out each time. But it is only a few common words, so it costs very little."
        },
        {
-        "text": "They cost nothing because they are numbers.",
-        "best": false,
-        "feedback": "Numbers and codes are tokenized too."
+        "t": "Ask the customers to write their questions in fewer words.",
+        "why": "Ten words cost almost nothing next to the list. And it makes the store harder to use."
        },
        {
-        "text": "Odd strings often split into many small tokens, so they cost more than plain words of similar length.",
-        "best": true,
-        "feedback": "Correct. Rare strings fragment into many tokens."
+        "t": "Send only the part numbers that fit the question, not all.",
+        "why": "Odd strings like XJ-77-ALPHA-9 split into many small tokens. Three hundred of them in each message add up fast."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "They want to find the FAQ entry closest in meaning to a customer question, even with different wording. What helps most?",
+      "happened": "The bill is under control. Next, Teo wants each page to show “parts like this one”. His cousin built it by sorting the words by their token IDs. Now the page for a bolt shows a boat trailer.",
+      "see": [
+       "The ID for “bolt” is 4071, and the ID for “boat” is 4072.",
+       "The ID for “screw” is 90112.",
+       "Teo says, “A screw is much closer to a bolt than a boat is!”"
+      ],
+      "need": "He wants the page to show parts that are really related.",
+      "ask": "What should the page compare?",
       "options": [
        {
-        "text": "Match only exact identical words.",
-        "best": false,
-        "feedback": "That misses paraphrases like broken screen versus cracked display."
+        "t": "The embeddings, since related words sit close together there.",
+        "why": "The model learned those numbers in training, so they carry meaning. Bolt and screw end up near each other."
        },
        {
-        "text": "Compare embeddings of the question and each FAQ entry and pick the closest vector.",
-        "best": true,
-        "feedback": "Correct. Embeddings capture meaning, so different wording can still match."
+        "t": "The IDs again, but with more room between the two numbers.",
+        "why": "An ID is only a place in a list. A wider or smaller gap still says nothing about meaning."
        },
        {
-        "text": "Sort the FAQ alphabetically.",
-        "best": false,
-        "feedback": "Alphabetical order says nothing about meaning."
+        "t": "The spelling, since words for related parts look the same.",
+        "why": "Bolt and boat look alike and are not related. Bolt and screw look different and are."
        }
-      ]
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "That works well. Then a customer types “my front wheel wobbles” into the search box and gets no results. The help page that fixes it is called “Tighten a loose axle nut”.",
+      "see": [
+       "The search box looks for pages with the same words.",
+       "The page and the question have no words in common.",
+       "Teo has 80 help pages, and all of them have plain titles."
+      ],
+      "need": "People keep leaving because the search comes up empty.",
+      "ask": "How should he fix the search?",
+      "options": [
+       {
+        "t": "Turn the questions and pages into vectors, and find the closest.",
+        "why": "This is semantic search. The question and the page are about the same problem, so their vectors sit close."
+       },
+       {
+        "t": "Give each page and question a token ID, and find the same ID.",
+        "why": "IDs belong to tokens, not to whole pages. And the same ID would only mean the same piece of text."
+       },
+       {
+        "t": "Make the titles longer, so that they hold a few more tokens.",
+        "why": "More tokens do not help if they are still the wrong words. The box only finds the same words."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The new search is a hit. A week later, a buyer types the exact part number XJ-77-ALPHA-9. The new search shows XJ-77-ALPHA-8 at the top. The buyer orders it, and it does not fit.",
+      "see": [
+       "The two part numbers differ by one character.",
+       "Questions in plain words still find the right page.",
+       "The old search box found part numbers without a mistake."
+      ],
+      "need": "He wants both kinds of search to work, with no more wrong orders.",
+      "ask": "What should he do?",
+      "options": [
+       {
+        "t": "Put the old search back for all of it, since it never mixed up parts.",
+        "why": "Then “my front wheel wobbles” finds nothing again. He would trade one problem for the other."
+       },
+       {
+        "t": "Keep only the new one, and ask buyers to read the results with care.",
+        "why": "Close is not the same as exact. The search would still put the wrong part on top."
+       },
+       {
+        "t": "Match part numbers exactly, and use the new search for the questions.",
+        "why": "A part number needs the same characters, not a close meaning. A question needs meaning, not the same words."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "The bill is smaller, the search finds the right help page, and part numbers find the right part. You knew what a token costs, what an ID can't tell you, and when “close” is not close enough."
    },
    "quiz": [
     {
      "q": "What is a token?",
      "options": [
-      "Always exactly one word",
-      "Always exactly one letter",
-      "A password for the AI",
-      "A chunk of text such as a short word, word piece or punctuation"
+      "One whole word, no matter how long it is",
+      "One single letter, number or space",
+      "A password that opens the AI app",
+      "A chunk, such as a short word or a comma"
      ],
      "answer": 3,
-     "why": "Tokens are the chunks models read; they vary in size."
+     "why": "Tokens are the chunks models read. A chunk can be a short word, a piece of a long word, or punctuation."
     },
     {
      "q": "What is an embedding?",
      "options": [
-      "A picture attached to a message",
-      "A list of numbers that represents a token's meaning",
-      "A secret key",
-      "A spelling correction"
+      "A small picture that goes with a message",
+      "A list of numbers that carries meaning",
+      "A secret key that unlocks the model",
+      "A fix for a word with a spelling mistake"
      ],
      "answer": 1,
      "why": "Embeddings are learned vectors where similar meanings sit close together."
@@ -1279,32 +1353,32 @@
     {
      "q": "Why might a model struggle to count the letters in a word?",
      "options": [
-      "It sees tokens, not individual letters",
-      "It cannot do math at all",
-      "It refuses to count",
-      "Letters are not in its vocabulary"
+      "It sees chunks, not single letters",
+      "It can only count up to one hundred",
+      "It reads the word from right to left",
+      "Its vocabulary leaves out the vowels"
      ],
      "answer": 0,
      "why": "Chunked input hides letter-level detail."
     },
     {
-     "q": "How can embeddings help search?",
+     "q": "You turn a question and your documents into embeddings. How does that help you search?",
      "options": [
-      "Sort documents by file size",
-      "Delete duplicate words",
-      "Find documents whose vectors are close to the question's vector",
-      "Guarantee answers are true"
+      "They sort the documents by how long they are",
+      "They remove the words that show up two times",
+      "They find documents close to it in meaning",
+      "They make sure that each document is true"
      ],
      "answer": 2,
      "why": "Closeness in vector space approximates closeness in meaning."
     },
     {
-     "q": "A shop invents a product name nobody has used before. How can a model read it?",
+     "q": "A child types a made-up word, “flibberoo”. How can a model read it?",
      "options": [
-      "It waits until the next training to learn the name",
-      "It skips the name and reads the rest of the sentence",
-      "It builds the name from chunks it knows",
-      "It asks the shop to add the name to its vocabulary"
+      "It waits until its next training to learn the word",
+      "It skips the word and reads the rest of the text",
+      "It builds the word from chunks that it knows",
+      "It adds the word to its vocabulary right away"
      ],
      "answer": 2,
      "why": "Chunks let a model handle any word, even a brand-new one."
@@ -1313,9 +1387,9 @@
      "q": "Slang changes every year. What happens to the vocabulary of a model that is already trained?",
      "options": [
       "It stays the same fixed list",
-      "It gains a few new tokens each week",
-      "It drops the words nobody uses now",
-      "It is rebuilt every time you start a chat"
+      "It gains a few tokens each week",
+      "It drops the words nobody uses",
+      "It is rebuilt in each new chat"
      ],
      "answer": 0,
      "why": "The vocabulary is a fixed list. New words get built from the chunks already in it."
@@ -1324,9 +1398,9 @@
      "q": "What does a token ID tell the model?",
      "options": [
       "How long the token is when you print it",
-      "How important the token is in the sentence",
-      "What the token means compared with the others",
-      "Which entry in the vocabulary it is"
+      "How much the token matters in the sentence",
+      "What the token means next to the others",
+      "Which entry in the vocabulary the token is"
      ],
      "answer": 3,
      "why": "The ID is only a place in the list. The embedding carries the meaning."
@@ -1337,7 +1411,7 @@
       "soup and trumpet",
       "soup and stew",
       "stew and steward",
-      "soup and soap opera"
+      "soup and soap"
      ],
      "answer": 1,
      "why": "Closeness follows meaning. Spelling does not count."
@@ -1345,10 +1419,10 @@
     {
      "q": "When does a model get its embeddings?",
      "options": [
-      "When you type your first message of the day",
+      "When you type the first message",
+      "When a person types in synonyms",
       "When the provider sends the bill",
-      "When a person types in a list of synonyms",
-      "During training"
+      "When the model is in training"
      ],
      "answer": 3,
      "why": "Embeddings are learned during training, so they can carry meaning."
@@ -1357,9 +1431,9 @@
      "q": "How is a real embedding different from a pin on a paper map?",
      "options": [
       "It has hundreds or thousands of directions",
-      "It has only one direction, from bad to good",
-      "It has a color for every language",
-      "It moves each time you ask a question"
+      "It has one direction, from bad words to good",
+      "It has a different color for each language",
+      "It moves its pins each time you ask something"
      ],
      "answer": 0,
      "why": "A paper map has two directions. The idea stays the same: close means related."
@@ -2209,15 +2283,15 @@
       "q": "You have many computers and want to train quickly. Which design can keep them all busy?",
       "options": [
        {
-        "t": "One that must read word 1, then word 2, then word 3.",
+        "t": "One that reads word 1, then word 2, then word 3",
         "why": "Most computers would stand around and wait for the step before."
        },
        {
-        "t": "One that can work on all the words at the same time.",
+        "t": "One that can work on all the words together",
         "why": "Right. That is why the Transformer could train much faster."
        },
        {
-        "t": "One that reads the whole text backwards, from the last word to the first.",
+        "t": "One that reads the text from the end to the start",
         "why": "Backwards is still one word after another."
        }
       ],
@@ -2356,16 +2430,16 @@
       "q": "In \"The soup was cold, so the cook warmed it\", which word should get most of the attention from \"it\"?",
       "options": [
        {
-        "t": "soup",
-        "why": "Yes. The soup is what got warmed, so it matters most to the word \"it\"."
+        "t": "“soup”, which is what got warmed",
+        "why": "Yes. The soup is what got warmed, so it matters most to the word “it”."
        },
        {
-        "t": "cook, because the cook is the person who acts",
+        "t": "“cook”, which is who did the job",
         "why": "The cook did the warming. The cook is not what got warmed."
        },
        {
-        "t": "the",
-        "why": "This little word tells you almost nothing about what \"it\" means."
+        "t": "“so”, which joins the two parts",
+        "why": "This little word tells you almost nothing about what “it” means."
        }
       ],
       "answer": 0
@@ -2452,11 +2526,11 @@
       "q": "Two labels match your card. One is a strong match and one is a weak match. What do you walk away with?",
       "options": [
        {
-        "t": "Only the content of the strong match",
+        "t": "All of the strong match, and none of the weak one",
         "why": "Attention does not pick a single box. It blends."
        },
        {
-        "t": "The same amount from both boxes",
+        "t": "The same amount from both of the boxes",
         "why": "Then the scores would not matter. A stronger match counts for more."
        },
        {
@@ -2540,15 +2614,15 @@
       "q": "Why not use one single head?",
       "options": [
        {
-        "t": "One head can only read short words.",
+        "t": "One head can read only the short words.",
         "why": "Word length is not the problem. Think about how many kinds of links a sentence has."
        },
        {
-        "t": "One pass can track only one kind of link.",
+        "t": "One head can track only one kind of link.",
         "why": "Right. Several heads can follow several kinds of links at the same time."
        },
        {
-        "t": "One head would use up the vocabulary.",
+        "t": "One head would use up the whole vocabulary.",
         "why": "The vocabulary is only the list of tokens. Heads do not use it up."
        }
       ],
@@ -2605,15 +2679,15 @@
       "q": "A chat model has written \"Good morning\". What does it do next?",
       "options": [
        {
-        "t": "It hands both words to a second model to finish.",
+        "t": "It hands the two words to a second model, which goes on.",
         "why": "One decoder-style model keeps going by itself."
        },
        {
-        "t": "It throws those words away and starts fresh.",
+        "t": "It clears the two words, and starts on the next sentence.",
         "why": "It keeps them. They become part of the text it reads next."
        },
        {
-        "t": "It reads the text so far, with \"Good morning\" in it, and makes one more token.",
+        "t": "It reads the text with those two words, and adds one token.",
         "why": "Yes. Every new token is fed back in before the next one is made."
        }
       ],
@@ -2660,79 +2734,153 @@
     ]
    },
    "scenario": {
-    "title": "Pronoun trouble in a repair note",
-    "setup": "A repair shop uses an AI to summarize technician notes. Notes like 'The tech told the owner he must replace it' confuse a customer, and you are asked to improve it.",
+    "title": "The mixed-up notes at Lena's music repair shop",
+    "setup": [
+     "Lena repairs guitars, violins and other instruments. Her helpers write short notes about each job. An AI app turns those notes into a message for the customer.",
+     "Two customers called today, and both were confused. Lena asked you to find out what the app is doing with the notes."
+    ],
+    "needs": "What Lena needs",
+    "picture": {
+     "src": "img/pic/llm-4-story.webp",
+     "alt": "A music repair shop. A gray robot stands beside a workbench where a guitar lies next to an open laptop and a page of notes. Guitars and a violin hang on the wall, and jars of pegs and strings stand on a shelf."
+    },
     "steps": [
      {
-      "situation": "Why can pronouns like he and it be hard for the model?",
+      "happened": "The note says, “Ben looked at the guitar with Mr. Cole. He must replace the strings.” The app sent this: “Mr. Cole, you must replace the strings.” But that was Ben's job.",
+      "see": [
+       "Ben is the helper, and Mr. Cole is the customer.",
+       "The note says “he” and does not say who that is.",
+       "The rest of the message is correct."
+      ],
+      "need": "Mr. Cole is annoyed. She wants to know how the app got it wrong.",
+      "ask": "What do you tell her?",
       "options": [
        {
-        "text": "Attention must decide from context who or what they refer to, and ambiguous text gives weak or split attention.",
-        "best": true,
-        "feedback": "Correct. If the text is truly ambiguous, even a good model may guess."
+        "t": "“He” fits both men, so its attention may have gone to the wrong one.",
+        "why": "Attention lets “he” look at the other words. Here two names fit, so nothing in the text settles it."
        },
        {
-        "text": "Models cannot read pronouns.",
-        "best": false,
-        "feedback": "They handle pronouns using attention, but ambiguity hurts."
+        "t": "“He” is a tiny word, so the app skipped it and picked a name by itself.",
+        "why": "The app reads all the tokens, short ones too. The problem is that the word fits two people."
        },
        {
-        "text": "Pronouns are not in the vocabulary.",
-        "best": false,
-        "feedback": "They are normal tokens."
+        "t": "“He” came late in the note, and the app only reads up to the first dot.",
+        "why": "The app looks at all the words at once. The strings are in the second sentence, and it got those right."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "What is the best fix for the notes?",
+      "happened": "Lena wants this to stop. She can give her helpers one new rule for their notes. The next note is about the same guitar.",
+      "see": [
+       "The helpers have about a minute for each note.",
+       "The app does well with notes that are clear.",
+       "Many of the notes use “he”, “she” and “it”."
+      ],
+      "need": "The rule has to be short, and it has to fix the cause.",
+      "ask": "Which rule should she give them?",
       "options": [
        {
-        "text": "Use all capital letters.",
-        "best": false,
-        "feedback": "Capitals do not clarify who is meant."
+        "t": "Write each note two times, so that the app can compare.",
+        "why": "Two copies of an unclear note are still unclear. “He” would fit both men in each copy."
        },
        {
-        "text": "Make the notes shorter by deleting names.",
-        "best": false,
-        "feedback": "That makes ambiguity worse."
+        "t": "Write the name and the part, not “he”, “she” or “it”.",
+        "why": "“Ben must replace the strings” leaves nothing to guess. The right words are there for attention to land on."
        },
        {
-        "text": "Write clearer notes naming the owner and the part, and tell the summarizer to keep names instead of pronouns.",
-        "best": true,
-        "feedback": "Correct. Remove ambiguity at the source."
+        "t": "Write notes with fewer words, so that it reads faster.",
+        "why": "Shorter notes often lose the names. Then the app has even less to look back at."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "A manager asks why transformers train faster than older sequential models. Best answer?",
+      "happened": "The new notes work. The app's maker sends Lena an attention map for an old note: “The strap held the guitar until it snapped.” It shows where the word “it” looked.",
+      "see": [
+       "“Strap” has 60 percent.",
+       "“Guitar” has 25 percent.",
+       "All the other words share the last 15 percent."
+      ],
+      "need": "She asks, “So did it throw the guitar away, and keep only the strap?”",
+      "ask": "How do you explain the map?",
       "options": [
        {
-        "text": "They skip training entirely.",
-        "best": false,
-        "feedback": "They are still trained."
+        "t": "Yes. Only the word with the top score is passed on to the next step.",
+        "why": "Attention does not pick one winner. All the values go into the blend."
        },
        {
-        "text": "Attention lets many tokens be processed in parallel instead of strictly one after another.",
-        "best": true,
-        "feedback": "Correct. The paper highlights parallelization and faster training."
+        "t": "No. Both words count the same, since both of them are on the map.",
+        "why": "The numbers would mean nothing then. A bigger weight counts for more."
        },
        {
-        "text": "They use smaller numbers only.",
-        "best": false,
-        "feedback": "Speed comes from parallelism, not from tiny numbers."
+        "t": "No. It blends all of the words, and the strap just counts the most.",
+        "why": "Each value goes into the mix by its weight. The strap adds 60 percent, and the guitar still adds 25."
        }
-      ]
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Now a new problem. A message starts, “Your violin is ready.” But the job was a guitar. The rest of the message talks about the violin's bow, and it even gives tips for storing a violin.",
+      "see": [
+       "The note says “guitar” one time, near the end.",
+       "The app writes with a decoder-style model.",
+       "Each sentence after the first fits a violin."
+      ],
+      "need": "The message has not gone out yet. She wants to know why one slip spread, and what to do.",
+      "ask": "What do you tell her?",
+      "options": [
+       {
+        "t": "Each new word is built on the text so far. Fix the start, and rerun it from there.",
+        "why": "The model adds a token, then reads it all again. Once “violin” was in the text, the next words followed it."
+       },
+       {
+        "t": "Each sentence is written by a new model. Fix the last one, and then send it out.",
+        "why": "One model writes all of it, one token at a time. Fixing the end leaves the wrong start in place."
+       },
+       {
+        "t": "The whole message was planned at once. Delete the note, and let it start over.",
+        "why": "There was no plan. It was built token by token. And without the note, it has no facts at all."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Lena likes the app so much that she wants her own model, trained on ten years of notes. Two companies make an offer. She would rent eight computers, and she pays for each hour.",
+      "see": [
+       "Offer A is a recurrent network. It reads the notes one step after another.",
+       "Offer B is a Transformer. It works on all the words at the same time.",
+       "Both offers use the same notes and the same eight computers."
+      ],
+      "need": "Her budget is small, so the number of hours matters most.",
+      "ask": "Which offer do you pick, and why?",
+      "options": [
+       {
+        "t": "Offer A. Reading in order means it has to read the notes only once.",
+        "why": "Reading in order is the slow part. Each step waits for the one before it, so most of the computers wait."
+       },
+       {
+        "t": "Offer B. The work can be split up, so all eight computers stay busy.",
+        "why": "This is why the Transformer trained much faster. More of the work runs in parallel, so she rents fewer hours."
+       },
+       {
+        "t": "Either one. Both read the same notes, so they need the same hours.",
+        "why": "The notes are the same, but the way of working is not. One of them has to wait at each step."
+       }
+      ],
+      "answer": 1
      }
-    ]
+    ],
+    "end": "Ben changes the strings, Mr. Cole gets the right message, and Lena knows which offer saves her money. You saw where attention goes, how one wrong word can spread, and why working in parallel is fast."
    },
    "quiz": [
     {
      "q": "What did the Transformer paper propose?",
      "options": [
-      "A model based on recurrence only",
-      "A new search engine",
-      "An architecture based solely on attention",
-      "A way to avoid training"
+      "A model built on recurrence only",
+      "A search engine for research papers",
+      "A model design built only on attention",
+      "A way to skip the training of a model"
      ],
      "answer": 2,
      "why": "It dropped recurrence and convolutions in favor of attention."
@@ -2740,32 +2888,32 @@
     {
      "q": "What do attention weights for one word add up to?",
      "options": [
-      "Exactly 10",
+      "10",
       "1 (100 percent)",
-      "The number of tokens",
-      "0"
+      "The number of words",
+      "0 (nothing left over)"
      ],
      "answer": 1,
-     "why": "They are normalized so they sum to 1."
+     "why": "The scores are turned into weights that always add up to 1."
     },
     {
      "q": "Why use multiple attention heads?",
      "options": [
-      "Different heads can track different kinds of relationships",
-      "To make the model smaller",
-      "To block the user",
-      "To store more documents"
+      "They can follow different kinds of links",
+      "They make the whole model much smaller",
+      "They let it read more than one language",
+      "They store the documents that it has read"
      ],
      "answer": 0,
      "why": "Heads run in parallel with different learned weights."
     },
     {
-     "q": "In the library analogy, what is the query?",
+     "q": "Think of attention as a library. What is the query?",
      "options": [
-      "The content of a shelf",
-      "The final answer",
-      "The book's price",
-      "What the current word is looking for"
+      "The content that sits on a shelf",
+      "The mix that comes out at the end",
+      "The label on the end of a shelf",
+      "The thing a word is looking for"
      ],
      "answer": 3,
      "why": "Queries are compared with keys; values hold the content."
@@ -2773,10 +2921,10 @@
     {
      "q": "How did recurrent networks read a sentence?",
      "options": [
-      "All the words at the same time, on many computers",
-      "Only the first word and the last word",
+      "All the words at the same time",
+      "The first word, then the last one",
       "In order, one step after another",
-      "From a list of finished translations"
+      "In groups, from long words to short"
      ],
      "answer": 2,
      "why": "Each step had to wait for the one before it, which made training slower."
@@ -2795,10 +2943,10 @@
     {
      "q": "Where does the output of layer 1 go?",
      "options": [
-      "Straight to your screen as a finished answer",
-      "Back to the person who wrote the prompt",
-      "Into the vocabulary as a new token",
-      "Into layer 2"
+      "To your screen, as the finished answer",
+      "Back to the start, as part of the prompt",
+      "Into the vocabulary, as one more token",
+      "Into layer 2, as the place it starts from"
      ],
      "answer": 3,
      "why": "Layers are stacked. Each one feeds the next."
@@ -2806,10 +2954,10 @@
     {
      "q": "How does a decoder-style chat model produce a long reply?",
      "options": [
-      "It writes the last word first and works backwards",
-      "It makes one token, adds it to the text, and repeats",
-      "It writes every word of the reply at the same time",
-      "It picks a finished reply from a list of saved ones"
+      "It writes the last word first, then works back",
+      "It makes one token, adds it, and then repeats",
+      "It writes all of the words at the same time",
+      "It picks a finished reply from a saved list"
      ],
      "answer": 1,
      "why": "Each new token is fed back in before the next one is made."
@@ -2817,10 +2965,10 @@
     {
      "q": "Why is position information added to the embeddings?",
      "options": [
-      "To make long words shorter",
-      "To hide private names from the model",
+      "To cut long words into short ones",
+      "To give each head its own word",
       "To tell the model the word order",
-      "To choose which head is in charge"
+      "To raise the weight of rare words"
      ],
      "answer": 2,
      "why": "Attention looks at all the words at once, so the order has to be added."
@@ -2829,9 +2977,9 @@
      "q": "The scores are ready and turned into weights. What happens to the values?",
      "options": [
       "They are blended, using the weights",
-      "They are deleted, except for the first one",
-      "They are sorted from A to Z before the next layer",
-      "They are sent back to be compared with the keys again"
+      "They are deleted, except the biggest",
+      "They are sorted before the next layer",
+      "They are compared with the keys again"
      ],
      "answer": 0,
      "why": "A value with a big weight counts a lot. A small weight hardly counts."
