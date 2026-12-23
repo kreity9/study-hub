@@ -34,5 +34,24 @@
   "temp",
   "choose",
   "remember"
+ ],
+ "scenario": [
+  [
+   "budget"
+  ],
+  [
+   "remember"
+  ],
+  [
+   "choose",
+   "temp"
+  ],
+  [
+   "trim"
+  ],
+  [
+   "remember",
+   "budget"
+  ]
  ]
 }

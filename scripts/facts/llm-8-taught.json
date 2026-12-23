@@ -34,5 +34,22 @@
   "evals",
   "safety",
   "build"
+ ],
+ "scenario": [
+  [
+   "build"
+  ],
+  [
+   "less"
+  ],
+  [
+   "evals"
+  ],
+  [
+   "safety"
+  ],
+  [
+   "less"
+  ]
  ]
 }
