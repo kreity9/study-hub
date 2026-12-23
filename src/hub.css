@@ -253,6 +253,7 @@ nav.rail button.on{background:var(--panel2);font-weight:700;box-shadow:inset 4px
 .rail .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-size:14px;font-weight:800}
 .rail .did .n{background:var(--ok);border-color:var(--ok);color:var(--panel)}
 .rail .n svg{width:16px;height:16px}
+nav.rail ol:not(.rgrid):has(>:nth-child(9)){gap:0}nav.rail ol:not(.rgrid):has(>:nth-child(9)) button{min-height:36px;padding:5px 8px;line-height:1.2;font-size:15px}
 nav.rail .rgrid{grid-template-columns:repeat(5,1fr);gap:4px}
 nav.rail .rgrid button{justify-content:center;padding:6px 0}
 nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-offset:-2px}

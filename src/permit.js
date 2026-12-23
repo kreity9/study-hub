@@ -124,7 +124,7 @@ function startTest() {
     el("div", { class: "in" }, set.box, btn, res));
   const cards = [...set.box.querySelectorAll(".card")], old = state.tests.slice(-5).reverse().map(t => `${t.score} of ${t.total}`), need = Math.ceil(qs.length * PASS);   // the sides: questions on the left, help on the right
   Lesson.sides(app.querySelector(":scope > .in"), { kind: "permit", title: "Questions", grid: true, parts: cards.map(c => ({ node: c, done: () => !!c.querySelector("input:checked") })),
-    right: () => [Lesson.card("How this works", el("p", {}, `Get ${need} of ${qs.length} right to pass. Aim for ${Math.ceil(qs.length * READY)}, then you are ready for the real test.`), el("p", {}, "The questions come from all ten modules. Each test is a new mix.")),
+    right: () => [Lesson.card("How this works", el("p", {}, `Get ${need} of ${qs.length} right to pass. Aim for ${Math.ceil(qs.length * READY)} or more, ${STREAK} tests in a row. Then you are ready for the real test.`), el("p", {}, "The questions come from all ten modules. Each test is a new mix.")),
       Lesson.card("Your progress", Lesson.meter(set.answered(), qs.length, "answered")), Lesson.card("Your last tests", el("p", {}, old.length ? old.join(", ") : "None yet. This is your first one."))] });
   window.scrollTo(0, 0);
 }
