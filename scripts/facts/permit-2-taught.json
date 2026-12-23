@@ -1,0 +1,56 @@
+{
+ "match": {
+  "Fatigue": "health",
+  "Hand-to-hand steering": "steering",
+  "Hand-over-hand steering": "steering",
+  "Low beams": "lights",
+  "High beams": "lights",
+  "Parking lights": "lights",
+  "Emergency flashers": "trouble"
+ },
+ "sort": [
+  "signals",
+  "signals",
+  "horn",
+  "horn",
+  "lights",
+  "lights",
+  "trouble",
+  "trouble"
+ ],
+ "decide": [
+  "lights",
+  "trouble",
+  "signals",
+  "signals"
+ ],
+ "quiz": [
+  "steering",
+  "steering",
+  "steering",
+  "signals",
+  "signals",
+  "lights",
+  "lights",
+  "lights",
+  "health",
+  "trouble"
+ ],
+ "scenario": [
+  [
+   "health"
+  ],
+  [
+   "signals"
+  ],
+  [
+   "lights"
+  ],
+  [
+   "horn"
+  ],
+  [
+   "trouble"
+  ]
+ ]
+}

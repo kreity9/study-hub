@@ -48,3 +48,35 @@ SCENES["1-story"] = () => { field(); road(5.6, { lines: YY });
   glowlamp(-8, -6.2, 0); glowlamp(6.6, -6.2, 0); glowlamp(20, -6.2, 0); lamp(-22, -6.2, 0); banks(-60, 60, -6.05, [[-4.3, -2.1]]); banks(-60, 60, 6.1);
   for (const [x, z, s] of [[-21.5, -13, 1.2], [18, -12, .9], [-34, -13, 1.3], [32, -14, 1.5]]) pine(x, z, s); hill(-50, -120, 90, 30, 80); hill(50, -140, 110, 38, 90); for (let i = 0; i < 30; i++) pine(mix(-60, 60), mix(-32, -46), mix(1.3, 2.1));
   return { cam: [-7.4, 5.2, 15.5], look: [1.1, 2.5, -8], fov: 33, night: true, sky: ["#C98A6A", "#4C5C8C", "#16244C"], lights }; };
+// ----- a road that bends and climbs away from the camera: x = fx(z), y = fy(z) -----
+function windy(fx, fy, half, z0, z1, o) { o = o || {}; const strip = (a, b, up, mat, col, dash) => { const p = [], c = [], idx = [], k = new THREE.Color(col); let n = 0; const st = .5;
+    for (let z = z0; z > z1; z -= st) { if (dash && Math.floor((z0 - z) / 3) % 3) continue; for (const q of [z, z - st]) for (const s of [a, b]) { p.push(fx(q) + s, fy(q) + up, q); c.push(k.r, k.g, k.b); } idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2); n += 4; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); g.setIndex(idx); g.computeVertexNormals(); scene.add(new THREE.Mesh(g, mat)); };
+  const flat = std({ vertexColors: true, side: THREE.DoubleSide, roughness: .95 }); strip(-half, half, 0, flat, 0x4d555b);
+  for (const s of [-.13, .13]) strip(s - .06, s + .06, .02, flat, YEL); for (const s of [-1, 1]) strip(s * (half - .35) - .06, s * (half - .35) + .06, .02, flat, WHITE);
+  const R = o.right == null ? .62 : o.right, L = o.left == null ? -.34 : o.left, H = (x, z) => { const d = x - fx(z), a = Math.abs(d) - half - 1, y = fy(z); if (a <= 0) return y - .05; const w = Math.sin(x * .31 + z * .17) * .5 + Math.sin(x * .11 - z * .23) * .9, b = Math.min(1, a / 7); return y - .05 + (d > 0 ? R : L) * Math.min(a, o.cap || 60) * b + w * b; };
+  const p = [], c = [], idx = [], NX = 150, NZ = 150, X0 = -110, X1 = 110, sx = u => { const v = u * 2 - 1; return Math.sign(v) * Math.pow(Math.abs(v), 1.7) * 110; };
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const z = z0 + 6 + (z1 - z0 - 6) * j / NZ, x = fx(z) + sx(i / NX); p.push(x, H(x, z), z); c.push(.955, .975, 1); if (i < NX && j < NZ) { const a = j * (NX + 1) + i; idx.push(a, a + 1, a + NX + 1, a + 1, a + NX + 2, a + NX + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); g.setIndex(idx); g.computeVertexNormals(); scene.add(new THREE.Mesh(g, flat)); return H; }
+function rock(x, y, z, r) { const g = new THREE.SphereGeometry(1, 7, 5), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = 1 + Math.sin(p.getX(i) * 5 + x) * .16 + Math.cos(p.getZ(i) * 6 + z) * .16; p.setXYZ(i, p.getX(i) * q, p.getY(i) * q, p.getZ(i) * q); } g.computeVertexNormals(); place(0, 0); put("matte", g, x, y, z, 0, mix(0, 3), 0, [0x7d7f82, 0x8d8a85, 0x6f7478][Math.floor(rnd() * 3)], [r, r * mix(.7, 1.1), r * .9]); }
+
+// ----- Module 2: lights at dusk, and the mountain road -----
+// lit windows for house(): call right after it with the same w and d
+const litHouse = (w, d) => { for (const [x, y, ww, h] of [[-w * .3, 1.9, 1.24, 1.44], [w * .3, 1.9, 1.24, 1.44], [0, 4.4, .94, 1.04]]) box("warm", x, y, .055, ww, h, .03); for (const s of [-1, 1]) for (const k of [.3, .7]) box("warm", s * (w / 2 + .055), 1.9, -d * k, .03, 1.44, 1.14); };
+const beams = (x, z, f, pw) => { const d = f === "W" ? -1 : 1; for (const s of [-.62, .62]) { lights.push([x + d * 2.25, .68, z + s, pw || 1500, "#FFF0CF", "spot", x + d * 22, -.6, z + s, 34]); place(0, 0); put("warm", new THREE.SphereGeometry(1, 14, 10), x + d * 2.16, .68, z + s, 0, 0, 0, 0xffffff, [.06, .16, .2]); } };
+SCENES["2"] = () => { field(); road(4.4, { walks: false, lines: [...YY, [-3.9, WHITE], [3.9, WHITE]] });
+  auto("red", 3, -2.1, "W"); beams(3, -2.1, "W"); auto("white", 27, -2.1, "W"); beams(27, -2.1, "W"); auto("pickup", 62, -2.1, "W"); beams(62, -2.1, "W"); auto("blue", 13, 2.1, "E"); beams(13, 2.1, "E");
+  house(17, -13.5, -.25, 10, 8, 0xe2cfa6, 0x9b2f2f); litHouse(10, 8); house(43, -17, -.2, 9, 8, 0xb8604c, 0x355f4a); litHouse(9, 8);
+  for (const q of [-1, 1]) { place(0, 0); for (let x = -40; x < 120; x += 2.6) { box("matte", x, .6, q * 8.2, .13, 1.25, .13, 0x7a5a3c); } for (const y of [.55, .98]) box("matte", 40, y, q * 8.2, 160, .1, .06, 0x8b6846); }
+  banks(-30, 110, -5.4, [[15, 19]]); banks(-30, 110, 5.4); for (const [x, z, s] of [[4, -16, 1.5], [25, -13, 1.7], [28.5, -11, 1.1], [-4, -13, 1.6], [33, 12, 1.6], [24, 13.5, 1.9], [46, 12, 1.7]]) pine(x, z, s);
+  hill(120, -130, 100, 34, 110); hill(190, 20, 90, 30, 90); hill(140, 110, 90, 26, 60); for (let i = 0; i < 50; i++) pine(mix(40, 130), mix(-34, -52), mix(1.3, 2.2)); for (let i = 0; i < 30; i++) pine(mix(50, 130), mix(22, 44), mix(1.3, 2.2));
+  lights.push([17, 2.4, -8.6, 60, "#FFC27A"]);
+  return { cam: [-15, 4.6, 7.5], look: [12, 1.5, -2.6], fov: 32, night: true, fill: 1.15, sun: .5, sky: ["#F0A878", "#8C8BB8", "#38508A"], lights }; };
+SCENES["2-story"] = () => { const fx = z => { const t = -z; return 11 * Math.sin(t / 27) * Math.min(1, t / 30 + .15); }, fy = z => { const t = Math.max(0, -z); return t * .085 + t * t * .00012; };
+  const H = windy(fx, fy, 3.5, 34, -210, {}); const ang = z => Math.atan2(-(fx(z - .5) - fx(z + .5)), 1), zc = -5, c = auto("me", fx(zc) + 1.9, zc, ang(zc), fy(zc) + .02); c.rotation.order = "YXZ"; c.rotation.x = Math.atan((fy(zc - 1) - fy(zc + 1)) / 2);
+  place(0, 0); for (let z = 30; z > -190; z -= mix(1.1, 1.8)) for (const s of [-1, 1]) { const x = fx(z) + s * 4.5; bank(x, z, mix(.5, .85), fy(z) + .05); }
+  for (let z = 26; z > -190; z -= 6) { const x = fx(z) - 4.1; place(0, 0); box("matte", x, fy(z) + .6, z, .12, 1.2, .12, 0x5c4632); box("matte", x, fy(z) + 1.08, z, .13, .16, .13, 0xf4a02a); }
+  for (let i = 0; i < 46; i++) { const z = mix(24, -170), x = fx(z) + mix(6, 13); { const r = mix(.4, 1.5); rock(x, H(x, z) - r * .25, z, r); }; }
+  for (let i = 0; i < 330; i++) { const z = mix(16, -200), s = rnd() < .55 ? 1 : -1, x = fx(z) + s * (s > 0 ? mix(9, 70) : mix(9, 80)); if (z > -2 && Math.abs(x) < 16) continue; pine(x, z, mix(1.2, 2.6), H(x, z) - .2); }
+  hill(-120, -330, 130, 90, 60); hill(60, -380, 170, 130, 60);
+  return { cam: [-2.6, 5.4, 15], look: [2.4, 3.4, -22], fov: 38, lights: [] }; };

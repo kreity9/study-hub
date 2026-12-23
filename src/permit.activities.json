@@ -320,5 +320,171 @@
     }
    ]
   }
+ },
+ "2": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "Fatigue",
+     "Being so tired that you react slowly"
+    ],
+    [
+     "Hand-to-hand steering",
+     "One hand pushes, one pulls, and they never cross"
+    ],
+    [
+     "Hand-over-hand steering",
+     "One hand reaches across the other at low speed"
+    ],
+    [
+     "Low beams",
+     "The headlights you need when the wipers are on"
+    ],
+    [
+     "High beams",
+     "Bright lights that you switch down near other cars"
+    ],
+    [
+     "Parking lights",
+     "Small front lights, illegal as your only lights"
+    ],
+    [
+     "Emergency flashers",
+     "All signal lights blinking together as a warning"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Which one do you reach for?",
+   "intro": "Each card is a moment on the road. Put it with the thing you should use.",
+   "groups": [
+    "Turn signal",
+    "Horn",
+    "Headlights",
+    "Flashers"
+   ],
+   "items": [
+    {
+     "t": "You are parked, and you want to pull away from the curb",
+     "g": 0,
+     "why": "You signal before you leave the curb, so people know that you will move."
+    },
+    {
+     "t": "You move from the right lane to the left lane on a city street",
+     "g": 0,
+     "why": "Every lane change needs a signal first."
+    },
+    {
+     "t": "A driver next to you drifts over the line toward your door",
+     "g": 1,
+     "why": "The driver does not know that you are there. The horn helps you avoid a collision."
+    },
+    {
+     "t": "A cyclist looks down at a phone and rolls out in front of you",
+     "g": 1,
+     "why": "Brake, and use the horn to warn the cyclist."
+    },
+    {
+     "t": "You drive into a tunnel at noon on a sunny day",
+     "g": 2,
+     "why": "In tunnels you use headlights, even when the sun is out."
+    },
+    {
+     "t": "It is 9 p.m. and dark, and you pull out of a store parking lot",
+     "g": 2,
+     "why": "From 30 minutes after sunset until 30 minutes before sunrise, the headlights are on."
+    },
+    {
+     "t": "Cars ahead have stopped for a fallen rock, and more cars come up behind you",
+     "g": 3,
+     "why": "Emergency flashers warn the drivers behind you about the hazard."
+    },
+    {
+     "t": "Your engine dies, and you roll onto the shoulder",
+     "g": 3,
+     "why": "When your car is in trouble, turn on the emergency flashers."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "You drive on a dark country road with your high beams on. You slowly catch up with a pickup. It is about 250 feet ahead.",
+     "options": [
+      {
+       "t": "Switch to low beams now.",
+       "why": "Dim within 300 feet of a vehicle you follow. Your lights shine into its mirrors."
+      },
+      {
+       "t": "Keep them on until 100 feet.",
+       "why": "That is too late. The number for a vehicle you follow is 300 feet."
+      },
+      {
+       "t": "Keep them, it drives away.",
+       "why": "The rule counts for cars ahead of you too. Your lights shine into its mirrors."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Your car broke down, and it now stands completely off the road. You press the flasher button, and nothing happens.",
+     "options": [
+      {
+       "t": "Turn the high beams on.",
+       "why": "High beams blind oncoming drivers, and nobody behind you sees them."
+      },
+      {
+       "t": "Turn a turn signal on.",
+       "why": "If the flashers do not work, the turn signals are your backup."
+      },
+      {
+       "t": "Turn all of the lights off.",
+       "why": "Then nobody can see you. You want a light that blinks at the back."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "It is late afternoon. The sun shines straight at the back of your car, and you want to turn left. Your blinker is hard to see.",
+     "options": [
+      {
+       "t": "Use the blinker, and turn a little sooner.",
+       "why": "Turning sooner does not make the signal easier to see."
+      },
+      {
+       "t": "Honk twice, and then start your left turn.",
+       "why": "A horn does not tell people which way you will go."
+      },
+      {
+       "t": "Add a hand-and-arm signal for the left turn.",
+       "why": "Bright sun can hide a signal light. Then you show the turn with your arm."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You pulled away from the curb a minute ago, and the left blinker is still on. You will turn left too, but only after ten more blocks.",
+     "options": [
+      {
+       "t": "Leave it on, since you will turn that way.",
+       "why": "For ten blocks people would think that you are about to move over."
+      },
+      {
+       "t": "Turn it off, and signal again near the turn.",
+       "why": "Turn a signal off when you no longer need it. Signal again before the next move."
+      },
+      {
+       "t": "Leave it on, but drive slower in this lane.",
+       "why": "A signal that stays on confuses people, whatever your speed is."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  }
  }
 }
