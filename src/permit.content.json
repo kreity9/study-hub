@@ -5764,175 +5764,833 @@
    ],
    "lesson": [
     {
-     "heading": "Space, scanning and blind spots",
-     "text": "Keep your eyes moving and scan the road at least 10 seconds ahead. Use the three-second rule: when the vehicle ahead passes a point, count three seconds; if you reach the point before you finish, you are following too closely. If a tailgater is behind you, maintain your course and speed, then merge right when safe to let them pass. Check blind spots by looking over your shoulders, turning only your head, before changing lanes, turning, merging, backing up, leaving a parking space or opening your door.",
-     "key": [
-      "Scan at least 10 seconds ahead",
-      "Three-second rule for following distance",
-      "Tailgater behind you: keep your speed, merge right when safe",
-      "Check blind spots by turning only your head over each shoulder"
-     ]
+     "id": "space",
+     "heading": "Look far ahead, and leave space",
+     "idea": [
+      "Your eyes should never rest on one spot. Look at the road at least 10 seconds ahead of you.",
+      "Leave three seconds to the car in front of you.",
+      "Pick a sign. When the car ahead passes it, count three seconds.",
+      "Do you reach the sign before you finish? Then you are too close.",
+      "Sometimes a driver sticks to the back of your car. Keep your speed, and stay in your lane. Merge to the right when it is safe.",
+      "Your mirrors do not show everything. Turn your head and look over your shoulder before you change lanes, turn, back up or open your door."
+     ],
+     "terms": [
+      [
+       "Scan",
+       "keep your eyes moving over the road"
+      ],
+      [
+       "Tailgater",
+       "a driver who follows too closely"
+      ],
+      [
+       "Blind spot",
+       "a place that your mirrors do not show"
+      ]
+     ],
+     "picture": "Three seconds are like an air cushion around a glass in a box. If something hits, the cushion takes it.",
+     "example": {
+      "say": "Does Tom have enough space? He counts from the moment when the car ahead passes a sign.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Tom reaches the sign",
+        "What it means"
+       ],
+       "rows": [
+        [
+         "At two seconds",
+         "Too close"
+        ],
+        [
+         "At three seconds",
+         "Good"
+        ],
+        [
+         "At five seconds",
+         "Good, with extra space"
+        ]
+       ]
+      },
+      "after": "The nice part: this works at every speed."
+     },
+     "mistake": {
+      "wrong": "I turn my whole body to look over my shoulder.",
+      "right": "Turn only your head. If your body turns, your hands may turn the wheel too."
+     },
+     "turn": {
+      "q": "A van drives very close behind you on a road with two lanes in your direction. You are in the left lane, and the right lane is free. What do you do?",
+      "options": [
+       {
+        "t": "Brake for a moment to scare the driver.",
+        "why": "The van could hit you. Never brake to teach somebody."
+       },
+       {
+        "t": "Speed up until the van is far behind.",
+        "why": "The van may follow you, and now both of you drive too fast."
+       },
+       {
+        "t": "Keep your speed, and merge right.",
+        "why": "Right. When you are out of the way, the van can pass you."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "10 seconds ahead, 3 seconds behind."
     },
     {
-     "heading": "Night driving and glare",
-     "text": "At night use high beams on open country roads or dark city streets, and dim them for oncoming drivers. If oncoming lights are too bright, look toward the right edge of your lane and watch the other vehicle from the corner of your eye. Do not keep your high beams on in response. Use low beams in rain. A vehicle with one light could be a bicyclist, motorcyclist or a car with a missing headlight, so drive as far right as possible. To manage sun glare, keep your windshield clean, wear polarized sunglasses and keep space around you.",
-     "key": [
-      "Oncoming glare: look toward the right edge of your lane",
-      "Do not keep high beams on in response to glare",
-      "Leaving a bright place: drive slowly until eyes adjust",
-      "One headlight coming: drive as far to the right as possible"
-     ]
+     "id": "night",
+     "heading": "Night and bright light",
+     "idea": [
+      "At night, use high beams on open country roads and on dark city streets.",
+      "Make them low again when a car comes toward you. In rain, use low beams.",
+      "Are the lights of another car too bright? Look at the right edge of your lane. Watch the other car from the corner of your eye.",
+      "Do not turn on your own high beams to get back at the other driver.",
+      "Do you leave a bright place at night? Drive slowly until your eyes get used to the dark.",
+      "A single light comes toward you. It can be a motorcycle, a bicycle, or a car with a broken light. Drive as far to the right as you can.",
+      "Is the sun in your eyes? Keep the windshield clean, wear polarized sunglasses, and leave space around you."
+     ],
+     "terms": [
+      [
+       "High beams",
+       "the strong lights that shine far"
+      ],
+      [
+       "Low beams",
+       "the normal lights that shine down"
+      ],
+      [
+       "Glare",
+       "light that is so bright that you can't see"
+      ],
+      [
+       "Polarized",
+       "made to block bright reflections"
+      ]
+     ],
+     "picture": "Your eyes work like a phone camera. After bright light, they need a moment until they can see in the dark.",
+     "example": {
+      "say": "Nia leaves a bright gas station at night. The road outside looks black. She rolls slowly for a while.",
+      "after": "After some seconds, she sees a man with a dog. At full speed, she would have been too fast."
+     },
+     "mistake": {
+      "wrong": "The other driver blinds me, so I do the same.",
+      "right": "Then two drivers can't see. Look at the right edge, and drive on calmly."
+     },
+     "turn": {
+      "q": "At night, you see one light far ahead, and it comes toward you. What should you think?",
+      "options": [
+       {
+        "t": "It could be a car, so I keep far right.",
+        "why": "Right. One of its lights may be broken, so leave room."
+       },
+       {
+        "t": "It is a motorcycle, so it is narrow.",
+        "why": "Maybe, but it could also be a wide car with one broken light."
+       },
+       {
+        "t": "It is far away, so I can ignore it.",
+        "why": "Get ready early. In the dark, you can't tell how near it is."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Too bright? Eyes to the right edge."
     },
     {
-     "heading": "Skids",
-     "text": "A skid happens when tires lose traction. If you start to skid on a slippery surface: slowly remove your foot from the accelerator, do not use the brakes, turn the steering wheel in the direction of the skid, and try to get a wheel on dry pavement. A locked wheel skid is usually caused by braking too hard when going too fast. With four-wheel antilock brakes (ABS), apply firm pressure on the brake pedal.",
-     "key": [
-      "Skid: foot off the accelerator, no brakes, steer in the direction of the skid",
-      "Locked wheel skid: usually braking too hard at high speed",
-      "Four-wheel ABS: firm pressure on the brake pedal"
-     ]
+     "id": "skid",
+     "heading": "When the tires slip",
+     "idea": [
+      "Traction means that your tires hold on to the road. In a skid, they lose it, and the car slides.",
+      "On a slippery road, do this. Slowly take your foot off the gas pedal, and do not brake.",
+      "Then turn the steering wheel in the direction of the skid. Try to get a wheel on dry road.",
+      "There is another kind, called a locked wheel skid. It happens when you brake too hard and go too fast.",
+      "Many cars have ABS. It stops the wheels from locking. With ABS on all four wheels, press the brake pedal firmly."
+     ],
+     "terms": [
+      [
+       "Traction",
+       "how well the tires hold on to the road"
+      ],
+      [
+       "Skid",
+       "the car slides"
+      ],
+      [
+       "ABS",
+       "a system that keeps the wheels from locking when you brake"
+      ]
+     ],
+     "picture": "It is like running in socks on a smooth floor. If you panic and stop hard, you slide even more.",
+     "example": {
+      "say": "The back of your car slides to the left on ice.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "Slowly take your foot off the gas",
+        "Do not touch the brake",
+        "Turn the wheel to the left, where the back slides",
+        "Get a wheel on dry road if you can"
+       ]
+      },
+      "after": "Left slide, left turn. So the front can catch up with the back."
+     },
+     "mistake": {
+      "wrong": "The car slides left, so I steer right.",
+      "right": "That makes it spin. Turn the wheel in the direction of the skid."
+     },
+     "turn": {
+      "q": "A child's ball rolls out, and you must stop hard on a dry road. Your car has ABS on all four wheels. What do you do with the brake?",
+      "options": [
+       {
+        "t": "Pump it with short and quick steps.",
+        "why": "That is for cars without ABS. ABS does the pumping for you."
+       },
+       {
+        "t": "Press it firmly, and keep it down.",
+        "why": "Right. ABS keeps the wheels from locking."
+       },
+       {
+        "t": "Touch it only a little, or it locks.",
+        "why": "ABS stops the wheels from locking. You need firm pressure."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Off the gas, no brake, steer with the slide."
     },
     {
-     "heading": "Slippery roads, hydroplaning and floods",
-     "text": "On a wet road reduce your speed by 5 to 10 mph. On packed snow reduce your speed by half. On ice go no faster than 5 mph. Slow down at the first sign of rain, because oil and dust make the pavement slippery. If you cannot see farther than 100 feet, it is not safe to drive faster than 30 mph. Hydroplaning is when tires lose all contact with the road and ride on water. Slow down gradually and do not use the brakes. After driving through a flooded road, test your brakes. Bridges and overpasses tend to freeze first.",
-     "key": [
-      "Wet road: reduce speed 5 to 10 mph",
-      "Packed snow: reduce speed by half; ice: no more than 5 mph",
-      "See no farther than 100 feet: not safe above 30 mph",
-      "Hydroplaning: slow gradually, do not brake",
-      "Bridges and overpasses freeze first"
-     ]
+     "id": "wet",
+     "heading": "Rain, snow, ice and water",
+     "idea": [
+      "Slow down when the first rain falls. Oil and dust on the road mix with water, and that is very slippery.",
+      "Drive 5 to 10 miles per hour slower on a wet road.",
+      "On packed snow, drive half as fast. On ice, drive no faster than 5.",
+      "Can you see only 100 feet or less? Then more than 30 miles per hour is not safe.",
+      "Sometimes the tires ride on top of the water, and they do not touch the road. This is called hydroplaning. Slow down little by little, and do not brake.",
+      "Did you drive through deep water? Test your brakes afterwards.",
+      "Bridges freeze first, because cold air is above and below them."
+     ],
+     "terms": [
+      [
+       "Packed snow",
+       "snow that cars have pressed flat"
+      ],
+      [
+       "Hydroplaning",
+       "the tires ride on water and do not touch the road"
+      ]
+     ],
+     "picture": "Hydroplaning is like a flat stone that skips over a lake. It never really touches the ground.",
+     "example": {
+      "say": "A dry road allows 60. How fast can you go when the weather changes?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Road",
+        "What to do",
+        "Example"
+       ],
+       "rows": [
+        [
+         "Wet",
+         "5 to 10 slower",
+         "50 to 55"
+        ],
+        [
+         "Packed snow",
+         "Half",
+         "30"
+        ],
+        [
+         "Ice",
+         "No more than 5",
+         "5"
+        ]
+       ]
+      },
+      "after": "These numbers are the most. If it still feels unsafe, go slower."
+     },
+     "mistake": {
+      "wrong": "After an hour of rain, the road is at its worst.",
+      "right": "The first minutes are the worst, because the oil and dust are still there."
+     },
+     "turn": {
+      "q": "You drive fast through heavy rain. Suddenly the steering wheel feels very light, and the car floats. What do you do?",
+      "options": [
+       {
+        "t": "Press the brake pedal quickly and hard.",
+        "why": "When the tires touch the road again, the car may spin."
+       },
+       {
+        "t": "Turn the wheel to find dry road.",
+        "why": "The tires do not touch the road, so a big turn can throw you sideways later."
+       },
+       {
+        "t": "Slow down gradually without the brake.",
+        "why": "Right. This is hydroplaning. Let the car get slower by itself."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Wet 5 to 10 less, snow half, ice 5."
     },
     {
-     "heading": "Wind, fog and traffic breaks",
-     "text": "In high winds reduce speed, keep a firm hand position on the wheel, and do not use cruise control. In heavy fog or smoke, postpone your trip if you can. If you must drive, go slowly, use low-beam headlights, never use only parking or fog lights, increase following distance, and avoid crossing lanes or passing. If it is too thick, pull off the road and use your emergency flashers. In a law enforcement traffic break, turn on your flashers and slow to the officer's speed without passing the patrol car.",
-     "key": [
-      "High winds: slow down, firm grip, no cruise control",
-      "Fog: low beams only; never only parking or fog lights",
-      "Fog too thick: pull off and use flashers",
-      "Traffic break: follow at the officer's speed; do not pass the patrol vehicle"
-     ]
+     "id": "fog",
+     "heading": "Wind, fog and a police car in front",
+     "idea": [
+      "In strong wind, slow down and hold the wheel firmly. Do not use cruise control.",
+      "In thick fog or smoke, wait with your trip if you can.",
+      "Must you drive? Go slowly, use low beams, and leave more space.",
+      "Never use only parking lights or only fog lights. Do not change lanes or pass if you do not have to.",
+      "Is the fog too thick to drive? Pull off the road, and turn on your emergency flashers.",
+      "Sometimes a police car drives in front of all cars and swings from side to side. This is a traffic break. It slows everybody down.",
+      "Then turn on your flashers, and slow down to the speed of the police car. Do not pass it."
+     ],
+     "terms": [
+      [
+       "Cruise control",
+       "the car keeps one speed by itself"
+      ],
+      [
+       "Emergency flashers",
+       "all four turn signals blink together"
+      ],
+      [
+       "Traffic break",
+       "a police car slows down all cars behind it"
+      ]
+     ],
+     "picture": "High beams in fog are like a flashlight that shines on a white wall. The light comes right back into your eyes.",
+     "example": {
+      "say": "Leo drives into fog with his high beams on, and he sees only white. He switches to low beams.",
+      "after": "Now he sees the lines on the road again. He also slows down and leaves more space."
+     },
+     "mistake": {
+      "wrong": "Fog lights are made for fog, so they are enough.",
+      "right": "Never use them alone. Your low beams must be on too."
+     },
+     "turn": {
+      "q": "On a freeway, a police car with flashing lights swings slowly across all lanes in front of you. What do you do?",
+      "options": [
+       {
+        "t": "Slow down with it, and stay behind it.",
+        "why": "Right. Turn on your flashers, and do not pass it."
+       },
+       {
+        "t": "Pass it when it is on the other side.",
+        "why": "Never pass it. Something dangerous may be on the road ahead."
+       },
+       {
+        "t": "Stop on the shoulder until it is gone.",
+        "why": "You keep driving slowly behind it. It leads you."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Fog: low beams, slow, space."
     },
     {
-     "heading": "Seat belts, child seats and air bags",
-     "text": "You and your passengers must wear seat belts, and you can get a ticket for an unbelted passenger under 16. Wear the lap belt snug and low across your hips and the shoulder harness across your shoulder and chest. Children under 2 years old, under 40 pounds and under 3 feet 4 inches ride rear-facing. Children under 8 or under 4 feet 9 inches ride in a child restraint in a rear seat. At 8 or older, or at least 4 feet 9 inches tall, a child may use a properly secured safety belt. Sit at least 10 inches from the air bag cover. It is illegal to leave a child six years old or younger unattended in a vehicle.",
-     "key": [
-      "Ticket for unbelted passenger under 16",
-      "Rear-facing: under 2 years, under 40 pounds, under 3 feet 4 inches",
-      "Child restraint in rear seat: under 8 or under 4 feet 9 inches",
-      "Sit at least 10 inches from the air bag cover",
-      "Never leave a child six or younger unattended"
-     ]
+     "id": "belt",
+     "heading": "Seat belts and air bags",
+     "idea": [
+      "You and everybody in your car must wear a seat belt.",
+      "Is a passenger under 16 without a belt? Then the driver can get the ticket.",
+      "The lower part of the belt is the lap belt. Wear it low and tight across your hips.",
+      "The upper part is the shoulder harness. It goes across your shoulder and chest, and never under your arm.",
+      "An air bag comes out very fast. Sit at least 10 inches away from its cover."
+     ],
+     "terms": [
+      [
+       "Lap belt",
+       "the part across your hips"
+      ],
+      [
+       "Shoulder harness",
+       "the part across your shoulder and chest"
+      ],
+      [
+       "Air bag cover",
+       "the place where the air bag comes out"
+      ]
+     ],
+     "picture": "Your hips and chest are strong bones. The belt holds you there, like a hand that holds a box at its strong corners.",
+     "example": {
+      "say": "Sue is short, and she sits very close to the steering wheel. She measures 7 inches from her chest to the cover.",
+      "after": "She moves her seat back until she has 10 inches, and she can still reach the pedals."
+     },
+     "mistake": {
+      "wrong": "An air bag is soft, so I do not need a belt.",
+      "right": "It comes out with great force. It works together with the belt, not instead of it."
+     },
+     "turn": {
+      "q": "Your friend, who is 14, sits in the back and does not want to wear a belt. A police officer stops you. Who can get the ticket?",
+      "options": [
+       {
+        "t": "Your friend, because it is his belt.",
+        "why": "He is under 16, so it comes back to you."
+       },
+       {
+        "t": "Nobody, because he sits in the back.",
+        "why": "The belt rule counts for every seat."
+       },
+       {
+        "t": "You, because he is younger than 16.",
+        "why": "Right. The driver can get a ticket for a passenger under 16."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Hips, chest, 10 inches."
     },
     {
-     "heading": "Emergencies and distractions",
-     "text": "In a tire blowout, hold the wheel with both hands, gradually release the accelerator, and avoid sudden braking. If your wheels drift off the pavement, grip the wheel firmly, remove your foot from the accelerator, brake gently, check for traffic and steer carefully back. If your vehicle is disabled on the freeway, pull over to the right shoulder, dial 511 or use a call box, and stay inside with your seat belt on until help arrives. If your vehicle stalls on railroad tracks with a train coming, get out and run away from the tracks diagonally in the direction the train is coming from, then call 911. Using a handheld cell phone while driving is illegal.",
-     "key": [
-      "Blowout: both hands on the wheel, gradually release the accelerator, no sudden braking",
-      "Disabled on freeway: right shoulder, dial 511, stay buckled in",
-      "Stalled on tracks with train coming: get out, run diagonally toward where the train is coming from, call 911",
-      "Handheld cell phone use while driving is illegal"
-     ]
+     "id": "child",
+     "heading": "Children in the car",
+     "idea": [
+      "Little children need their own seat, because the normal belt is made for bigger people.",
+      "Rear-facing means that the child looks to the back of the car. This is for a child who is under 2 years old, under 40 pounds and under 3 feet 4 inches.",
+      "A child restraint is a car seat or a booster. A child under 8 years old, or under 4 feet 9 inches tall, rides in one on the rear seat.",
+      "A child who is 8 or older, or at least 4 feet 9 inches tall, may use a normal seat belt.",
+      "Never leave a child alone in a car who is six years old or younger."
+     ],
+     "terms": [
+      [
+       "Rear-facing",
+       "the child looks to the back of the car"
+      ],
+      [
+       "Child restraint",
+       "a car seat or a booster"
+      ],
+      [
+       "Booster",
+       "a seat that lifts a child, so that the belt fits"
+      ]
+     ],
+     "picture": "A seat belt on a small child is like your dad's belt on your little brother. It sits in all the wrong places.",
+     "example": {
+      "say": "Three children want to ride with you.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Child",
+        "What they need"
+       ],
+       "rows": [
+        [
+         "1 year, 22 pounds, 2 feet 6 inches",
+         "A rear-facing seat"
+        ],
+        [
+         "5 years, 3 feet 7 inches",
+         "A car seat or a booster in the rear"
+        ],
+        [
+         "10 years, 5 feet tall",
+         "A normal seat belt"
+        ]
+       ]
+      },
+      "after": "Look at the age and at the height. The scale matters only for the smallest ones."
+     },
+     "mistake": {
+      "wrong": "I will be back in two minutes, so my little sister can wait in the car.",
+      "right": "If she is six or younger, she may not stay there alone. A car also gets hot very fast."
+     },
+     "turn": {
+      "q": "Your niece is 4 years old and 3 feet 5 inches tall. Where does she ride?",
+      "options": [
+       {
+        "t": "On the front seat with a normal belt.",
+        "why": "She is much too small for a normal belt, and children ride in the rear."
+       },
+       {
+        "t": "On the rear seat in a child restraint.",
+        "why": "Right. She is under 8, and she is under 4 feet 9 inches."
+       },
+       {
+        "t": "On the rear seat with a normal belt.",
+        "why": "The rear seat is right, but the belt does not fit her yet."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Under 8 or under 4 feet 9: restraint in the rear."
+    },
+    {
+     "id": "trouble",
+     "heading": "When something goes wrong",
+     "idea": [
+      "A tire can burst while you drive. This is a blowout. Hold the wheel with both hands, and slowly take your foot off the gas. Do not brake suddenly.",
+      "Sometimes your wheels leave the paved road. Hold the wheel firmly, and take your foot off the gas. Brake gently, look for traffic, and steer back carefully.",
+      "Does your car break down on the freeway? Pull over to the right shoulder. Call 511, or use a call box.",
+      "Then stay in the car with your seat belt on until help comes.",
+      "The worst place to break down is on railroad tracks. Is a train coming? Get out, and run away from the tracks.",
+      "Run diagonally in the direction that the train comes from. Then call 911."
+     ],
+     "terms": [
+      [
+       "Blowout",
+       "a tire bursts while you drive"
+      ],
+      [
+       "511",
+       "the phone number for help and news about the road"
+      ],
+      [
+       "Diagonally",
+       "at a slant, away from the tracks and toward the train's side"
+      ]
+     ],
+     "picture": "Why toward the train? It pushes the car and all its pieces forward. So behind the hit, you are safe.",
+     "example": {
+      "say": "Your car stands on the tracks. A train comes from the north.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Tracks run up and down. A train comes from the top. A car stands on the tracks. An arrow goes from the car to the upper right, away from the tracks.\"><rect width=\"360\" height=\"200\" rx=\"12\" fill=\"#eef4f7\"/><g stroke=\"#7a5c45\" stroke-width=\"7\"><path d=\"M92 14h56M92 38h56M92 62h56M92 86h56M92 110h56M92 134h56M92 158h56M92 182h56\"/></g><g stroke=\"#56626b\" stroke-width=\"5\"><path d=\"M104 0v200M136 0v200\"/></g><rect x=\"98\" y=\"2\" width=\"44\" height=\"58\" rx=\"8\" fill=\"#c0392b\"/><path d=\"M120 66v26m-9-9l9 10l9-10\" stroke=\"#c0392b\" stroke-width=\"5\" fill=\"none\"/><rect x=\"92\" y=\"128\" width=\"56\" height=\"30\" rx=\"8\" fill=\"#1f8a86\"/><path d=\"M160 134L262 62m-20 0h20v20\" stroke=\"#1d6b46\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#22333f\"><text x=\"154\" y=\"34\">Train</text><text x=\"24\" y=\"149\">Your car</text><text x=\"272\" y=\"60\">You run</text><text x=\"272\" y=\"80\">here</text></g></svg>"
+      },
+      "after": "You get away from the tracks, and you also move toward the side where the train comes from."
+     },
+     "mistake": {
+      "wrong": "My car broke down, so I walk along the freeway to get help.",
+      "right": "Walking next to fast cars is very dangerous. Call 511, and stay in the car with your belt on."
+     },
+     "turn": {
+      "q": "You look at the radio for a second, and your right wheels roll onto the gravel beside the road. What do you do first?",
+      "options": [
+       {
+        "t": "Pull the wheel to the left at once.",
+        "why": "A sudden turn can throw you into the other lane."
+       },
+       {
+        "t": "Hold the wheel, and get off the gas.",
+        "why": "Right. Then brake gently, look for traffic, and steer back."
+       },
+       {
+        "t": "Brake hard until the car has stopped.",
+        "why": "On gravel, hard braking makes you slide. Brake gently."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Hold firmly, slow down gently, think, then move."
+    },
+    {
+     "id": "phone",
+     "heading": "Phones and other things that distract you",
+     "idea": [
+      "Distracted means that your mind or your eyes are not on the road.",
+      "It is against the law to drive with a phone in your hand.",
+      "Do not write or read messages while you drive.",
+      "Set up your music and your map before you start. If you need the phone, stop in a safe place first."
+     ],
+     "terms": [
+      [
+       "Distracted",
+       "your eyes or your mind are not on the road"
+      ],
+      [
+       "Handheld",
+       "you hold it in your hand"
+      ]
+     ],
+     "picture": "At 55 miles per hour, five seconds with your eyes on a phone is like driving across a football field with a bag over your head.",
+     "example": {
+      "say": "Eva's phone buzzes twice while she drives. She lets it buzz. Two minutes later she stops at a gas station and reads it.",
+      "after": "It was only a photo of a dog. It could wait."
+     },
+     "mistake": {
+      "wrong": "I only hold the phone to look at the map.",
+      "right": "In your hand is in your hand. Put it in a holder, and set the map before you drive."
+     },
+     "turn": {
+      "q": "You drive alone, and you don't know the way. Your map app is still closed. What is the best thing to do?",
+      "options": [
+       {
+        "t": "Open it at the next red light, quickly.",
+        "why": "At a red light you are still in traffic. Your eyes and hands are needed."
+       },
+       {
+        "t": "Hold it up high, so you see the road too.",
+        "why": "Driving with a phone in your hand is against the law."
+       },
+       {
+        "t": "Stop in a safe place, and set it there.",
+        "why": "Right. After that, both hands and both eyes are free."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Set it, then drive."
     }
    ],
    "quiz": [
     {
-     "q": "How far ahead should you scan the road?",
+     "q": "How far ahead should your eyes look while you drive?",
      "options": [
-      "At least 10 seconds ahead",
-      "At least 1 second",
       "At least 3 seconds",
-      "Only to the next car"
-     ],
-     "answer": 0,
-     "why": "Keep your eyes moving and scan the road at least 10 seconds ahead of your vehicle.",
-     "ref": "Section 8: Be Aware of Your Surroundings"
-    },
-    {
-     "q": "You pass the sign the car ahead just passed before you finish counting three seconds. What does this mean?",
-     "options": [
-      "You are following too closely",
-      "You are at a safe distance",
-      "You are going too slowly",
-      "You can pass safely"
-     ],
-     "answer": 0,
-     "why": "If you pass the same point before you finish counting three seconds, you are following too closely.",
-     "ref": "Section 8: Be Aware of Your Surroundings"
-    },
-    {
-     "q": "At night an oncoming driver's headlights are very bright. What should you do?",
-     "options": [
-      "Look toward the right edge of your lane",
-      "Look directly at the lights",
-      "Turn on your high beams",
-      "Close one eye and brake hard"
-     ],
-     "answer": 0,
-     "why": "Do not look directly into oncoming headlights; look toward the right edge of your lane.",
-     "ref": "Section 8: Understand the Road Conditions"
-    },
-    {
-     "q": "You start to skid on ice. Which is correct?",
-     "options": [
-      "Brake hard",
-      "Steer opposite the skid",
-      "Speed up to regain traction",
-      "Slowly take your foot off the accelerator, do not brake, and steer in the direction of the skid"
-     ],
-     "answer": 3,
-     "why": "Follow these steps: remove foot from accelerator, no brakes, steer in the direction of the skid, try to get a wheel on dry pavement.",
-     "ref": "Section 8: Understand the Road Conditions"
-    },
-    {
-     "q": "By how much should you reduce your speed on a wet road?",
-     "options": [
-      "1 to 2 mph",
-      "5 to 10 mph",
-      "15 to 20 mph",
-      "Half"
+      "At least 10 seconds",
+      "At least 5 full seconds",
+      "At least 1 second"
      ],
      "answer": 1,
-     "why": "Wet road: reduce your speed by 5 to 10 mph. Packed snow: by half. Ice: to no more than 5 mph.",
-     "ref": "Section 8: Understand the Road Conditions"
+     "why": "Look at least 10 seconds ahead. Three seconds is the space to the car in front of you.",
+     "ref": "Section 8: Be Aware of Your Surroundings"
     },
     {
-     "q": "Your car begins to hydroplane. What should you do?",
+     "q": "You count after the car ahead passes a bridge. You reach the bridge when you say two. What does that mean?",
      "options": [
-      "Slow down gradually and do not use the brakes",
-      "Brake hard",
-      "Turn sharply",
-      "Speed up"
+      "You are too close",
+      "You have enough space",
+      "You drive too slowly",
+      "You may pass it now"
      ],
      "answer": 0,
-     "why": "Sudden braking may cause you to lose control.",
+     "why": "You must be able to count to three. At two, you are following too closely.",
+     "ref": "Section 8: Be Aware of Your Surroundings"
+    },
+    {
+     "q": "The headlights of another car blind you on a country road. Where do you look?",
+     "options": [
+      "At the middle of the other car",
+      "At the lines in the middle",
+      "At your mirror on the left side",
+      "At the right edge of your lane"
+     ],
+     "answer": 3,
+     "why": "Look at the right edge of your lane, and watch the car from the corner of your eye.",
      "ref": "Section 8: Understand the Road Conditions"
     },
     {
-     "q": "Which child must be secured in a child restraint system in a rear seat?",
+     "q": "Your car slides on an icy curve. What do you do with the pedals?",
      "options": [
-      "Any child under 16",
-      "A child over 8 who is 5 feet tall",
-      "A child under 8 years old, or less than 4 feet 9 inches tall",
-      "Only babies"
+      "Brake gently, and stay off the gas pedal",
+      "Give a little gas to pull it out",
+      "Slowly get off the gas, no brake",
+      "Press the brake and the gas together"
      ],
      "answer": 2,
-     "why": "Children under 8 or less than 4 feet 9 inches tall go in a child passenger restraint system in a rear seat (with limited exceptions).",
+     "why": "Slowly take your foot off the gas, and do not brake. Then steer in the direction of the skid.",
+     "ref": "Section 8: Understand the Road Conditions"
+    },
+    {
+     "q": "The road is dry, and you drive 50. Now it gets wet. How fast should you go?",
+     "options": [
+      "40 to 45",
+      "45 to 50",
+      "25 to 30",
+      "15 to 20"
+     ],
+     "answer": 0,
+     "why": "On a wet road, go 5 to 10 slower. Half as fast is for packed snow.",
+     "ref": "Section 8: Understand the Road Conditions"
+    },
+    {
+     "q": "Snow lies on the road, and cars have pressed it flat. Dry, you would drive 40. What is right now?",
+     "options": [
+      "35",
+      "30",
+      "20",
+      "5"
+     ],
+     "answer": 2,
+     "why": "On packed snow, drive half as fast. Half of 40 is 20.",
+     "ref": "Section 8: Understand the Road Conditions"
+    },
+    {
+     "q": "How far should you sit from the cover of the air bag?",
+     "options": [
+      "At least 4 inches",
+      "At least 10 inches",
+      "At least 16 inches",
+      "At least 24 inches"
+     ],
+     "answer": 1,
+     "why": "At least 10 inches. Closer than that, the air bag can hurt you when it comes out.",
      "ref": "Section 8: Protect Yourself and Your Passengers"
     },
     {
-     "q": "You have a tire blowout. What should you do?",
+     "q": "Which child must ride in a child restraint?",
      "options": [
-      "Brake hard immediately",
-      "Take your foot off the accelerator abruptly",
-      "Let go of the wheel",
-      "Hold the wheel with both hands and gradually release the accelerator"
+      "One who is 11 and 5 feet 1 inch tall",
+      "One who is 9 and 4 feet 11 inches tall",
+      "One who is 12 and 5 feet 2 inches tall",
+      "One who is 6 and 3 feet 10 inches tall"
      ],
      "answer": 3,
-     "why": "Suddenly braking or abruptly removing your foot from the accelerator can cause loss of control.",
+     "why": "This child is under 8 and also under 4 feet 9 inches. The other three are past both limits.",
+     "ref": "Section 8: Protect Yourself and Your Passengers"
+    },
+    {
+     "q": "One of your tires bursts at 60 miles per hour. What do you do?",
+     "options": [
+      "Hold the wheel, and brake hard at once",
+      "Hold the wheel, and slowly get off the gas",
+      "Turn to the shoulder as fast as you can",
+      "Lift your foot off the gas very quickly"
+     ],
+     "answer": 1,
+     "why": "Both hands on the wheel, and slowly off the gas. Sudden moves can make you lose control.",
      "ref": "Section 8: Know How to Handle Emergencies"
+    },
+    {
+     "q": "Which of these is against the law while you drive?",
+     "options": [
+      "A phone that is in your hand",
+      "A phone that sits in a holder",
+      "A radio that plays quiet music",
+      "A map that talks to you"
+     ],
+     "answer": 0,
+     "why": "It is against the law to drive with a phone in your hand.",
+     "ref": "Section 8: Do Not Drive Distracted"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-8.webp",
+    "alt": "A small teal car follows a gray car on a snowy mountain road and leaves a big space. A yellow sign warns of ice.",
+    "text": "Bad weather is not the problem. Driving as if the weather were good is the problem."
+   },
+   "scenario": {
+    "title": "Grandma's cabin",
+    "setup": [
+     "It is Saturday, and your grandma turns 80. The whole family meets at her cabin in the mountains. You drive up with your mother. The birthday cake stands on her knees.",
+     "At home it rains a little. Up in the mountains it snows. The road is new for you, and it will be dark before you are there."
+    ],
+    "needs": "What the trip needs",
+    "picture": {
+     "src": "img/pic/permit-8-story.webp",
+     "alt": "At dusk, a small teal car drives in light snow on a mountain road toward a bridge with rails."
+    },
+    "steps": [
+     {
+      "happened": "You drive on a highway with one lane each way. The rain gets stronger, and the road is wet now.",
+      "see": [
+       "The sign says 55.",
+       "You can see far ahead.",
+       "The car in front of you is two seconds away."
+      ],
+      "need": "You need enough time to stop on a wet road.",
+      "ask": "What do you change?",
+      "options": [
+       {
+        "t": "Go 5 to 10 slower, and make the space bigger.",
+        "why": "A wet road needs less speed. And two seconds is less than the three that you need."
+       },
+       {
+        "t": "Keep the 55, but make the space a bit bigger.",
+        "why": "More space is good. But on a wet road you also go 5 to 10 slower."
+       },
+       {
+        "t": "Go 5 to 10 slower, and keep the space as it is.",
+        "why": "The speed is right. But two seconds is too close, and you need at least three."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The road goes up. The rain turns into snow, and cars have pressed it flat. A bridge comes next.",
+      "see": [
+       "The road has packed snow on it.",
+       "The bridge looks dark and shiny.",
+       "You drive 25 now."
+      ],
+      "need": "The car must not start to slide.",
+      "ask": "What do you expect on the bridge?",
+      "options": [
+       {
+        "t": "Less snow, so I can go a little faster.",
+        "why": "Dark and shiny is not dry. It can be ice."
+       },
+       {
+        "t": "The same road as here, so I keep my 25.",
+        "why": "Bridges freeze first, because cold air is above and below them."
+       },
+       {
+        "t": "Ice, so I slow down to 5 before I get there.",
+        "why": "Bridges freeze before other roads. On ice, no more than 5 is safe."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "After the bridge, you drive around a curve. The back of the car slides to the right.",
+      "see": [
+       "The road is icy.",
+       "No other car is near.",
+       "Your mother holds the cake tightly."
+      ],
+      "need": "You must get the car under control.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Off the gas, no brake, and steer to the left.",
+        "why": "The pedals are right. But the back slides right, so you steer right."
+       },
+       {
+        "t": "Off the gas, no brake, and steer to the right.",
+        "why": "Off the gas, no brake, and turn the wheel in the direction of the skid."
+       },
+       {
+        "t": "Brake gently, and hold the wheel straight.",
+        "why": "On ice, braking makes the slide worse, and the wheel must follow the skid."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "It is dark now, and fog lies in the valley. You see only two or three car lengths of the road.",
+      "see": [
+       "The cabin is still 20 minutes away.",
+       "A big empty parking lot is on the right.",
+       "Nobody is behind you."
+      ],
+      "need": "It is so thick that you can't drive safely any more.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Turn into the lot, and wait with flashers on.",
+        "why": "When it is too thick to drive, get off the road, and use your emergency flashers."
+       },
+       {
+        "t": "Drive on slowly, with your high beams on.",
+        "why": "The fog throws the strong light back at you. And it is too thick to drive at all."
+       },
+       {
+        "t": "Stop in your lane, and wait with flashers on.",
+        "why": "The next car would hit you from behind. Get off the road first."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Half an hour later, the air is clear, and you drive on. A car comes around the bend with its high beams on.",
+      "see": [
+       "The light hurts your eyes.",
+       "The road is narrow, but both cars fit.",
+       "A snow wall is on the right side."
+      ],
+      "need": "You must stay in your lane until the car is gone.",
+      "ask": "How do you do that?",
+      "options": [
+       {
+        "t": "Look at the snow wall far outside of the road.",
+        "why": "You drive where you look. Your eyes belong on the edge of your own lane."
+       },
+       {
+        "t": "Turn on your own high beams until it is gone.",
+        "why": "Then neither of you can see on a narrow road."
+       },
+       {
+        "t": "Look at the right edge of your lane, and go on.",
+        "why": "The edge shows you the way, and the bright light is not in the middle of your eyes."
+       }
+      ],
+      "answer": 2
+     }
+    ],
+    "end": "You are the last ones at the cabin, and everybody claps. The cake has one small dent on the side. Grandma eats that piece first. She says that a cake that comes through the snow tastes best."
+   }
   },
   {
    "id": 9,

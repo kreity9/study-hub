@@ -1,0 +1,227 @@
+[
+ [
+  "10 seconds ahead",
+  "space",
+  "Look at the road at least 10 seconds ahead of you."
+ ],
+ [
+  "Three seconds",
+  "space",
+  "Leave three seconds to the car in front of you."
+ ],
+ [
+  "Three-second test",
+  "space",
+  "Do you reach the sign before you finish? Then you are too close."
+ ],
+ [
+  "Tailgater",
+  "space",
+  "Keep your speed, and stay in your lane. Merge to the right when it is safe."
+ ],
+ [
+  "Blind spots",
+  "space",
+  "Turn your head and look over your shoulder before you change lanes, turn, back up or open your door."
+ ],
+ [
+  "Only the head",
+  "space",
+  "Turn only your head."
+ ],
+ [
+  "High beams",
+  "night",
+  "At night, use high beams on open country roads and on dark city streets."
+ ],
+ [
+  "Dim, rain",
+  "night",
+  "Make them low again when a car comes toward you. In rain, use low beams."
+ ],
+ [
+  "Right edge",
+  "night",
+  "Look at the right edge of your lane. Watch the other car from the corner of your eye."
+ ],
+ [
+  "No high beams back",
+  "night",
+  "Do not turn on your own high beams to get back at the other driver."
+ ],
+ [
+  "Bright place",
+  "night",
+  "Drive slowly until your eyes get used to the dark."
+ ],
+ [
+  "One light",
+  "night",
+  "Drive as far to the right as you can."
+ ],
+ [
+  "Sun",
+  "night",
+  "Keep the windshield clean, wear polarized sunglasses, and leave space around you."
+ ],
+ [
+  "Skid: pedals",
+  "skid",
+  "Slowly take your foot off the gas pedal, and do not brake."
+ ],
+ [
+  "Skid: steer",
+  "skid",
+  "Then turn the steering wheel in the direction of the skid. Try to get a wheel on dry road."
+ ],
+ [
+  "Locked wheel skid",
+  "skid",
+  "It happens when you brake too hard and go too fast."
+ ],
+ [
+  "ABS",
+  "skid",
+  "With ABS on all four wheels, press the brake pedal firmly."
+ ],
+ [
+  "Wet 5 to 10",
+  "wet",
+  "Drive 5 to 10 miles per hour slower on a wet road."
+ ],
+ [
+  "Snow half, ice 5",
+  "wet",
+  "On packed snow, drive half as fast. On ice, drive no faster than 5."
+ ],
+ [
+  "First rain",
+  "wet",
+  "Oil and dust on the road mix with water, and that is very slippery."
+ ],
+ [
+  "100 feet, 30",
+  "wet",
+  "Can you see only 100 feet or less? Then more than 30 miles per hour is not safe."
+ ],
+ [
+  "Hydroplaning",
+  "wet",
+  "Slow down little by little, and do not brake."
+ ],
+ [
+  "Test brakes",
+  "wet",
+  "Test your brakes afterwards."
+ ],
+ [
+  "Bridges",
+  "wet",
+  "Bridges freeze first"
+ ],
+ [
+  "Wind",
+  "fog",
+  "In strong wind, slow down and hold the wheel firmly. Do not use cruise control."
+ ],
+ [
+  "Postpone",
+  "fog",
+  "In thick fog or smoke, wait with your trip if you can."
+ ],
+ [
+  "Fog driving",
+  "fog",
+  "Go slowly, use low beams, and leave more space."
+ ],
+ [
+  "Not only parking or fog lights",
+  "fog",
+  "Never use only parking lights or only fog lights. Do not change lanes or pass if you do not have to."
+ ],
+ [
+  "Pull off",
+  "fog",
+  "Pull off the road, and turn on your emergency flashers."
+ ],
+ [
+  "Traffic break",
+  "fog",
+  "Then turn on your flashers, and slow down to the speed of the police car. Do not pass it."
+ ],
+ [
+  "Belts",
+  "belt",
+  "You and everybody in your car must wear a seat belt."
+ ],
+ [
+  "Under 16",
+  "belt",
+  "Is a passenger under 16 without a belt? Then the driver can get the ticket."
+ ],
+ [
+  "Lap belt",
+  "belt",
+  "Wear it low and tight across your hips."
+ ],
+ [
+  "Harness",
+  "belt",
+  "It goes across your shoulder and chest"
+ ],
+ [
+  "10 inches",
+  "belt",
+  "Sit at least 10 inches away from its cover."
+ ],
+ [
+  "Rear-facing",
+  "child",
+  "under 2 years old, under 40 pounds and under 3 feet 4 inches"
+ ],
+ [
+  "Restraint",
+  "child",
+  "A child under 8 years old, or under 4 feet 9 inches tall, rides in one on the rear seat."
+ ],
+ [
+  "Belt later",
+  "child",
+  "A child who is 8 or older, or at least 4 feet 9 inches tall, may use a normal seat belt."
+ ],
+ [
+  "Six or younger",
+  "child",
+  "Never leave a child alone in a car who is six years old or younger."
+ ],
+ [
+  "Blowout",
+  "trouble",
+  "Hold the wheel with both hands, and slowly take your foot off the gas. Do not brake suddenly."
+ ],
+ [
+  "Off the pavement",
+  "trouble",
+  "Brake gently, look for traffic, and steer back carefully."
+ ],
+ [
+  "Disabled",
+  "trouble",
+  "Pull over to the right shoulder. Call 511, or use a call box."
+ ],
+ [
+  "Stay inside",
+  "trouble",
+  "Then stay in the car with your seat belt on until help comes."
+ ],
+ [
+  "Tracks",
+  "trouble",
+  "Run diagonally in the direction that the train comes from. Then call 911."
+ ],
+ [
+  "Handheld",
+  "phone",
+  "It is against the law to drive with a phone in your hand."
+ ]
+]

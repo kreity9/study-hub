@@ -1,0 +1,57 @@
+{
+ "match": {
+  "Traction": "skid",
+  "Hydroplaning": "wet",
+  "Tailgater": "space",
+  "Glare": "night",
+  "ABS": "skid",
+  "Booster": "child",
+  "Blowout": "trouble"
+ },
+ "sort": [
+  "fog",
+  "fog",
+  "wet",
+  "night",
+  "wet",
+  "fog",
+  "night",
+  "fog"
+ ],
+ "decide": [
+  "trouble",
+  "trouble",
+  "child",
+  "phone"
+ ],
+ "quiz": [
+  "space",
+  "space",
+  "night",
+  "skid",
+  "wet",
+  "wet",
+  "belt",
+  "child",
+  "trouble",
+  "phone"
+ ],
+ "scenario": [
+  [
+   "wet",
+   "space"
+  ],
+  [
+   "wet"
+  ],
+  [
+   "skid"
+  ],
+  [
+   "fog"
+  ],
+  [
+   "night"
+  ]
+ ]
+}

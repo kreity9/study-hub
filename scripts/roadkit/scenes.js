@@ -199,3 +199,23 @@ SCENES["7-story"] = () => { ground(420, 420, 0, 0, -.06, M.snow); const h = 3.6;
   house(29, -13, 0, 9, 7, 0xe6dcc2, 0x2e5f8f); house(42, -13.4, 0, 9, 7, 0x8fa88f, 0x9c4a35); for (const [x, z, s] of [[-13, -12, 1.8], [21, -12, 1.5], [20, 11, 1.7], [28, 10, 1.4], [35.5, -14, 1.7], [8, 13, 1.6]]) pine(x, z, s); banks(-50, 60, 5.7, [[tx - 5.6, tx + 3]]); banks(-50, 60, -5.7, [[-1.5, 11], [tx - 3, tx + 5.6]]);
   for (let i = 0; i < 40; i++) pine(mix(-50, 90), mix(-32, -52), mix(1.4, 2.4)); for (let i = 0; i < 22; i++) pine(mix(26, 100), mix(16, 44), mix(1.3, 2.1)); hill(90, -120, 100, 36, 110); hill(170, 20, 90, 30, 90); hill(-30, -150, 90, 28, 70);
   return { cam: [-10.4, 5, 10], look: [8, .9, -1.4], fov: 41, lights: [] }; };
+const flakes = (n, x0, x1, z0, z1, y1) => { place(0, 0); for (let i = 0; i < n; i++) put("snow", new THREE.SphereGeometry(mix(.025, .05), 6, 5), mix(x0, x1), mix(.6, y1), mix(z0, z1)); };
+SCENES["8"] = () => { ground(420, 420, 0, 0, -.06, M.snow); const h = 3.9; road(h, { lines: YY, walks: false });
+  // snow on the road, with two dark wheel tracks in each lane
+  place(0, 0); for (const [z, w] of [[-3.55, .8], [-1.95, .8], [-.42, .5], [.42, .5], [1.95, .8], [3.55, .8]]) box("snow", 0, .012, z, 160, .03, w, 0xeef4f8);
+  auto("me", -4.4, 1.95, "E"); auto("gray", 12.5, 1.95, "E"); auto("red", 40, -1.95, "W");
+  place(6.6, h + 2.3, -PI / 2 + .35, 0); cyl("metal", 0, 1.35, 0, .05, .05, 2.7, 0x7b858b); box("matte", 0, 2.6, .05, 1.16, 1.16, .05, 0x15181b, 0, 0, PI / 4); box("matte", 0, 2.6, .07, 1.08, 1.08, .05, 0xf7d21a, 0, 0, PI / 4); sign("ICY", 1.15, .56, "#f7d21a", "#15181b", 0, 2.6, .105, 0, "Arial,sans-serif");
+  banks(-60, 80, 5.1, [[5.4, 7.8]]); banks(-60, 80, -5.1); for (let i = 0; i < 40; i++) pine(mix(-30, 90), mix(-9.5, -19), mix(1.3, 2.2)); for (let i = 0; i < 16; i++) pine(mix(12, 100), mix(10, 34), mix(1.4, 2.3));
+  for (const [x, z, k] of [[-2, -8.5, 1.2], [11, -8, .8], [15, 8.4, 1]]) rock(x, .2, z, k); hill(20, -80, 60, 34, 90); hill(110, -70, 70, 44, 90); hill(140, 60, 70, 34, 90); hill(-50, -90, 60, 26, 70);
+  return { cam: [-13, 5.6, 9.4], look: [4.6, .6, .3], fov: 42, lights: [], sky: ["#DFE8EE", "#C3D2DD", "#9FB6C6"] }; };
+SCENES["8-story"] = () => { const h = 3.7, a = 6, b = 24; ground(200, 420, a - 100, 0, -.06, M.snow); ground(240, 420, b + 120, 0, -.06, M.snow); road(h, { lines: YY, walks: false });
+  // the river lies in a cut under the bridge
+  place(0, 0); box("slab", (a + b) / 2, -4.4, 0, b - a + 2, .2, 400, 0x5f86a0); for (const [x, s] of [[a, 1], [b, -1]]) { box("slab", x - s * .5, -2.3, 0, 1, 4.4, 400, 0xb9c6cf); for (let i = 0; i < 34; i++) { const q = mix(.5, 1.1); rock(x + s * mix(.3, 1.6), -4.2, mix(-60, 40), q); }; }
+  place(0, 0); box("slab", (a + b) / 2, -.5, 0, b - a + 1, .9, h * 2 + 1.4, 0x8d959a); for (const x of [a + 5, b - 5]) box("slab", x, -2.6, 0, .9, 3.6, h * 2, 0x848c91);
+  for (const z of [-h - .5, h + .5]) { for (let x = a; x <= b; x += 1.5) box("metal", x, .5, z, .12, 1.0, .12, 0x4c5a62); for (const y of [.55, .95]) box("metal", (a + b) / 2, y, z, b - a + .4, .1, .1, 0x4c5a62); box("snow", (a + b) / 2, 1.03, z, b - a, .06, .14, 0xf4f9ff); }
+  for (const z of [-3.4, -1.85, 1.85, 3.4]) { box("snow", -35, .012, z, 80, .03, .6, 0xeef4f8); box("snow", 64, .012, z, 80, .03, .6, 0xeef4f8); }
+  auto("me", -3.6, 1.85, "E"); beams(-3.6, 1.85, "E", 60);
+  banks(-60, a - 1, 5, []); banks(-60, a - 1, -5, []); banks(b + 1, 90, 5, []); banks(b + 1, 90, -5, []);
+  for (let i = 0; i < 26; i++) pine(mix(-40, a - 5), mix(-10, -36), mix(1.3, 2.4)); for (let i = 0; i < 40; i++) pine(mix(b + 5, 110), mix(-10, -46), mix(1.4, 2.6)); for (let i = 0; i < 26; i++) pine(mix(b + 5, 110), mix(10, 40), mix(1.3, 2.4));
+  hill(-20, -100, 70, 40, 80); hill(110, -80, 80, 50, 110); hill(170, 40, 80, 40, 90); flakes(420, -12, 30, -10, 12, 9);
+  return { cam: [-13, 7.4, 13.5], look: [8.4, 1.0, -2.4], fov: 42, night: true, fill: 2.6, sun: 1.4, sky: ["#F0A878", "#8C8BB8", "#38508A"], lights }; };

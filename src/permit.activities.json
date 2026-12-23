@@ -1144,5 +1144,169 @@
     }
    ]
   }
+ },
+ "8": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "Traction",
+     "How well the tires hold on to the road"
+    ],
+    [
+     "Hydroplaning",
+     "The tires ride on top of water"
+    ],
+    [
+     "Tailgater",
+     "A driver who follows too closely"
+    ],
+    [
+     "Glare",
+     "Light that is so bright that you can't see"
+    ],
+    [
+     "ABS",
+     "It keeps the wheels from locking when you brake"
+    ],
+    [
+     "Booster",
+     "It lifts a child, so that the belt fits"
+    ],
+    [
+     "Blowout",
+     "A tire bursts while you drive"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Does it help or make it worse?",
+   "intro": "Each card shows a problem and what the driver does. Put it in the right group.",
+   "groups": [
+    "It helps",
+    "It makes it worse"
+   ],
+   "items": [
+    {
+     "t": "A thick white cloud lies over the road. The driver turns on the low beams.",
+     "g": 0,
+     "why": "Low beams shine down on the road, so you can see the lines."
+    },
+    {
+     "t": "Strong wind shakes the car. The driver slows down and holds the wheel tightly.",
+     "g": 0,
+     "why": "That is what you should do in strong wind."
+    },
+    {
+     "t": "The street is under water. After it, the driver tests the brakes.",
+     "g": 0,
+     "why": "Wet brakes may not work well. Test them before you need them."
+    },
+    {
+     "t": "The low sun shines in the driver's eyes. She puts on polarized sunglasses.",
+     "g": 0,
+     "why": "They block the bright reflections. A clean windshield helps too."
+    },
+    {
+     "t": "The first drops of rain fall. The driver keeps the same speed.",
+     "g": 1,
+     "why": "The first rain mixes with oil and dust. That is when the road is very slippery."
+    },
+    {
+     "t": "The wind pushes a tall van. The driver sets the cruise control to 65.",
+     "g": 1,
+     "why": "Do not use cruise control in strong wind. You must control the speed yourself."
+    },
+    {
+     "t": "It is dark, and it rains hard. The driver turns on the high beams.",
+     "g": 1,
+     "why": "In rain you need low beams. The drops throw the strong light back at you."
+    },
+    {
+     "t": "Smoke from a fire crosses the road. The driver turns on only the parking lights.",
+     "g": 1,
+     "why": "Parking lights alone are never enough. Use low beams."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "Smoke comes out of your engine on the freeway. You roll onto a wide right shoulder, and you stop.",
+     "options": [
+      {
+       "t": "Get out, and wave at the cars for help.",
+       "why": "You stand next to fast traffic. The shoulder is wide, so the car is the safer place."
+      },
+      {
+       "t": "Call 511, and wait inside, belt on.",
+       "why": "The shoulder is wide, so the car with your belt on is the safest place."
+      },
+      {
+       "t": "Walk back to the last exit for a tow truck.",
+       "why": "Never walk along the freeway. Call 511 or use the call box."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Your engine dies on railroad tracks. The lights flash, and you hear a train from the left.",
+     "options": [
+      {
+       "t": "Try to start the engine one more time.",
+       "why": "You may have only seconds. A car can be replaced."
+      },
+      {
+       "t": "Get out, and run down the tracks to the right.",
+       "why": "The train goes that way too, and it pushes the car there."
+      },
+      {
+       "t": "Get out, run off the tracks and to the left.",
+       "why": "Away from the tracks, on a slant toward the train's side. The pieces fly the other way."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You stop at a store for one minute. Your cousin, who is 5, sleeps in the back seat.",
+     "options": [
+      {
+       "t": "Wake her up, and take her with you.",
+       "why": "A child of six or younger may never stay alone in a car."
+      },
+      {
+       "t": "Leave her there, but lock all of the doors.",
+       "why": "Locked doors do not help. She may not be alone, and the car can get hot."
+      },
+      {
+       "t": "Leave her there, but open a window for air.",
+       "why": "She may not stay alone, with or without a window."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Your best friend calls while you drive. The phone lies on the seat next to you, and you have no holder.",
+     "options": [
+      {
+       "t": "Pick it up, and say that you will call back.",
+       "why": "Then the phone is in your hand. That is against the law, even for a short call."
+      },
+      {
+       "t": "Let it ring, and call back when you have parked.",
+       "why": "Nothing is so important that it can't wait until you have parked."
+      },
+      {
+       "t": "Turn on the speaker, and hold it on your knee.",
+       "why": "You still hold it, and you look down."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  }
  }
 }
