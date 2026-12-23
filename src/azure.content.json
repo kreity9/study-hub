@@ -156,44 +156,354 @@
    ],
    "lesson": [
     {
+     "id": "rent",
      "heading": "Cloud = renting, not buying",
      "label": "VERIFIED",
-     "text": "Cloud computing means using computing power, storage, networking and software over the internet instead of owning the machines. A provider such as Microsoft builds and runs the datacenters. You pay for the IT resources you use, and if you use nothing this month, you pay nothing. Microsoft calls this the consumption-based model.",
+     "idea": [
+      "Cloud computing means you use computing power, storage, networking and software over the internet. You do not own the machines.",
+      "A provider builds and runs the datacenters. Microsoft is the provider for Azure.",
+      "You pay for the IT resources you use. IT means information technology, so computers and everything around them.",
+      "This is called the consumption-based model. If you use nothing this month, you pay nothing."
+     ],
      "terms": [
       [
        "Datacenter",
        "a building full of servers, power, cooling and network gear"
       ],
       [
+       "Server",
+       "a computer that does work for other computers"
+      ],
+      [
        "Consumption-based model",
        "you pay for what you use, not for the hardware behind it"
       ]
      ],
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Old way</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">buy servers</text><text x=\"100.66666666666667\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">wait, then run them</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Cloud way</text><text x=\"300.0\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">rent over the</text><text x=\"300.0\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">internet</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">The bill</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">follows what</text><text x=\"499.33333333333337\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">you use</text></svg>"
+     "picture": "You want to play golf today, but you own no clubs. The pro shop hands you a set. You play, you pay for the round, and you give the clubs back.",
+     "example": {
+      "say": "A golf teacher runs a small website on Azure. Follow three months.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Month",
+        "What the teacher used",
+        "What the teacher pays for"
+       ],
+       "rows": [
+        [
+         "May",
+         "The website, all month",
+         "That month of use"
+        ],
+        [
+         "June",
+         "The website and extra storage",
+         "Both"
+        ],
+        [
+         "July",
+         "Nothing. All of it was deleted.",
+         "Nothing"
+        ]
+       ]
+      },
+      "after": "Nobody had to buy a machine in May or sell one in July."
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Tap each one. Who owns the machine, and what do you pay for?",
+      "picks": [
+       {
+        "label": "A server in your closet",
+        "after": "You own it. You paid for all of it on the first day, even for the nights when nobody uses it."
+       },
+       {
+        "label": "A server in Azure",
+        "after": "Microsoft owns it. You pay while you use it, and you can stop."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "In the cloud there are no real computers.",
+      "right": "There are real servers in real datacenters. They belong to the provider, and you rent time on them."
+     },
+     "turn": {
+      "q": "A friend deletes everything in Azure and uses nothing for a month. What happens to that month's bill?",
+      "options": [
+       {
+        "t": "It stays the same, because the servers are still there.",
+        "why": "The servers are Microsoft's. Your friend pays for use, not for the hardware."
+       },
+       {
+        "t": "It goes down to nothing, because nothing was used.",
+        "why": "Right. Pay for what you use also means no use, no charge."
+       },
+       {
+        "t": "It goes up, because Microsoft has to store the servers.",
+        "why": "Microsoft runs the datacenter for everyone. That is not added to your friend's bill."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The pro shop owns the clubs. You pay for the round you play."
     },
     {
-     "heading": "CapEx vs OpEx",
+     "id": "capex",
+     "heading": "CapEx and OpEx: two ways to spend",
      "label": "VERIFIED",
-     "text": "Capital expenditure (CapEx) is a big one-time spend on physical things, like buying servers. Operational expenditure (OpEx) is spending on services over time, like signing up for cloud services. Cloud computing falls under OpEx because it runs on the consumption-based model. That makes it easier to start small and stop when you are done.",
-     "golf": "Buying your own set of clubs is CapEx: a big cost up front. Renting clubs at the pro shop each round is OpEx: you pay each time you play."
+     "idea": [
+      "Companies put their spending into two groups. The names sound hard, but the idea is simple.",
+      "CapEx is short for capital expenditure. It is one big payment at the start for physical things, like servers.",
+      "OpEx is short for operational expenditure. It is money you spend on services over time.",
+      "Cloud spending counts as OpEx, because of the consumption-based model.",
+      "That makes it easier to start small, and to stop when you are done."
+     ],
+     "terms": [
+      [
+       "CapEx",
+       "a big one-time payment for things you own"
+      ],
+      [
+       "OpEx",
+       "paying for a service over time"
+      ]
+     ],
+     "picture": "One player buys a full set of clubs on day one. That is CapEx. Another player rents clubs at the pro shop each round. That is OpEx.",
+     "example": {
+      "say": "Two golf shops both need a server. The prices are made up.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "Shop A buys: CapEx",
+         "Pays $5,000 on the first day. The server is theirs, busy or not."
+        ],
+        [
+         "Shop B rents: OpEx",
+         "Pays about $90 a month for what it uses. It can stop next month."
+        ]
+       ],
+       "cap": "Made-up prices, only to show the shape of the spending."
+      }
+     },
+     "mistake": {
+      "wrong": "OpEx always means that you pay less.",
+      "right": "OpEx only tells you how you pay: over time, for a service. The total can be lower or higher."
+     },
+     "turn": {
+      "q": "A driving range wants to test an online booking page for two months. It may stop after that. Which way of paying fits?",
+      "options": [
+       {
+        "t": "OpEx: pay for the service during the two months.",
+        "why": "Right. A short test fits spending that can start small and stop."
+       },
+       {
+        "t": "CapEx: buy a server, because the test is short.",
+        "why": "The payment comes on day one. After two months they still own a server they may not need."
+       },
+       {
+        "t": "CapEx: buy two servers, in case the test works.",
+        "why": "That is even more money at the start, before they know anything."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Buying the clubs is CapEx. Renting them each round is OpEx."
     },
     {
-     "heading": "Public, private and hybrid",
+     "id": "models",
+     "heading": "Public, private and hybrid clouds",
      "label": "VERIFIED",
-     "text": "A public cloud is built and run by a cloud provider, and anyone can buy its services. A private cloud is used by a single organization; it gives more control but costs more, and the owner must buy and maintain the hardware. A hybrid cloud connects public and private clouds, so you choose where each app runs. Multicloud means using two or more public cloud providers, and Azure Arc helps manage all of these from one place.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"100.66666666666667\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Public</text><text x=\"100.66666666666667\" y=\"140\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">provider runs it</text><text x=\"100.66666666666667\" y=\"164\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">anyone can buy</text><path d=\"M193 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M207 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"209\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"300.0\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Private</text><text x=\"300.0\" y=\"140\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">one organization</text><text x=\"300.0\" y=\"164\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">more control</text><path d=\"M393 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M407 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"409\" y=\"60\" width=\"181\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"499.33333333333337\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Hybrid</text><text x=\"499.33333333333337\" y=\"140\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">both, connected</text><text x=\"499.33333333333337\" y=\"165\" font-size=\"19\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">you choose</text></svg>"
+     "idea": [
+      "There are three main ways to set up a cloud.",
+      "A public cloud is built and run by a provider. Anyone can buy services on it. Azure is one.",
+      "A private cloud is used by one organization only. It gives more control, but it costs more. The owner buys and looks after the hardware.",
+      "A hybrid cloud connects a public cloud and a private one. You choose where each app runs.",
+      "Multicloud means you use two or more public providers. A tool called Azure Arc helps you manage all of it from one place."
+     ],
+     "terms": [
+      [
+       "Public cloud",
+       "run by a provider, open to every customer"
+      ],
+      [
+       "Private cloud",
+       "used by one organization only"
+      ],
+      [
+       "Hybrid cloud",
+       "public and private, connected"
+      ],
+      [
+       "Multicloud",
+       "two or more public providers"
+      ]
+     ],
+     "picture": "A public course is open to everyone who pays. A private club has its own course, and it pays for all the mowing. Some members play both, and pick the course that fits the day.",
+     "example": {
+      "say": "Look at the three side by side.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Kind",
+        "Who uses it",
+        "Who looks after the hardware"
+       ],
+       "rows": [
+        [
+         "Public",
+         "Anyone can buy services",
+         "The provider"
+        ],
+        [
+         "Private",
+         "One organization",
+         "The owner"
+        ],
+        [
+         "Hybrid",
+         "One organization, in both places",
+         "The provider for the public part, the owner for the private part"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "Hybrid means you use Azure and another public cloud.",
+      "right": "That is multicloud. Hybrid means a public cloud connected with a private one."
+     },
+     "turn": {
+      "q": "A club runs its door system on its own servers. Its website runs in Azure, and the two are connected. What is this?",
+      "options": [
+       {
+        "t": "Multicloud",
+        "why": "That needs two or more public providers. Here there is only one, Azure."
+       },
+       {
+        "t": "Private cloud",
+        "why": "The door system fits that, but the website is on Azure, which is public."
+       },
+       {
+        "t": "Hybrid cloud",
+        "why": "Right. A private part and a public part, connected."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Public course, private club, or a member who plays both."
     },
     {
-     "heading": "Shared responsibility",
+     "id": "shared",
+     "heading": "Shared responsibility: who looks after what",
      "label": "VERIFIED",
-     "text": "In the cloud, the job of keeping things secure is split between you and Microsoft. For every cloud type, you keep your data, your configurations, and your identities and users. Microsoft always looks after the physical hosts, the physical network and the physical datacenter. The rows in the middle, like the operating system and network controls, move to Microsoft as you go from IaaS to PaaS to SaaS.",
-     "caption": "From Microsoft's shared responsibility matrix (5 of its 10 rows).",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><text x=\"241.66666666666669\" y=\"26\" font-size=\"21\" font-weight=\"800\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">IaaS</text><text x=\"385.00000000000006\" y=\"26\" font-size=\"21\" font-weight=\"800\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">PaaS</text><text x=\"528.3333333333334\" y=\"26\" font-size=\"21\" font-weight=\"800\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">SaaS</text><text x=\"6\" y=\"65.0\" font-size=\"19\" font-weight=\"700\" fill=\"#F2F6EF\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Your data</text><rect x=\"173\" y=\"38\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"241.66666666666669\" y=\"65.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><rect x=\"316\" y=\"38\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"385.00000000000006\" y=\"65.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><rect x=\"460\" y=\"38\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"528.3333333333334\" y=\"65.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><text x=\"6\" y=\"109.0\" font-size=\"19\" font-weight=\"700\" fill=\"#F2F6EF\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Applications</text><rect x=\"173\" y=\"82\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"241.66666666666669\" y=\"109.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><rect x=\"316\" y=\"82\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#AEB8C2\" opacity=\"0.9\"/><text x=\"385.00000000000006\" y=\"109.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Shared</text><rect x=\"460\" y=\"82\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#AEB8C2\" opacity=\"0.9\"/><text x=\"528.3333333333334\" y=\"109.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Shared</text><text x=\"6\" y=\"153.0\" font-size=\"19\" font-weight=\"700\" fill=\"#F2F6EF\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Network ctrls</text><rect x=\"173\" y=\"126\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"241.66666666666669\" y=\"153.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><rect x=\"316\" y=\"126\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#AEB8C2\" opacity=\"0.9\"/><text x=\"385.00000000000006\" y=\"153.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Shared</text><rect x=\"460\" y=\"126\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"528.3333333333334\" y=\"153.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text><text x=\"6\" y=\"197.0\" font-size=\"19\" font-weight=\"700\" fill=\"#F2F6EF\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Operating sys</text><rect x=\"173\" y=\"170\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#E8CF9C\" opacity=\"0.9\"/><text x=\"241.66666666666669\" y=\"197.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">You</text><rect x=\"316\" y=\"170\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"385.00000000000006\" y=\"197.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text><rect x=\"460\" y=\"170\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"528.3333333333334\" y=\"197.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text><text x=\"6\" y=\"241.0\" font-size=\"19\" font-weight=\"700\" fill=\"#F2F6EF\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Physical host</text><rect x=\"173\" y=\"214\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"241.66666666666669\" y=\"241.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text><rect x=\"316\" y=\"214\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"385.00000000000006\" y=\"241.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text><rect x=\"460\" y=\"214\" width=\"137\" height=\"40\" rx=\"6\" fill=\"#9BE15D\" opacity=\"0.9\"/><text x=\"528.3333333333334\" y=\"241.0\" font-size=\"19\" font-weight=\"800\" fill=\"#0c1a0f\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Microsoft</text></svg>"
+     "idea": [
+      "In the cloud, some jobs are yours and some are Microsoft's. This is called shared responsibility.",
+      "Some jobs are always yours: your data, your configurations, and your identities and users. A configuration is a setting. An identity is an account that can sign in.",
+      "Some jobs are always Microsoft's: the physical hosts, the physical network and the physical datacenter. A host is the real machine.",
+      "The jobs in the middle depend on what you rent. There are three kinds, called IaaS, PaaS and SaaS. The next part explains them.",
+      "From IaaS to PaaS to SaaS, more and more jobs move to Microsoft."
+     ],
+     "terms": [
+      [
+       "Shared responsibility",
+       "the list of who looks after what"
+      ],
+      [
+       "Identity",
+       "an account that can sign in"
+      ],
+      [
+       "Physical host",
+       "the real machine in the datacenter"
+      ]
+     ],
+     "picture": "The club mows the grass and fixes the carts. You still look after your own swing, and you keep your own locker key safe.",
+     "example": {
+      "say": "This is part of Microsoft's own list. Read one row from left to right.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Job",
+        "IaaS",
+        "PaaS",
+        "SaaS"
+       ],
+       "rows": [
+        [
+         "Your data",
+         "You",
+         "You",
+         "You"
+        ],
+        [
+         "Applications",
+         "You",
+         "Shared",
+         "Shared"
+        ],
+        [
+         "Network controls",
+         "You",
+         "Shared",
+         "Microsoft"
+        ],
+        [
+         "Operating system",
+         "You",
+         "Microsoft",
+         "Microsoft"
+        ],
+        [
+         "Client devices",
+         "You",
+         "You",
+         "Shared"
+        ],
+        [
+         "Physical host",
+         "Microsoft",
+         "Microsoft",
+         "Microsoft"
+        ]
+       ],
+       "cap": "Six rows of Microsoft's list. Client devices are the laptops and phones people use."
+      },
+      "after": "The first row never changes. The last row never changes either."
+     },
+     "mistake": {
+      "wrong": "With SaaS, Microsoft looks after everything.",
+      "right": "Your data, your settings and your users stay yours, even with SaaS."
+     },
+     "turn": {
+      "q": "A fan breaks in one of Microsoft's servers. Your app runs on it. Whose job is the repair?",
+      "options": [
+       {
+        "t": "Yours, because it is your app on that server.",
+        "why": "The app is yours to care for. The machine under it is not."
+       },
+       {
+        "t": "Microsoft's, because it is a physical host.",
+        "why": "Right. The physical parts are Microsoft's job for all three kinds."
+       },
+       {
+        "t": "It depends on the kind: IaaS, PaaS or SaaS.",
+        "why": "The middle rows depend on that. The physical host is in the last row, and it never changes."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The club looks after the course. Your locker key is always yours."
     },
     {
+     "id": "types",
      "heading": "IaaS, PaaS, SaaS and serverless",
      "label": "VERIFIED",
-     "text": "Infrastructure as a service (IaaS): you rent virtual machines and manage the operating system and apps, for example Azure Virtual Machines. Platform as a service (PaaS): you deploy your app without managing VMs or operating systems, for example Azure App Service or Azure SQL Database. Software as a service (SaaS): you use a ready-made app, like Microsoft 365. Serverless (like Azure Functions) runs your code only when an event happens, so you do not manage any servers.",
+     "idea": [
+      "IaaS is short for infrastructure as a service. You rent virtual machines. You look after the operating system and your apps. Example: Azure Virtual Machines.",
+      "PaaS is short for platform as a service. You bring your app. You do not look after a virtual machine or an operating system. Examples: Azure App Service and Azure SQL Database.",
+      "SaaS is short for software as a service. You use a finished app that someone else made. Example: Microsoft 365.",
+      "Serverless is a way to run code only when something happens. That something is called an event. Example: Azure Functions."
+     ],
      "terms": [
       [
        "Virtual machine (VM)",
@@ -202,13 +512,186 @@
       [
        "Operating system (OS)",
        "the base software of a computer, like Windows or Linux"
+      ],
+      [
+       "Event",
+       "something that happens, like a new file or a click"
+      ],
+      [
+       "IaaS",
+       "rent VMs, and look after the OS yourself"
+      ],
+      [
+       "PaaS",
+       "bring your app, and leave the OS to Microsoft"
+      ],
+      [
+       "SaaS",
+       "use a finished app"
+      ],
+      [
+       "Serverless",
+       "code that runs only when an event happens"
       ]
-     ]
+     ],
+     "picture": "With IaaS you rent an empty locker room and set up everything. With PaaS the room is ready, and you bring your clubs. With SaaS you walk in and play on the golf simulator.",
+     "example": {
+      "say": "A golf coach wants to send a thank-you email after each booking. Watch what serverless does.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Nothing happens",
+         "No booking, so no code runs."
+        ],
+        [
+         "An event",
+         "Someone books a lesson."
+        ],
+        [
+         "The code runs",
+         "It sends one email."
+        ],
+        [
+         "Quiet again",
+         "The code stops until the next booking."
+        ]
+       ]
+      }
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "You want to send email for your club. Tap all three ways and see what is left for you to do.",
+      "picks": [
+       {
+        "label": "IaaS",
+        "show": [
+         "You rent a virtual machine."
+        ],
+        "after": "You install the mail program, and you update the operating system."
+       },
+       {
+        "label": "PaaS",
+        "show": [
+         "You write your own mail app and upload it."
+        ],
+        "after": "You look after the app. Microsoft looks after the operating system."
+       },
+       {
+        "label": "SaaS",
+        "show": [
+         "You sign in to a finished mail app."
+        ],
+        "after": "You start to write. Your emails and your users are still yours to protect."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "PaaS means I do not have to look after my app.",
+      "right": "Your app is still partly your job. PaaS takes away the work on the VM and the operating system."
+     },
+     "turn": {
+      "q": "A club has its own app. Nobody there wants to update Windows or Linux. Which kind fits?",
+      "options": [
+       {
+        "t": "IaaS, so they can rent a virtual machine.",
+        "why": "Then the operating system on that machine is their job, updates too."
+       },
+       {
+        "t": "SaaS, so they can use a finished app.",
+        "why": "A finished app is made by someone else. They want to run their own."
+       },
+       {
+        "t": "PaaS, so they bring the app and nothing else.",
+        "why": "Right. The app is theirs, and Microsoft looks after the operating system."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Empty room, ready room, or just press play."
     },
     {
+     "id": "why",
      "heading": "Why companies move to the cloud",
      "label": "VERIFIED",
-     "text": "The AZ-900 outline lists these benefits: high availability (apps stay up) and scalability (add or remove power as demand changes); reliability and predictability (plan performance and cost); security and governance (tools and rules built in); and manageability (manage through a web portal, command line or code). Remember: cloud does not make you safe automatically. Your data and accounts are still yours to protect."
+     "idea": [
+      "The AZ-900 exam has a list of cloud benefits. Here they are in plain words.",
+      "High availability: your apps stay up. Scalability: you add power when it gets busy, and remove it when it gets quiet.",
+      "Reliability and predictability: you can plan how fast your app will be and what it will cost.",
+      "Security and governance: tools and rules are built in. Governance means rules that everybody in the company has to follow.",
+      "Manageability: you control everything from a web page, from typed commands, or from code.",
+      "The cloud does not make you safe by itself. Your data and your accounts are still yours to protect."
+     ],
+     "terms": [
+      [
+       "High availability",
+       "your apps stay up"
+      ],
+      [
+       "Scalability",
+       "add or remove power when the need changes"
+      ],
+      [
+       "Governance",
+       "rules that everybody has to follow"
+      ],
+      [
+       "Manageability",
+       "many ways to control your resources"
+      ]
+     ],
+     "picture": "On tournament day the club puts out more carts. On Monday they go back in the shed. Nobody wants forty carts on a quiet day.",
+     "example": {
+      "say": "Match each problem with the benefit that helps.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Problem",
+        "Benefit"
+       ],
+       "rows": [
+        [
+         "The app has to stay up at night",
+         "High availability"
+        ],
+        [
+         "Ten times more visitors on Saturday",
+         "Scalability"
+        ],
+        [
+         "The boss wants to plan next month's cost",
+         "Predictability"
+        ],
+        [
+         "Every team has to follow the same rules",
+         "Governance"
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "We moved to Azure, so now we are safe.",
+      "right": "Azure gives you tools for safety. You still choose who can sign in and what they can see."
+     },
+     "turn": {
+      "q": "A shop's app needs more power every December and less in January. Which benefit is that?",
+      "options": [
+       {
+        "t": "Scalability",
+        "why": "Right. Power goes up and down with the need."
+       },
+       {
+        "t": "Governance",
+        "why": "That is about rules that all teams follow."
+       },
+       {
+        "t": "Manageability",
+        "why": "That is about how you control things: web page, commands or code."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "More carts on tournament day. Back in the shed on Monday."
     }
    ],
    "widget": {
@@ -305,118 +788,263 @@
      ],
      "tip": "Notice the top three rows never change: data, settings and identities are always yours.",
      "source": "Source: Microsoft Learn, Shared responsibility in the cloud (VERIFIED)."
-    }
+    },
+    "tries": [
+     "Choose IaaS and sort the operating system row. Then choose SaaS and sort it again. Who has the job now?",
+     "Find the three rows that say You in every kind.",
+     "Before you start with PaaS, guess which rows are Shared."
+    ]
    },
    "scenario": {
-    "title": "The bakery moving to the cloud",
-    "setup": "Your cousin runs a bakery with an old server in the back room. It holds orders and the website. She asks you to help her move to Azure.",
+    "title": "The bakery moves to the cloud",
+    "setup": [
+     "Rosa owns a small bakery. The golf club next door orders two hundred rolls for every tournament. The orders come in over her website.",
+     "The website runs on an old server in the back room, next to the flour. Last Saturday the server stopped, and the orders were lost. Rosa asks you for help."
+    ],
+    "needs": "Rosa wants a website that works on busy days. She has little money to spend today, and nobody in the shop is a computer expert.",
+    "picture": {
+     "src": "img/pic/azure-1-story.webp",
+     "alt": "A bakery back room with an old computer server on a shelf next to flour bags, and a laptop on a table"
+    },
     "steps": [
      {
-      "situation": "She asks: 'If I move to the cloud, is security now 100% Microsoft's job?'",
+      "happened": "A shop offers Rosa a new server for $4,000. She shows you the paper and asks what you think.",
+      "see": [
+       "She can't pay $4,000 this month.",
+       "She does not know how big the website will get.",
+       "She wants to be able to stop."
+      ],
+      "need": "Rosa wants to start small, without a big payment now.",
+      "ask": "What do you tell her?",
       "options": [
        {
-        "text": "No. Microsoft secures the datacenter and hardware, but her data, accounts and settings are always her job.",
-        "best": true,
-        "feedback": "Right. That is the shared responsibility model."
+        "t": "Buy the new server, and use it for the next few years.",
+        "why": "That is CapEx: the whole price on day one. She can't pay that, and she can't undo it if she wants to stop."
        },
        {
-        "text": "Yes, the cloud provider handles all security.",
-        "best": false,
-        "feedback": "Data, identities and configurations always stay with the customer."
+        "t": "Rent from a cloud provider, and pay for what she uses.",
+        "why": "This is OpEx. She starts small, pays over time, and can stop when she wants."
        },
        {
-        "text": "Only if she pays for the most expensive plan.",
-        "best": false,
-        "feedback": "No plan moves your data and accounts to Microsoft's side."
+        "t": "Buy two used servers, and keep one of them as a spare.",
+        "why": "Used servers cost less, but it is still a payment at the start, and she has to look after two old machines."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "She wants a simple online order form and does not want to patch an operating system ever again.",
+      "happened": "Rosa likes the idea. Then she points at a second program on the old server. It controls the big oven.",
+      "see": [
+       "The oven program has to stay on a server in the shop.",
+       "The website can run anywhere.",
+       "The website has to read the oven times."
+      ],
+      "need": "The two programs run in different places, and they have to talk to each other.",
+      "ask": "Which setup fits?",
       "options": [
        {
-        "text": "Rent a virtual machine and install everything herself (IaaS).",
-        "best": false,
-        "feedback": "With IaaS she still patches the OS, which she wants to avoid."
+        "t": "Run both on Azure, and turn off the server in the shop.",
+        "why": "The oven program has to stay in the shop, so it can't move."
        },
        {
-        "text": "Use a platform service like Azure App Service (PaaS) or a ready-made SaaS shop.",
-        "best": true,
-        "feedback": "PaaS and SaaS move the OS to Microsoft, so no patching for her."
+        "t": "Run both in the shop, on hardware only the bakery uses.",
+        "why": "Then she has to buy and look after the hardware for the website too. That is what she wants to stop."
        },
        {
-        "text": "Buy a second server for the back room.",
-        "best": false,
-        "feedback": "That is more CapEx and more patching, the opposite of her goal."
+        "t": "Run the website on Azure, linked to the shop server.",
+        "why": "This is hybrid. Each program runs where it fits, and the two places are connected."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "Her accountant asks how the cloud bill works compared with buying a new server.",
+      "happened": "Now the website needs a home on Azure. A friend wrote it for Rosa, and she wants to keep it.",
+      "see": [
+       "The website is her own app.",
+       "Nobody in the shop can update an operating system.",
+       "The friend can upload new versions of the app."
+      ],
+      "need": "She keeps her own app, and she never has to touch an operating system.",
+      "ask": "What do you choose?",
       "options": [
        {
-        "text": "It is OpEx: she pays for what she uses each month instead of a big upfront CapEx purchase.",
-        "best": true,
-        "feedback": "Correct, cloud runs on the consumption-based model."
+        "t": "Azure App Service, and upload the website to it.",
+        "why": "This is PaaS. Rosa brings the app, and Microsoft looks after the operating system."
        },
        {
-        "text": "It is CapEx because the servers are expensive.",
-        "best": false,
-        "feedback": "She never buys the servers. Microsoft does; she rents."
+        "t": "An Azure VM, and install the website on it.",
+        "why": "The website would run, but the operating system on a VM is Rosa's job. Nobody there can do it."
        },
        {
-        "text": "It is free forever once she signs up.",
-        "best": false,
-        "feedback": "Some services have free amounts, but normal use is billed."
+        "t": "A finished shop app, and close her own website.",
+        "why": "SaaS would mean no operating system work either, but she wants to keep the website she has."
        }
-      ]
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The website runs well. Then Rosa sees a strange order list. A helper who left in March can still sign in.",
+      "see": [
+       "The helper's account still works.",
+       "The account can open the customer list.",
+       "Rosa thinks Microsoft takes care of that now."
+      ],
+      "need": "The old helper must not see the customers any more.",
+      "ask": "Who has to act?",
+      "options": [
+       {
+        "t": "Microsoft, because the website runs on its service.",
+        "why": "Microsoft looks after the operating system and the machines. It does not know who left the bakery."
+       },
+       {
+        "t": "Rosa, because the accounts are always her job.",
+        "why": "Data, settings, and users stay with the customer in IaaS, PaaS and SaaS. Rosa removes the account."
+       },
+       {
+        "t": "Nobody, because a datacenter has locks and guards.",
+        "why": "Guards stop people at the door. The helper signs in over the internet with a real account."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Next week is the biggest tournament of the year. Rosa expects ten times more orders for three days.",
+      "see": [
+       "On a normal day the website is fast enough.",
+       "After the three days, it will be quiet again.",
+       "Rosa looks at every bill."
+      ],
+      "need": "The website stays fast for three days, and the bill goes back to normal after that.",
+      "ask": "What is your plan?",
+      "options": [
+       {
+        "t": "Leave the power as it is, and ask people to try later.",
+        "why": "The bill stays low, but the website gets slow when it matters most."
+       },
+       {
+        "t": "Add power now, and keep it for the rest of the year.",
+        "why": "The three days go well. After that she pays every month for power she does not use."
+       },
+       {
+        "t": "Add power for the three days, then take it away.",
+        "why": "This is scalability. The power follows the need, and so does the bill."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "The rolls arrive on time, and the oven never noticed a thing. You chose how Rosa pays, where each program runs, what kind of service fits, and whose job the accounts are."
    },
    "quiz": [
     {
-     "q": "Which responsibility stays with the customer in IaaS, PaaS AND SaaS?",
+     "q": "Which sentence describes cloud computing best?",
      "options": [
-      "The physical datacenter",
-      "The operating system",
-      "Customer data and identities",
-      "The physical network"
-     ],
-     "answer": 2,
-     "why": "Data, configurations and identities are always the customer's job."
-    },
-    {
-     "q": "A company pays a monthly cloud bill based on how much it used. What kind of spending is this?",
-     "options": [
-      "Operational expenditure (OpEx)",
-      "Capital expenditure (CapEx)",
-      "A one-time license",
-      "Hardware depreciation"
-     ],
-     "answer": 0,
-     "why": "Paying over time for services is OpEx; the cloud uses the consumption-based model."
-    },
-    {
-     "q": "Which cloud model connects a private cloud with a public cloud so apps can run in either?",
-     "options": [
-      "Public",
-      "Hybrid",
-      "Private",
-      "Serverless"
+      "You buy servers and keep them in a room at work",
+      "You use IT resources over the internet and pay for the use",
+      "You copy your files to a disk and lock it in a safe place",
+      "You share one computer with everyone in the office"
      ],
      "answer": 1,
-     "why": "Hybrid cloud uses both public and private clouds, connected together."
+     "why": "Cloud computing is renting: resources over the internet, and you pay for what you use."
     },
     {
-     "q": "You deploy your code and Microsoft manages the operating system. Which service type is this?",
+     "q": "What does the consumption-based model charge you for?",
      "options": [
-      "IaaS",
-      "On-premises",
-      "SaaS",
-      "PaaS"
+      "The number of people in your company",
+      "The price of the servers in the datacenter",
+      "One fixed price that everybody pays",
+      "The resources that you have used"
      ],
      "answer": 3,
-     "why": "In PaaS you bring the app; Microsoft manages the OS and platform."
+     "why": "You pay for what you use, not for the hardware behind it."
+    },
+    {
+     "q": "A hospital spends $80,000 in one day on servers for its basement. What is that called?",
+     "options": [
+      "CapEx",
+      "OpEx",
+      "Multicloud",
+      "Serverless"
+     ],
+     "answer": 0,
+     "why": "One big payment at the start for physical things is CapEx."
+    },
+    {
+     "q": "Why does cloud spending count as OpEx?",
+     "options": [
+      "Because it is always cheaper than a server",
+      "Because it is paid once, on the first day",
+      "Because you pay for a service over time",
+      "Because the provider pays it for you"
+     ],
+     "answer": 2,
+     "why": "OpEx is spending on services over time. It says nothing about cheap or expensive."
+    },
+    {
+     "q": "What is true about a private cloud?",
+     "options": [
+      "Any customer can buy services on it",
+      "One organization uses it and cares for the hardware",
+      "Two public providers share the hardware for it",
+      "It costs less than a public cloud, with less control"
+     ],
+     "answer": 1,
+     "why": "A private cloud gives one organization more control. It also costs more, and the owner looks after the hardware."
+    },
+    {
+     "q": "A company uses Azure and one more public provider. Which tool helps it manage both from one place?",
+     "options": [
+      "Azure Functions",
+      "Azure SQL Database",
+      "Azure Arc",
+      "Microsoft 365"
+     ],
+     "answer": 2,
+     "why": "Two public providers is multicloud. Azure Arc helps to manage it from one place."
+    },
+    {
+     "q": "You rent a VM in Azure (IaaS). A new Windows update comes out. Who installs it?",
+     "options": [
+      "You",
+      "Microsoft",
+      "You and Microsoft share it",
+      "Nobody has to"
+     ],
+     "answer": 0,
+     "why": "With IaaS the operating system is your job. It moves to Microsoft with PaaS and SaaS."
+    },
+    {
+     "q": "Which job is yours with IaaS, with PaaS and also with SaaS?",
+     "options": [
+      "Network controls",
+      "Physical network",
+      "Operating system",
+      "Users and their accounts"
+     ],
+     "answer": 3,
+     "why": "Data, configurations, and identities and users stay yours in every kind."
+    },
+    {
+     "q": "A small program should run only when a customer uploads a picture. Which service is made for that?",
+     "options": [
+      "Azure Virtual Machines",
+      "Microsoft 365",
+      "Azure Functions",
+      "Azure Arc"
+     ],
+     "answer": 2,
+     "why": "Azure Functions is serverless. The code runs only when an event happens, here an upload."
+    },
+    {
+     "q": "One server fails at night, and the app still answers. Which benefit is this?",
+     "options": [
+      "High availability",
+      "Scalability",
+      "Predictability",
+      "Manageability"
+     ],
+     "answer": 0,
+     "why": "High availability means your apps stay up. Scalability is about adding or removing power."
     }
    ],
    "recap": {
@@ -446,6 +1074,11 @@
      ]
     ],
     "golf": "Owning clubs = CapEx. Renting clubs = OpEx. Either way, how you swing (your data and accounts) is always on you."
+   },
+   "picture": {
+    "src": "img/pic/azure-1.webp",
+    "alt": "A golf pro shop with sets of rental clubs on the wall and a counter in front",
+    "text": "The pro shop owns the clubs and keeps them in good shape. You pay for the round and give them back. The cloud works the same way with computers."
    }
   },
   {
@@ -461,48 +1094,430 @@
    ],
    "lesson": [
     {
+     "id": "region",
      "heading": "Regions",
      "label": "NOT CONFIRMED",
-     "text": "An Azure region is a geographic area with one or more datacenters, such as East US or West Europe. You pick a region when you create most resources, usually close to your users or where the law says the data must live. Regions are independent of each other.",
-     "golf": "Think of a region as one golf resort in one city. Everything you build there lives at that resort."
+     "idea": [
+      "An Azure region is an area on the map with one or more datacenters. East US and West Europe are regions.",
+      "You pick a region when you create most resources.",
+      "Usually you pick one that is close to your users. Sometimes the law says where the data must live, and then you follow the law.",
+      "Regions are independent of each other. Trouble in one region should not spread to the next."
+     ],
+     "terms": [
+      [
+       "Region",
+       "an area on the map with one or more Azure datacenters"
+      ],
+      [
+       "Independent",
+       "one can stop while the other keeps going"
+      ]
+     ],
+     "picture": "A region is a golf resort in one city. Everything you build there stays at that resort. Players who live next door get there quickly.",
+     "example": {
+      "say": "A club in Paris makes an app for its members. Two questions help to pick the region.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "Where are the users?",
+         "Most of them are in France."
+        ],
+        [
+         "Is there a law about the data?",
+         "The club wants the data to stay in Europe."
+        ],
+        [
+         "Pick",
+         "West Europe is close to them, and it is in Europe."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "My app is in the cloud, so it is everywhere.",
+      "right": "Most resources live in the region you picked. That is a real place with real buildings."
+     },
+     "turn": {
+      "q": "Your players live in the eastern United States. No law says where the data must be. Which region do you try first?",
+      "options": [
+       {
+        "t": "West Europe, because it has a lot of datacenters.",
+        "why": "Big does not help when it is far away. Every click has to cross the ocean."
+       },
+       {
+        "t": "East US, because it is close to the players.",
+        "why": "Right. Close to your users is the usual choice."
+       },
+       {
+        "t": "Both, because one region can't run an app.",
+        "why": "One region can run an app. A second one is a choice, not a must."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "One region is one resort in one city."
     },
     {
+     "id": "zones",
      "heading": "Availability zones",
      "label": "VERIFIED",
-     "text": "Many regions have availability zones: separated groups of datacenters inside one region, each with independent power, cooling and networking. If one zone has an outage, the other zones keep running. Zones are typically several kilometers apart, usually within 100 km, and Microsoft aims for under about 2 ms of round-trip delay between them. A zone-redundant resource is spread across zones by Azure; a zonal resource sits in the one zone you pick.",
-     "golf": "A resort with three separate courses, each with its own clubhouse power and sprinklers. If course 1 floods, play goes on at courses 2 and 3. That only helps if you booked tee times on more than one course.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Region (e.g. East US 2)</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Zone 1: own power, cooling, network</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Datacenter(s)</text></svg>"
+     "idea": [
+      "Many regions have availability zones. A zone is a separate group of datacenters inside one region.",
+      "Each zone has its own power, cooling and networking. If one zone goes down, the other zones keep running.",
+      "Zones are several kilometers apart, and usually less than 100 km. Microsoft aims for less than about 2 ms for a message to go there and back.",
+      "A zone-redundant resource is spread over the zones by Azure. A zonal resource sits in the one zone that you pick."
+     ],
+     "terms": [
+      [
+       "Availability zone",
+       "a separate group of datacenters inside one region"
+      ],
+      [
+       "Outage",
+       "a time when something does not work"
+      ],
+      [
+       "Zone-redundant",
+       "Azure spreads it over several zones"
+      ],
+      [
+       "Zonal",
+       "it sits in one zone that you pick"
+      ],
+      [
+       "ms",
+       "millisecond: a thousandth of a second"
+      ]
+     ],
+     "picture": "One resort has three courses. Each course has its own power and its own sprinklers. If course 1 is under water, people still play on courses 2 and 3.",
+     "example": {
+      "say": "Look at the region in the picture. It has three zones.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Region (e.g. East US 2)</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Zone 1: own power, cooling, network</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Datacenter(s)</text></svg>"
+      },
+      "after": "The zones only help if your app has copies in more than one of them."
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Zone 1 goes down. Tap a plan and see what is left.",
+      "picks": [
+       {
+        "label": "1 copy, zone 1",
+        "after": "Nothing is left. The app is down."
+       },
+       {
+        "label": "2 copies, both in zone 1",
+        "after": "Nothing is left. Both copies were in the same place."
+       },
+       {
+        "label": "2 copies, zones 1 and 2",
+        "after": "The copy in zone 2 keeps going. The app stays up."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "My region has three zones, so my VM is safe.",
+      "right": "One VM sits in one zone. If that zone goes down, the VM goes down too. You need copies in other zones."
+     },
+     "turn": {
+      "q": "Your app has three copies, and all three are in zone 1. Zone 1 loses power. What happens?",
+      "options": [
+       {
+        "t": "The app stops, because all the copies are in zone 1.",
+        "why": "Right. Three copies in one place all stop together."
+       },
+       {
+        "t": "Azure moves the copies to zone 2 at once.",
+        "why": "Zonal resources stay in the zone you picked. Nothing moves by itself."
+       },
+       {
+        "t": "Two copies keep running, because there are three of them.",
+        "why": "The number does not help when all of them hang on the same power."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Book a tee time on more than one course."
     },
     {
+     "id": "pairs",
      "heading": "Region pairs and sovereign regions",
      "label": "VERIFIED",
-     "text": "Microsoft pairs some regions with another region, usually in the same geography (for example East US with West US). Some services, like geo-redundant storage, copy data to the pair, and Azure staggers planned updates across a pair. Many newer regions have no pair and rely on availability zones instead. Pairing does not make you resilient by itself; you still design your own disaster recovery. Sovereign regions are separate Azure clouds for government or legal needs; examples are Azure Government in the US and Azure operated by 21Vianet in China (this example is NOT CONFIRMED on a page read for this course)."
+     "idea": [
+      "Microsoft pairs some regions with a second region. The second one is usually in the same part of the world. East US is paired with West US.",
+      "Some services copy data to the paired region. Geo-redundant storage does this. Azure also does planned updates in the two regions at different times.",
+      "Many newer regions have no pair. They use availability zones instead.",
+      "A pair does not make your app safe by itself. You still plan your own disaster recovery.",
+      "Sovereign regions are separate Azure clouds for governments or special laws."
+     ],
+     "terms": [
+      [
+       "Region pair",
+       "two regions that Microsoft linked"
+      ],
+      [
+       "Disaster recovery",
+       "your plan to get going again after something very bad"
+      ],
+      [
+       "Sovereign region",
+       "a separate Azure cloud for a government or a special law"
+      ]
+     ],
+     "picture": "Two resorts in one country are partners. They never close for repairs in the same week. But if your resort closes, you still have to book the other one yourself.",
+     "notes": [
+      [
+       "Examples",
+       "Azure Government in the US, and Azure run by 21Vianet in China. These examples are NOT CONFIRMED on a page read for this course."
+      ]
+     ],
+     "example": {
+      "say": "A shop keeps its app in East US only. East US has a pair, West US. Then all of East US goes down.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "The pair exists",
+         "Microsoft linked East US and West US."
+        ],
+        [
+         "The app does not move",
+         "Nobody made a copy in West US."
+        ],
+        [
+         "The shop is closed",
+         "A plan was missing: a second copy, and a way to switch to it."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "My region has a pair, so Azure will move my app there.",
+      "right": "The pair is only a link between regions. You decide what gets copied, and how you switch."
+     },
+     "turn": {
+      "q": "A new region has no pair. Can you still build an app there that stays up?",
+      "options": [
+       {
+        "t": "No, every app needs a region pair.",
+        "why": "Many newer regions have no pair at all, and people run apps there."
+       },
+       {
+        "t": "Yes, but only after Microsoft adds a pair for it.",
+        "why": "You do not need to wait. The region has another tool."
+       },
+       {
+        "t": "Yes, with copies in several availability zones.",
+        "why": "Right. Regions without a pair use zones instead."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Partner resorts help each other. You still make the booking."
     },
     {
+     "id": "groups",
      "heading": "Resources and resource groups",
      "label": "VERIFIED",
-     "text": "A resource is one thing you create in Azure: a VM, a virtual network, a storage account. A resource group is a container that holds related resources for one solution, so you can manage, secure and delete them together. Each resource belongs to exactly one resource group.",
+     "idea": [
+      "A resource is one thing that you create in Azure. A VM, a virtual network and a storage account are resources.",
+      "A resource group is a container. It holds resources that belong together, for one project.",
+      "You can manage, protect and delete the whole group together.",
+      "Each resource is in exactly one resource group."
+     ],
      "terms": [
       [
        "Resource",
-       "one item you create, like a VM"
+       "one thing you create, like a VM"
       ],
       [
        "Resource group",
-       "a folder-like container for related resources"
+       "a container for resources that belong together"
       ]
-     ]
+     ],
+     "picture": "A golf bag holds everything for one player: clubs, balls and a glove. Pick up the bag and you have it all. One club can't be in two bags.",
+     "example": {
+      "say": "This is the resource group for a small booking app.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "In the group",
+        "What it is"
+       ],
+       "rows": [
+        [
+         "booking-vm",
+         "The computer that runs the app"
+        ],
+        [
+         "booking-net",
+         "The network around it"
+        ],
+        [
+         "booking-files",
+         "The storage for pictures"
+        ]
+       ]
+      },
+      "after": "Delete the group, and all three are gone in one step. So look inside before you delete one."
+     },
+     "mistake": {
+      "wrong": "I can put my network in two groups, so both projects have it.",
+      "right": "Each resource is in exactly one group. Two projects can still use it, but it has one home."
+     },
+     "turn": {
+      "q": "You build a small test: one VM and one storage account. Next week you will throw it all away. Where do you put them?",
+      "options": [
+       {
+        "t": "In the group of your biggest project.",
+        "why": "Then you have to pick out the test pieces one by one later."
+       },
+       {
+        "t": "In a new resource group, only for the test.",
+        "why": "Right. Next week you delete one group, and nothing else is touched."
+       },
+       {
+        "t": "In no group, because it is only a test.",
+        "why": "Every resource has to be in one resource group."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "One project, one golf bag."
     },
     {
+     "id": "subs",
      "heading": "Subscriptions and management groups",
      "label": "VERIFIED",
-     "text": "A subscription is a billing and access boundary; Microsoft says it is similar to an AWS account. Management groups sit above subscriptions so a company can apply rules and access to many subscriptions at once, and settings flow down by inheritance. Every directory has one root management group, and the tree can be up to six levels deep (not counting the root and the subscriptions).",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Management group</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subscription (billing + access)</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource group</text><rect x=\"112\" y=\"114\" width=\"376\" height=\"32\" rx=\"14\" fill=\"#14281a\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"126\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resources: VM, VNet</text></svg>"
+     "idea": [
+      "A subscription is a line around your resources for two things: billing and access. Microsoft says it is similar to an AWS account. AWS is Amazon's cloud.",
+      "Management groups sit above subscriptions. A company uses them to set rules and access for many subscriptions at once.",
+      "Settings flow down. This is called inheritance: what you set at the top also counts for everything below.",
+      "Every directory has one root management group at the top. A directory is the list of a company's users.",
+      "The tree can be up to six levels deep. The root and the subscriptions do not count."
+     ],
+     "terms": [
+      [
+       "Subscription",
+       "a line around resources, for billing and access"
+      ],
+      [
+       "Management group",
+       "sits above subscriptions, for shared rules"
+      ],
+      [
+       "Inheritance",
+       "a setting at the top also counts below"
+      ],
+      [
+       "Root",
+       "the one management group at the very top"
+      ]
+     ],
+     "picture": "A golf company owns five clubs. Head office is the management group. Each club is a subscription with its own bill. A rule from head office counts at every club.",
+     "example": {
+      "say": "Read the ladder from the top to the bottom.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Management group</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subscription (billing + access)</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resource group</text><rect x=\"112\" y=\"114\" width=\"376\" height=\"32\" rx=\"14\" fill=\"#14281a\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"126\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Resources: VM, VNet</text></svg>"
+      },
+      "after": "Management group, subscription, resource group, resource. Each step holds the next one."
+     },
+     "mistake": {
+      "wrong": "A resource group is above a subscription.",
+      "right": "It is the other way around. A subscription holds resource groups."
+     },
+     "turn": {
+      "q": "Head office sets a rule on a management group. Four subscriptions are under it. Where does the rule count?",
+      "options": [
+       {
+        "t": "In all four subscriptions, and in what they hold.",
+        "why": "Right. Settings flow down by inheritance."
+       },
+       {
+        "t": "Only in the management group, not under it.",
+        "why": "A rule there would do nothing. The idea is that it flows down."
+       },
+       {
+        "t": "In the first subscription, until you copy it.",
+        "why": "You don't copy anything. That is why management groups are useful."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Head office, club, golf bag, golf club."
     },
     {
+     "id": "arm",
      "heading": "Azure Resource Manager (ARM)",
      "label": "VERIFIED",
-     "text": "Every create, change or delete request, from the portal, the command line or code, goes through Azure Resource Manager. ARM checks who you are and what you are allowed to do (RBAC), then makes the change. Because everything goes through one front door, rules like Azure Policy and resource locks apply the same way whatever tool you use. You will meet ARM templates and Bicep in Hole 7."
+     "idea": [
+      "You can work with Azure in a web page, with typed commands, or with code.",
+      "Every request to create, change or delete something goes to the same place. It is called Azure Resource Manager, or ARM.",
+      "ARM checks who you are. It checks what you may do. This check uses roles, and it is called RBAC. Then ARM makes the change.",
+      "Everybody goes through this one front door. So rules like Azure Policy and resource locks count for every tool.",
+      "You will meet ARM templates and Bicep in Module 7."
+     ],
+     "terms": [
+      [
+       "Azure Resource Manager (ARM)",
+       "the front door for every change in Azure"
+      ],
+      [
+       "RBAC",
+       "role-based access control: your role says what you may do"
+      ]
+     ],
+     "picture": "Every player checks in at one desk. It does not matter if you came by car, by bus or on foot. The desk looks at your card before you play.",
+     "example": {
+      "say": "Mia types a command to delete a VM. Follow the request.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "The request arrives",
+         "It could also come from the web page. ARM does not mind."
+        ],
+        [
+         "Who is it?",
+         "It is Mia, and she is signed in."
+        ],
+        [
+         "May she do this?",
+         "Her role lets her look, but not delete."
+        ],
+        [
+         "Answer",
+         "No. The VM stays."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "A rule for the web page can be skipped with typed commands.",
+      "right": "Both go through ARM. The same rules count for every tool."
+     },
+     "turn": {
+      "q": "Someone may not delete a database in the web page. Then they try it with a script. What happens?",
+      "options": [
+       {
+        "t": "The script works, because code skips the web page.",
+        "why": "It skips the web page, but not ARM. ARM is behind both."
+       },
+       {
+        "t": "The script works, but Azure sends a warning.",
+        "why": "ARM does not warn and let it pass. It checks the role first."
+       },
+       {
+        "t": "The script is stopped, because ARM checks it too.",
+        "why": "Right. One front door, one check."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "One desk, and everybody checks in there."
     }
    ],
    "widget": {
@@ -605,118 +1620,263 @@
       }
      ],
      "source": "Based on Microsoft Learn: What are Azure availability zones? (VERIFIED). Simplified: real apps also need load balancing and data copies."
-    }
+    },
+    "tries": [
+     "Put two copies in the same zone. Then break that zone. What is left?",
+     "Find a design that stays up when a whole region goes down.",
+     "Before you break something, say out loud which copies will stop."
+    ]
    },
    "scenario": {
-    "title": "The golf club's booking app",
-    "setup": "A golf club runs its tee-time booking app in Azure. Members get angry when it goes down on Saturday mornings.",
+    "title": "The booking app that sleeps on Saturdays",
+    "setup": [
+     "Omar runs a golf club in Virginia. Members book their tee times with an app. An old company built it, and nobody knows much about it.",
+     "On the last two Saturdays the app was down at 7 in the morning. A long line of golfers stood at the desk. Omar gives you the Azure account and a cup of coffee."
+    ],
+    "needs": "Omar wants an app that stays up on Saturdays, a clear bill for each part of the club, and no mess left behind.",
+    "picture": {
+     "src": "img/pic/azure-2-story.webp",
+     "alt": "A golf club front desk with a tablet that shows an empty booking page, and golf bags lined up next to it"
+    },
     "steps": [
      {
-      "situation": "The app runs on one VM in East US 2. What change best protects it from a single zone outage?",
+      "happened": "You look at the app. It runs in West Europe. Members say that it is slow, even on quiet days.",
+      "see": [
+       "All of the members live in Virginia.",
+       "The club has no law about where the data must be.",
+       "The old company was from Europe."
+      ],
+      "need": "The app should answer quickly for the people who use it.",
+      "ask": "What do you change first?",
       "options": [
        {
-        "text": "Run copies in at least two availability zones, behind a load balancer.",
-        "best": true,
-        "feedback": "A resource is resilient to a zone failure when it uses two or more zones."
+        "t": "Move the app to East US, near the members.",
+        "why": "The way from Virginia is much shorter now. Close to the users is the usual choice."
        },
        {
-        "text": "Buy a bigger VM.",
-        "best": false,
-        "feedback": "Bigger is faster, but still one copy in one place."
+        "t": "Keep the app there, and add a second zone.",
+        "why": "A second zone in West Europe is still far away. The app stays slow."
        },
        {
-        "text": "Move it to a region with a pair.",
-        "best": false,
-        "feedback": "Pairing alone gives no automatic high availability."
+        "t": "Keep the app there, and use its paired region.",
+        "why": "Pairs are usually in the same part of the world, so the pair of a European region doesn't help Virginia."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "The finance team wants to see costs per department and stop any team from creating resources in the wrong country.",
+      "happened": "The app is fast now. Then you find out why it stopped on Saturdays. It is one VM, and its zone had a power problem twice.",
+      "see": [
+       "The region has three zones.",
+       "The VM is in zone 2.",
+       "The other zones had no problem."
+      ],
+      "need": "The app has to stay up when one zone goes down.",
+      "ask": "What do you build?",
       "options": [
        {
-        "text": "Put each team's resources in its own resource group or subscription, and apply rules from a management group.",
-        "best": true,
-        "feedback": "Subscriptions and management groups give billing and governance boundaries, inherited downward."
+        "t": "A bigger VM in zone 2, with twice the power.",
+        "why": "A bigger VM still stops when zone 2 has no electricity."
        },
        {
-        "text": "Put everything in one resource group.",
-        "best": false,
-        "feedback": "That mixes all costs and access together."
+        "t": "Two more VMs in zone 2, so there are three.",
+        "why": "Three copies in the same zone all stop at the same moment."
        },
        {
-        "text": "Ask everyone to be careful.",
-        "best": false,
-        "feedback": "Hope is not governance. Use the hierarchy."
+        "t": "A second VM in zone 3, with the same app.",
+        "why": "When zone 2 goes down, zone 3 has its own power and keeps answering."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "The project ends. The club wants to delete the test VM, its disk, network and IP together.",
+      "happened": "Omar opens the bill. The restaurant and the golf shop also use this account, and it is all one long list.",
+      "see": [
+       "The restaurant has its own manager.",
+       "The golf shop has its own manager.",
+       "Each manager wants to see only their own bill."
+      ],
+      "need": "Each part of the club gets its own bill and its own access.",
+      "ask": "How do you split it?",
       "options": [
        {
-        "text": "Delete the resource group that holds them.",
-        "best": true,
-        "feedback": "Resource groups let you manage and delete related resources as one unit."
+        "t": "Give each of them their own resource, with a name.",
+        "why": "A resource is one thing, like a VM. It does not give a manager a bill."
        },
        {
-        "text": "Delete the subscription.",
-        "best": false,
-        "feedback": "That would remove far more than the test project."
+        "t": "Give each of them their own subscription.",
+        "why": "A subscription is a line around resources for billing and access. That is what they asked for."
        },
        {
-        "text": "Delete the region.",
-        "best": false,
-        "feedback": "Customers can't delete regions; they belong to Microsoft."
+        "t": "Give each of them their own availability zone.",
+        "why": "Zones separate buildings and power. The bill would still be one list."
        }
-      ]
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Now there are three subscriptions. Then the shop manager makes a VM in Asia by mistake. Omar wants a rule: only regions in the US.",
+      "see": [
+       "The rule has to count for all three subscriptions.",
+       "Next year there may be five subscriptions.",
+       "Nobody wants to set the rule again and again."
+      ],
+      "need": "One rule, set one time, for everything that is there now and later.",
+      "ask": "Where do you set the rule?",
+      "options": [
+       {
+        "t": "On a management group above the subscriptions.",
+        "why": "The rule flows down to all three. A new subscription in that group gets it too."
+       },
+       {
+        "t": "On the resource group that has the booking app.",
+        "why": "Then the rule only counts there. The shop could still make a VM in Asia."
+       },
+       {
+        "t": "On the VM in Asia, since that is the problem.",
+        "why": "A rule on one VM does not stop the next one."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The old company also left a test project: a VM, a disk, a network and an address. Omar still pays for all four.",
+      "see": [
+       "All four are in the resource group \"test-2024\".",
+       "You looked, and nothing else is in that group.",
+       "The group is in the same subscription as the booking app."
+      ],
+      "need": "All four things go away, and the booking app is not touched.",
+      "ask": "What do you delete?",
+      "options": [
+       {
+        "t": "The VM, since the other parts belong to it.",
+        "why": "The disk, the network and the address can stay behind, and the bill goes on."
+       },
+       {
+        "t": "The subscription, since the test is inside it.",
+        "why": "The booking app is in there too. It would go away with the test."
+       },
+       {
+        "t": "The resource group, since it holds the test.",
+        "why": "One step removes all four, and everything outside the group stays."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "On Saturday at 7 the app answers, and the line at the desk is gone. You used a close region, a second zone, subscriptions for the bills, one rule at the top, and one group to clean up."
    },
    "quiz": [
     {
      "q": "What is an availability zone?",
      "options": [
-      "A separate group of datacenters inside one region with its own power, cooling and networking",
-      "Another name for a region pair",
-      "A resource group in a different country",
-      "A billing account"
-     ],
-     "answer": 0,
-     "why": "Zones are separated datacenter groups inside a region."
-    },
-    {
-     "q": "Which order is correct, from biggest to smallest?",
-     "options": [
-      "Resource group > subscription > management group > resource",
-      "Management group > subscription > resource group > resource",
-      "Subscription > management group > resource > resource group",
-      "Resource > resource group > subscription > management group"
-     ],
-     "answer": 1,
-     "why": "Management groups hold subscriptions, which hold resource groups, which hold resources."
-    },
-    {
-     "q": "Microsoft says an Azure subscription is similar to what in AWS?",
-     "options": [
-      "A VPC",
-      "An S3 bucket",
-      "An AWS account",
-      "An availability zone"
+      "A list of the services in a region",
+      "Two regions that Microsoft has linked",
+      "A separate group of datacenters in a region",
+      "A country where Azure has no datacenter"
      ],
      "answer": 2,
-     "why": "Azure for AWS professionals: 'Azure uses subscriptions, which are similar to AWS accounts.'"
+     "why": "A zone is a separate group of datacenters inside one region, with its own power, cooling and networking."
     },
     {
-     "q": "Does using a paired region automatically give your app disaster recovery?",
+     "q": "Which order is right, from the biggest to the smallest?",
      "options": [
-      "Yes, always",
-      "Yes, but only for VMs",
-      "Only on weekends",
-      "No, you still design your own recovery plan"
+      "Subscription, management group, resource, resource group",
+      "Management group, subscription, resource group, resource",
+      "Management group, resource group, subscription, resource",
+      "Resource group, subscription, management group, resource"
+     ],
+     "answer": 1,
+     "why": "Management groups hold subscriptions. Subscriptions hold resource groups. Resource groups hold resources."
+    },
+    {
+     "q": "Microsoft says a subscription is similar to something in AWS. What is it?",
+     "options": [
+      "An AWS account",
+      "An AWS region",
+      "An S3 bucket",
+      "An EC2 instance"
+     ],
+     "answer": 0,
+     "why": "Both are a line around your resources, for billing and access."
+    },
+    {
+     "q": "Your region has a pair. What do you still have to do yourself?",
+     "options": [
+      "Link the two regions with each other",
+      "Ask Microsoft to update them at different times",
+      "Pay for the buildings in the second region",
+      "Plan how your app recovers after a disaster"
      ],
      "answer": 3,
-     "why": "Microsoft states pairing doesn't automatically provide high availability, disaster recovery or failover."
+     "why": "Microsoft links the regions and plans the updates. Your recovery plan is your own work."
+    },
+    {
+     "q": "How many resource groups can one VM be in at the same time?",
+     "options": [
+      "As many as you like",
+      "One for each zone",
+      "Exactly one",
+      "Two, if they are paired"
+     ],
+     "answer": 2,
+     "why": "Each resource is in exactly one resource group."
+    },
+    {
+     "q": "What does \"zone-redundant\" mean?",
+     "options": [
+      "You pick one zone, and the resource stays there",
+      "Azure spreads it over several zones",
+      "The resource has no zone, so it can't go down",
+      "The resource is copied to a different country"
+     ],
+     "answer": 1,
+     "why": "Zone-redundant means Azure spreads it over zones. A zonal resource sits in one zone that you pick."
+    },
+    {
+     "q": "You type a command to create a storage account. Who checks if you may do that?",
+     "options": [
+      "Azure Resource Manager",
+      "The availability zone",
+      "The region pair",
+      "The storage account"
+     ],
+     "answer": 0,
+     "why": "Every create, change or delete request goes through Azure Resource Manager."
+    },
+    {
+     "q": "Why do people often pick a region that is close to their users?",
+     "options": [
+      "Because far regions have no storage",
+      "Because a close region has more zones",
+      "Because the law always asks for it",
+      "Because the data has a shorter way to go"
+     ],
+     "answer": 3,
+     "why": "A short way means a quick answer. A law about the data can be another reason, but there is not always one."
+    },
+    {
+     "q": "A company has twelve subscriptions. It wants one rule for all of them. Where does it set the rule?",
+     "options": [
+      "On the biggest resource group",
+      "On a management group above them",
+      "On each VM that is running",
+      "On the region they are in"
+     ],
+     "answer": 1,
+     "why": "Settings on a management group flow down to every subscription under it."
+    },
+    {
+     "q": "What is a sovereign region?",
+     "options": [
+      "A region with only one zone",
+      "The first region that a company picks",
+      "A separate cloud for a government",
+      "A region that holds the root management group"
+     ],
+     "answer": 2,
+     "why": "Sovereign regions are separate Azure clouds for governments or special laws."
     }
    ],
    "recap": {
@@ -746,6 +1906,11 @@
      ]
     ],
     "golf": "Region = the resort. Zones = its separate courses. Book on more than one course and a flood on one won't cancel your round."
+   },
+   "picture": {
+    "src": "img/pic/azure-2.webp",
+    "alt": "A golf resort seen from above with three separate courses, each with its own clubhouse",
+    "text": "One resort, three courses. Each course has its own power and water. A region with three availability zones works like this."
    }
   },
   {
@@ -761,33 +1926,385 @@
    ],
    "lesson": [
     {
-     "heading": "Virtual machines (IaaS)",
+     "id": "vm",
+     "heading": "Virtual machines",
      "label": "VERIFIED",
-     "text": "Azure Virtual Machines give you a full computer in the cloud with the operating system you choose. You control everything inside it, so you also patch and look after it. On-demand VMs bill per second used, and you can change the size as your needs change. Use a VM when you need full control, or for old software that expects a normal server.",
-     "golf": "A VM is the full bag of clubs: it can play any shot, but you carry it, clean it and look after it."
+     "idea": [
+      "Compute means the power to run programs. This module shows five ways to get it.",
+      "Azure Virtual Machines give you a full computer in the cloud. You choose the operating system. This is IaaS.",
+      "You control everything inside it. So you also have to update it and look after it.",
+      "You can pay on demand. Then you pay for each second that you use. You can change the size when your needs change.",
+      "Use a VM when you need full control, or for old software that expects a normal server."
+     ],
+     "terms": [
+      [
+       "Compute",
+       "the power to run programs"
+      ],
+      [
+       "Virtual machine (VM)",
+       "a full computer in the cloud, with the OS you choose"
+      ],
+      [
+       "On demand",
+       "you pay for each second you use, with no contract"
+      ]
+     ],
+     "picture": "A VM is the full bag of clubs. It can play any shot. But you carry it, you clean it and you look after it.",
+     "example": {
+      "say": "A golf shop has an accounting program from 2009. It must be installed on Windows, with special settings.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "What it needs",
+         "A normal Windows server, and deep settings."
+        ],
+        [
+         "What fits",
+         "A VM, because the shop controls the operating system."
+        ],
+        [
+         "What comes with it",
+         "The shop has to install the Windows updates."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "A VM is always the best choice, because it can do everything.",
+      "right": "It can do a lot, but you also get the most work. A simple website does not need all that."
+     },
+     "turn": {
+      "q": "You rent a VM. It is slow, because the program needs more memory. What can you do?",
+      "options": [
+       {
+        "t": "Change the VM to a bigger size.",
+        "why": "Right. You can change the size when your needs change."
+       },
+       {
+        "t": "Buy more memory and send it in.",
+        "why": "The real machine is in Microsoft's datacenter. You never touch it."
+       },
+       {
+        "t": "Nothing, because the size is fixed.",
+        "why": "The size of a VM is not fixed. You can change it."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "The full bag plays every shot, and you carry it."
     },
     {
-     "heading": "Many VMs: scale sets, availability sets, desktops",
+     "id": "many",
+     "heading": "Many VMs at once",
      "label": "VERIFIED",
-     "text": "Virtual Machine Scale Sets deploy and manage a group of identical VMs, and the number can grow or shrink automatically. Azure Virtual Desktop gives users Windows desktops and apps that run in Azure, reachable from many devices. Availability sets spread VMs across separate hardware inside a datacenter so one failure or update doesn't stop them all (this last description is NOT CONFIRMED on a page read for this course)."
+     "idea": [
+      "Sometimes one VM is not enough. Azure has three tools for more.",
+      "Virtual Machine Scale Sets run a group of identical VMs. The number can go up and down automatically. That is called autoscale.",
+      "Azure Virtual Desktop gives people a Windows desktop and apps that run in Azure. They can open it from many devices.",
+      "Availability sets put your VMs on separate hardware inside one datacenter. One failure or one update does not stop them all."
+     ],
+     "terms": [
+      [
+       "Scale set",
+       "a group of identical VMs that can grow and shrink"
+      ],
+      [
+       "Autoscale",
+       "adding or removing power automatically"
+      ],
+      [
+       "Azure Virtual Desktop",
+       "a Windows desktop that runs in Azure"
+      ],
+      [
+       "Availability set",
+       "VMs on separate hardware in one datacenter"
+      ]
+     ],
+     "picture": "On a busy day the club opens more ticket desks. All of them look the same. When the line is short, the extra desks close again.",
+     "notes": [
+      [
+       "Availability sets",
+       "What this part says about availability sets is NOT CONFIRMED on a page read for this course."
+      ]
+     ],
+     "example": {
+      "say": "A scale set runs a ticket website. Watch the number of VMs. The numbers are made up.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Time",
+        "Visitors",
+        "VMs"
+       ],
+       "rows": [
+        [
+         "Tuesday night",
+         "Very few",
+         "2"
+        ],
+        [
+         "Saturday, tickets go on sale",
+         "Thousands",
+         "9"
+        ],
+        [
+         "Saturday night",
+         "Very few",
+         "2"
+        ]
+       ],
+       "cap": "Made-up numbers."
+      },
+      "after": "Nobody had to add or remove a VM by hand."
+     },
+     "mistake": {
+      "wrong": "Azure Virtual Desktop gives each person a new laptop.",
+      "right": "They get a desktop that runs in Azure. They open it on the device they already have."
+     },
+     "turn": {
+      "q": "Ten office workers use their own old laptops at home. All of them need the same Windows desktop with the same apps. What fits?",
+      "options": [
+       {
+        "t": "Availability sets",
+        "why": "Those put VMs on separate hardware. They do not give people a desktop."
+       },
+       {
+        "t": "Virtual Machine Scale Sets",
+        "why": "Those run identical servers for an app. The workers need desktops."
+       },
+       {
+        "t": "Azure Virtual Desktop",
+        "why": "Right. The desktop runs in Azure, and an old laptop can open it."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "More desks when it is busy, fewer when it is quiet."
     },
     {
+     "id": "needs",
      "heading": "What a VM needs",
      "label": "NOT CONFIRMED",
-     "text": "A VM is never alone. It needs a virtual network and subnet to talk on, a network interface (NIC) to plug into that subnet, and a managed disk that holds the operating system. Most VMs also get a network security group, and a public IP address only if people must reach it from the internet. These parts are separate Azure resources, which is why deleting a VM can leave its disk and IP behind unless you delete the resource group.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VM</text><text x=\"75.75\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">size: CPU + RAM</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Disk</text><text x=\"225.25\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">managed disk</text><text x=\"225.25\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">holds the OS</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">NIC</text><text x=\"374.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">plugs into a</text><text x=\"374.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">subnet</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VNet</text><text x=\"524.25\" y=\"140\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">the private</text><text x=\"524.25\" y=\"164\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">network</text></svg>"
+     "idea": [
+      "A VM is never alone. It needs a few other parts.",
+      "It needs a virtual network and a subnet. A subnet is a smaller piece of a network.",
+      "It needs a network interface, or NIC. The NIC plugs the VM into the subnet.",
+      "It needs a managed disk. The disk holds the operating system.",
+      "Most VMs also get a network security group, which filters traffic. A public IP address is only needed when people must reach the VM from the internet.",
+      "All of these are separate resources. If you delete only the VM, the disk and the IP can stay behind."
+     ],
+     "terms": [
+      [
+       "Virtual network (VNet)",
+       "your own private network in Azure"
+      ],
+      [
+       "Subnet",
+       "a smaller piece of a network"
+      ],
+      [
+       "NIC",
+       "the plug between a VM and a subnet"
+      ],
+      [
+       "Managed disk",
+       "the disk that holds the operating system"
+      ],
+      [
+       "Public IP address",
+       "an address that people on the internet can reach"
+      ]
+     ],
+     "picture": "A golf cart needs a path to drive on, a plug to charge, and a box for the clubs. If you sell only the cart, the box is still in your garage.",
+     "example": {
+      "say": "Find the VM in the middle. Then look at the parts around it.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VM</text><text x=\"75.75\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">size: CPU + RAM</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Disk</text><text x=\"225.25\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">managed disk</text><text x=\"225.25\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">holds the OS</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">NIC</text><text x=\"374.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">plugs into a</text><text x=\"374.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">subnet</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VNet</text><text x=\"524.25\" y=\"140\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">the private</text><text x=\"524.25\" y=\"164\" font-size=\"18\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">network</text></svg>"
+      },
+      "after": "To remove all of it in one step, delete the resource group that holds it."
+     },
+     "mistake": {
+      "wrong": "I deleted the VM, so I won't pay for anything any more.",
+      "right": "The disk and the IP address are separate resources. They can stay, and they can cost money."
+     },
+     "turn": {
+      "q": "A VM works only for other computers inside your network. Nobody on the internet needs it. Which part can you leave out?",
+      "options": [
+       {
+        "t": "The managed disk",
+        "why": "The operating system is on it. Without a disk the VM can't start."
+       },
+       {
+        "t": "The public IP address",
+        "why": "Right. It is only for people who come from the internet."
+       },
+       {
+        "t": "The network interface",
+        "why": "Then the VM has no plug, and the other computers can't reach it."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The cart, the path, the plug and the box."
     },
     {
+     "id": "containers",
      "heading": "Containers",
      "label": "VERIFIED",
-     "text": "A container packs an app with everything it needs, so it runs the same anywhere, and it starts much faster than a VM. Azure Container Instances runs containers on demand without servers to manage. Azure Kubernetes Service (AKS) runs many containers together using Kubernetes, an orchestrator that restarts and scales them. Azure Container Apps is a managed container platform with built-in scaling."
+     "idea": [
+      "A container is a package. It holds an app and everything the app needs.",
+      "So it runs the same way everywhere. It also starts much faster than a VM.",
+      "Azure has three services for containers.",
+      "Azure Container Instances runs a container on demand. There are no servers for you to look after.",
+      "Azure Kubernetes Service, or AKS, runs many containers together. It uses Kubernetes, a program that restarts containers and adds more of them.",
+      "Azure Container Apps is a managed platform for containers. Scaling is built in."
+     ],
+     "terms": [
+      [
+       "Container",
+       "a package with an app and everything it needs"
+      ],
+      [
+       "Azure Container Instances",
+       "runs a container on demand"
+      ],
+      [
+       "Kubernetes",
+       "a program that looks after many containers"
+      ],
+      [
+       "AKS",
+       "Azure Kubernetes Service: Kubernetes on Azure"
+      ],
+      [
+       "Azure Container Apps",
+       "a managed platform with scaling built in"
+      ]
+     ],
+     "picture": "A container is a small travel bag that is already packed. Balls, tees and a glove are inside. You can open it on any course and play.",
+     "example": {
+      "say": "An app works on Mia's laptop, but not on Leo's. Leo has a different version of Python.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "Without a container",
+         "Leo has to find and install the right version first."
+        ],
+        [
+         "With a container",
+         "The right version is in the package. It runs the same for both."
+        ]
+       ]
+      }
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "Tap each service and see what it is like at the golf course.",
+      "picks": [
+       {
+        "label": "Container Instances",
+        "after": "You hand over one packed bag and say: play this. No course to look after."
+       },
+       {
+        "label": "AKS",
+        "after": "Sixty bags and a manager. The manager replaces a lost bag and brings more when it gets busy."
+       },
+       {
+        "label": "Container Apps",
+        "after": "The club runs everything for you, and it brings more bags by itself."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "A container is a small VM with its own Windows.",
+      "right": "A VM is a full computer with an operating system. A container is only the app and what the app needs, so it starts faster."
+     },
+     "turn": {
+      "q": "A big shop has sixty containers. When one stops, another has to start by itself. Which service is made for that?",
+      "options": [
+       {
+        "t": "Azure Kubernetes Service",
+        "why": "Right. Kubernetes looks after many containers and restarts them."
+       },
+       {
+        "t": "Azure Virtual Desktop",
+        "why": "That gives people a Windows desktop."
+       },
+       {
+        "t": "Azure Container Instances",
+        "why": "It runs a container on demand. It is the simple one, not the one that looks after sixty."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "The travel bag is packed. Open it anywhere."
     },
     {
-     "heading": "Functions (serverless) and App Service (PaaS)",
+     "id": "code",
+     "heading": "App Service and Functions",
      "label": "VERIFIED",
-     "text": "Azure Functions runs small pieces of code when an event happens, like a file upload or a timer, with pay-per-execution pricing and automatic scaling. Azure App Service is a managed platform for web apps and APIs in common languages such as .NET, Java, Node.js and Python; Microsoft handles the servers, load balancing and autoscaling. So for hosting a web app you can choose App Service, containers, or VMs, from least to most work for you.",
-     "golf": "Choosing compute is choosing a club: the driver for distance, the putter for the last few feet. No single club is best for every shot.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VMs</text><text x=\"75.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">most control</text><text x=\"75.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">most work</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"20\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Containers</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">packaged apps</text><text x=\"225.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">fast start</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">App Service</text><text x=\"374.75\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">web apps</text><text x=\"374.75\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">managed</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Functions</text><text x=\"524.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">code on events</text><text x=\"524.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">pay per run</text></svg>"
+     "idea": [
+      "Azure App Service is a managed platform for web apps and APIs. An API is a door that lets one program ask another program for something.",
+      "It works with common languages, such as .NET, Java, Node.js and Python. Microsoft looks after the servers, spreads the visitors and does the autoscaling.",
+      "Azure Functions runs a small piece of code when an event happens. An event can be a file upload or a timer.",
+      "With Functions you can pay for each run. It scales automatically.",
+      "To host a web app, you can choose App Service, containers or VMs. That is the order from the least work to the most work."
+     ],
+     "terms": [
+      [
+       "Azure App Service",
+       "a managed platform for web apps and APIs"
+      ],
+      [
+       "Azure Functions",
+       "runs a small piece of code when an event happens"
+      ],
+      [
+       "API",
+       "a door that lets programs talk to each other"
+      ],
+      [
+       "Host",
+       "to keep an app running, so people can use it"
+      ]
+     ],
+     "picture": "The putter is for one short job, and then it goes back in the bag. That is a Function. App Service is a cart with a driver: you say where to go, and someone else looks after the cart.",
+     "example": {
+      "say": "The four choices next to each other, from the most control to the least work.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VMs</text><text x=\"75.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">most control</text><text x=\"75.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">most work</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"20\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Containers</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">packaged apps</text><text x=\"225.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">fast start</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">App Service</text><text x=\"374.75\" y=\"140\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">web apps</text><text x=\"374.75\" y=\"167\" font-size=\"21\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">managed</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Functions</text><text x=\"524.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">code on events</text><text x=\"524.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">pay per run</text></svg>"
+      },
+      "after": "No club is the best for every shot. Look at the job first."
+     },
+     "mistake": {
+      "wrong": "Functions is the cheapest, so I should put my whole website in it.",
+      "right": "Functions is made for small pieces of code that start on an event. App Service is made for websites."
+     },
+     "turn": {
+      "q": "Each night at 2, a short script has to clean up old files. It takes ten seconds. What fits?",
+      "options": [
+       {
+        "t": "App Service, with a website for the files",
+        "why": "Nobody will visit a website here. You only need ten seconds of code."
+       },
+       {
+        "t": "Azure Functions, started by a timer",
+        "why": "Right. A timer is an event, and you can pay for each run."
+       },
+       {
+        "t": "A VM that is on all day and all night",
+        "why": "You would pay for every second, and use ten of them."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "A putter for one short job. A cart with a driver for the website."
     }
    ],
    "widget": {
@@ -870,118 +2387,263 @@
       }
      ],
      "source": "Mappings from Microsoft Learn: Compare AWS and Azure compute services (VERIFIED)."
-    }
+    },
+    "tries": [
+     "Read the shot, and say your club out loud before you tap.",
+     "Find the shot where a full VM is the best club.",
+     "Find a shot that takes only a few seconds. Which service is made for it?"
+    ]
    },
    "scenario": {
-    "title": "The tournament scoreboard",
-    "setup": "A local golf tournament needs a live scoreboard website for one weekend a year, plus a script that emails results when a round is entered.",
+    "title": "The live scoreboard",
+    "setup": [
+     "Priya plans a golf tournament for a children's hospital. It is one weekend each year. Families at home want to see the scores live.",
+     "She has a small budget and two helpers who can write some code. Nobody on the team wants to look after servers. You help her choose the right service for each job."
+    ],
+    "needs": "Priya wants a scoreboard that is fast all weekend, helpers that work by themselves, and no big bill in winter.",
+    "picture": {
+     "src": "img/pic/azure-3-story.webp",
+     "alt": "A golf tournament tent with a big empty scoreboard screen, a laptop on a table, and trophies"
+    },
     "steps": [
      {
-      "situation": "Where should the scoreboard website run?",
+      "happened": "The scoreboard is a web app. A helper wrote it with Node.js. It works on her laptop, and now it needs a home.",
+      "see": [
+       "The app is ready to upload.",
+       "On Sunday, many families will look at the same time.",
+       "Nobody wants to update an operating system."
+      ],
+      "need": "The web app stays fast on Sunday, and Microsoft looks after the servers.",
+      "ask": "Where should it run?",
       "options": [
        {
-        "text": "Azure App Service, scaled up for the weekend.",
-        "best": true,
-        "feedback": "Managed web hosting with autoscale and no servers to patch."
+        "t": "On a big VM, so that they control all of it.",
+        "why": "It would run, but then somebody has to update and look after the VM. Nobody wants that job."
        },
        {
-        "text": "A VM that runs all year.",
-        "best": false,
-        "feedback": "Paying all year for a weekend event, and patching it yourself."
+        "t": "On App Service, with autoscale for the Sunday.",
+        "why": "It is made for web apps like this one. Microsoft looks after the servers and adds power when it gets busy."
        },
        {
-        "text": "Azure Virtual Desktop.",
-        "best": false,
-        "feedback": "That delivers desktops to people, not websites."
+        "t": "On Virtual Desktop, so that families can log in.",
+        "why": "That gives people a Windows desktop. The families only want to open a web page."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "The 'email results when a round is entered' job runs a few seconds each time.",
+      "happened": "Next job: when a player hands in a round, the player gets an email with the result.",
+      "see": [
+       "The code is 20 lines long.",
+       "It runs for two seconds each time.",
+       "About 140 players hand in a round."
+      ],
+      "need": "The code runs only when a new round comes in, and it costs almost nothing in between.",
+      "ask": "What do you use?",
       "options": [
        {
-        "text": "Azure Functions, triggered by the new score.",
-        "best": true,
-        "feedback": "Event-driven, short, pay per execution."
+        "t": "A scale set that keeps a few VMs ready.",
+        "why": "VMs that wait all day cost money each second. The work is 140 times two seconds."
        },
        {
-        "text": "A Kubernetes cluster.",
-        "best": false,
-        "feedback": "Far too much setup for one small job."
+        "t": "A second web app that checks every minute.",
+        "why": "It would run all the time and mostly find nothing new."
        },
        {
-        "text": "A scale set of 10 VMs.",
-        "best": false,
-        "feedback": "VMs sit idle most of the time and cost more."
+        "t": "A function that starts with each new round.",
+        "why": "A new round is the event. The code runs, sends the email and stops. You can pay for each run."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "Next year the organizer wants to move an old Windows program that needs full OS access.",
+      "happened": "The club has a Windows program that calculates the handicaps. It is from 2008, and it has to be installed.",
+      "see": [
+       "It needs special settings in Windows.",
+       "The company that made it is gone.",
+       "It is needed for three days."
+      ],
+      "need": "The old program gets the kind of computer that it expects.",
+      "ask": "Where does it run?",
       "options": [
        {
-        "text": "An Azure VM, because it needs full control of the operating system.",
-        "best": true,
-        "feedback": "IaaS VMs are the right club for software that expects a whole server."
+        "t": "On a VM with Windows, for only those three days.",
+        "why": "Full control of Windows is what the old program needs. On demand means they pay only while they use it."
        },
        {
-        "text": "Azure Functions.",
-        "best": false,
-        "feedback": "Functions run small pieces of code, not whole Windows programs."
+        "t": "On App Service, next to the web app you uploaded.",
+        "why": "Microsoft looks after the operating system there, so you can't install the program with its special settings."
        },
        {
-        "text": "App Service.",
-        "best": false,
-        "feedback": "App Service hosts web apps; it doesn't give you the whole OS."
+        "t": "In a function, so it starts when it is needed.",
+        "why": "Functions runs small pieces of code. This is a whole program that has to be installed."
        }
-      ]
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "On Friday a photo company sends its live slideshow. It comes as one container.",
+      "see": [
+       "Everything the slideshow needs is in the package.",
+       "It has to run from Saturday to Sunday.",
+       "It is only this one container."
+      ],
+      "need": "The package runs for two days, and nobody has to set up a server.",
+      "ask": "How do you run it?",
+      "options": [
+       {
+        "t": "Open it on your laptop and copy the files out.",
+        "why": "The package is made to run as it is. Taking it apart only makes work."
+       },
+       {
+        "t": "Run it on demand with Container Instances.",
+        "why": "It runs a container without servers to look after. After Sunday you delete it."
+       },
+       {
+        "t": "Set up AKS to look after it for the weekend.",
+        "why": "AKS is for many containers that need a manager. For one slideshow it is too much work."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Saturday was a success. Now twenty other clubs want to use the old handicap program on Sunday. One VM is too slow for that.",
+      "see": [
+       "All the VMs would be exactly the same.",
+       "Between 9 and 12 it will be very busy.",
+       "After that, almost nobody will use it."
+      ],
+      "need": "Enough VMs when it is busy, and only a few when it is not, without work by hand.",
+      "ask": "What do you set up?",
+      "options": [
+       {
+        "t": "Twenty different VMs, one for each of the clubs.",
+        "why": "All twenty cost money, also in the quiet hours, and you have to look after each one."
+       },
+       {
+        "t": "An availability set, so hardware can't stop them.",
+        "why": "That helps when hardware breaks. It does not add VMs when it gets busy."
+       },
+       {
+        "t": "A scale set, so the number follows the visitors.",
+        "why": "A scale set runs identical VMs. The number goes up at 9 and down after 12, automatically."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "On Monday the VMs and the slideshow are gone, and so are their costs. The hospital gets its check. You looked at each job first and then picked the service, like a player who picks a club."
    },
    "quiz": [
     {
-     "q": "Which service runs small pieces of code only when an event happens?",
+     "q": "Which job is a good fit for a VM?",
      "options": [
-      "Azure Virtual Machines",
-      "Azure Virtual Desktop",
-      "Azure Functions",
-      "Azure DNS"
-     ],
-     "answer": 2,
-     "why": "Functions is serverless and event-driven."
-    },
-    {
-     "q": "You need identical VMs whose number grows and shrinks automatically. What do you use?",
-     "options": [
-      "Virtual Machine Scale Sets",
-      "A resource lock",
-      "Azure Policy",
-      "Blob Storage"
-     ],
-     "answer": 0,
-     "why": "Scale sets manage identical VMs and can autoscale."
-    },
-    {
-     "q": "Which compute option gives you the MOST control and the MOST work?",
-     "options": [
-      "Functions",
-      "App Service",
-      "SaaS",
-      "Virtual machines"
-     ],
-     "answer": 3,
-     "why": "With IaaS VMs you manage the OS and everything above it."
-    },
-    {
-     "q": "What orchestrates many containers using Kubernetes?",
-     "options": [
-      "Azure Container Instances",
-      "Azure Kubernetes Service (AKS)",
-      "Azure Files",
-      "Azure Advisor"
+      "A short script that runs one time each day",
+      "Old software that expects its own normal server",
+      "A web app for a team that wants no servers",
+      "A package that has to start in a second"
      ],
      "answer": 1,
-     "why": "AKS runs Kubernetes, which orchestrates containers."
+     "why": "A VM gives full control of the operating system. Old software often needs that."
+    },
+    {
+     "q": "How do you pay for an on-demand VM?",
+     "options": [
+      "For each second that you use it",
+      "For each person who visits it",
+      "Once, on the day you create it",
+      "For each event that it answers"
+     ],
+     "answer": 0,
+     "why": "On-demand VMs are billed for each second used."
+    },
+    {
+     "q": "What does a Virtual Machine Scale Set do?",
+     "options": [
+      "It gives workers a Windows desktop at home",
+      "It packs an app with everything that it needs",
+      "It plugs one VM into a subnet of your network",
+      "It runs a group of identical VMs"
+     ],
+     "answer": 3,
+     "why": "A scale set is a group of identical VMs. The number can grow and shrink automatically."
+    },
+    {
+     "q": "A company wants its workers to open a Windows desktop that runs in Azure. Which service is it?",
+     "options": [
+      "Azure App Service",
+      "Azure Container Apps",
+      "Azure Virtual Desktop",
+      "Azure Functions"
+     ],
+     "answer": 2,
+     "why": "Azure Virtual Desktop gives people a Windows desktop and apps that run in Azure."
+    },
+    {
+     "q": "Where is the operating system of a VM stored?",
+     "options": [
+      "On a managed disk",
+      "In the network interface",
+      "In the subnet",
+      "In the public IP address"
+     ],
+     "answer": 0,
+     "why": "The managed disk holds the operating system. The other parts are about the network."
+    },
+    {
+     "q": "Why does a container run the same way on every computer?",
+     "options": [
+      "It gets a new operating system each day",
+      "It is built again for each computer",
+      "It holds all that the app needs",
+      "It can only run on one kind of computer"
+     ],
+     "answer": 2,
+     "why": "Everything the app needs is in the package, so nothing is missing on the next computer."
+    },
+    {
+     "q": "A student wants to run one container for an hour, with no servers to look after. What is the simple choice?",
+     "options": [
+      "Azure Kubernetes Service",
+      "Azure Container Instances",
+      "Virtual Machine Scale Sets",
+      "Azure Virtual Desktop"
+     ],
+     "answer": 1,
+     "why": "Azure Container Instances runs a container on demand. AKS is for many containers together."
+    },
+    {
+     "q": "What does Kubernetes do?",
+     "options": [
+      "It looks after a lot of containers",
+      "It sends an email when a new file arrives",
+      "It turns a container into a virtual machine",
+      "It writes the code that is in a container"
+     ],
+     "answer": 0,
+     "why": "Kubernetes looks after many containers: it restarts them and scales them."
+    },
+    {
+     "q": "Which web apps can run on Azure App Service?",
+     "options": [
+      "Only apps that are written in .NET",
+      "Only apps that are packed in a container",
+      "Only apps that run for a few seconds",
+      "Apps in languages like Java and Python"
+     ],
+     "answer": 3,
+     "why": "App Service works with common languages, such as .NET, Java, Node.js and Python."
+    },
+    {
+     "q": "You want to host a web app with as little work as you can. Which one do you look at first?",
+     "options": [
+      "A VM",
+      "App Service",
+      "Containers",
+      "A scale set"
+     ],
+     "answer": 1,
+     "why": "App Service, containers, VMs: that is the order from the least work to the most work."
     }
    ],
    "recap": {
@@ -1007,6 +2669,11 @@
      ]
     ],
     "golf": "Driver, irons, putter: VMs, containers, Functions. Good players pick the club for the shot, not their favourite club."
+   },
+   "picture": {
+    "src": "img/pic/azure-3.webp",
+    "alt": "An open golf bag with a driver, irons and a putter laid out next to it on the grass",
+    "text": "Every club is good at one kind of shot. Good players look at the shot first and then pick the club. Compute services work the same way."
    }
   },
   {
@@ -1022,101 +2689,466 @@
    ],
    "lesson": [
     {
-     "heading": "Virtual network (VNet)",
+     "id": "vnet",
+     "heading": "Virtual networks",
      "label": "VERIFIED",
-     "text": "An Azure virtual network is your own isolated, private network in the cloud. You choose its address space, a range of private IP addresses such as 10.0.0.0/16, and you create subnets inside it. Resources in a VNet, like VMs, use it to talk to each other, to the internet, and to your offices. Microsoft compares it to an AWS VPC.",
+     "idea": [
+      "A virtual network, or VNet, is your own private network in Azure. It is separate from everybody else's.",
+      "You choose its address space. That is a range of private IP addresses, such as 10.0.0.0/16.",
+      "Your resources use the VNet to talk to each other, to the internet and to your offices.",
+      "Microsoft compares it to a VPC in AWS."
+     ],
      "terms": [
       [
+       "Virtual network (VNet)",
+       "your own private network in Azure"
+      ],
+      [
        "IP address",
-       "a device's number on a network, like 10.0.1.4"
+       "the number of a device on a network, like 10.0.1.4"
       ],
       [
        "Address space",
-       "the range of IPs a VNet may use, written in CIDR"
+       "all the IP addresses that a VNet may use"
       ],
       [
        "CIDR",
        "a short way to write a range: /16 is about 65,000 addresses, /24 is 256"
       ]
      ],
-     "golf": "The VNet is the private course behind the gate. Only what you allow can drive in."
+     "picture": "The VNet is a private golf course behind a gate. The carts inside can drive to each other. A car from the street can't just drive in.",
+     "example": {
+      "say": "How to read 10.0.0.0/16. The number after the line tells you how big the range is.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "You write",
+        "How many addresses",
+        "Good for"
+       ],
+       "rows": [
+        [
+         "10.0.0.0/16",
+         "About 65,000",
+         "The whole VNet"
+        ],
+        [
+         "10.0.1.0/24",
+         "256",
+         "One piece of it"
+        ]
+       ]
+      },
+      "after": "A bigger number after the line means a smaller range."
+     },
+     "mistake": {
+      "wrong": "/24 is bigger than /16, because 24 is more than 16.",
+      "right": "It is the other way around. /16 has about 65,000 addresses, and /24 has 256."
+     },
+     "turn": {
+      "q": "You make a VNet and put two VMs in it. What does the VNet do for them?",
+      "options": [
+       {
+        "t": "It gives them a private way to talk to each other.",
+        "why": "Right. That is the first job of a VNet."
+       },
+       {
+        "t": "It makes a copy of them in a different region.",
+        "why": "A VNet is a network. It does not copy your VMs."
+       },
+       {
+        "t": "It installs the updates in their operating system.",
+        "why": "A VM is IaaS, so the updates are your job."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "A private course with a gate."
     },
     {
+     "id": "subnets",
      "heading": "Subnets",
      "label": "VERIFIED",
-     "text": "A subnet is a smaller slice of the VNet's address space, like 10.0.1.0/24 for web servers and 10.0.2.0/24 for databases. Splitting into subnets lets you apply different security rules to different jobs. One big difference from AWS: an Azure subnet is regional and spans all availability zones in the region, while an AWS subnet lives in a single availability zone.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">VNet 10.0.0.0/16</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subnet web 10.0.1.0/24 + NSG</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">VM web-1, NIC 10.0.1.4</text></svg>"
-    },
-    {
-     "heading": "Network security groups (NSGs)",
-     "label": "VERIFIED",
-     "text": "An NSG is a list of allow or deny rules for traffic in and out of a subnet or a single network interface. Each rule has a priority from 100 to 4096; lower numbers are checked first, and the first rule that matches wins. Every NSG also has default rules you can't delete: inbound traffic from inside the virtual network is allowed (65000), the Azure load balancer is allowed (65001), and everything else is denied (65500). NSGs are stateful, so replies to allowed traffic come back without an extra rule.",
-     "table": {
-      "head": [
-       "Priority",
-       "Rule",
-       "Source",
-       "Port",
-       "Action"
-      ],
-      "rows": [
-       [
-        "100",
-        "Allow-HTTPS",
-        "Internet",
-        "443",
-        "Allow"
-       ],
-       [
-        "65000",
-        "AllowVNetInBound",
-        "VirtualNetwork",
-        "any",
-        "Allow"
-       ],
-       [
-        "65001",
-        "AllowAzureLoadBalancerInBound",
-        "AzureLoadBalancer",
-        "any",
-        "Allow"
-       ],
-       [
-        "65500",
-        "DenyAllInbound",
-        "Any",
-        "any",
-        "Deny"
-       ]
-      ]
-     },
-     "golf": "NSG rules are the marshal's checklist at the gate, read from the top. The first line that matches decides whether you drive in."
-    },
-    {
-     "heading": "Connecting networks: peering, VPN, ExpressRoute",
-     "label": "VERIFIED",
-     "text": "Virtual network peering joins two VNets so they act like one, over Microsoft's private backbone; peering is not transitive, so A-B and B-C does not give A-C. Azure VPN Gateway connects your office network to Azure through an encrypted tunnel over the public internet. ExpressRoute is a dedicated private connection from your location to Microsoft that does not go over the internet. Microsoft maps these to AWS VPC peering, Site-to-Site VPN and Direct Connect.",
-     "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Office</text><text x=\"75.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">your network</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VPN Gateway</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">encrypted tunnel</text><text x=\"225.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">over internet</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"17\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">ExpressRoute</text><text x=\"374.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">private line</text><text x=\"374.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">not internet</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"20\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Azure VNet</text><text x=\"524.25\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">your cloud</text><text x=\"524.25\" y=\"166\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">network</text></svg>"
-    },
-    {
-     "heading": "DNS and load balancing",
-     "label": "VERIFIED",
-     "text": "Azure DNS hosts your domain names, turning a name like club.example.com into an IP address. Azure Load Balancer spreads network traffic (layer 4: TCP and UDP) across several VMs and moves traffic away from unhealthy ones. Application Gateway works at layer 7 (web requests) and can route by URL, with a web application firewall option. Traffic Manager routes users between regions using DNS.",
+     "idea": [
+      "A subnet is a smaller piece of the VNet's address space.",
+      "For example, 10.0.1.0/24 is for web servers, and 10.0.2.0/24 is for databases.",
+      "Why split it? Each piece can have its own security rules. The database can be stricter than the website.",
+      "An Azure subnet covers all availability zones in the region. In AWS, a subnet lives in only one zone."
+     ],
      "terms": [
       [
+       "Subnet",
+       "a smaller piece of a VNet"
+      ],
+      [
+       "Web server",
+       "a computer that sends out web pages"
+      ]
+     ],
+     "picture": "The course has a part for guests and a part for the staff. It is one course, but each part has its own rules at the entrance.",
+     "example": {
+      "say": "One VNet with two pieces. Look at the address of each.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"12\" width=\"580\" height=\"236\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"24\" y=\"38\" font-size=\"24\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">VNet 10.0.0.0/16</text><rect x=\"44\" y=\"46\" width=\"512\" height=\"168\" rx=\"14\" fill=\"#14281a\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"58\" y=\"72\" font-size=\"24\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">Subnet web 10.0.1.0/24 + NSG</text><rect x=\"78\" y=\"80\" width=\"444\" height=\"100\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"92\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"start\" font-family=\"Arial, sans-serif\">VM web-1, NIC 10.0.1.4</text></svg>"
+      },
+      "after": "Both addresses start with 10.0, because both pieces are in the same VNet."
+     },
+     "mistake": {
+      "wrong": "I need one subnet for each availability zone, like in AWS.",
+      "right": "Not in Azure. One Azure subnet covers all the zones in its region."
+     },
+     "turn": {
+      "q": "Your website and your database are in the same subnet. The boss wants stricter rules for the database. What do you do?",
+      "options": [
+       {
+        "t": "Move the database to a different region.",
+        "why": "That is far away and slow. You only need a different piece of the network."
+       },
+       {
+        "t": "Give the database a public IP address.",
+        "why": "Then people on the internet could try to reach it. That is less strict."
+       },
+       {
+        "t": "Put the database in a subnet of its own.",
+        "why": "Right. Each subnet can have its own security rules."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "One course, two parts, two sets of rules."
+    },
+    {
+     "id": "nsg",
+     "heading": "Network security groups (NSG)",
+     "label": "VERIFIED",
+     "idea": [
+      "A network security group, or NSG, is a list of rules. Each rule allows or denies traffic, in or out.",
+      "You put it on a subnet or on one network interface.",
+      "Each rule has a priority from 100 to 4096. The lowest number is checked first. The first rule that matches wins, and Azure stops looking.",
+      "Every NSG also has default rules that you can't delete. 65000 allows traffic from inside the VNet. 65001 allows the Azure load balancer. 65500 denies everything else that comes in.",
+      "NSGs are stateful. If a question may come in, the answer may go out. You don't need a second rule."
+     ],
+     "terms": [
+      [
+       "NSG",
+       "network security group: a list of allow and deny rules"
+      ],
+      [
+       "Priority",
+       "the number of a rule; the lowest is checked first"
+      ],
+      [
+       "Port",
+       "a numbered door on a computer: 443 is HTTPS, 22 is SSH, 3389 is remote desktop"
+      ],
+      [
+       "SSH and RDP",
+       "two ways to log in to a computer from far away"
+      ],
+      [
+       "Inbound",
+       "traffic that comes in"
+      ],
+      [
+       "Stateful",
+       "it remembers a question, so the answer may pass"
+      ]
+     ],
+     "picture": "A guard at the gate has a list. The guard reads it from the top. At the first line that fits you, the guard stops and does what it says.",
+     "example": {
+      "say": "A visitor from the internet wants port 443. Read from the top.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Priority",
+        "Rule",
+        "Source",
+        "Port",
+        "Action"
+       ],
+       "rows": [
+        [
+         "100",
+         "Allow-HTTPS",
+         "Internet",
+         "443",
+         "Allow"
+        ],
+        [
+         "65000",
+         "AllowVNetInBound",
+         "VirtualNetwork",
+         "any",
+         "Allow"
+        ],
+        [
+         "65001",
+         "AllowAzureLoadBalancerInBound",
+         "AzureLoadBalancer",
+         "any",
+         "Allow"
+        ],
+        [
+         "65500",
+         "DenyAllInbound",
+         "Any",
+         "any",
+         "Deny"
+        ]
+       ]
+      },
+      "after": "Rule 100 fits, so the visitor may pass. Azure never reads rule 65500 for this visitor."
+     },
+     "toy": {
+      "kind": "pick",
+      "say": "The list has rule 100 (allow 443 from the internet) and the default rules. Tap who comes to the gate.",
+      "picks": [
+       {
+        "label": "Internet, port 443",
+        "after": "Rule 100 fits. Come in."
+       },
+       {
+        "label": "Internet, port 22",
+        "after": "Rule 100 does not fit. 65000 and 65001 do not fit. 65500 fits: stop."
+       },
+       {
+        "label": "Another VM in the VNet, port 22",
+        "after": "Rule 100 does not fit. Rule 65000 fits, because it comes from inside: come in."
+       }
+      ]
+     },
+     "mistake": {
+      "wrong": "Deny is always stronger than allow.",
+      "right": "The number decides. The rule with the lowest number that matches wins, and it can be an allow or a deny."
+     },
+     "turn": {
+      "q": "Rule 150 denies port 80. Rule 400 allows port 80. A visitor asks for port 80. What happens?",
+      "options": [
+       {
+        "t": "The visitor may pass, because 400 is higher.",
+        "why": "The lowest number is checked first, not the highest."
+       },
+       {
+        "t": "The visitor is stopped by rule 150.",
+        "why": "Right. Rule 150 is read first, it matches, and Azure stops there."
+       },
+       {
+        "t": "The default rules have to decide it.",
+        "why": "They are read last. Rule 150 already matched."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "The guard reads from the top and stops at the first line that fits."
+    },
+    {
+     "id": "connect",
+     "heading": "Connecting networks",
+     "label": "VERIFIED",
+     "idea": [
+      "Peering joins two VNets. Then they act like one. The traffic uses Microsoft's own private network.",
+      "Peering is not transitive. If A is joined with B, and B with C, then A still can't reach C.",
+      "Azure VPN Gateway connects your office to Azure. It uses a tunnel through the public internet. The tunnel is encrypted, so nobody outside can read what is in it.",
+      "ExpressRoute is a private line from your place to Microsoft. It does not go over the internet.",
+      "AWS has similar things: VPC peering, Site-to-Site VPN and Direct Connect."
+     ],
+     "terms": [
+      [
+       "Peering",
+       "joining two VNets"
+      ],
+      [
+       "Transitive",
+       "going on through the middle one"
+      ],
+      [
+       "VPN",
+       "a protected tunnel through the internet"
+      ],
+      [
+       "Encrypted",
+       "written in secret code"
+      ],
+      [
+       "ExpressRoute",
+       "a private line to Microsoft"
+      ]
+     ],
+     "picture": "Peering is a small bridge between two courses. A VPN is a covered tunnel under the public street. ExpressRoute is your own private road.",
+     "example": {
+      "say": "Three ways to connect, next to each other.",
+      "fig": {
+       "kind": "svg",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 260\" role=\"img\"><rect x=\"10\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#AEB8C2\" stroke-width=\"3\"/><text x=\"75.75\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#AEB8C2\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Office</text><text x=\"75.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">your network</text><path d=\"M144 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M158 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"160\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><text x=\"225.25\" y=\"104\" font-size=\"18\" font-weight=\"800\" fill=\"#E8CF9C\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">VPN Gateway</text><text x=\"225.25\" y=\"140\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">encrypted tunnel</text><text x=\"225.25\" y=\"162\" font-size=\"16\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">over internet</text><path d=\"M293 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M307 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"309\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#9BE15D\" stroke-width=\"3\"/><text x=\"374.75\" y=\"104\" font-size=\"17\" font-weight=\"800\" fill=\"#9BE15D\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">ExpressRoute</text><text x=\"374.75\" y=\"140\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">private line</text><text x=\"374.75\" y=\"163\" font-size=\"17\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">not internet</text><path d=\"M442 130 l14 0\" stroke=\"#E8CF9C\" stroke-width=\"3\"/><path d=\"M456 130 l-7 -6 l0 12 z\" fill=\"#E8CF9C\"/><rect x=\"458\" y=\"60\" width=\"132\" height=\"140\" rx=\"14\" fill=\"#1d3a24\" stroke=\"#FF5A5F\" stroke-width=\"3\"/><text x=\"524.25\" y=\"104\" font-size=\"20\" font-weight=\"800\" fill=\"#FF5A5F\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">Azure VNet</text><text x=\"524.25\" y=\"140\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">your cloud</text><text x=\"524.25\" y=\"166\" font-size=\"20\" font-weight=\"600\" fill=\"#F2F6EF\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\">network</text></svg>"
+      },
+      "after": "First ask what you want to connect: two VNets, or an office and Azure?"
+     },
+     "mistake": {
+      "wrong": "A VPN is a private line, so it doesn't touch the internet.",
+      "right": "A VPN goes through the internet in an encrypted tunnel. The private line is ExpressRoute."
+     },
+     "turn": {
+      "q": "The VNets \"shop\" and \"stock\" are peered. \"Stock\" and \"bank\" are peered too. Now \"shop\" has to reach \"bank\". What do you do?",
+      "options": [
+       {
+        "t": "Peer the VNets \"shop\" and \"bank\" with each other.",
+        "why": "Right. Peering is not transitive, so they need their own bridge."
+       },
+       {
+        "t": "Do nothing, because \"stock\" passes it on.",
+        "why": "Peering does not go on through the middle one."
+       },
+       {
+        "t": "Delete \"stock\", so the other two are closer.",
+        "why": "Then you lose \"stock\", and the other two are still not joined."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Bridge, tunnel, private road."
+    },
+    {
+     "id": "spread",
+     "heading": "Names and load balancing",
+     "label": "VERIFIED",
+     "idea": [
+      "Azure DNS looks after your domain names. DNS turns a name like club.example.com into an IP address.",
+      "Azure Load Balancer spreads network traffic over several VMs. If one VM is not healthy, it sends the traffic to the others. It works on layer 4, with addresses and ports.",
+      "Application Gateway works on layer 7, with web requests. It can read the web address and choose the way by it. It can also have a firewall for web apps.",
+      "Traffic Manager sends users to one of several regions. It does this with DNS."
+     ],
+     "terms": [
+      [
+       "DNS",
+       "turns a name into an IP address"
+      ],
+      [
+       "Load balancer",
+       "spreads traffic over several computers"
+      ],
+      [
        "Layer 4",
-       "network level: addresses and ports"
+       "the level of addresses and ports"
       ],
       [
        "Layer 7",
-       "application level: web requests and URLs"
+       "the level of web requests and web addresses"
+      ],
+      [
+       "Firewall",
+       "stops traffic that looks dangerous"
       ]
-     ]
+     ],
+     "picture": "The person at the first tee sends each group to a free course. If one course is closed, nobody is sent there.",
+     "example": {
+      "say": "A visitor opens a page on club.example.com. Follow the visit.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        [
+         "DNS",
+         "The name becomes an IP address."
+        ],
+        [
+         "Load balancer",
+         "It knows three VMs. VM 2 is not healthy."
+        ],
+        [
+         "VM 1 or VM 3",
+         "One of them sends the page."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "The load balancer repairs a broken VM.",
+      "right": "It only stops sending traffic there. You still have to fix the VM."
+     },
+     "turn": {
+      "q": "Addresses with /photos should go to one group of VMs, and /shop to a different one. Which service can read that?",
+      "options": [
+       {
+        "t": "Azure Load Balancer",
+        "why": "It works with addresses and ports. It does not read /photos or /shop."
+       },
+       {
+        "t": "Azure DNS",
+        "why": "DNS only turns the name into an IP address. The part after the name is not its job."
+       },
+       {
+        "t": "Application Gateway",
+        "why": "Right. It works with web requests, so it can choose the way by the web address."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Name to number, then to a free course."
     },
     {
+     "id": "endpoints",
      "heading": "Public and private endpoints",
      "label": "VERIFIED",
-     "text": "A public endpoint is an address reachable from the internet, like a storage account's public URL. A private endpoint gives a platform service, such as a storage account or database, a private IP address inside your VNet, so traffic stays on Microsoft's backbone network instead of the internet. Combined with NSGs and no public IPs on VMs, this keeps sensitive systems off the internet."
+     "idea": [
+      "An endpoint is the address where you reach a service.",
+      "A public endpoint can be reached from the internet. The web address of a storage account is one.",
+      "A private endpoint gives the service a private IP address inside your VNet. The traffic stays on Microsoft's own network and off the internet.",
+      "Use it together with NSGs, and don't give your VMs public IP addresses. This keeps important systems off the internet."
+     ],
+     "terms": [
+      [
+       "Endpoint",
+       "the address where you reach a service"
+      ],
+      [
+       "Public endpoint",
+       "it can be reached from the internet"
+      ],
+      [
+       "Private endpoint",
+       "a private IP address for a service, inside your VNet"
+      ]
+     ],
+     "picture": "The club's office has two doors. The front door is on the street. The back door opens only to the course. For the money, you use the back door.",
+     "example": {
+      "say": "A clinic keeps X-ray pictures in a storage account. Only its own VMs need them.",
+      "fig": {
+       "kind": "compare",
+       "boxes": [
+        [
+         "Public endpoint",
+         "The storage has an address on the internet. A stranger can knock on it."
+        ],
+        [
+         "Private endpoint",
+         "The storage has an address like 10.0.3.5. Only the clinic's network finds it."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "A public endpoint means that everybody can read my files.",
+      "right": "It means everybody can reach the address. They still need permission to read. A private endpoint takes the address off the internet too."
+     },
+     "turn": {
+      "q": "A database has a private endpoint in your VNet. Someone tries to reach that private address from a café. What happens?",
+      "options": [
+       {
+        "t": "They get to the database, but only slowly.",
+        "why": "The address only works inside the VNet. A slow way is not there either."
+       },
+       {
+        "t": "They don't get there, because it is private.",
+        "why": "Right. The private IP address is inside your VNet, not on the internet."
+       },
+       {
+        "t": "They get there if they know the address.",
+        "why": "Knowing 10.0.3.5 does not help from outside. It is not an address on the internet."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Front door on the street, back door to the course."
     }
    ],
    "widget": {
@@ -1207,118 +3239,263 @@
      "win": "All five packets match: the website is reachable, remote desktop and the database are closed to the internet, and SSH from the web tier is blocked. Honest note: other ports from the web subnet still reach the database through the default AllowVNetInBound rule. A tighter design allows 1433 from web-subnet at priority 100, then denies VirtualNetwork on all ports at 200. Try it: the five packets still pass.",
      "hint": "Hints: inbound internet traffic is denied by default (rule 65500), and traffic inside the VNet is allowed by default (rule 65000). A rule with a lower number beats a default rule.",
      "source": "Rule numbers and default rules from Microsoft Learn: Network security groups overview (VERIFIED). Simplified: real NSGs also check outbound rules and IP ranges."
-    }
+    },
+    "tries": [
+     "Look at the first packet. Which rule stops it right now?",
+     "Add one rule for the website. Then see which packets changed.",
+     "All five pass? Try the tighter design from the last note."
+    ]
    },
    "scenario": {
-    "title": "Opening the club's member portal",
-    "setup": "The club is putting its member portal on a VM in Azure. Members must reach it from the internet; the database behind it must not be reachable from the internet.",
+    "title": "The member portal opens",
+    "setup": [
+     "Elena is the manager of a golf club with 900 members. She paid for a new member portal. Members will book, pay and see their results there.",
+     "The portal runs on two VMs in Azure, and it has a database. Everything is in one VNet. Tomorrow morning at 8, all members get an email with the link. It is 4 in the afternoon, and you check the network."
+    ],
+    "needs": "Elena wants members to reach the portal, and nobody else to reach the member data.",
+    "picture": {
+     "src": "img/pic/azure-4-story.webp",
+     "alt": "A golf club office at night with a network cabinet, a laptop on the desk, and a gate barrier outside the window"
+    },
     "steps": [
      {
-      "situation": "Members get no response from the portal on HTTPS (port 443). The NSG has only the default rules.",
+      "happened": "First you look at the plan of the VNet. Web servers and database are together in one subnet.",
+      "see": [
+       "The VNet is 10.0.0.0/16.",
+       "The only subnet is 10.0.1.0/24.",
+       "The database holds the addresses of the members."
+      ],
+      "need": "The database needs stricter rules than the web servers.",
+      "ask": "What do you change?",
       "options": [
        {
-        "text": "Add an inbound rule, for example priority 100, source Internet, port 443, Allow, to the web subnet's NSG.",
-        "best": true,
-        "feedback": "Inbound internet traffic is denied by the default rule 65500 until you allow it with a lower-numbered rule."
+        "t": "Make a subnet 10.0.2.0/24 for the database.",
+        "why": "Now each piece can have its own NSG, and the database can get the strict one."
        },
        {
-        "text": "Delete the DenyAllInbound default rule.",
-        "best": false,
-        "feedback": "Default rules can't be deleted; you override them with higher-priority rules."
+        "t": "Make the VNet smaller, with fewer addresses.",
+        "why": "Fewer addresses do not give the database its own rules."
        },
        {
-        "text": "Give the database a public IP.",
-        "best": false,
-        "feedback": "That exposes the database and does not fix the portal."
+        "t": "Make a copy of the database for each web server.",
+        "why": "Then you have two databases to protect, and still the same rules for all."
        }
-      ]
+      ],
+      "answer": 0
      },
      {
-      "situation": "Someone adds 'Allow Internet port 3389 (RDP) priority 200' so they can log in from home.",
+      "happened": "Now you test the portal from your phone. The page does not open at all.",
+      "see": [
+       "Members use HTTPS, which is port 443.",
+       "The NSG of the web subnet has only the default rules.",
+       "The web servers are running."
+      ],
+      "need": "Members on the internet reach port 443, and nothing else is opened.",
+      "ask": "What do you do?",
       "options": [
        {
-        "text": "Remove it; use a VPN or Azure Bastion instead of opening RDP to the whole internet.",
-        "best": true,
-        "feedback": "Remote desktop open to the internet is a classic attack target. Microsoft offers Azure Bastion for secure RDP/SSH without public exposure."
+        "t": "Remove the NSG from the web subnet until tomorrow.",
+        "why": "Without the list, there is no guard at that gate. You only need one door open."
        },
        {
-        "text": "Keep it but change the number to 4096.",
-        "best": false,
-        "feedback": "It would still be allowed, because it beats the default deny at 65500."
+        "t": "Allow all ports from the internet, with priority 100.",
+        "why": "The page would open, but so would every other door on the web servers."
        },
        {
-        "text": "Keep it; passwords are enough.",
-        "best": false,
-        "feedback": "Least privilege: don't open what you don't need."
+        "t": "Allow port 443 from the internet, with priority 100.",
+        "why": "Rule 100 is read before 65500, so members get in. All the other ports stay closed."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "The club's office needs a private, dependable connection to Azure that does not go over the internet.",
+      "happened": "The page opens. Then you see one more rule. The builder added it on Monday.",
+      "see": [
+       "Priority 200: allow port 3389 from the internet.",
+       "Port 3389 is remote desktop. It lets you log in to the server.",
+       "The builder says: \"I need it to work from home.\""
+      ],
+      "need": "The builder can work from home, and strangers can't try to log in.",
+      "ask": "What do you do with this rule?",
       "options": [
        {
-        "text": "ExpressRoute.",
-        "best": true,
-        "feedback": "ExpressRoute is a dedicated private connection, not over the internet."
+        "t": "Give it the number 4096, so it is checked late.",
+        "why": "It is still read before 65500, so it still lets everybody in."
        },
        {
-        "text": "VPN Gateway.",
-        "best": false,
-        "feedback": "VPN Gateway is encrypted, but it travels over the public internet."
+        "t": "Delete it, and let the builder come in by VPN.",
+        "why": "The door is closed to the internet. Through the encrypted tunnel, the builder can still work."
        },
        {
-        "text": "Azure DNS.",
-        "best": false,
-        "feedback": "DNS turns names into addresses; it isn't a connection."
+        "t": "Keep it, because the server also has a password.",
+        "why": "Then everybody in the world can sit there and guess the password."
        }
-      ]
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "At 6 you check the photo storage. It holds copies of the members' ID cards. It has a public address.",
+      "see": [
+       "Only the two web servers read these files.",
+       "Both web servers are in the VNet.",
+       "No member ever opens this storage directly."
+      ],
+      "need": "The web servers reach the storage, and its traffic stays off the internet.",
+      "ask": "What do you set up?",
+      "options": [
+       {
+        "t": "A private endpoint for the storage, in the VNet.",
+        "why": "The storage gets a private IP address. The web servers find it there, and the internet doesn't."
+       },
+       {
+        "t": "A name in Azure DNS, so the address looks different.",
+        "why": "A new name still leads to an address on the internet."
+       },
+       {
+        "t": "A load balancer, so the files come from two places.",
+        "why": "It spreads traffic over VMs. The storage would still have its public address."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "At 7 in the evening Elena asks one last thing. The club's office sends payment lists to Azure all day.",
+      "see": [
+       "Last month the internet line was slow for a week.",
+       "The bank wants a way that does not use the internet.",
+       "The club is ready to pay for it."
+      ],
+      "need": "The lists travel on a private way that does not touch the internet.",
+      "ask": "What do you suggest?",
+      "options": [
+       {
+        "t": "VPN Gateway, because its tunnel is encrypted.",
+        "why": "The tunnel is safe, but it goes through the internet. The bank does not want that."
+       },
+       {
+        "t": "Peering, because it uses Microsoft's network.",
+        "why": "Peering joins two VNets. The club's office is not a VNet."
+       },
+       {
+        "t": "ExpressRoute, because it is a private line.",
+        "why": "It goes from the office to Microsoft and does not use the internet. That is what the bank wants."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "At 8 in the morning, 900 emails go out, and the portal opens for everybody. The database sits behind its own rules, the remote door is closed, and the ID cards are off the internet."
    },
    "quiz": [
     {
-     "q": "An NSG has rule 300 'Deny port 22' and rule 200 'Allow port 22' for the same source. What happens to SSH traffic?",
+     "q": "Rule 200 allows port 22. Rule 300 denies port 22. Both are for the same source. What happens to port 22?",
      "options": [
-      "Denied, deny always wins",
-      "Allowed, because 200 is checked first and matches",
-      "Both rules are ignored",
-      "It depends on the region"
+      "It is denied, because a deny always wins",
+      "It is allowed, because 200 is read first",
+      "It is denied, because 300 is a higher number",
+      "It is allowed on some days and not on others"
      ],
      "answer": 1,
-     "why": "Lower number = higher priority; processing stops at the first match."
+     "why": "The lowest number is checked first, and the first rule that matches wins."
     },
     {
-     "q": "Which connects your office to Azure over a dedicated private line that does not use the internet?",
+     "q": "Which connection is a private line that does not use the internet?",
      "options": [
       "VPN Gateway",
-      "Virtual network peering",
+      "Traffic Manager",
       "Azure DNS",
       "ExpressRoute"
      ],
      "answer": 3,
-     "why": "ExpressRoute is a dedicated private connection."
+     "why": "ExpressRoute is a private line to Microsoft. A VPN goes through the internet."
     },
     {
-     "q": "With only the default NSG rules, inbound traffic from the internet to a VM is...",
+     "q": "An NSG has only its default rules. Someone on the internet tries to reach your VM. What happens?",
      "options": [
-      "Denied by DenyAllInbound (65500)",
-      "Allowed by AllowVNetInBound",
-      "Allowed for port 443 only",
-      "Allowed for 24 hours"
+      "Rule 65500 denies it",
+      "Rule 65000 allows it",
+      "Rule 65001 allows it",
+      "No rule fits, so it passes"
      ],
      "answer": 0,
-     "why": "Only VNet and load balancer traffic are allowed by default."
+     "why": "Only traffic from the VNet and the Azure load balancer is allowed. Rule 65500 denies the rest."
     },
     {
-     "q": "VNet A is peered with B, and B with C. Can A reach C through B by default?",
+     "q": "VNet A is peered with B. B is peered with C. Can A reach C?",
      "options": [
-      "Yes, peering is transitive",
-      "Only with ExpressRoute",
-      "No, peering is not transitive",
-      "Only in the same subnet"
+      "Yes, through B, without more work",
+      "Yes, but only on port 443",
+      "No, A and C need their own peering",
+      "No, a VNet can have only one peering"
      ],
      "answer": 2,
-     "why": "Neither Azure VNets nor AWS VPCs allow transitive peering by default."
+     "why": "Peering is not transitive. It does not go on through the middle one."
+    },
+    {
+     "q": "How many addresses does a /24 range have?",
+     "options": [
+      "24",
+      "256",
+      "About 65,000",
+      "100"
+     ],
+     "answer": 1,
+     "why": "/24 is 256 addresses. /16 is about 65,000."
+    },
+    {
+     "q": "Why do people put a database and a website in two subnets?",
+     "options": [
+      "Because one subnet can hold only one VM",
+      "Because the two then live in two regions",
+      "Because a subnet makes the database faster",
+      "Because each can then have its own rules"
+     ],
+     "answer": 3,
+     "why": "Each subnet can have its own security rules, so the database can be stricter."
+    },
+    {
+     "q": "One of your three VMs is not healthy. What does Azure Load Balancer do?",
+     "options": [
+      "It sends the traffic to the other two",
+      "It installs the VM again from the start",
+      "It stops all of the traffic until it is fixed",
+      "It moves the VM to another region"
+     ],
+     "answer": 0,
+     "why": "It moves traffic away from a VM that is not healthy. Fixing the VM is your job."
+    },
+    {
+     "q": "What does a private endpoint give to a storage account?",
+     "options": [
+      "A shorter name on the internet",
+      "A copy in the paired region",
+      "A private IP address in your VNet",
+      "A private line to your office"
+     ],
+     "answer": 2,
+     "why": "The service gets a private IP address inside your VNet, so the traffic stays off the internet."
+    },
+    {
+     "q": "Your NSG allows a question on port 443 to come in. Do you need a rule for the answer to go out?",
+     "options": [
+      "Yes, one rule for each visitor",
+      "No, an NSG is stateful",
+      "Yes, with the same number",
+      "No, answers skip the network"
+     ],
+     "answer": 1,
+     "why": "Stateful means the NSG remembers the question, so the answer may pass."
+    },
+    {
+     "q": "Which service turns the name club.example.com into an IP address?",
+     "options": [
+      "Azure VPN Gateway",
+      "A subnet",
+      "Application Gateway",
+      "Azure DNS"
+     ],
+     "answer": 3,
+     "why": "DNS turns names into IP addresses."
     }
    ],
    "recap": {
@@ -1352,6 +3529,11 @@
      ]
     ],
     "golf": "The VNet is the gated course, subnets are its holes, NSGs are the marshals, and ExpressRoute is the members-only road that never touches the public street."
+   },
+   "picture": {
+    "src": "img/pic/azure-4.webp",
+    "alt": "A golf course gate with a guard hut, a cart path that splits in two, and a wall around the course",
+    "text": "A wall, a gate with a guard, and paths inside. A virtual network, its NSG rules and its subnets do the same jobs."
    }
   },
   {

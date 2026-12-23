@@ -1,0 +1,137 @@
+[
+[
+"VM full computer",
+"vm",
+"a full computer in the cloud. You choose the operating system."
+],
+[
+"control + patch",
+"vm",
+"you also have to update it and look after it"
+],
+[
+"per second",
+"vm",
+"you pay for each second that you use"
+],
+[
+"resize",
+"vm",
+"You can change the size when your needs change"
+],
+[
+"when",
+"vm",
+"full control, or for old software that expects a normal server"
+],
+[
+"scale sets",
+"many",
+"a group of identical VMs. The number can go up and down automatically."
+],
+[
+"AVD",
+"many",
+"a Windows desktop and apps that run in Azure. They can open it from many devices."
+],
+[
+"avail sets",
+"many",
+"on separate hardware inside one datacenter"
+],
+[
+"avail sets N",
+"many",
+"is NOT CONFIRMED on a page read for this course"
+],
+[
+"vnet+subnet",
+"needs",
+"It needs a virtual network and a subnet"
+],
+[
+"nic",
+"needs",
+"The NIC plugs the VM into the subnet"
+],
+[
+"disk",
+"needs",
+"It needs a managed disk. The disk holds the operating system."
+],
+[
+"nsg",
+"needs",
+"Most VMs also get a network security group"
+],
+[
+"public ip",
+"needs",
+"only needed when people must reach the VM from the internet"
+],
+[
+"left behind",
+"needs",
+"the disk and the IP can stay behind"
+],
+[
+"delete group",
+"needs",
+"delete the resource group"
+],
+[
+"container",
+"containers",
+"It holds an app and everything the app needs"
+],
+[
+"same, faster",
+"containers",
+"It also starts much faster than a VM"
+],
+[
+"ACI",
+"containers",
+"Azure Container Instances runs a container on demand"
+],
+[
+"AKS",
+"containers",
+"a program that restarts containers and adds more of them"
+],
+[
+"Container Apps",
+"containers",
+"Azure Container Apps is a managed platform for containers. Scaling is built in."
+],
+[
+"Functions",
+"code",
+"runs a small piece of code when an event happens. An event can be a file upload or a timer."
+],
+[
+"pay per run",
+"code",
+"you can pay for each run. It scales automatically."
+],
+[
+"App Service",
+"code",
+"a managed platform for web apps and APIs"
+],
+[
+"languages",
+"code",
+".NET, Java, Node.js and Python"
+],
+[
+"MS handles",
+"code",
+"Microsoft looks after the servers, spreads the visitors and does the autoscaling"
+],
+[
+"least to most",
+"code",
+"App Service, containers or VMs. That is the order from the least work to the most work."
+]
+]

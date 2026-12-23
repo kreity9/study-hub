@@ -1,0 +1,56 @@
+{
+ "match": {
+  "VNet": "vnet",
+  "Subnet": "subnets",
+  "NSG": "nsg",
+  "Peering": "connect",
+  "VPN Gateway": "connect",
+  "ExpressRoute": "connect"
+ },
+ "sort": [
+  "nsg",
+  "nsg",
+  "nsg",
+  "nsg",
+  "nsg",
+  "nsg",
+  "nsg",
+  "nsg"
+ ],
+ "decide": [
+  "nsg",
+  "spread",
+  "connect",
+  "nsg"
+ ],
+ "quiz": [
+  "nsg",
+  "connect",
+  "nsg",
+  "connect",
+  "vnet",
+  "subnets",
+  "spread",
+  "endpoints",
+  "nsg",
+  "spread"
+ ],
+ "scenario": [
+  [
+   "subnets"
+  ],
+  [
+   "nsg"
+  ],
+  [
+   "nsg",
+   "connect"
+  ],
+  [
+   "endpoints"
+  ],
+  [
+   "connect"
+  ]
+ ]
+}

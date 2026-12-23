@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Region": "region",
+  "Availability zone": "zones",
+  "Resource group": "groups",
+  "Subscription": "subs",
+  "Management group": "subs",
+  "Region pair": "pairs"
+ },
+ "sort": [
+  "region",
+  "zones",
+  "groups",
+  "region",
+  "groups",
+  "zones",
+  "region",
+  "groups"
+ ],
+ "decide": [
+  "groups",
+  "region",
+  "subs",
+  "zones"
+ ],
+ "quiz": [
+  "zones",
+  "subs",
+  "subs",
+  "pairs",
+  "groups",
+  "zones",
+  "arm",
+  "region",
+  "subs",
+  "pairs"
+ ],
+ "scenario": [
+  [
+   "region"
+  ],
+  [
+   "zones"
+  ],
+  [
+   "subs"
+  ],
+  [
+   "subs"
+  ],
+  [
+   "groups"
+  ]
+ ]
+}

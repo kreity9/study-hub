@@ -1,0 +1,162 @@
+[
+[
+"vnet",
+"vnet",
+"your own private network in Azure"
+],
+[
+"address space",
+"vnet",
+"a range of private IP addresses, such as 10.0.0.0/16"
+],
+[
+"talks",
+"vnet",
+"to talk to each other, to the internet and to your offices"
+],
+[
+"VPC",
+"vnet",
+"Microsoft compares it to a VPC in AWS"
+],
+[
+"cidr",
+"vnet",
+"/16 is about 65,000 addresses, /24 is 256"
+],
+[
+"ip",
+"vnet",
+"like 10.0.1.4"
+],
+[
+"subnet",
+"subnets",
+"A subnet is a smaller piece of the VNet's address space"
+],
+[
+"examples",
+"subnets",
+"10.0.1.0/24 is for web servers, and 10.0.2.0/24 is for databases"
+],
+[
+"own rules",
+"subnets",
+"Each piece can have its own security rules"
+],
+[
+"zones vs aws",
+"subnets",
+"An Azure subnet covers all availability zones in the region. In AWS, a subnet lives in only one zone."
+],
+[
+"nsg",
+"nsg",
+"Each rule allows or denies traffic, in or out"
+],
+[
+"where",
+"nsg",
+"on a subnet or on one network interface"
+],
+[
+"priority",
+"nsg",
+"a priority from 100 to 4096. The lowest number is checked first. The first rule that matches wins"
+],
+[
+"can't delete",
+"nsg",
+"default rules that you can't delete"
+],
+[
+"65000",
+"nsg",
+"65000 allows traffic from inside the VNet"
+],
+[
+"65001",
+"nsg",
+"65001 allows the Azure load balancer"
+],
+[
+"65500",
+"nsg",
+"65500 denies everything else that comes in"
+],
+[
+"stateful",
+"nsg",
+"NSGs are stateful"
+],
+[
+"peering",
+"connect",
+"Peering joins two VNets. Then they act like one."
+],
+[
+"backbone",
+"connect",
+"Microsoft's own private network"
+],
+[
+"not transitive",
+"connect",
+"Peering is not transitive"
+],
+[
+"vpn",
+"connect",
+"a tunnel through the public internet. The tunnel is encrypted"
+],
+[
+"expressroute",
+"connect",
+"a private line from your place to Microsoft. It does not go over the internet."
+],
+[
+"aws names",
+"connect",
+"VPC peering, Site-to-Site VPN and Direct Connect"
+],
+[
+"dns",
+"spread",
+"DNS turns a name like club.example.com into an IP address"
+],
+[
+"lb",
+"spread",
+"If one VM is not healthy, it sends the traffic to the others. It works on layer 4"
+],
+[
+"appgw",
+"spread",
+"Application Gateway works on layer 7"
+],
+[
+"waf",
+"spread",
+"a firewall for web apps"
+],
+[
+"tm",
+"spread",
+"Traffic Manager sends users to one of several regions. It does this with DNS."
+],
+[
+"public ep",
+"endpoints",
+"A public endpoint can be reached from the internet"
+],
+[
+"private ep",
+"endpoints",
+"a private IP address inside your VNet. The traffic stays on Microsoft's own network and off the internet."
+],
+[
+"together",
+"endpoints",
+"together with NSGs, and don't give your VMs public IP addresses"
+]
+]

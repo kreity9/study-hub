@@ -1,261 +1,644 @@
 {
  "1": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it means.",
    "pairs": [
     [
-     "IaaS",
-     "rent VMs; you manage the OS"
-    ],
-    [
-     "PaaS",
-     "bring your code; Microsoft manages the OS"
-    ],
-    [
-     "SaaS",
-     "use a finished app"
-    ],
-    [
      "CapEx",
-     "a big upfront spend on things you own"
+     "One big payment at the start for physical things"
     ],
     [
      "OpEx",
-     "paying over time for services"
+     "Money you spend on a service, month after month"
     ],
     [
      "Hybrid cloud",
-     "public and private clouds connected"
+     "A public cloud and a private one that are connected"
+    ],
+    [
+     "IaaS",
+     "You rent VMs and take care of the operating system"
+    ],
+    [
+     "PaaS",
+     "You bring your app, and Microsoft runs the operating system"
+    ],
+    [
+     "SaaS",
+     "You sign in and use an app that is already finished"
     ]
    ]
   },
-  "order": {
-   "title": "Who looks after more?",
-   "prompt": "From you doing the most work to you doing the least",
-   "steps": [
-    "On-premises: you look after everything",
-    "IaaS: Microsoft takes the physical layer",
-    "PaaS: Microsoft also takes the operating system",
-    "SaaS: you mostly look after data, settings and users"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Which kind of cloud?",
+   "intro": "Read each place. Is it public, private or hybrid?",
+   "groups": [
+    "Public cloud",
+    "Private cloud",
+    "Hybrid cloud"
+   ],
    "items": [
     {
-     "before": "Cloud computing is mostly",
-     "answer": "OpEx",
-     "after": "rather than CapEx.",
-     "hint": "4 letters"
+     "t": "A student rents a small VM from Azure for homework.",
+     "g": 0,
+     "why": "Azure is run by a provider, and anyone can buy services on it."
     },
     {
-     "before": "Your data and",
-     "answer": "identities",
-     "after": "are always your job.",
-     "hint": "plural"
+     "t": "A bank has its own datacenter, and only the bank uses it.",
+     "g": 1,
+     "why": "One organization uses it, and it looks after the hardware."
     },
     {
-     "before": "Code that runs only when an event happens is called",
-     "answer": "serverless",
-     "after": "computing.",
-     "hint": "one word"
+     "t": "A school keeps grades on its own servers, connected with its website in Azure.",
+     "g": 2,
+     "why": "A private part and a public part that are connected."
+    },
+    {
+     "t": "A new company buys no machines at all and runs everything at a provider.",
+     "g": 0,
+     "why": "All of it runs on hardware that the provider looks after."
+    },
+    {
+     "t": "An army base buys its own hardware, because it wants full control.",
+     "g": 1,
+     "why": "More control, and the owner pays for the hardware."
+    },
+    {
+     "t": "A factory runs its machines from a server on site and sends reports to a linked app in Azure.",
+     "g": 2,
+     "why": "Each app runs in the place that fits, and the two places are connected."
+    },
+    {
+     "t": "Thousands of different customers rent from the same provider.",
+     "g": 0,
+     "why": "Open to every customer is what makes a cloud public."
+    },
+    {
+     "t": "A team pays its own staff to replace broken disks in its own cloud.",
+     "g": 1,
+     "why": "If you replace the disks yourself, the hardware is yours."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you choose?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "A golf coach needs email and a calendar today, with nothing to build. What fits?",
+     "options": [
+      {
+       "t": "A finished app, like Microsoft 365",
+       "why": "Right. That is SaaS: sign in and use it."
+      },
+      {
+       "t": "A platform, like Azure App Service",
+       "why": "That is a place for an app you already have. The coach has none."
+      },
+      {
+       "t": "A rented VM with a mail program",
+       "why": "The coach would have to install and update everything."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Your laptop has a virus. You use it to open a PaaS app. Whose job is the laptop?",
+     "options": [
+      {
+       "t": "Microsoft's, because the app is PaaS",
+       "why": "Microsoft looks after the operating system under the app, not your laptop."
+      },
+      {
+       "t": "Shared, half for you, half for Microsoft",
+       "why": "Client devices are shared with SaaS. With PaaS they are yours."
+      },
+      {
+       "t": "Yours, because it is a client device",
+       "why": "Right. With IaaS and PaaS, the devices people use are your job."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A club has old software that needs its own settings deep inside Windows. What fits?",
+     "options": [
+      {
+       "t": "Serverless, so it runs on an event",
+       "why": "The old software is a whole program, not a small piece of code."
+      },
+      {
+       "t": "IaaS, so the club controls the OS",
+       "why": "Right. With a VM the operating system is yours to change."
+      },
+      {
+       "t": "PaaS, so the club brings only the app",
+       "why": "Then the club can't change the operating system. Microsoft looks after it."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The boss says: \"We rent from Azure now, so we can stop using strong passwords.\" What do you say?",
+     "options": [
+      {
+       "t": "Yes, the datacenter has guards",
+       "why": "Guards protect the building. A stolen password comes in over the internet."
+      },
+      {
+       "t": "Yes, with SaaS that is Microsoft's job",
+       "why": "Users and accounts stay yours, in every kind."
+      },
+      {
+       "t": "No, our accounts are still our job",
+       "why": "Right. The cloud does not make you safe by itself."
+      }
+     ],
+     "answer": 2
     }
    ]
   }
  },
  "2": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it means.",
    "pairs": [
     [
      "Region",
-     "a geographic area with datacenters"
+     "An area on the map with one or more datacenters"
     ],
     [
      "Availability zone",
-     "separate datacenters inside a region"
+     "Separate datacenters with their own power, in one region"
     ],
     [
      "Resource group",
-     "container for related resources"
+     "A container for things that belong to one project"
     ],
     [
      "Subscription",
-     "billing and access boundary"
+     "A line around resources for the bill and for access"
     ],
     [
      "Management group",
-     "rules for many subscriptions"
+     "The place for rules that count in many subscriptions"
     ],
     [
      "Region pair",
-     "two regions linked, usually in one geography"
+     "Two regions that Microsoft linked with each other"
     ]
    ]
   },
-  "order": {
-   "title": "The ladder",
-   "prompt": "From biggest to smallest",
-   "steps": [
-    "Management group",
-    "Subscription",
-    "Resource group",
-    "Resource"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "What do they need?",
+   "intro": "Each person has a wish. Which part of Azure helps?",
+   "groups": [
+    "Region",
+    "Availability zone",
+    "Resource group"
+   ],
    "items": [
     {
-     "before": "A resource that uses two or more",
-     "answer": "zones",
-     "after": "can survive one zone outage.",
-     "hint": "plural"
+     "t": "\"My customers in Japan wait too long for each page.\"",
+     "g": 0,
+     "why": "Pick a region closer to Japan, so the way is short."
     },
     {
-     "before": "Microsoft says a subscription is similar to an AWS",
-     "answer": "account",
-     "after": "in many ways.",
-     "hint": "one word"
+     "t": "\"One building lost power and took my app with it. Next time a copy in town should take over.\"",
+     "g": 1,
+     "why": "Copies in a second zone have their own power, in the same region."
     },
     {
-     "before": "Every create or change request goes through Azure Resource",
-     "answer": "Manager",
-     "after": "(ARM).",
-     "hint": "one word"
+     "t": "\"I want to see all parts of my photo project in one place.\"",
+     "g": 2,
+     "why": "A group holds the resources that belong to one project."
+    },
+    {
+     "t": "\"A new law says our patient files must stay in Canada.\"",
+     "g": 0,
+     "why": "You follow the law by picking a region in Canada."
+    },
+    {
+     "t": "\"The school play is over. I want to remove everything I made for it at once.\"",
+     "g": 2,
+     "why": "Delete the group, and everything in it goes together."
+    },
+    {
+     "t": "\"My two copies need a very fast link, but not the same power line.\"",
+     "g": 1,
+     "why": "Zones are close enough for a fast link, and each has its own power."
+    },
+    {
+     "t": "\"A storm may hit the whole city. I want a copy in another part of the country.\"",
+     "g": 0,
+     "why": "Zones are in the same area. For a whole area, you need a second region."
+    },
+    {
+     "t": "\"My helper should manage the web shop's parts, but not the rest.\"",
+     "g": 2,
+     "why": "You can give access to one group and leave the others closed."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "You are about to delete a resource group called \"old-stuff\". What do you do first?",
+     "options": [
+      {
+       "t": "Delete it, since the name says it is old",
+       "why": "A name is only a name. Somebody may have put something important in there."
+      },
+      {
+       "t": "Look inside, since everything in it will go",
+       "why": "Right. Deleting a group deletes every resource in it."
+      },
+      {
+       "t": "Rename it, since groups can't be deleted",
+       "why": "Groups can be deleted, and that is why you look first."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A friend wants two copies of a homework page in two regions. It is read by five people in one town. What do you say?",
+     "options": [
+      {
+       "t": "One region is enough for this page",
+       "why": "Right. Two regions cost more work and money. Five readers in one town don't need that."
+      },
+      {
+       "t": "Two regions are a must for every page",
+       "why": "A second region is a choice for apps that must stay up."
+      },
+      {
+       "t": "Six regions are better, one for each level",
+       "why": "The six levels belong to management groups, not to regions."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Two teams share one subscription. The boss wants a separate bill for each team. What fits?",
+     "options": [
+      {
+       "t": "Put each team in its own zone",
+       "why": "Zones are about power and buildings, not about bills."
+      },
+      {
+       "t": "Give each team its own root",
+       "why": "There is only one root management group in a directory."
+      },
+      {
+       "t": "Give each team its own subscription",
+       "why": "Right. A subscription is a line for billing."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Your region has three zones. You have money for two copies. Where do you put them?",
+     "options": [
+      {
+       "t": "Both in the zone that is closest",
+       "why": "One power cut would stop both of them."
+      },
+      {
+       "t": "In two different zones",
+       "why": "Right. If one zone goes down, the other copy keeps running."
+      },
+      {
+       "t": "In the pair of the zone",
+       "why": "Regions can have pairs. Zones do not."
+      }
+     ],
+     "answer": 1
     }
    ]
   }
  },
  "3": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the service",
+   "intro": "Pick a service, then pick what it does.",
    "pairs": [
     [
      "Virtual machine",
-     "full OS control, you patch it"
+     "A full computer. You control the OS and update it"
     ],
     [
      "Scale set",
-     "identical VMs that autoscale"
+     "A group of the same VMs that grows and shrinks"
     ],
     [
-     "Container Instances",
-     "run a container on demand"
+     "Azure Container Instances",
+     "Runs one packed app on demand"
     ],
     [
      "AKS",
-     "Kubernetes runs many containers"
+     "Looks after many containers with Kubernetes"
     ],
     [
-     "Functions",
-     "code on events, pay per run"
+     "Azure Functions",
+     "A small piece of code that starts on an event"
     ],
     [
-     "App Service",
-     "managed web apps and APIs"
+     "Azure App Service",
+     "A managed home for web apps and APIs"
     ]
    ]
   },
-  "order": {
-   "title": "From most control to least",
-   "prompt": "Order the compute options from most control to least",
-   "steps": [
-    "Virtual machines (most control)",
-    "Containers",
+  "sort": {
+   "title": "Which way to run it?",
+   "intro": "Read the job. Which service fits best?",
+   "groups": [
+    "Virtual machine",
     "App Service",
-    "Functions (least to manage)"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+    "Functions"
+   ],
    "items": [
     {
-     "before": "A VM's operating system lives on a managed",
-     "answer": "disk",
-     "after": "resource.",
-     "hint": "one word"
+     "t": "A game studio has to change deep settings in Linux.",
+     "g": 0,
+     "why": "Full control of the operating system means a VM."
     },
     {
-     "before": "Azure Virtual",
-     "answer": "Desktop",
-     "after": "gives staff a Windows desktop in the cloud.",
-     "hint": "one word"
+     "t": "A photo gets a small copy each time somebody uploads one.",
+     "g": 2,
+     "why": "An upload is an event, and the job is short."
     },
     {
-     "before": "Many containers are orchestrated by",
-     "answer": "Kubernetes",
-     "after": "in AKS.",
-     "hint": "starts with K"
+     "t": "A restaurant has a Python website and no one to look after servers.",
+     "g": 1,
+     "why": "App Service runs web apps, and Microsoft looks after the servers."
+    },
+    {
+     "t": "A program from 2005 must be installed from an old Windows setup file.",
+     "g": 0,
+     "why": "Old software that expects a normal server goes on a VM."
+    },
+    {
+     "t": "Every Monday at 6, a report is sent. It takes five seconds.",
+     "g": 2,
+     "why": "A timer starts it, and you can pay for each run."
+    },
+    {
+     "t": "A phone app needs an API that is ready all day. The team wants autoscaling.",
+     "g": 1,
+     "why": "App Service is made for web apps and APIs, and scaling is included."
+    },
+    {
+     "t": "A teacher wants to log in to a whole server and try different systems.",
+     "g": 0,
+     "why": "A VM is a full computer with the operating system you choose."
+    },
+    {
+     "t": "A door sensor sends a signal a few times a day. Each time, one line is saved.",
+     "g": 2,
+     "why": "A signal is an event. The code runs for a moment and stops."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you choose?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "A VM was deleted last month. There is still a cost for storage. What do you check?",
+     "options": [
+      {
+       "t": "If the deleted VM is still running somewhere",
+       "why": "A deleted VM does not run. Something next to it was left."
+      },
+      {
+       "t": "If the VM's managed disk is still there",
+       "why": "Right. The disk is a separate resource and can stay behind."
+      },
+      {
+       "t": "If the subnet has become too big for the VM",
+       "why": "The size of a subnet does not make a storage cost."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A team of two has one small container. A friend says: \"Use AKS, all big companies do.\" What do you say?",
+     "options": [
+      {
+       "t": "AKS is too much for one container",
+       "why": "Right. AKS looks after many containers. One small one can run on a simpler service."
+      },
+      {
+       "t": "AKS is a must for every container",
+       "why": "Azure has three services for containers. AKS is one of them."
+      },
+      {
+       "t": "AKS only works with Windows desktops",
+       "why": "Desktops are Azure Virtual Desktop. AKS is about containers."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Two VMs run on the same hardware in one datacenter. That hardware breaks, and both stop. What would have helped?",
+     "options": [
+      {
+       "t": "A bigger size for both of the VMs",
+       "why": "Bigger VMs on the same hardware still stop together."
+      },
+      {
+       "t": "A public IP address for each VM",
+       "why": "An address does not keep a machine running."
+      },
+      {
+       "t": "An availability set for the two VMs",
+       "why": "Right. It puts VMs on separate hardware."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You want to host a web app in Azure. You need to install a special driver in the operating system. What fits?",
+     "options": [
+      {
+       "t": "App Service, with the least work",
+       "why": "Microsoft looks after those servers, so you can't change the operating system."
+      },
+      {
+       "t": "A VM, with the most control",
+       "why": "Right. More work, but the operating system is yours to change."
+      },
+      {
+       "t": "Functions, with a cost for each run",
+       "why": "It runs small pieces of code. It does not give you an operating system to change."
+      }
+     ],
+     "answer": 1
     }
    ]
   }
  },
  "4": {
   "match": {
-   "title": "Match the terms",
-   "intro": "Tap a term, then tap its meaning.",
+   "title": "Match the word",
+   "intro": "Pick a word, then pick what it means.",
    "pairs": [
     [
      "VNet",
-     "your private network in Azure"
+     "Your own private network in Azure"
     ],
     [
      "Subnet",
-     "a slice of the VNet's address range"
+     "A smaller piece of your network"
     ],
     [
      "NSG",
-     "allow/deny traffic rules"
+     "A list of rules that allow or deny traffic"
     ],
     [
      "Peering",
-     "joins two VNets"
+     "Joins two of your networks, but does not go on to a third"
     ],
     [
      "VPN Gateway",
-     "encrypted tunnel over the internet"
+     "A coded tunnel through the public internet"
     ],
     [
      "ExpressRoute",
-     "private line, not the internet"
+     "A private road to Microsoft that skips the internet"
     ]
    ]
   },
-  "order": {
-   "title": "How an NSG decides",
-   "prompt": "Put the steps of NSG processing in order",
-   "steps": [
-    "A packet arrives at the subnet",
-    "Azure sorts the NSG rules by priority number, lowest first",
-    "It checks the first rule",
-    "If the rule matches, its action (allow or deny) is used",
-    "If not, it moves to the next rule, ending at the default rules"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "sort": {
+   "title": "Allowed or denied?",
+   "intro": "Rules: 100 allows port 443 from the internet. 200 denies port 1433 from anywhere. 65000 allows the VNet. 65500 denies the rest. What happens?",
+   "groups": [
+    "Allowed by rule 100",
+    "Allowed by rule 65000",
+    "Denied"
+   ],
    "items": [
     {
-     "before": "NSG priorities run from 100 to",
-     "answer": "4096",
-     "after": "(lowest number first).",
-     "hint": "a number"
+     "t": "A member opens the website from a phone. Port 443, from the internet.",
+     "g": 0,
+     "why": "Rule 100 is read first, and it fits."
     },
     {
-     "before": "DenyAllInbound, the default rule that blocks the internet, has priority",
-     "answer": "65500",
-     "after": "(checked last).",
-     "hint": "a number"
+     "t": "A stranger tries remote desktop. Port 3389, from the internet.",
+     "g": 2,
+     "why": "No rule allows it, so rule 65500 denies it."
     },
     {
-     "before": "Peering is not",
-     "answer": "transitive",
-     "after": "so A-B plus B-C does not give A-C.",
-     "hint": "one word"
+     "t": "Another VM in the same VNet asks for port 80.",
+     "g": 1,
+     "why": "Rules 100 and 200 don't fit. It comes from inside, so 65000 allows it."
+    },
+    {
+     "t": "Another VM in the same VNet asks for port 1433.",
+     "g": 2,
+     "why": "Rule 200 is read before 65000. It fits, and it denies."
+    },
+    {
+     "t": "A search robot reads the website. Port 443, from the internet.",
+     "g": 0,
+     "why": "Rule 100 looks at the port and the source. A robot fits as well."
+    },
+    {
+     "t": "A stranger tries SSH. Port 22, from the internet.",
+     "g": 2,
+     "why": "Rule 100 is only for port 443. In the end, rule 65500 denies it."
+    },
+    {
+     "t": "A backup server in the VNet asks for port 22.",
+     "g": 1,
+     "why": "It comes from inside the VNet, and rule 200 is only for port 1433."
+    },
+    {
+     "t": "A stranger asks for the database. Port 1433, from the internet.",
+     "g": 2,
+     "why": "Rule 200 fits and denies it."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Four short cases. Choose one, then read why.",
+   "items": [
+    {
+     "q": "Rule 500 denies all traffic from the internet. You want people to see your website on port 443. Which new rule helps?",
+     "options": [
+      {
+       "t": "Allow 443 with the priority 600",
+       "why": "Rule 500 is read before it and stops everybody."
+      },
+      {
+       "t": "Allow 443 with the priority 4096",
+       "why": "4096 is read long after 500. The visitors are already stopped."
+      },
+      {
+       "t": "Allow 443 with the priority 400",
+       "why": "Right. 400 is read before 500."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Users in Asia and in Europe have the same app in two regions. Each user should land in one of the two. What fits?",
+     "options": [
+      {
+       "t": "Traffic Manager, with DNS",
+       "why": "Right. It sends users to one of several regions."
+      },
+      {
+       "t": "Peering, with a private bridge",
+       "why": "Peering joins two VNets. It does not guide users."
+      },
+      {
+       "t": "A subnet, one for each user",
+       "why": "A subnet is a piece of one VNet. It can't send users to regions."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "A tiny office with three people needs a protected way to Azure this week. The internet line is fine. What do you try first?",
+     "options": [
+      {
+       "t": "ExpressRoute, since it is the private line",
+       "why": "It works, but a private line is a big step for three people. A tunnel is enough."
+      },
+      {
+       "t": "VPN Gateway, since a tunnel is enough here",
+       "why": "Right. It uses the internet line that they already have."
+      },
+      {
+       "t": "Peering, since it joins two networks",
+       "why": "Peering joins two VNets in Azure. The office is not a VNet."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A friend wants to delete rule 65500, because it \"blocks everything\". What do you tell them?",
+     "options": [
+      {
+       "t": "You can't delete it, and it protects you",
+       "why": "Right. Default rules stay. Add an allow rule with a lower number for what you need."
+      },
+      {
+       "t": "Delete it, then write a better one",
+       "why": "Default rules can't be deleted."
+      },
+      {
+       "t": "Change its number to 100 instead",
+       "why": "Then it would be read first. The default rules can't be changed like that anyway."
+      }
+     ],
+     "answer": 0
     }
    ]
   }

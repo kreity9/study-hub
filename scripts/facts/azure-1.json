@@ -1,0 +1,202 @@
+[
+[
+"cloud over the internet",
+"rent",
+"computing power, storage, networking and software over the internet"
+],
+[
+"provider runs datacenters",
+"rent",
+"A provider builds and runs the datacenters"
+],
+[
+"pay for resources you use",
+"rent",
+"You pay for the IT resources you use"
+],
+[
+"nothing used, nothing paid",
+"rent",
+"If you use nothing this month, you pay nothing"
+],
+[
+"consumption-based model",
+"rent",
+"consumption-based model"
+],
+[
+"datacenter",
+"rent",
+"a building full of servers, power, cooling and network gear"
+],
+[
+"CapEx",
+"capex",
+"one big payment at the start for physical things, like servers"
+],
+[
+"OpEx",
+"capex",
+"money you spend on services over time"
+],
+[
+"cloud is OpEx",
+"capex",
+"Cloud spending counts as OpEx, because of the consumption-based model"
+],
+[
+"start small, stop",
+"capex",
+"start small, and to stop when you are done"
+],
+[
+"clubs",
+"capex",
+"rents clubs at the pro shop each round"
+],
+[
+"public",
+"models",
+"Anyone can buy services on it"
+],
+[
+"private one org",
+"models",
+"used by one organization only"
+],
+[
+"private control, cost",
+"models",
+"more control, but it costs more"
+],
+[
+"owner hardware",
+"models",
+"The owner buys and looks after the hardware"
+],
+[
+"hybrid",
+"models",
+"You choose where each app runs"
+],
+[
+"multicloud",
+"models",
+"two or more public providers"
+],
+[
+"Arc",
+"models",
+"Azure Arc helps you manage all of it from one place"
+],
+[
+"always you",
+"shared",
+"your data, your configurations, and your identities and users"
+],
+[
+"always Microsoft",
+"shared",
+"the physical hosts, the physical network and the physical datacenter"
+],
+[
+"moves",
+"shared",
+"From IaaS to PaaS to SaaS, more and more jobs move to Microsoft"
+],
+[
+"table apps",
+"shared",
+"Applications"
+],
+[
+"table network",
+"shared",
+"Network controls"
+],
+[
+"table OS",
+"shared",
+"Operating system"
+],
+[
+"table devices",
+"shared",
+"Client devices"
+],
+[
+"IaaS",
+"types",
+"You rent virtual machines. You look after the operating system and your apps. Example: Azure Virtual Machines."
+],
+[
+"PaaS",
+"types",
+"Azure App Service and Azure SQL Database"
+],
+[
+"PaaS no VM/OS",
+"types",
+"You do not look after a virtual machine or an operating system"
+],
+[
+"SaaS",
+"types",
+"Example: Microsoft 365"
+],
+[
+"serverless",
+"types",
+"run code only when something happens"
+],
+[
+"Functions",
+"types",
+"Example: Azure Functions"
+],
+[
+"VM",
+"types",
+"a computer made of software, running on a real server"
+],
+[
+"OS",
+"types",
+"like Windows or Linux"
+],
+[
+"AZ-900 list",
+"why",
+"The AZ-900 exam has a list of cloud benefits"
+],
+[
+"high availability",
+"why",
+"High availability: your apps stay up"
+],
+[
+"scalability",
+"why",
+"add power when it gets busy, and remove it when it gets quiet"
+],
+[
+"reliability, predictability",
+"why",
+"Reliability and predictability"
+],
+[
+"security, governance",
+"why",
+"Security and governance: tools and rules are built in"
+],
+[
+"manageability",
+"why",
+"from a web page, from typed commands, or from code"
+],
+[
+"not safe by itself",
+"why",
+"The cloud does not make you safe by itself"
+]
+]

@@ -1,0 +1,55 @@
+{
+ "match": {
+  "Virtual machine": "vm",
+  "Scale set": "many",
+  "Azure Container Instances": "containers",
+  "AKS": "containers",
+  "Azure Functions": "code",
+  "Azure App Service": "code"
+ },
+ "sort": [
+  "vm",
+  "code",
+  "code",
+  "vm",
+  "code",
+  "code",
+  "vm",
+  "code"
+ ],
+ "decide": [
+  "needs",
+  "containers",
+  "many",
+  "vm"
+ ],
+ "quiz": [
+  "vm",
+  "vm",
+  "many",
+  "many",
+  "needs",
+  "containers",
+  "containers",
+  "containers",
+  "code",
+  "code"
+ ],
+ "scenario": [
+  [
+   "code"
+  ],
+  [
+   "code"
+  ],
+  [
+   "vm"
+  ],
+  [
+   "containers"
+  ],
+  [
+   "many"
+  ]
+ ]
+}

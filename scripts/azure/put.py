@@ -11,6 +11,15 @@ SRC, HERE = Path(__file__).resolve().parents[2] / 'src', Path(__file__).resolve(
 V, N = 'VERIFIED', 'NOT CONFIRMED'
 
 
+
+def old(n, i, cap=None):
+    """The diagram of the old lesson part (counted from 0), taken from the backup branch."""
+    import subprocess
+    d = json.loads(subprocess.run(['git', 'show', 'checkpoint-1222-before-scenarios:src/azure.content.json'], cwd=SRC, check=True, capture_output=True, text=True).stdout)
+    s = d['modules'][n - 1]['lesson'][i]
+    return dict(kind='svg', svg=s['figure'], **({'cap': cap or s.get('caption')} if cap or s.get('caption') else {}))
+
+
 def part(id, heading, label, idea, terms, picture, example, mistake, turn, cue, notes=(), toy=None, fig=None):
     c = dict(id=id, heading=heading, label=label, idea=idea, terms=[list(t) for t in terms], picture=picture)
     if notes: c['notes'] = [list(n) for n in notes]

@@ -1,0 +1,192 @@
+[
+[
+"region area",
+"region",
+"an area on the map with one or more datacenters"
+],
+[
+"examples",
+"region",
+"East US and West Europe are regions"
+],
+[
+"pick on create",
+"region",
+"You pick a region when you create most resources"
+],
+[
+"close or law",
+"region",
+"close to your users"
+],
+[
+"law",
+"region",
+"the law says where the data must live"
+],
+[
+"independent",
+"region",
+"Regions are independent of each other"
+],
+[
+"many regions have zones",
+"zones",
+"Many regions have availability zones"
+],
+[
+"zone",
+"zones",
+"a separate group of datacenters inside one region"
+],
+[
+"own power",
+"zones",
+"its own power, cooling and networking"
+],
+[
+"others run",
+"zones",
+"If one zone goes down, the other zones keep running"
+],
+[
+"100 km",
+"zones",
+"several kilometers apart, and usually less than 100 km"
+],
+[
+"2 ms",
+"zones",
+"less than about 2 ms for a message to go there and back"
+],
+[
+"zone-redundant",
+"zones",
+"A zone-redundant resource is spread over the zones by Azure"
+],
+[
+"zonal",
+"zones",
+"A zonal resource sits in the one zone that you pick"
+],
+[
+"pairs",
+"pairs",
+"Microsoft pairs some regions with a second region"
+],
+[
+"same geography",
+"pairs",
+"usually in the same part of the world"
+],
+[
+"East/West US",
+"pairs",
+"East US is paired with West US"
+],
+[
+"geo storage",
+"pairs",
+"Geo-redundant storage does this"
+],
+[
+"staggered updates",
+"pairs",
+"planned updates in the two regions at different times"
+],
+[
+"no pair",
+"pairs",
+"Many newer regions have no pair. They use availability zones instead."
+],
+[
+"not automatic",
+"pairs",
+"You still plan your own disaster recovery"
+],
+[
+"sovereign",
+"pairs",
+"separate Azure clouds for governments or special laws"
+],
+[
+"sovereign examples unconfirmed",
+"pairs",
+"These examples are NOT CONFIRMED on a page read for this course"
+],
+[
+"21Vianet",
+"pairs",
+"Azure run by 21Vianet in China"
+],
+[
+"resource",
+"groups",
+"A VM, a virtual network and a storage account are resources"
+],
+[
+"group",
+"groups",
+"A resource group is a container"
+],
+[
+"manage together",
+"groups",
+"manage, protect and delete the whole group together"
+],
+[
+"exactly one",
+"groups",
+"Each resource is in exactly one resource group"
+],
+[
+"subscription",
+"subs",
+"a line around your resources for two things: billing and access"
+],
+[
+"AWS account",
+"subs",
+"Microsoft says it is similar to an AWS account"
+],
+[
+"mgmt groups",
+"subs",
+"set rules and access for many subscriptions at once"
+],
+[
+"inheritance",
+"subs",
+"Settings flow down"
+],
+[
+"one root",
+"subs",
+"Every directory has one root management group"
+],
+[
+"six levels",
+"subs",
+"up to six levels deep. The root and the subscriptions do not count."
+],
+[
+"ARM",
+"arm",
+"Every request to create, change or delete something goes to the same place"
+],
+[
+"who and what",
+"arm",
+"ARM checks who you are. It checks what you may do."
+],
+[
+"same rules",
+"arm",
+"rules like Azure Policy and resource locks count for every tool"
+],
+[
+"later",
+"arm",
+"ARM templates and Bicep in Module 7"
+]
+]

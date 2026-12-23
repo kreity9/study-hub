@@ -1,0 +1,56 @@
+{
+ "match": {
+  "CapEx": "capex",
+  "OpEx": "capex",
+  "Hybrid cloud": "models",
+  "IaaS": "types",
+  "PaaS": "types",
+  "SaaS": "types"
+ },
+ "sort": [
+  "models",
+  "models",
+  "models",
+  "models",
+  "models",
+  "models",
+  "models",
+  "models"
+ ],
+ "decide": [
+  "types",
+  "shared",
+  "types",
+  "why"
+ ],
+ "quiz": [
+  "rent",
+  "rent",
+  "capex",
+  "capex",
+  "models",
+  "models",
+  "shared",
+  "shared",
+  "types",
+  "why"
+ ],
+ "scenario": [
+  [
+   "capex",
+   "rent"
+  ],
+  [
+   "models"
+  ],
+  [
+   "types"
+  ],
+  [
+   "shared"
+  ],
+  [
+   "why"
+  ]
+ ]
+}
