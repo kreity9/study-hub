@@ -2301,174 +2301,872 @@
    ],
    "lesson": [
     {
-     "heading": "Merging and exiting",
-     "text": "Highway traffic has the right-of-way. When you enter, be at or near the speed of traffic, merge when safe, do not stop unless absolutely necessary, and leave three seconds of space in front of you. To exit, know your exit, change lanes one at a time, and signal five seconds (approximately 400 feet) before you exit. Do not cross solid lines when merging or exiting.",
-     "key": [
-      "Highway traffic has the right-of-way",
-      "Merge at or near the speed of traffic",
-      "Leave three seconds of space ahead",
-      "Exit: signal five seconds (about 400 feet) ahead"
-     ]
+     "id": "merge",
+     "heading": "Getting on the highway",
+     "idea": [
+      "To merge means to join traffic that is already moving. You do it when you drive from an on-ramp onto the highway.",
+      "The cars on the highway have the right-of-way. That means they go first, and you fit in.",
+      "Use the ramp to speed up. Be at the speed of the traffic, or close to it.",
+      "Use your mirrors and signal, and look over your shoulder. Merge when it is safe.",
+      "Do not stop on the ramp unless you absolutely must.",
+      "After you merge, leave three seconds of space in front of you.",
+      "Do not cross solid lines when you merge."
+     ],
+     "terms": [
+      [
+       "Merge",
+       "join traffic that is already moving"
+      ],
+      [
+       "On-ramp",
+       "the road that leads up to the highway"
+      ],
+      [
+       "Right-of-way",
+       "the right to go first"
+      ]
+     ],
+     "picture": "Merging is like jumping into a turning jump rope. You watch the rhythm first, and then you move at the same speed.",
+     "example": {
+      "say": "The highway moves at 60. Omar speeds up on the ramp, and near the end he drives 58. He sees a space, looks over his shoulder, and slides in.",
+      "after": "Nobody had to brake for him, because he already had their speed."
+     },
+     "mistake": {
+      "wrong": "It is safest to merge slowly.",
+      "right": "A slow car in fast traffic is the danger. Be at the speed of the traffic, or close to it."
+     },
+     "turn": {
+      "q": "You drive down the on-ramp. A car on the highway is right beside you, in the lane that you need. Who goes first?",
+      "options": [
+       {
+        "t": "You go first, because your lane is ending.",
+        "why": "Your lane ends, but that gives you no right. The highway cars go first."
+       },
+       {
+        "t": "The faster of the two cars goes first.",
+        "why": "Speed does not decide it. The highway traffic has the right-of-way."
+       },
+       {
+        "t": "The other car goes first, and you fit in.",
+        "why": "Right. Highway traffic has the right-of-way."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Match their speed, and fit in."
     },
     {
-     "heading": "Space for entering traffic",
-     "text": "To merge, enter or exit traffic you need a big enough space. On city streets that is half a block, about 150 feet. On the highway it is a full block, about 300 feet. Even on a green light, do not enter the intersection if pedestrians or vehicles block your path. Do not assume an oncoming car with its right signal on is turning; wait until it starts to turn.",
-     "key": [
-      "City streets: half a block (about 150 feet)",
-      "Highway: full block (about 300 feet)",
-      "Oncoming car with right signal: wait until it actually turns"
-     ]
+     "id": "exit",
+     "heading": "Leaving the highway",
+     "idea": [
+      "Know your exit before you get there.",
+      "Do you have to cross several lanes? Change lanes one at a time.",
+      "Signal five seconds before you exit. At highway speed that is about 400 feet.",
+      "Do not cross solid lines when you exit."
+     ],
+     "terms": [
+      [
+       "Exit",
+       "the place where you leave the highway"
+      ],
+      [
+       "Signal",
+       "turn on the blinker"
+      ]
+     ],
+     "picture": "Leaving the highway is like getting off a full bus. You move to the door early. You do not jump over people at the last second.",
+     "example": {
+      "say": "Nina's exit is one mile away, and she is in the left lane of three.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "Move one lane to the right",
+        "Check again, and move one more lane",
+        "Signal about 400 feet before the exit",
+        "Leave the highway at the exit"
+       ]
+      },
+      "after": "She started early, so each step was calm."
+     },
+     "mistake": {
+      "wrong": "I can cross all three lanes in one move if I signal.",
+      "right": "Change lanes one at a time. Each lane needs its own check."
+     },
+     "turn": {
+      "q": "You see your exit too late. A solid white line is already between you and the exit lane. What do you do?",
+      "options": [
+       {
+        "t": "Drive on, and take the next exit.",
+        "why": "Right. You do not cross solid lines, and the next exit is only minutes away."
+       },
+       {
+        "t": "Cross the line fast, before the exit ends.",
+        "why": "You may not cross a solid line when you exit."
+       },
+       {
+        "t": "Stop beside the line until it is clear.",
+        "why": "Stopping on the highway is very dangerous. Drive on."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Five seconds, 400 feet. Missed it? Next exit."
     },
     {
-     "heading": "Passing",
-     "text": "Do not pass if you cannot see whether traffic is coming over a hill or curve, which should be at least one-third of a mile ahead. Do not pass within 100 feet of an intersection, bridge, tunnel or railroad crossing, at crossroads and driveways, or unless you have room to return to your lane. You may pass on the right only on an open highway with two or more lanes in your direction, when the driver ahead is turning left, or on a one-way street. Never pass on the left if the driver is signaling a left turn, and never drive off the pavement to pass.",
-     "key": [
-      "No passing within 100 feet of an intersection, bridge, tunnel or railroad crossing",
-      "Hill or curve should be at least one-third of a mile ahead to pass",
-      "Never pass on the left if the driver signals a left turn",
-      "Being passed: keep your lane position and speed"
-     ]
+     "id": "gap",
+     "heading": "Is the space big enough?",
+     "idea": [
+      "You need a big enough space when you enter traffic from a full stop.",
+      "On a city street that is half a block, or about 150 feet.",
+      "On the highway it is a full block, or about 300 feet.",
+      "A green light does not always mean go. Do not enter the intersection if people or vehicles block your way.",
+      "Is an oncoming car using its right signal? Do not trust the signal alone. Wait until the car starts to turn."
+     ],
+     "terms": [
+      [
+       "Block",
+       "the part of a street between two corners"
+      ],
+      [
+       "Oncoming",
+       "driving toward you"
+      ]
+     ],
+     "picture": "A gap in traffic is like a swinging door. You go when you have enough time to get all the way through.",
+     "example": {
+      "say": "You are stopped, and you want to join the traffic.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Where",
+        "Space you need",
+        "In feet"
+       ],
+       "rows": [
+        [
+         "City street",
+         "Half a block",
+         "About 150"
+        ],
+        [
+         "Highway",
+         "A full block",
+         "About 300"
+        ]
+       ]
+      },
+      "after": "Highway cars are faster, so the space is twice as long."
+     },
+     "mistake": {
+      "wrong": "That car is signaling right, so I can go now.",
+      "right": "People forget their signals. Wait until the car really starts to turn."
+     },
+     "turn": {
+      "q": "You stopped on the side of a highway to fix a loose bag on the roof. Now you want to drive on. The next space in the traffic is about 150 feet long. Is it enough?",
+      "options": [
+       {
+        "t": "Yes, 150 feet is enough on any road.",
+        "why": "That is the number for a city street. This is a highway."
+       },
+       {
+        "t": "No, on a highway you need about 300 feet.",
+        "why": "Right. On the highway you need a full block."
+       },
+       {
+        "t": "Yes, if you speed up as fast as you can.",
+        "why": "You start from zero, and they come fast. Wait for about 300 feet."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "City 150. Highway 300."
     },
     {
-     "heading": "Parallel parking and backing",
-     "text": "Look for a space at least three feet longer than your vehicle. Stop about two feet from the car beside the space, back in at about a 45-degree angle, and straighten out when your rear wheel is within 18 inches of the curb. To back in a straight line, go for three vehicle lengths while staying within three feet of the curb.",
-     "key": [
-      "Space: at least three feet longer than your car",
-      "Two feet from the vehicle next to you",
-      "Back in at about 45 degrees",
-      "End within 18 inches of the curb"
-     ]
+     "id": "pass",
+     "heading": "Passing another car",
+     "idea": [
+      "Do not pass when you can't see far enough. A hill or a curve should be at least one-third of a mile away.",
+      "Do not pass within 100 feet of an intersection, a bridge, a tunnel or a railroad crossing.",
+      "Do not pass at crossroads or driveways. Do not pass if you have no room to come back into your lane.",
+      "You may pass on the right in only three cases. The first is an open highway with two or more lanes in your direction.",
+      "The second is a driver ahead of you who turns left. The third is a one-way street.",
+      "Never pass on the left when the driver ahead signals a left turn. Never drive off the pavement to pass.",
+      "Is somebody passing you? Stay in your lane, and keep your speed."
+     ],
+     "terms": [
+      [
+       "Pavement",
+       "the hard surface of the road"
+      ],
+      [
+       "Crossroads",
+       "a place where two roads cross"
+      ]
+     ],
+     "picture": "Passing is like borrowing money. Only do it when you are sure that you can pay it back in time.",
+     "example": {
+      "say": "On a country road, Ben is behind a slow truck. The next curve is a quarter of a mile away.",
+      "after": "A quarter is less than one-third, so Ben does not pass. He waits for a longer, straight piece of road."
+     },
+     "mistake": {
+      "wrong": "Somebody is passing me, so I should speed up or slow down.",
+      "right": "Do neither. Keep your lane position and your speed, so the other driver can plan."
+     },
+     "turn": {
+      "q": "The car in front of you slows down and signals a left turn. On its right side there is enough paved road, and it is clear. How do you get by?",
+      "options": [
+       {
+        "t": "On the left, because passing is always on the left.",
+        "why": "You would drive right into its turn. Never pass on the left here."
+       },
+       {
+        "t": "On the dirt beside the road, to leave more space.",
+        "why": "Never drive off the pavement to pass."
+       },
+       {
+        "t": "On the right, slowly, and only on the pavement.",
+        "why": "Right. A driver who turns left is one of the three cases."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "See a third of a mile. Stay off it within 100 feet."
     },
     {
+     "id": "parallel",
+     "heading": "Parallel parking",
+     "idea": [
+      "Parallel parking means that you park between two cars, along the curb.",
+      "Find a space that is at least three feet longer than your car.",
+      "Stop beside the front car. Leave about two feet between the two cars.",
+      "Back in at an angle of about 45 degrees. That is halfway between straight and sideways.",
+      "Straighten out when your back wheel is within 18 inches of the curb. In the end, your car is within 18 inches of the curb too.",
+      "In a drive test you also back up in a straight line. Go three car lengths, and stay within three feet of the curb."
+     ],
+     "terms": [
+      [
+       "Curb",
+       "the raised edge of the sidewalk"
+      ],
+      [
+       "45 degrees",
+       "halfway between straight and sideways"
+      ],
+      [
+       "Back up",
+       "drive in reverse"
+      ]
+     ],
+     "picture": "It is like putting a book back on a full shelf. You need a gap that is a little bigger, and you slide it in at an angle.",
+     "example": {
+      "say": "These are the numbers in the order that you need them.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "Space: at least 3 feet longer than your car",
+        "Beside the front car: about 2 feet apart",
+        "Back in: about 45 degrees",
+        "The end: within 18 inches of the curb"
+       ]
+      },
+      "after": "Think 3, 2, 45, 18."
+     },
+     "mistake": {
+      "wrong": "The space only has to be as long as my car.",
+      "right": "You need room to swing in. Look for at least three feet more."
+     },
+     "turn": {
+      "q": "Your car is 15 feet long. You see three free spaces. Which one is the shortest that works?",
+      "options": [
+       {
+        "t": "The one that is 16 feet long.",
+        "why": "That is only one foot longer. You need at least three feet more."
+       },
+       {
+        "t": "The one that is 18 feet long.",
+        "why": "Right. 15 plus 3 is 18."
+       },
+       {
+        "t": "The one that is 22 feet long.",
+        "why": "It works, but it is not the shortest. 18 feet is already enough."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "3 longer, 2 apart, 45 degrees, 18 inches."
+    },
+    {
+     "id": "hill",
      "heading": "Parking on a hill",
-     "text": "Set the parking brake and leave the vehicle in park (or in gear for a manual). Downhill with a curb: turn the front wheels into the curb (right). Uphill with a curb: turn the front wheels away from the curb (left), and let the car roll back a few inches so the wheel gently touches the curb. With no curb, either direction: turn the wheels to the right so the car rolls away from the road if the brakes fail.",
-     "key": [
-      "Downhill with curb: wheels toward the curb",
-      "Uphill with curb: wheels away from the curb",
-      "No curb: wheels to the right (toward the road edge)",
-      "Always set the parking brake"
-     ]
+     "idea": [
+      "Your brakes could fail while you are away. So you turn the front wheels to make the car roll to a safe place.",
+      "Always set the parking brake. Leave the car in park, or in gear if you shift by hand.",
+      "Facing downhill with a curb? Turn the front wheels into the curb, to the right.",
+      "Facing uphill with a curb? Turn the front wheels away from the curb, to the left.",
+      "Then let the car roll back a few inches, until the wheel gently touches the curb.",
+      "Is there no curb? Turn the wheels to the right, uphill or downhill. The car then rolls away from the road."
+     ],
+     "terms": [
+      [
+       "Parking brake",
+       "a second brake that holds a parked car"
+      ],
+      [
+       "In gear",
+       "a gear is chosen, so the car can't roll easily"
+      ]
+     ],
+     "picture": "The curb is like a doorstop. You turn the wheel so that the curb catches the car.",
+     "example": {
+      "say": "You are parked on the right side of the street.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Your car faces",
+        "Curb?",
+        "Turn the front wheels"
+       ],
+       "rows": [
+        [
+         "Downhill",
+         "Yes",
+         "Right, into the curb"
+        ],
+        [
+         "Uphill",
+         "Yes",
+         "Left, away from the curb"
+        ],
+        [
+         "Uphill or downhill",
+         "No",
+         "Right, away from the road"
+        ]
+       ]
+      },
+      "after": "Only one of the three is left. It is uphill with a curb."
+     },
+     "mistake": {
+      "wrong": "The parking brake is on, so the wheels do not matter.",
+      "right": "A brake can fail. Turned wheels are your second protection."
+     },
+     "turn": {
+      "q": "You park at a lookout, facing downhill. There is no curb, only gravel at the edge of the road. Which way do you turn the wheels?",
+      "options": [
+       {
+        "t": "To the right, toward the gravel.",
+        "why": "Right. Without a curb, the car must roll away from the road."
+       },
+       {
+        "t": "To the left, toward the road.",
+        "why": "Then the car could roll into the traffic."
+       },
+       {
+        "t": "Straight, because there is no curb.",
+        "why": "Straight wheels let the car roll down the road. Turn them right."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Up with a curb is left. All the rest is right."
     },
     {
-     "heading": "Colored curbs and no-parking zones",
-     "text": "White curb: stop only to pick up or drop off passengers. Green: limited-time parking. Yellow: load and unload passengers and freight. Red: no stopping, standing or parking. Blue: parking for disabled persons with a placard or plate. Never park within 15 feet of a fire hydrant or fire station driveway, within 20 feet of a crosswalk (15 feet if a curb extension is present), within three feet of a sidewalk ramp for disabled persons, or double parked.",
-     "key": [
-      "White: passengers only. Green: limited time. Yellow: load/unload",
-      "Red: no stopping, standing or parking. Blue: disabled placard",
-      "15 feet from a fire hydrant or fire station driveway",
-      "20 feet from a crosswalk (15 feet with a curb extension)",
-      "Stopped on a freeway more than four hours: may be removed"
-     ]
+     "id": "curb",
+     "heading": "What the curb colors mean",
+     "idea": [
+      "Some curbs are painted. The color tells you who may stop there, and for how long.",
+      "White means stop only to pick up or drop off passengers.",
+      "Green means you may park for a limited time. The time is often on a sign or on the curb.",
+      "Yellow means load and unload, both passengers and freight. Freight is another word for goods.",
+      "Red means no stopping, no standing and no parking.",
+      "Blue is for people with disabilities. The car needs a special placard or plate."
+     ],
+     "terms": [
+      [
+       "Freight",
+       "goods, like boxes"
+      ],
+      [
+       "Passengers",
+       "the people who ride with you"
+      ],
+      [
+       "Placard",
+       "a special card that hangs in the car"
+      ]
+     ],
+     "picture": "Curb colors are like colored tags on seats. The tag tells you who the seat is for before you sit down.",
+     "example": {
+      "say": "Five colors, five rules.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "cwhite",
+         "White",
+         "Pick up or drop off passengers."
+        ],
+        [
+         "cgreen",
+         "Green",
+         "Park for a limited time."
+        ],
+        [
+         "cyellow",
+         "Yellow",
+         "Load and unload."
+        ],
+        [
+         "cred",
+         "Red",
+         "Never stop here."
+        ],
+        [
+         "cblue",
+         "Blue",
+         "Only with a disabled placard or plate."
+        ]
+       ]
+      }
+     },
+     "mistake": {
+      "wrong": "A red curb is fine if I stay in the car.",
+      "right": "Red means no stopping at all, not even for a moment."
+     },
+     "turn": {
+      "q": "You want to pick up your friend. She is still eating, and she needs 20 more minutes. A white curb is free. May you wait there?",
+      "options": [
+       {
+        "t": "Yes, white is made for picking people up.",
+        "why": "Picking up means that she gets in now. It is not a place to wait 20 minutes."
+       },
+       {
+        "t": "Yes, as long as you stay behind the wheel.",
+        "why": "Staying in the car changes nothing. White is not for waiting."
+       },
+       {
+        "t": "No, come back when she is ready to get in.",
+        "why": "Right. White is only for the moment when people get in or out."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "White people, green time, yellow goods, red never, blue placard."
     },
     {
-     "heading": "Law enforcement stops",
-     "text": "When stopped by an officer, turn on your right turn signal, move completely onto the right shoulder, turn off the radio, stay in your vehicle unless told to exit, roll down your window, and keep your hands in clear view with passengers doing the same. The driver must produce a driver's license, proof of insurance and vehicle registration. Do not physically resist, even if you believe your rights were violated.",
-     "key": [
-      "Right turn signal on; pull completely onto the right shoulder",
-      "Stay inside, window down, hands in clear view",
-      "Produce license, proof of insurance, registration",
-      "Never physically resist an officer"
-     ]
+     "id": "nopark",
+     "heading": "Where you may never park",
+     "idea": [
+      "Some places are forbidden even if the curb has no color.",
+      "Never park within 15 feet of a fire hydrant or a fire station driveway. A fire hydrant is a water pipe for firefighters.",
+      "Never park within 20 feet of a crosswalk. Where the sidewalk sticks out into the street, it is 15 feet. That is called a curb extension.",
+      "Never park within three feet of a sidewalk ramp for disabled persons.",
+      "Never double park. That means you stop beside a car that is already parked.",
+      "Do not leave your car on a freeway for more than four hours. After that, it may be removed."
+     ],
+     "terms": [
+      [
+       "Fire hydrant",
+       "a water pipe for firefighters"
+      ],
+      [
+       "Double park",
+       "stop beside a parked car"
+      ],
+      [
+       "Curb extension",
+       "a part of the sidewalk that sticks out into the street"
+      ]
+     ],
+     "picture": "Each distance keeps a door open for somebody. Firefighters, people on foot and people in wheelchairs all need their door.",
+     "example": {
+      "say": "Measure from your car.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Place",
+        "Stay away at least"
+       ],
+       "rows": [
+        [
+         "Fire hydrant",
+         "15 feet"
+        ],
+        [
+         "Fire station driveway",
+         "15 feet"
+        ],
+        [
+         "Crosswalk",
+         "20 feet"
+        ],
+        [
+         "Crosswalk with a curb extension",
+         "15 feet"
+        ],
+        [
+         "Ramp for disabled persons",
+         "3 feet"
+        ]
+       ]
+      },
+      "after": "A car is about 15 feet long. So leave one whole car length at a hydrant."
+     },
+     "mistake": {
+      "wrong": "Double parking is fine for two minutes with the flashers on.",
+      "right": "It is never allowed. You block a lane, and people must drive around you."
+     },
+     "turn": {
+      "q": "A free space ends 17 feet before a crosswalk. The sidewalk there is straight, so it has no curb extension. May you park?",
+      "options": [
+       {
+        "t": "Yes, 17 feet is more than the 15 you need.",
+        "why": "15 feet is only for a crosswalk with a curb extension."
+       },
+       {
+        "t": "No, you must be at least 20 feet away.",
+        "why": "Right. Without a curb extension it is 20 feet."
+       },
+       {
+        "t": "Yes, if you can still see the people crossing.",
+        "why": "They must see the cars too. The rule is 20 feet."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Hydrant 15, crosswalk 20, ramp 3."
+    },
+    {
+     "id": "police",
+     "heading": "When the police stop you",
+     "idea": [
+      "You see police lights behind you. Turn on your right signal, so the officer knows that you saw them.",
+      "Move all the way onto the right shoulder. The shoulder is the strip beside the road.",
+      "Turn off the radio, and roll down your window.",
+      "Stay in your car, unless the officer tells you to get out. Keep your hands where the officer can see them. Your passengers do the same.",
+      "You must show three things. They are your driver's license, proof of insurance and the vehicle registration.",
+      "Never fight or push an officer, even if you believe that your rights were violated."
+     ],
+     "terms": [
+      [
+       "Shoulder",
+       "the strip beside the road"
+      ],
+      [
+       "Proof of insurance",
+       "a paper that shows your car is insured"
+      ],
+      [
+       "Registration",
+       "a paper that shows the car is registered"
+      ]
+     ],
+     "picture": "Think of it as a quiet game of statues. The car is still, the radio is off, and the hands are easy to see.",
+     "example": {
+      "say": "Lights flash behind Tia. She does this.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "Right signal on",
+        "All the way onto the right shoulder",
+        "Radio off, window down",
+        "Hands in sight, and stay inside"
+       ]
+      },
+      "after": "The officer feels safe, and the stop is short."
+     },
+     "mistake": {
+      "wrong": "It is polite to get out and walk to the officer.",
+      "right": "Stay inside unless the officer tells you to get out."
+     },
+     "turn": {
+      "q": "You are stopped on the shoulder. You think the officer made a mistake, and you are angry. What do you do?",
+      "options": [
+       {
+        "t": "Stay in the car, stay calm, and do not resist.",
+        "why": "Right. Never resist with your body, even if you believe that you are right."
+       },
+       {
+        "t": "Get out, so you can explain it face to face.",
+        "why": "Stay inside unless the officer tells you to get out."
+       },
+       {
+        "t": "Drive on, because you did nothing wrong.",
+        "why": "You must stay. Driving away makes everything much worse."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Signal, right shoulder, window, hands."
     }
    ],
    "quiz": [
     {
-     "q": "About how far before a freeway exit should you signal?",
+     "q": "How far before a freeway exit do you turn on your signal?",
      "options": [
-      "Five seconds (about 400 feet)",
-      "One second",
-      "About 50 feet",
-      "As you reach the ramp"
+      "About 100 feet before it",
+      "About 200 feet before it",
+      "About 400 feet before it",
+      "About 800 feet before it"
      ],
-     "answer": 0,
-     "why": "Signal five seconds (approximately 400 feet) before you exit.",
+     "answer": 2,
+     "why": "Signal five seconds before you exit. At highway speed that is about 400 feet.",
      "ref": "Section 6: Merging and Exiting / Crossing or Entering Traffic"
     },
     {
-     "q": "How much space do you need to merge into highway traffic?",
+     "q": "You leave a parking spot on a city street. How long should the space in the traffic be?",
      "options": [
-      "Half a block, about 150 feet",
+      "About 150 feet",
       "About 50 feet",
-      "One car length",
-      "A full block, about 300 feet"
+      "About 300 feet",
+      "About 500 feet"
      ],
-     "answer": 3,
-     "why": "Merging or entering needs half a block (about 150 feet) on city streets and a full block (about 300 feet) on the highway.",
+     "answer": 0,
+     "why": "On a city street you need half a block, about 150 feet. The 300 feet are for the highway.",
      "ref": "Section 6: Merging and Exiting / Crossing or Entering Traffic"
     },
     {
-     "q": "You approach a hill and cannot see whether cars are coming. May you pass?",
+     "q": "On which of these may you pass a slower car on its right side?",
      "options": [
-      "No, it is very dangerous",
-      "Yes, if you speed up",
-      "Yes, if you honk",
-      "Yes, on a two-lane road only"
+      "A two-lane road with a dirt shoulder",
+      "A two-lane road with a bicycle lane",
+      "A two-lane road with a wide sidewalk",
+      "A one-way street with two free lanes"
      ],
-     "answer": 0,
-     "why": "Do not pass if you are approaching a hill or curve and cannot see if other traffic is approaching.",
+     "answer": 3,
+     "why": "A one-way street is one of the three cases. You never leave the pavement, and the bike lane is not for passing.",
      "ref": "Section 6: Passing"
     },
     {
-     "q": "You may not pass within how many feet of an intersection, bridge, tunnel or railroad crossing?",
+     "q": "How close to a tunnel or a bridge does the ban on passing begin?",
      "options": [
-      "100 feet",
-      "10 feet",
-      "25 feet",
-      "300 feet"
+      "50 feet before it",
+      "100 feet before it",
+      "200 feet before it",
+      "500 feet before it"
      ],
-     "answer": 0,
-     "why": "Do not pass within 100 feet of an intersection, bridge, tunnel, railroad crossing or other hazardous area.",
+     "answer": 1,
+     "why": "Do not pass within 100 feet of an intersection, a bridge, a tunnel or a railroad crossing.",
      "ref": "Section 6: Passing"
     },
     {
-     "q": "You park facing uphill next to a curb. How do you turn your front wheels?",
+     "q": "Your street goes down to the beach, and it has a normal curb. You park on the way down. Where do the front wheels point?",
      "options": [
-      "Toward the curb",
-      "Straight ahead",
-      "Turn the wheels to the right",
-      "Away from the curb, to the left"
+      "Straight down the hill",
+      "Left, toward the street",
+      "Right, into the curb",
+      "Left, then back to straight"
      ],
-     "answer": 3,
-     "why": "Headed uphill, turn your front wheels away from the curb and let the vehicle roll back a few inches so the wheel gently touches the curb.",
+     "answer": 2,
+     "why": "Downhill with a curb, turn the wheels into the curb. If the brakes fail, the curb stops the car.",
      "ref": "Section 6: Parking"
     },
     {
-     "q": "What does a red curb mean?",
+     "q": "What is a yellow curb for?",
      "options": [
-      "No stopping, standing or parking",
-      "Loading passengers only",
-      "Limited-time parking",
-      "Disabled parking"
+      "Loading and unloading",
+      "Short parking for shoppers",
+      "Waiting with the engine on",
+      "Buses and taxis only"
      ],
      "answer": 0,
-     "why": "Red: no stopping, standing or parking. Buses may stop at a red zone marked for buses only.",
+     "why": "Yellow means load and unload, both passengers and freight.",
      "ref": "Section 6: Parking"
     },
     {
-     "q": "How close to a fire hydrant may you park?",
+     "q": "How much space must you leave between your parked car and a fire hydrant?",
      "options": [
-      "No closer than 3 feet",
-      "No closer than 5 feet",
-      "Anywhere if you stay in the car",
-      "No closer than 15 feet"
+      "3 feet or more",
+      "5 feet or more",
+      "10 feet or more",
+      "15 feet or more"
      ],
      "answer": 3,
-     "why": "Never park within 15 feet of a fire hydrant or fire station driveway.",
+     "why": "Never park within 15 feet of a fire hydrant. The same goes for a fire station driveway.",
      "ref": "Section 6: Parking"
     },
     {
-     "q": "An officer's lights come on behind you. What should you do?",
+     "q": "You look for a place to parallel park. How long should the space be?",
      "options": [
-      "Stop in your lane",
-      "Pull onto the left shoulder",
-      "Speed up to a safe place and wave",
-      "Turn on your right turn signal and move completely onto the right shoulder"
+      "As long as your car",
+      "Three feet longer or more",
+      "One foot longer or more",
+      "Twice as long as your car"
      ],
-     "answer": 3,
-     "why": "Turn on your right turn signal and move completely onto the right shoulder, even if in the carpool lane.",
+     "answer": 1,
+     "why": "The space should be at least three feet longer than your car.",
+     "ref": "Section 6: Parking"
+    },
+    {
+     "q": "An officer stops you. Which papers must you show?",
+     "options": [
+      "License, passport and registration",
+      "License, insurance and birth certificate",
+      "License, insurance and registration",
+      "License, sales paper and registration"
+     ],
+     "answer": 2,
+     "why": "You must show your driver's license, proof of insurance and the vehicle registration.",
      "ref": "Section 6: Law Enforcement Stops"
+    },
+    {
+     "q": "Your car broke down on a freeway, and you left it on the side. After how long may it be removed?",
+     "options": [
+      "After more than four hours",
+      "After more than one hour",
+      "After more than one day",
+      "After more than two days"
+     ],
+     "answer": 0,
+     "why": "A vehicle that stands on a freeway for more than four hours may be removed.",
+     "ref": "Section 6: Parking"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-4.webp",
+    "alt": "A snowy town street with parked cars, a red curb next to a fire hydrant, and a green and a white curb",
+    "text": "Curbs talk to you with colors. In this module you learn what each color means, and also how to get on the highway, pass, and park."
+   },
+   "scenario": {
+    "title": "The forgotten violin",
+    "setup": [
+     "Your sister Lena plays in a concert at seven. At a quarter past six she calls you. Her violin is still at home, next to the door.",
+     "You put it on the back seat and leave. The concert hall is in a small town in the hills, about 30 minutes away. Lena can only play if you arrive with the violin, and in one piece."
+    ],
+    "needs": "What the drive needs",
+    "picture": {
+     "src": "img/pic/permit-4-story.webp",
+     "alt": "A small teal car drives on a snowy on-ramp next to a highway with other cars and a green road sign."
+    },
+    "steps": [
+     {
+      "happened": "You are on the on-ramp. The highway traffic beside you moves at 60 miles per hour.",
+      "see": [
+       "You drive 40, and half of the ramp is left.",
+       "A long space is coming up behind a truck.",
+       "Your signal is already on."
+      ],
+      "need": "You need to join the traffic without making anybody brake.",
+      "ask": "What do you do now?",
+      "options": [
+       {
+        "t": "Speed up to about 60, and merge behind the truck.",
+        "why": "Be at the speed of the traffic, or close to it. Then you fit into the space."
+       },
+       {
+        "t": "Stop at the end of the ramp, and wait for a big gap.",
+        "why": "Do not stop unless you must. From zero you would need a very long space."
+       },
+       {
+        "t": "Stay at 40, and move over when the truck is gone.",
+        "why": "At 40 you are a slow wall for cars that come at 60."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "You left the highway. Now you are on a road with one lane in each direction, behind a slow camper.",
+      "see": [
+       "The line on your side is broken yellow.",
+       "A curve starts about 500 feet ahead.",
+       "You can't see what is behind the curve."
+      ],
+      "need": "You want to save time, but you have to see far enough.",
+      "ask": "Do you pass the camper?",
+      "options": [
+       {
+        "t": "Yes, the broken line on your side allows it.",
+        "why": "The line allows passing only when it is safe. The curve is much too close."
+       },
+       {
+        "t": "Yes, but honk first so that the camper slows.",
+        "why": "Honking does not show you what is behind the curve."
+       },
+       {
+        "t": "No, wait until you can see much farther ahead.",
+        "why": "A curve should be at least one-third of a mile away. That is over 1,700 feet."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "The road is straight now. A pickup comes up behind you, moves to the left, and starts to pass you.",
+      "see": [
+       "You drive 50, and the limit is 55.",
+       "The other lane is empty and clear.",
+       "The pickup is next to your back door."
+      ],
+      "need": "The pickup needs to get past you quickly and safely.",
+      "ask": "What do you do with your car?",
+      "options": [
+       {
+        "t": "Speed up to 55, so it goes back behind you.",
+        "why": "Then the pickup is stuck in the wrong lane much longer."
+       },
+       {
+        "t": "Stay in your lane, and keep driving at 50.",
+        "why": "Keep your lane position and speed. Then the other driver can plan the pass."
+       },
+       {
+        "t": "Brake hard and move over to the dirt edge.",
+        "why": "Sudden changes surprise the other driver and the cars behind you."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "You reach the concert hall with ten minutes left. You want to bring the violin in, and then stay for the concert. It takes 90 minutes.",
+      "see": [
+       "A white curb is right in front of the door.",
+       "A plain curb has a spot 8 feet from a hydrant.",
+       "A green curb has a sign that says 2 hours."
+      ],
+      "need": "The car has to stand there legally until the concert is over.",
+      "ask": "Where do you park?",
+      "options": [
+       {
+        "t": "At the white curb, because it is next to the door.",
+        "why": "White is only for dropping off or picking up people, not for 90 minutes."
+       },
+       {
+        "t": "At the plain curb, because it has no color at all.",
+        "why": "It has no color, but you must stay 15 feet away from the hydrant."
+       },
+       {
+        "t": "At the green curb, because two hours are enough.",
+        "why": "Green means limited time. 90 minutes is less than two hours."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "The parking spot is on a steep street. You stand on the right side, and there is a normal curb.",
+      "see": [
+       "The front of your car points uphill.",
+       "The parking brake is on.",
+       "Other cars are parked below you."
+      ],
+      "need": "If the brake fails, the curb has to catch the car.",
+      "ask": "How do you turn the front wheels?",
+      "options": [
+       {
+        "t": "To the left, away from the curb, and roll back a bit.",
+        "why": "Uphill with a curb, the turned wheel rolls back against the curb and stops."
+       },
+       {
+        "t": "To the right, into the curb, and leave the car there.",
+        "why": "That is right when you face downhill. Uphill, the car would roll into the street."
+       },
+       {
+        "t": "Straight ahead, because the parking brake is already on.",
+        "why": "If the brake fails, straight wheels let the car roll down into the others."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "You run in at six minutes to seven. Lena takes the violin, hugs you, and is gone. Two hours later you know every song, and your car is still where you left it."
+   }
   },
   {
    "id": 5,

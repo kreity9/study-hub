@@ -1,0 +1,57 @@
+{
+ "match": {
+  "Merge": "merge",
+  "Right-of-way": "merge",
+  "Shoulder": "police",
+  "Freight": "curb",
+  "Placard": "curb",
+  "Double park": "nopark",
+  "Pavement": "pass"
+ },
+ "sort": [
+  "curb",
+  "curb",
+  "curb",
+  "nopark",
+  "curb",
+  "curb",
+  "nopark",
+  "nopark"
+ ],
+ "decide": [
+  "gap",
+  "gap",
+  "parallel",
+  "police"
+ ],
+ "quiz": [
+  "exit",
+  "gap",
+  "pass",
+  "pass",
+  "hill",
+  "curb",
+  "nopark",
+  "parallel",
+  "police",
+  "nopark"
+ ],
+ "scenario": [
+  [
+   "merge"
+  ],
+  [
+   "pass"
+  ],
+  [
+   "pass"
+  ],
+  [
+   "curb",
+   "nopark"
+  ],
+  [
+   "hill"
+  ]
+ ]
+}

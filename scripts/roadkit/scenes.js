@@ -108,3 +108,33 @@ SCENES["3-story"] = () => { field(); road(4.2, { walks: false, lines: [[-.15, YE
   banks(-30, 110, -5.2); banks(-30, 110, 5.2); for (const [x, z, s] of [[-2, -14, 1.7], [4.5, -17, 1.4], [11, -13, 1.5], [41, -11.5, 1.2], [33, 14, 1.8], [40, 12, 1.5]]) pine(x, z, s);
   hill(120, -130, 100, 34, 110); hill(190, 20, 90, 30, 90); hill(10, -150, 80, 24, 70); for (let i = 0; i < 50; i++) pine(mix(20, 130), mix(-40, -56), mix(1.3, 2.2)); for (let i = 0; i < 24; i++) pine(mix(55, 130), mix(16, 44), mix(1.3, 2.2));
   return { cam: [-13.5, 6.2, 8.2], look: [9, 1.2, -2.2], fov: 34, lights: [] }; };
+
+// ----- Module 4: painted curbs, and the on-ramp -----
+const curbPaint = (x0, x1, z, col) => { place(0, 0); for (let x = x0; x < x1 - .01; x += (x1 - x0) / 3) box("matte", x + (x1 - x0) / 6, .082, z, (x1 - x0) / 3 - .03, .17, .19, col); };
+function hydrant(x, z) { place(x, z, 0, .15); const c = 0xd9a11c; cyl("matte", 0, .06, 0, .22, .22, .12, c); cyl("matte", 0, .4, 0, .15, .16, .66, c); cyl("matte", 0, .74, 0, .2, .2, .07, c); put("matte", new THREE.SphereGeometry(.17, 16, 10), 0, .78, 0, 0, 0, 0, c); cyl("matte", 0, .97, 0, .05, .05, .09, 0x9b6f10); for (const s of [-1, 1]) cyl("matte", s * .2, .55, 0, .075, .075, .16, 0x9b6f10, 0, PI / 2); cyl("matte", 0, .5, .2, .1, .1, .14, 0x9b6f10, PI / 2); }
+function flat(pts, mat, y, col) { const s = new THREE.Shape(); pts.forEach(([x, z], i) => i ? s.lineTo(x, -z) : s.moveTo(x, -z)); place(0, 0); put(mat, new THREE.ShapeGeometry(s), 0, y, 0, -PI / 2, 0, 0, col); }
+SCENES["4"] = () => { field(); const h = 6.2, e = -(h + .06); road(h, { lines: YY }); const Z = -11.6;
+  shop(-13.4, Z, 0, 11, 11, 2, "brick", 0xb0563f, "THE REX THEATER", 0x8c2f28, 1); shop(-1.2, Z, 0, 11, 11, 1, "boards", 0xe0d7c4, "CAKE HOUSE", 0x2d6a4f, 1, 1); shop(11, Z, 0, 11, 11, 2, "brick", 0xc79a6b, "HARDWARE", 0x2f5d7c, 1); shop(23.4, Z, 0, 11, 11, 1, "brick", 0x9fb7c4, "TOYS", 0x9b2f2f, 1); shop(-26, Z, 0, 11, 11, 1, "boards", 0xd9c48f, "BARBER", 0x355f4a, 1); shop(36, Z, 0, 11, 11, 2, "brick", 0x9c4a3c, "BANK", 0x274b66, 0);
+  curbPaint(-15.5, -8.6, e, 0xf6f8f7); curbPaint(-6.6, .2, e, 0x2f9e57); curbPaint(2.4, 7.6, e, 0xd02a2a); curbPaint(9.8, 17, e, 0xf0b22a); hydrant(5, -7);
+  auto("white", -13.6, -4.95, "W"); auto("me", -3.2, -4.95, "W"); auto("pickup", 13.2, -4.95, "W"); auto("red", 12.5, 2.1, "E"); auto("gray", 27, -4.95, "W");
+  place(16.9, -7.5, 0, .15); for (const [x, y, zz, w] of [[0, .3, 0, .6], [.05, .78, 0, .5], [.75, .25, .1, .5]]) { box("matte", x, y, zz, w, w * .85, w, 0xb98a55); box("matte", x, y + w * .43, zz, w * .16, .01, w, 0xe0c79a); }
+  who("kid", -11.3, -8.4, "N"); who("plum", -12.3, -8.5, "N"); who("cane", -5.6, -8.6, "E"); who("bag", 3, -8.7, "W"); who("blue", 15.7, -7.6, "E"); who("green", 9.3, -8.7, "W");
+  post(-.9, -6.9, 0, 2.05, .62, .8, "#ffffff", "#1d6b46", "30 MIN"); for (const x of [-7.9, 8.8, 20.4]) lamp(x, -6.8, 0); banks(-60, 60, 6.75, []); pine(-16, 10, 1, .1);
+  hill(-60, -130, 90, 30, 80); hill(50, -140, 110, 38, 90); for (let i = 0; i < 30; i++) pine(mix(-60, 60), mix(-34, -46), mix(1.4, 2.2));
+  return { cam: [-3.5, 5.6, 7.6], look: [1.2, .75, -7], fov: 45, lights: [] }; };
+SCENES["4-story"] = () => { field(); const h = 5; road(h, { walks: false, lines: [[-4.4, YEL], [0, WHITE, [3, 6]]] }); road(h, { z: -19, walks: false, lines: [[4.4, YEL], [-4.4, WHITE], [0, WHITE, [3, 6]]] });
+  // the ramp comes in from the lower left and becomes a third lane
+  const c = x => x < 0 ? 6.9 + x * x * .0075 : 6.9, P = [], Q = [], L1 = [], L2 = []; for (let x = -52; x <= 70; x += 2) { P.push([x, c(x) + 2.4]); Q.unshift([x, c(x) - 2.6]); L1.push([x, c(x) + 1.9]); L2.push([x, c(x) - 2]); }
+  flat([...P, [96, 5], ...Q], "road", .006); const band = (l, col) => { for (let i = 1; i < l.length; i++) { const [a, b] = l[i - 1], [x, z] = l[i]; flat([[a, b - .07], [x, z - .07], [x, z + .07], [a, b + .07]], "matte", .012, col); } }; band(L1, WHITE); band(L2.filter(([x]) => x <= -8), YEL); place(0, 0);
+  line(-103, 4.4, 194, .14, WHITE); line(150, 4.4, 110, .14, WHITE); for (let x = -4; x < 78; x += 4) line(x, 4.4, 2, .16, WHITE);
+  const ang = x => FACES.E - Math.atan((c(x + .5) - c(x - .5))); auto("me", -14, c(-14), ang(-14));
+  auto("yellow", -17, 2.1, "E"); auto("pickup", 7, 2.1, "E"); auto("blue", -4, -2.3, "E"); auto("gray", 24, -2.3, "E"); auto("red", 42, 2.1, "E"); auto("white", -6, -16.8, "W"); auto("green", 13, -21.2, "W"); auto("blue", 30, -16.8, "W");
+  // truck far ahead
+  place(23, 2.1, FACES.E, 0); box("matte", 0, 2.2, 1.4, 2.4, 2.7, 7.4, 0xf0ece2); box("matte", 0, 3.6, 1.4, 2.4, .1, 7.4, 0xf4f9ff); box("matte", 0, .7, 1, 2.2, .3, 8, 0x22272b); box("matte", 0, 1.5, -3.6, 2.3, 2, 2, 0x2f5d7c); for (const s of [-1, 1]) for (const z of [-3.5, 2.6, 4]) { cyl("matte", s * 1.02, .48, z, .48, .48, .34, 0x15181b, 0, PI / 2, 22); } for (const s of [-1, 1]) box("matte", s * .95, .95, 5.12, .3, .18, .05, 0xd02a2a);
+  // rail between the two directions, and a green sign over the road
+  place(0, 0); for (const z of [-7.4, -11.6]) { for (let x = -60; x < 130; x += 3) box("metal", x, .4, z, .1, .8, .1); box("metal", 35, .68, z, 190, .28, .06); }
+  place(37, 0, -PI / 2, 0); for (const x of [-7, 11.4]) box("metal", x, 3.4, 0, .28, 6.8, .28); box("metal", 2.2, 6.8, 0, 18.8, .24, .24); box("metal", 2.2, 5.7, 0, 18.8, .16, .16); box("matte", 0, 6.1, .2, 7.4, 2.3, .1, 0xf4f5f3); sign("PINE HILL  5 MILES", 7.1, 2, "#1d6b46", "#ffffff", 0, 6.1, .27, 0, "Arial,sans-serif");
+  for (let x = -40; x < 60; x += 1.7) if (x < -24 || x > -100) bank(x, c(x) + 3.4, mix(.4, .75)); banks(-40, 120, -9.5); for (let x = -50; x < -16; x += 1.8) { const z = (c(x) - 2.6 + 5) / 2; if (z > 6.4) bank(x, z, .7); }
+  for (const [x, z, s] of [[-2, 15.5, 1.5], [7, 18, 1.8], [16, 14.5, 1.4], [30, 16, 1.7], [44, 14, 1.6], [-36, 9.4, 1]]) pine(x, z, s); for (let i = 0; i < 50; i++) pine(mix(-40, 130), mix(-29, -52), mix(1.3, 2.4)); for (let i = 0; i < 24; i++) pine(mix(20, 130), mix(18, 46), mix(1.3, 2.2));
+  hill(110, -120, 100, 36, 110); hill(200, 20, 90, 32, 90); hill(-20, -150, 90, 28, 70);
+  return { cam: [-31, 8.6, 17.5], look: [2, .6, 1], fov: 36, lights: [] }; };

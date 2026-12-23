@@ -1,0 +1,237 @@
+[
+ [
+  "Highway traffic has the right-of-way",
+  "merge",
+  "The cars on the highway have the right-of-way."
+ ],
+ [
+  "Merge at or near traffic speed",
+  "merge",
+  "Be at the speed of the traffic, or close to it."
+ ],
+ [
+  "Merge when safe",
+  "merge",
+  "Merge when it is safe."
+ ],
+ [
+  "Do not stop unless necessary",
+  "merge",
+  "Do not stop on the ramp unless you absolutely must."
+ ],
+ [
+  "Three seconds of space",
+  "merge",
+  "leave three seconds of space in front of you"
+ ],
+ [
+  "No solid lines, merging",
+  "merge",
+  "Do not cross solid lines when you merge."
+ ],
+ [
+  "Know your exit",
+  "exit",
+  "Know your exit before you get there."
+ ],
+ [
+  "One lane at a time",
+  "exit",
+  "Change lanes one at a time."
+ ],
+ [
+  "Exit signal 5 s, 400 feet",
+  "exit",
+  "Signal five seconds before you exit. At highway speed that is about 400 feet."
+ ],
+ [
+  "No solid lines, exiting",
+  "exit",
+  "Do not cross solid lines when you exit."
+ ],
+ [
+  "City 150 feet",
+  "gap",
+  "On a city street that is half a block, or about 150 feet."
+ ],
+ [
+  "Highway 300 feet",
+  "gap",
+  "On the highway it is a full block, or about 300 feet."
+ ],
+ [
+  "Green but blocked",
+  "gap",
+  "Do not enter the intersection if people or vehicles block your way."
+ ],
+ [
+  "Right signal: wait for the turn",
+  "gap",
+  "Wait until the car starts to turn."
+ ],
+ [
+  "Hill or curve one-third mile",
+  "pass",
+  "A hill or a curve should be at least one-third of a mile away."
+ ],
+ [
+  "No passing within 100 feet",
+  "pass",
+  "Do not pass within 100 feet of an intersection, a bridge, a tunnel or a railroad crossing."
+ ],
+ [
+  "Crossroads, driveways, room to return",
+  "pass",
+  "Do not pass at crossroads or driveways. Do not pass if you have no room to come back into your lane."
+ ],
+ [
+  "Right: open highway, two or more lanes",
+  "pass",
+  "The first is an open highway with two or more lanes in your direction."
+ ],
+ [
+  "Right: driver turning left, one-way street",
+  "pass",
+  "The second is a driver ahead of you who turns left. The third is a one-way street."
+ ],
+ [
+  "Never left of a left turn; never off the pavement",
+  "pass",
+  "Never pass on the left when the driver ahead signals a left turn. Never drive off the pavement to pass."
+ ],
+ [
+  "Being passed",
+  "pass",
+  "Stay in your lane, and keep your speed."
+ ],
+ [
+  "Space three feet longer",
+  "parallel",
+  "at least three feet longer than your car"
+ ],
+ [
+  "Two feet beside",
+  "parallel",
+  "Leave about two feet between the two cars."
+ ],
+ [
+  "45 degrees",
+  "parallel",
+  "Back in at an angle of about 45 degrees."
+ ],
+ [
+  "18 inches",
+  "parallel",
+  "Straighten out when your back wheel is within 18 inches of the curb."
+ ],
+ [
+  "Straight-line backing",
+  "parallel",
+  "Go three car lengths, and stay within three feet of the curb."
+ ],
+ [
+  "Parking brake, park or gear",
+  "hill",
+  "Always set the parking brake. Leave the car in park, or in gear"
+ ],
+ [
+  "Downhill with curb",
+  "hill",
+  "Turn the front wheels into the curb, to the right."
+ ],
+ [
+  "Uphill with curb",
+  "hill",
+  "Turn the front wheels away from the curb, to the left."
+ ],
+ [
+  "Roll back a few inches",
+  "hill",
+  "let the car roll back a few inches, until the wheel gently touches the curb"
+ ],
+ [
+  "No curb: right",
+  "hill",
+  "Turn the wheels to the right, uphill or downhill."
+ ],
+ [
+  "White",
+  "curb",
+  "White means stop only to pick up or drop off passengers."
+ ],
+ [
+  "Green",
+  "curb",
+  "Green means you may park for a limited time."
+ ],
+ [
+  "Yellow",
+  "curb",
+  "Yellow means load and unload, both passengers and freight."
+ ],
+ [
+  "Red",
+  "curb",
+  "Red means no stopping, no standing and no parking."
+ ],
+ [
+  "Blue",
+  "curb",
+  "Blue is for people with disabilities. The car needs a special placard or plate."
+ ],
+ [
+  "Hydrant and fire station 15 feet",
+  "nopark",
+  "Never park within 15 feet of a fire hydrant or a fire station driveway."
+ ],
+ [
+  "Crosswalk 20, extension 15",
+  "nopark",
+  "Never park within 20 feet of a crosswalk. Where the sidewalk sticks out into the street, it is 15 feet."
+ ],
+ [
+  "Ramp three feet",
+  "nopark",
+  "Never park within three feet of a sidewalk ramp for disabled persons."
+ ],
+ [
+  "Double park",
+  "nopark",
+  "Never double park."
+ ],
+ [
+  "Freeway four hours",
+  "nopark",
+  "Do not leave your car on a freeway for more than four hours. After that, it may be removed."
+ ],
+ [
+  "Right signal",
+  "police",
+  "Turn on your right signal"
+ ],
+ [
+  "Right shoulder",
+  "police",
+  "Move all the way onto the right shoulder."
+ ],
+ [
+  "Radio and window",
+  "police",
+  "Turn off the radio, and roll down your window."
+ ],
+ [
+  "Stay inside, hands",
+  "police",
+  "Stay in your car, unless the officer tells you to get out. Keep your hands where the officer can see them. Your passengers do the same."
+ ],
+ [
+  "License, insurance, registration",
+  "police",
+  "They are your driver's license, proof of insurance and the vehicle registration."
+ ],
+ [
+  "Do not resist",
+  "police",
+  "Never fight or push an officer, even if you believe that your rights were violated."
+ ]
+]
