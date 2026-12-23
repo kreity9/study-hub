@@ -3269,7 +3269,7 @@
       "ask": "What do you change?",
       "options": [
        {
-        "t": "Make a subnet 10.0.2.0/24 for the database.",
+        "t": "Make a second subnet, 10.0.2.0/24, for the database.",
         "why": "Now each piece can have its own NSG, and the database can get the strict one."
        },
        {
@@ -3344,7 +3344,7 @@
       "ask": "What do you set up?",
       "options": [
        {
-        "t": "A private endpoint for the storage, in the VNet.",
+        "t": "A private endpoint for the storage, inside the club's VNet.",
         "why": "The storage gets a private IP address. The web servers find it there, and the internet doesn't."
        },
        {
