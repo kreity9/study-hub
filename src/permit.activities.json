@@ -978,5 +978,171 @@
     }
    ]
   }
+ },
+ "7": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "Alley",
+     "A small road behind buildings"
+    ],
+    [
+     "Axle",
+     "The bar between a left and a right wheel"
+    ],
+    [
+     "Cargo",
+     "The things that you carry"
+    ],
+    [
+     "Conditions",
+     "Weather, road, traffic and people around you"
+    ],
+    [
+     "Hit-and-run",
+     "Leaving after a crash without stopping"
+    ],
+    [
+     "Hearing",
+     "A meeting where you tell your side"
+    ],
+    [
+     "Tow",
+     "Pull a trailer behind you"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "How fast at most?",
+   "intro": "The weather is good, and no speed sign is there. Put each place in the group with its highest speed.",
+   "groups": [
+    "15",
+    "25",
+    "55",
+    "65"
+   ],
+   "items": [
+    {
+     "t": "Behind a row of shops, on a road 18 feet wide",
+     "g": 0,
+     "why": "No wider than 25 feet and behind buildings: that is an alley, so 15."
+    },
+    {
+     "t": "80 feet before tracks with no gates or signals, and a barn hides the tracks",
+     "g": 0,
+     "why": "You can't see 400 feet of the tracks, so it is 15 in the last 100 feet."
+    },
+    {
+     "t": "Main Street, between the bank and the shoe store",
+     "g": 1,
+     "why": "This is a business district, so 25."
+    },
+    {
+     "t": "200 feet from a school, while children walk home",
+     "g": 1,
+     "why": "Within 500 feet of a school with children outside, it is 25."
+    },
+    {
+     "t": "A street with apartment houses on both sides",
+     "g": 1,
+     "why": "People live here, so it is a residential district with 25."
+    },
+    {
+     "t": "A country highway with one lane each way and a painted line",
+     "g": 2,
+     "why": "A two-lane undivided highway has a limit of 55."
+    },
+    {
+     "t": "A wide freeway, while you pull a boat on a trailer",
+     "g": 2,
+     "why": "With a trailer it is 55, even on a freeway."
+    },
+    {
+     "t": "A freeway with a wall in the middle, and nothing behind your car",
+     "g": 3,
+     "why": "On most highways, 65 is the most."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "A school bus ahead of you turns on its flashing yellow lights. The road has one lane each way.",
+     "options": [
+      {
+       "t": "Pass it quickly before the lights turn red.",
+       "why": "Children may already step out. Yellow means that the bus will stop soon."
+      },
+      {
+       "t": "Slow down, and be ready to stop behind it.",
+       "why": "Yellow tells you what comes next, so you are ready for red."
+      },
+      {
+       "t": "Stop right away, and wait for yellow to end.",
+       "why": "You must stop at red. At yellow, slow down and get ready."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The gate at a crossing is down. You see no train, and you hear no bell.",
+     "options": [
+      {
+       "t": "Drive around the gate, because nothing comes.",
+       "why": "Never drive around a lowered gate. The train may be hidden or very fast."
+      },
+      {
+       "t": "Get out, and lift the gate a little.",
+       "why": "Stay away from the tracks. The gate is down for a reason."
+      },
+      {
+       "t": "Wait behind the gate until it goes up.",
+       "why": "A lowered gate means wait, also when you see nothing."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A long line of cars with their lights on goes to a funeral. Your light is green, and you want to cross their line.",
+     "options": [
+      {
+       "t": "Let the whole line go by first.",
+       "why": "A funeral procession has the right-of-way. You can get a ticket if you cut in."
+      },
+      {
+       "t": "Drive through a gap between two cars.",
+       "why": "Do not break the line, even if a gap looks big."
+      },
+      {
+       "t": "Join the line, and turn off later.",
+       "why": "Then you are part of a line that you do not belong to. Wait."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "You drive your friend and his brother, who is 12. Your friend takes out a cigarette.",
+     "options": [
+      {
+       "t": "Say yes, if he opens the window.",
+       "why": "An open window changes nothing. Nobody may smoke with a child in the car."
+      },
+      {
+       "t": "Say no, because a child is in the car.",
+       "why": "Smoking is not allowed when somebody under 18 is in the vehicle."
+      },
+      {
+       "t": "Say yes, if his brother is okay with it.",
+       "why": "His brother can't allow it. The law protects him."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  }
  }
 }

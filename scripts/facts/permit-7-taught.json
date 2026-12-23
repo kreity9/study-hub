@@ -1,0 +1,56 @@
+{
+ "match": {
+  "Alley": "blind",
+  "Axle": "slow",
+  "Cargo": "rules",
+  "Conditions": "basic",
+  "Hit-and-run": "points",
+  "Hearing": "points",
+  "Tow": "basic"
+ },
+ "sort": [
+  "blind",
+  "tracks",
+  "basic",
+  "school",
+  "basic",
+  "basic",
+  "basic",
+  "basic"
+ ],
+ "decide": [
+  "bus",
+  "tracks",
+  "rules",
+  "rules"
+ ],
+ "quiz": [
+  "basic",
+  "blind",
+  "blind",
+  "basic",
+  "basic",
+  "bus",
+  "tracks",
+  "points",
+  "rules",
+  "slow"
+ ],
+ "scenario": [
+  [
+   "basic"
+  ],
+  [
+   "tracks"
+  ],
+  [
+   "bus"
+  ],
+  [
+   "school"
+  ],
+  [
+   "blind"
+  ]
+ ]
+}

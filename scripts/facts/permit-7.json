@@ -1,0 +1,192 @@
+[
+ [
+  "Basic Speed Law",
+  "basic",
+  "The Basic Speed Law says: never drive faster than is safe for the conditions."
+ ],
+ [
+  "65 most highways",
+  "basic",
+  "On most highways, 65 miles per hour is the most."
+ ],
+ [
+  "55 two-lane, towing",
+  "basic",
+  "On a two-lane undivided highway it is 55. It is also 55 when you tow a trailer."
+ ],
+ [
+  "25 business, residential",
+  "basic",
+  "In a business district or a residential district it is 25."
+ ],
+ [
+  "Do not block traffic",
+  "slow",
+  "do not block normal traffic because you drive too slowly. You can get a ticket for that too."
+ ],
+ [
+  "Move right",
+  "slow",
+  "Move to the right."
+ ],
+ [
+  "Towing, 3 axles",
+  "slow",
+  "Then use the far-right lane, or a lane marked for slower vehicles."
+ ],
+ [
+  "Four lanes: two right",
+  "slow",
+  "Then use only the two lanes closest to the right edge."
+ ],
+ [
+  "25 within 500 feet",
+  "school",
+  "It is 25 miles per hour within 500 feet of a school."
+ ],
+ [
+  "Down to 15",
+  "school",
+  "Some school zones have an even lower limit, down to 15."
+ ],
+ [
+  "Yellow",
+  "bus",
+  "Slow down, and get ready to stop."
+ ],
+ [
+  "Red, both directions",
+  "bus",
+  "Stop, no matter which direction you come from."
+ ],
+ [
+  "Stay stopped",
+  "bus",
+  "Stay stopped until the children are across and the red lights are off."
+ ],
+ [
+  "Other side exception",
+  "bus",
+  "Then you do not need to stop."
+ ],
+ [
+  "$1,000, one year",
+  "bus",
+  "the fine can be up to $1,000. You can also lose your license for one year."
+ ],
+ [
+  "Blind 15",
+  "blind",
+  "The limit at a blind intersection is 15 miles per hour. Move forward slowly until you can see."
+ ],
+ [
+  "No stop signs",
+  "blind",
+  "no corner has a stop sign"
+ ],
+ [
+  "Alley 25 feet",
+  "blind",
+  "It is no wider than 25 feet."
+ ],
+ [
+  "Alley 15",
+  "blind",
+  "The limit in an alley is 15 miles per hour too."
+ ],
+ [
+  "Tracks 400 feet, 100 feet, 15",
+  "tracks",
+  "Can you see less than 400 feet of the tracks in both directions? Then the limit is 15. It starts 100 feet before the crossing."
+ ],
+ [
+  "Unless controlled",
+  "tracks",
+  "gates, a warning signal or a flagman"
+ ],
+ [
+  "Stop 15 feet",
+  "tracks",
+  "Stop at least 15 feet from the nearest track."
+ ],
+ [
+  "Gates, tracks",
+  "tracks",
+  "Never drive around or under a lowered gate. Never stop on the tracks."
+ ],
+ [
+  "Any track any time",
+  "tracks",
+  "A train can come on any track, at any time, from both directions."
+ ],
+ [
+  "No smoking",
+  "rules",
+  "Then nobody may smoke in it."
+ ],
+ [
+  "Cargo 4 feet, flag",
+  "rules",
+  "stick out more than 4 feet behind the bumper? Mark it with a red or bright orange flag, 12 inches wide."
+ ],
+ [
+  "Two red lights",
+  "rules",
+  "At night, use two red lights instead."
+ ],
+ [
+  "7-inch",
+  "rules",
+  "A 7-inch square may be at the bottom of the passenger side of the windshield."
+ ],
+ [
+  "5-inch both",
+  "rules",
+  "A 5-inch square may be at the bottom of the driver's side window. Another one may be at the top center of the windshield, for a toll device."
+ ],
+ [
+  "Plate",
+  "rules",
+  "Your license plate must be easy to read, and you may not change it."
+ ],
+ [
+  "Funeral",
+  "rules",
+  "A line of cars that goes to a funeral has the right-of-way. Do not drive between them."
+ ],
+ [
+  "4, 6, 8",
+  "points",
+  "4 points in 12 months, 6 in 24 months, or 8 in 36 months"
+ ],
+ [
+  "36 months",
+  "points",
+  "Tickets and crashes stay on your record for 36 months or longer."
+ ],
+ [
+  "Traffic school 18",
+  "points",
+  "You can do that once in any 18 months."
+ ],
+ [
+  "Failure to appear",
+  "points",
+  "If you do not go, DMV may take away your license for a while."
+ ],
+ [
+  "Hit-and-run",
+  "points",
+  "DMV will take your license away for a hit-and-run, or for reckless driving that hurt somebody."
+ ],
+ [
+  "Fleeing",
+  "points",
+  "Running away from the police is a crime, called a misdemeanor."
+ ],
+ [
+  "Hearing 10 or 14",
+  "points",
+  "You have 10 days after somebody hands you the letter, or 14 days after it was mailed."
+ ]
+]

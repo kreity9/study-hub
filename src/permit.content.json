@@ -4957,171 +4957,800 @@
    ],
    "lesson": [
     {
-     "heading": "Basic speed rules",
-     "text": "The Basic Speed Law says you may never drive faster than is safe for current road conditions, whatever the posted limit. Traffic, road surface, bicyclists, pedestrians and weather all matter. Unless posted otherwise, the ideal maximum on most highways is 65 mph, and it is 55 mph on a two-lane undivided highway and for vehicles towing trailers. In business or residential districts the limit is 25 mph unless posted.",
-     "key": [
-      "Basic Speed Law: never faster than is safe for conditions",
-      "Most highways: 65 mph; two-lane undivided or towing: 55 mph",
-      "Business or residential districts: 25 mph unless posted"
-     ]
+     "id": "basic",
+     "heading": "The speed rule above all others",
+     "idea": [
+      "The sign gives you the highest speed for a good day. It does not promise that this speed is safe right now.",
+      "The Basic Speed Law says: never drive faster than is safe for the conditions.",
+      "Conditions are the traffic, the road, the weather, and the people who walk or ride near you.",
+      "No sign? On most highways, 65 miles per hour is the most.",
+      "On a two-lane undivided highway it is 55. It is also 55 when you tow a trailer.",
+      "In a business district or a residential district it is 25."
+     ],
+     "terms": [
+      [
+       "Conditions",
+       "traffic, road, weather and people around you"
+      ],
+      [
+       "Business district",
+       "streets with shops and offices"
+      ],
+      [
+       "Residential district",
+       "streets where people live"
+      ],
+      [
+       "Undivided",
+       "nothing but paint between the two directions"
+      ],
+      [
+       "Tow",
+       "pull a trailer or a vehicle behind you"
+      ]
+     ],
+     "picture": "A speed limit is like the biggest size of a drink. You are allowed to have it, but you do not always need it.",
+     "example": {
+      "say": "These numbers count when no sign says something else.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Where",
+        "Limit"
+       ],
+       "rows": [
+        [
+         "Most highways",
+         "65"
+        ],
+        [
+         "Two-lane undivided highway",
+         "55"
+        ],
+        [
+         "When you tow a trailer",
+         "55"
+        ],
+        [
+         "Shops or homes",
+         "25"
+        ]
+       ]
+      },
+      "after": "A sign with another number always wins."
+     },
+     "mistake": {
+      "wrong": "I drove 65 in a 65 zone, so I did nothing wrong.",
+      "right": "In thick fog, 65 can still be against the law. It must be safe for the conditions."
+     },
+     "turn": {
+      "q": "The sign says 45. Heavy snow falls, and you can see only a few cars ahead. Which speed is legal?",
+      "options": [
+       {
+        "t": "45, because the sign says so.",
+        "why": "The sign is for good conditions. Here, 45 is not safe, so it is not legal."
+       },
+       {
+        "t": "Exactly 5 less than the sign.",
+        "why": "No rule gives you a fixed number. It depends on what is safe."
+       },
+       {
+        "t": "Any speed that is safe in this snow.",
+        "why": "Right. That is the Basic Speed Law."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Sign for a good day. Safe for today."
     },
     {
-     "heading": "Slow driving, towing and traffic flow",
-     "text": "Drive slower in heavy traffic or bad weather, but do not block normal traffic by driving too slowly. You can be cited for driving faster or slower than the limit. If someone behind you wants to go faster, move to the right. When towing a vehicle or trailer, or driving a truck with three or more axles, use the far-right lane or a lane marked for slower vehicles. With four or more lanes in your direction and none marked, use only the two lanes closest to the right edge.",
-     "key": [
-      "Slower than traffic? Use the right lane",
-      "Towing or 3+ axles: far-right lane or lane marked for slow vehicles",
-      "Four or more lanes and none marked: use the two right lanes"
-     ]
+     "id": "slow",
+     "heading": "Too slow, and towing",
+     "idea": [
+      "In heavy traffic or bad weather, you drive slower. That is right.",
+      "But do not block normal traffic because you drive too slowly. You can get a ticket for that too.",
+      "Does somebody behind you want to go faster? Move to the right.",
+      "Sometimes you tow a trailer, or you drive a truck with three or more axles.",
+      "Then use the far-right lane, or a lane marked for slower vehicles.",
+      "Some roads have four or more lanes in your direction, and none is marked for slow vehicles. Then use only the two lanes closest to the right edge."
+     ],
+     "terms": [
+      [
+       "Axle",
+       "the bar that connects a left wheel and a right wheel"
+      ],
+      [
+       "Far-right lane",
+       "the last lane on the right"
+      ]
+     ],
+     "picture": "It is like an escalator. People who stand stay on the right, so others can walk by on the left.",
+     "example": {
+      "say": "Rosa tows a small boat on a freeway. It has five lanes in her direction, and no lane is marked for slow vehicles.",
+      "after": "She may use the two lanes closest to the right edge. The other three are not for her."
+     },
+     "mistake": {
+      "wrong": "Driving slowly can never be wrong.",
+      "right": "If you block normal traffic without a reason, you can get a ticket."
+     },
+     "turn": {
+      "q": "It is sunny, and the road is dry. You drive 45 in the left lane of a 65 highway. Cars line up behind you. What do you do?",
+      "options": [
+       {
+        "t": "Move to the right lane.",
+        "why": "Right. Let the faster traffic go by on your left."
+       },
+       {
+        "t": "Stay, because slow is safe.",
+        "why": "You block normal traffic. People get angry and pass in bad places."
+       },
+       {
+        "t": "Tap the brakes to warn them.",
+        "why": "That can cause a crash. Just move to the right."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Slow goes right."
     },
     {
-     "heading": "Schools and school buses",
-     "text": "The speed limit is 25 mph within 500 feet of a school while children are outside or crossing the street. Some school zones are as low as 15 mph. When a school bus flashes yellow lights, slow down and prepare to stop. When it flashes red lights, stop from either direction and stay stopped until the children are across and the lights stop flashing. You may be fined up to $1,000 and your driving privilege suspended for one year. If the bus is on the other side of a divided or multilane highway, you do not need to stop.",
-     "key": [
-      "25 mph within 500 feet of a school (some zones 15 mph)",
-      "Flashing yellow: slow down; flashing red: stop from either direction",
-      "Failing to stop: fine up to $1,000 and one-year suspension",
-      "Bus on the other side of a divided or multilane highway: no need to stop"
-     ]
+     "id": "school",
+     "heading": "Near a school",
+     "idea": [
+      "Children run into the street without looking. So the limit near a school is low.",
+      "It is 25 miles per hour within 500 feet of a school. This counts while children are outside or cross the street.",
+      "Some school zones have an even lower limit, down to 15. Then a sign tells you so."
+     ],
+     "terms": [
+      [
+       "School zone",
+       "the streets close to a school"
+      ],
+      [
+       "Within 500 feet",
+       "500 feet or less away"
+      ]
+     ],
+     "picture": "500 feet is about as long as one and a half football fields. So it starts long before the school door.",
+     "example": {
+      "say": "A school is 300 feet ahead, and children walk home. No sign shows a lower number.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "300 is less than 500, so you are in the zone",
+        "Children are outside",
+        "So the limit is 25"
+       ]
+      },
+      "after": "If a sign said 15, then 15 would be the limit."
+     },
+     "mistake": {
+      "wrong": "The limit is 25 only right in front of the school.",
+      "right": "It starts 500 feet away from it."
+     },
+     "turn": {
+      "q": "It is noon, and kids run around in a schoolyard. The sign next to it shows the number 15. What is the limit on this street?",
+      "options": [
+       {
+        "t": "25, because that is the school rule.",
+        "why": "25 is the normal limit. A lower sign counts more."
+       },
+       {
+        "t": "15, because the sign is lower.",
+        "why": "Right. Some school zones go down to 15, and the sign tells you."
+       },
+       {
+        "t": "20, because it lies in between.",
+        "why": "You do not mix two limits. The sign says 15."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "500 feet, 25. A sign can say 15."
     },
     {
-     "heading": "Blind intersections and alleys",
-     "text": "An intersection is blind if it has no stop signs at any corner and your view is blocked. Move slowly forward until you can see. The speed limit at a blind intersection is 15 mph. An alley is any road no wider than 25 feet used to reach the rear or side of buildings, and the speed limit in an alley is 15 mph.",
-     "key": [
-      "Blind intersection: 15 mph",
-      "Alley (road no wider than 25 feet): 15 mph",
-      "Blind intersection = no stop signs at any corner"
-     ]
+     "id": "bus",
+     "heading": "School buses",
+     "idea": [
+      "A school bus talks to you with its lights.",
+      "Flashing yellow lights mean that it will stop soon. Slow down, and get ready to stop.",
+      "Flashing red lights mean that children get on or off. Stop, no matter which direction you come from.",
+      "Stay stopped until the children are across and the red lights are off.",
+      "There is one exception. The bus is on the other side of a divided highway, or a road with two or more lanes in each direction. Then you do not need to stop.",
+      "If you do not stop when you must, the fine can be up to $1,000. You can also lose your license for one year."
+     ],
+     "terms": [
+      [
+       "Exception",
+       "a case where the rule does not count"
+      ],
+      [
+       "Divided highway",
+       "a road with a barrier or a strip of land in the middle"
+      ]
+     ],
+     "picture": "The red lights are like a closed drawbridge. Everybody waits on both sides, until it opens again.",
+     "example": {
+      "say": "A bus with red lights comes toward you, and it stops. Do you stop too?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Your road",
+        "What you do"
+       ],
+       "rows": [
+        [
+         "One lane each way",
+         "Stop"
+        ],
+        [
+         "Two or more lanes each way",
+         "No need to stop"
+        ],
+        [
+         "Divided highway",
+         "No need to stop"
+        ]
+       ]
+      },
+      "after": "Is the bus on your own side? Then you stop on every road."
+     },
+     "mistake": {
+      "wrong": "The children are already across, so I can go.",
+      "right": "Wait until the red lights are off too. Another child may still come."
+     },
+     "turn": {
+      "q": "A school bus stops ahead of you, on your side of a road with three lanes each way. Its red lights flash. What do you do?",
+      "options": [
+       {
+        "t": "Stop, and wait for the lights to go off.",
+        "why": "Right. The exception is only for a bus on the other side."
+       },
+       {
+        "t": "Go on in the lane that is farthest away.",
+        "why": "The bus is on your side. A child could run across all your lanes."
+       },
+       {
+        "t": "Go on, because this road has many lanes.",
+        "why": "Many lanes help only when the bus is on the other side."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Red lights: stop. Other side of a big road: go."
     },
     {
+     "id": "blind",
+     "heading": "Places where you can't see",
+     "idea": [
+      "Some corners hide the other street. A wall, a hedge or a parked truck is in the way.",
+      "An intersection is blind if you can't see far, and no corner has a stop sign.",
+      "The limit at a blind intersection is 15 miles per hour. Move forward slowly until you can see.",
+      "An alley is a small road behind or beside buildings. It is no wider than 25 feet.",
+      "The limit in an alley is 15 miles per hour too."
+     ],
+     "terms": [
+      [
+       "Blind intersection",
+       "a crossing with no stop signs where you can't see the other street"
+      ],
+      [
+       "Alley",
+       "a small road behind or beside buildings"
+      ]
+     ],
+     "picture": "It is like walking around a corner in a busy hallway with hot soup. You slow down and peek first.",
+     "example": {
+      "say": "Ben comes to a corner with a tall hedge. He sees no stop sign at any corner. He rolls forward at 5 until he sees the street.",
+      "after": "A bicycle comes from behind the hedge. At 25, he would not have seen it in time."
+     },
+     "mistake": {
+      "wrong": "No stop sign means that I have the right-of-way.",
+      "right": "It only means that nobody told the others to stop either."
+     },
+     "turn": {
+      "q": "You drive through a small road behind the shops. It is 20 feet wide, and nobody is there. How fast may you go?",
+      "options": [
+       {
+        "t": "25, because it is close to shops.",
+        "why": "25 is for normal streets with shops. This is an alley."
+       },
+       {
+        "t": "20, because it is 20 feet wide.",
+        "why": "The width tells you that it is an alley. It is not the speed."
+       },
+       {
+        "t": "15, because this is an alley.",
+        "why": "Right. Up to 25 feet wide is an alley, and the limit is 15."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Can't see? 15."
+    },
+    {
+     "id": "tracks",
      "heading": "Railroad crossings",
-     "text": "The speed limit is 15 mph within 100 feet of a railroad crossing when you cannot see the tracks for 400 feet in both directions, unless gates, a warning signal or a flagman control the crossing. When crossing devices warn of a train, stop at least 15 feet from the nearest track. Do not go under or around lowered gates. Never stop on the tracks. Expect a train on any track at any time, in either direction.",
-     "key": [
-      "15 mph within 100 feet of a crossing if you cannot see the tracks for 400 feet",
-      "Stop at least 15 feet from the nearest track",
-      "Never go around lowered gates",
-      "Never stop on the tracks"
-     ]
+     "idea": [
+      "A train can't steer away from you. It also needs a very long way to stop.",
+      "Can you see less than 400 feet of the tracks in both directions? Then the limit is 15. It starts 100 feet before the crossing.",
+      "This 15 limit does not count if the crossing has gates, a warning signal or a flagman.",
+      "Lights, bells or a gate warn you of a train. Stop at least 15 feet from the nearest track.",
+      "Never drive around or under a lowered gate. Never stop on the tracks.",
+      "A train can come on any track, at any time, from both directions."
+     ],
+     "terms": [
+      [
+       "Gate",
+       "the long arm that closes the road"
+      ],
+      [
+       "Nearest track",
+       "the first rail that you would reach"
+      ],
+      [
+       "Flagman",
+       "a person who controls traffic with a flag"
+      ]
+     ],
+     "picture": "Learn it as a pair of 15s. 15 miles per hour if you can't see, and 15 feet away when a train comes.",
+     "example": {
+      "say": "Three numbers belong to a crossing without gates or signals.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Number",
+        "What it is"
+       ],
+       "rows": [
+        [
+         "400 feet",
+         "How far you should see along the tracks"
+        ],
+        [
+         "100 feet",
+         "Where the 15 limit starts"
+        ],
+        [
+         "15 feet",
+         "How far you stop from the nearest track"
+        ]
+       ]
+      },
+      "after": "15 feet is about as long as your car."
+     },
+     "mistake": {
+      "wrong": "The train is gone, so I can go right away.",
+      "right": "A second train can come on another track. Wait until the lights stop, and look again."
+     },
+     "turn": {
+      "q": "The road is full of cars behind the crossing. No train comes, and no lights flash. There is not enough space for your car on the other side. What do you do?",
+      "options": [
+       {
+        "t": "Drive up, and stop on the tracks.",
+        "why": "Never stop on the tracks. You could be stuck when a train comes."
+       },
+       {
+        "t": "Wait before the tracks for a free space.",
+        "why": "Right. Cross only when your whole car fits on the other side."
+       },
+       {
+        "t": "Follow the last car very closely.",
+        "why": "It may stop, and then you stand on the tracks."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "15 slow, 15 away, never on the tracks."
     },
     {
-     "heading": "Other roadway rules",
-     "text": "You must not smoke when a minor is in the vehicle. Cargo that extends more than 4 feet from the back bumper needs a 12-inch red or fluorescent orange flag, and at night two red lights. Windshield objects are limited to a 7-inch square on the lower passenger corner, a 5-inch square on the driver's side window, and a 5-inch square at the top center for an electronic toll device. You must not drive with an illegible or altered license plate or interfere with a funeral procession.",
-     "key": [
-      "Cargo more than 4 feet past the rear bumper: 12-inch red or fluorescent orange flag",
-      "Nighttime cargo overhang: two red lights",
-      "Windshield objects: 7-inch square lower passenger corner; 5-inch squares for driver window and toll device",
-      "No smoking with a minor in the vehicle"
-     ]
+     "id": "rules",
+     "heading": "Things in, on and behind the car",
+     "idea": [
+      "Is a person under 18 in the car? Then nobody may smoke in it.",
+      "Cargo is what you carry. Does it stick out more than 4 feet behind the bumper? Mark it with a red or bright orange flag, 12 inches wide.",
+      "At night, use two red lights instead.",
+      "Stickers must be small and in the right corner. A 7-inch square may be at the bottom of the passenger side of the windshield.",
+      "A 5-inch square may be at the bottom of the driver's side window. Another one may be at the top center of the windshield, for a toll device.",
+      "Your license plate must be easy to read, and you may not change it.",
+      "A line of cars that goes to a funeral has the right-of-way. Do not drive between them."
+     ],
+     "terms": [
+      [
+       "Cargo",
+       "the things that you carry"
+      ],
+      [
+       "Bumper",
+       "the bar at the front or back end of a car"
+      ],
+      [
+       "Toll device",
+       "a small box that pays for bridges and roads"
+      ],
+      [
+       "Funeral procession",
+       "a line of cars that goes to a funeral"
+      ]
+     ],
+     "picture": "The flag is like the red tag on a long ladder in a store. It says: do not walk into me.",
+     "example": {
+      "say": "Mia carries long boards. They stick out 6 feet behind the bumper, and the sun shines.",
+      "after": "6 is more than 4, so she ties a 12-inch red flag to the end. After dark, she needs two red lights."
+     },
+     "mistake": {
+      "wrong": "I can put my phone anywhere on the windshield.",
+      "right": "Only small things in the right corners are allowed. The middle must stay free."
+     },
+     "turn": {
+      "q": "Your new ladder sticks out 3 feet behind the bumper. It is noon. What does the rule say about a flag?",
+      "options": [
+       {
+        "t": "You need one, because it sticks out.",
+        "why": "The rule starts at more than 4 feet. A flag is still a kind idea."
+       },
+       {
+        "t": "You need two, one for each side.",
+        "why": "The rule talks about one flag, and only for more than 4 feet."
+       },
+       {
+        "t": "You do not need one for 3 feet.",
+        "why": "Right. The flag is needed for more than 4 feet."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "More than 4 feet: flag by day, 2 lights at night."
     },
     {
-     "heading": "Tickets, points and suspensions",
-     "text": "Your license may be suspended if your record shows 4 points in 12 months, 6 points in 24 months, or 8 points in 36 months. Convictions and collisions stay on your record for 36 months or longer. If you fail to appear in court, DMV may suspend your driving privilege. A judge may offer traffic violator school for a one-point violation, once in any 18-month period. DMV will revoke your driving privilege for a hit-and-run or reckless driving that caused injury. Fleeing law enforcement is a misdemeanor.",
-     "key": [
-      "Suspension points: 4 in 12 months, 6 in 24 months, 8 in 36 months",
-      "Traffic violator school: once in any 18-month period",
-      "Convictions stay on record 36 months or longer",
-      "Request a hearing within 10 days of being served (or 14 days from mailing)"
-     ]
+     "id": "points",
+     "heading": "Tickets and points",
+     "idea": [
+      "You break a rule or cause a crash. Then DMV can put points on your record.",
+      "Too many points in a short time can cost you your license. The limits are 4 points in 12 months, 6 in 24 months, or 8 in 36 months.",
+      "Tickets and crashes stay on your record for 36 months or longer.",
+      "For a ticket with one point, a judge may offer you traffic school. You can do that once in any 18 months.",
+      "A ticket has a date for the court. If you do not go, DMV may take away your license for a while.",
+      "DMV will take your license away for a hit-and-run, or for reckless driving that hurt somebody. Running away from the police is a crime, called a misdemeanor.",
+      "Do you think that DMV is wrong? You can ask for a hearing.",
+      "You have 10 days after somebody hands you the letter, or 14 days after it was mailed."
+     ],
+     "terms": [
+      [
+       "Record",
+       "the list of your tickets and crashes"
+      ],
+      [
+       "Hit-and-run",
+       "a driver leaves after a crash without stopping"
+      ],
+      [
+       "Reckless driving",
+       "driving that does not care about danger"
+      ],
+      [
+       "Hearing",
+       "a meeting where you tell your side"
+      ]
+     ],
+     "picture": "Points are like the opposite of a coffee card. When the card is full, you do not win. You lose something.",
+     "example": {
+      "say": "Look at the pattern. Each year adds two points.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Time",
+        "Points that can stop you"
+       ],
+       "rows": [
+        [
+         "12 months",
+         "4"
+        ],
+        [
+         "24 months",
+         "6"
+        ],
+        [
+         "36 months",
+         "8"
+        ]
+       ]
+      },
+      "after": "So 4 points in one year are enough."
+     },
+     "mistake": {
+      "wrong": "If I ignore the ticket, it goes away.",
+      "right": "It does not. If you miss your court date, you may lose your license for it."
+     },
+     "turn": {
+      "q": "Omar went to traffic school in January 2026 for a ticket. In December 2026 he gets another ticket with one point. Can he do traffic school again?",
+      "options": [
+       {
+        "t": "Yes, because it is a new ticket.",
+        "why": "A new ticket is not enough. 18 months must go by."
+       },
+       {
+        "t": "Yes, because it has only one point.",
+        "why": "One point is needed, but he also has to wait 18 months."
+       },
+       {
+        "t": "No, because it is too early for that.",
+        "why": "Right. It is only 11 months, and he needs 18."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "4, 6, 8 in 12, 24, 36."
     }
    ],
    "quiz": [
     {
-     "q": "What is the speed limit in a business or residential district unless otherwise posted?",
+     "q": "A new street with houses has no speed sign. How fast may you go there?",
      "options": [
-      "15 mph",
-      "35 mph",
-      "45 mph",
-      "25 mph"
+      "15 miles per hour",
+      "30 miles per hour",
+      "35 miles per hour",
+      "25 miles per hour"
      ],
      "answer": 3,
-     "why": "The speed limit is 25 mph in business or residential districts unless posted.",
+     "why": "Without a sign, the limit is 25 where people live and in business districts.",
      "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
     },
     {
      "q": "What is the speed limit in an alley?",
      "options": [
-      "10 mph",
-      "25 mph",
-      "35 mph",
-      "15 mph"
+      "15 miles per hour",
+      "10 miles per hour",
+      "20 miles per hour",
+      "25 miles per hour"
      ],
-     "answer": 3,
-     "why": "The speed limit in an alley is 15 mph.",
+     "answer": 0,
+     "why": "The limit in an alley is 15 miles per hour.",
      "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
     },
     {
-     "q": "You are near a school and children are crossing the street. What is the speed limit within 500 feet of the school?",
+     "q": "Your street ends at a crossing with no stop signs. Tall bushes hide the other street. What is the limit there?",
      "options": [
-      "15 mph on every school",
-      "35 mph",
-      "25 mph",
-      "45 mph"
-     ],
-     "answer": 2,
-     "why": "The speed limit is 25 mph within 500 feet of a school while children are outside or crossing the street. Some zones are as low as 15 mph.",
-     "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
-    },
-    {
-     "q": "What does the Basic Speed Law say?",
-     "options": [
-      "Never go over 55 mph",
-      "Always drive the posted limit",
-      "Drive at 65 mph on all highways",
-      "Never drive faster than is safe for current road conditions"
-     ],
-     "answer": 3,
-     "why": "Regardless of the posted limit, your speed should depend on conditions.",
-     "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
-    },
-    {
-     "q": "What is the ideal maximum speed on a two-lane undivided highway, unless posted?",
-     "options": [
-      "35 mph",
-      "45 mph",
-      "55 mph",
-      "65 mph"
+      "5 miles per hour",
+      "20 miles per hour",
+      "15 miles per hour",
+      "25 miles per hour"
      ],
      "answer": 2,
-     "why": "The ideal maximum limit on most California highways is 65 mph; it is 55 mph on a two-lane undivided highway and for vehicles towing trailers.",
+     "why": "This is a blind intersection, so the limit is 15. Move forward slowly until you can see.",
      "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
     },
     {
-     "q": "A school bus ahead on your side of the road flashes red lights. What must you do?",
+     "q": "Which sentence says what the Basic Speed Law means?",
      "options": [
-      "Slow down and pass carefully",
-      "Stop only if children are visible",
-      "Honk and pass on the left",
-      "Stop, and stay stopped while the red lights flash"
+      "Drive as fast as the cars around you",
+      "Drive no faster than the conditions allow",
+      "Drive exactly the number on the sign",
+      "Drive 5 below the limit when it rains"
+     ],
+     "answer": 1,
+     "why": "Your speed must be safe for the conditions, even when the sign allows more.",
+     "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
+    },
+    {
+     "q": "You pull a trailer on a wide highway without a speed sign. What is the most that you may drive?",
+     "options": [
+      "55 miles per hour",
+      "45 miles per hour",
+      "60 miles per hour",
+      "65 miles per hour"
+     ],
+     "answer": 0,
+     "why": "When you tow a trailer, the limit is 55, also where cars may drive 65.",
+     "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
+    },
+    {
+     "q": "A road has one lane each way. A school bus comes toward you, and its red lights begin to flash. What do you do?",
+     "options": [
+      "Slow down to 15, and drive by",
+      "Go on, because it is on the other side",
+      "Stop, but go when the bus door closes",
+      "Stop, and wait for the lights to go off"
      ],
      "answer": 3,
-     "why": "When the bus flashes red lights, stop from either direction until the children are safely across and the lights stop flashing.",
+     "why": "On a road with one lane each way, both directions stop until the red lights are off.",
      "ref": "Section 7: Speed Limits (Around Children, Alleys, Blind Intersections)"
     },
     {
-     "q": "When crossing devices warn of a train, how far must you stop from the nearest track?",
+     "q": "The bells ring at a railroad crossing. What is the least space between you and the nearest track?",
      "options": [
-      "At least 5 feet",
-      "At least 3 feet",
-      "At least 15 feet",
-      "At least 100 feet"
+      "5 feet",
+      "10 feet",
+      "15 feet",
+      "25 feet"
      ],
      "answer": 2,
      "why": "Stop at least 15 feet from the nearest track.",
      "ref": "Section 7: Near Railroad or Light Rail Tracks"
     },
     {
-     "q": "Which of these adult point totals is listed in the handbook as a reason your license may be suspended?",
+     "q": "How many points in 12 months can cost an adult driver the license?",
      "options": [
-      "4 points in 12 months",
-      "2 points in 12 months",
-      "3 points in 24 months",
-      "5 points in 36 months"
+      "2 points",
+      "4 points",
+      "6 points",
+      "8 points"
+     ],
+     "answer": 1,
+     "why": "4 points in 12 months, 6 in 24 months, or 8 in 36 months.",
+     "ref": "Section 7: Points on Your Driver's Record"
+    },
+    {
+     "q": "At night, a pipe sticks out 5 feet behind your truck. What do you need at its end?",
+     "options": [
+      "One white light",
+      "One orange flag",
+      "Two red lights",
+      "Two orange lights"
+     ],
+     "answer": 2,
+     "why": "At night, cargo that sticks out more than 4 feet needs two red lights. The flag is for the day.",
+     "ref": "Section 7: Other Important Roadway Information"
+    },
+    {
+     "q": "A road has five lanes in your direction, and no lane is marked for slow vehicles. Where may you drive while you tow a camper?",
+     "options": [
+      "In the two lanes on the right",
+      "In the three lanes on the right",
+      "In every lane but the left one",
+      "Only in the lane in the middle"
      ],
      "answer": 0,
-     "why": "The listed totals are 4 points in 12 months, 6 in 24 months, or 8 in 36 months.",
-     "ref": "Section 7: Points on Your Driver's Record"
+     "why": "With four or more lanes and none marked, use only the two lanes closest to the right edge.",
+     "ref": "Section 7: Heavy Traffic or Bad Weather / Towing"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-7.webp",
+    "alt": "A yellow school bus with flashing red lights stands on a snowy street while two children cross in front of it",
+    "text": "Some places have their own speed and their own rules. Most of them are there because somebody small could run into the road."
+   },
+   "scenario": {
+    "title": "Cupcakes for the school party",
+    "setup": [
+     "Your sister Lena is a teacher. Today her class has a party, and she forgot the cupcakes at home. She calls you at 2:30, and the party begins at 3 o'clock.",
+     "You put two big boxes with 48 cupcakes on the back seat. They slide around if you brake hard. It is a cold and sunny day, and the way goes through the old part of town."
+    ],
+    "needs": "What the drive needs",
+    "picture": {
+     "src": "img/pic/permit-7-story.webp",
+     "alt": "A small teal car on a snowy street comes to a railroad crossing with a white and red sign and no gates."
+    },
+    "steps": [
+     {
+      "happened": "You start on your own street. A loud red car comes close behind you, and the driver wants to go faster.",
+      "see": [
+       "Homes stand on both sides.",
+       "There is no speed sign.",
+       "You drive 25 miles per hour."
+      ],
+      "need": "You want to be on time, and you want to stay legal.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Keep your 25, because that is the limit here.",
+        "why": "People live here and no sign shows a number, so 25 is the most."
+       },
+       {
+        "t": "Speed up to 35, so that the red car is happy.",
+        "why": "Then you break the limit, not the other driver. Keep 25."
+       },
+       {
+        "t": "Slow down to 10, so that the red car learns.",
+        "why": "That blocks normal traffic, and it makes the other driver angry."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The street leads to a railroad crossing. It has only a sign with crossed white boards.",
+      "see": [
+       "There are no gates and no lights.",
+       "A warehouse hides the tracks on the left.",
+       "You are 90 feet from the tracks."
+      ],
+      "need": "You have to know that no train is coming.",
+      "ask": "How do you drive up to the tracks?",
+      "options": [
+       {
+        "t": "At 25, because you see no train at all.",
+        "why": "You can't see 400 feet along the tracks. A train may be behind the warehouse."
+       },
+       {
+        "t": "At 15 or less, and look both ways.",
+        "why": "You can't see far enough, so 15 is the limit in the last 100 feet."
+       },
+       {
+        "t": "At 40, so that you are across very fast.",
+        "why": "Then you can't stop if a train comes out from behind the warehouse."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Behind the tracks, the road has two lanes in each direction. A school bus stands on the other side, and it faces you.",
+      "see": [
+       "Its red lights are flashing.",
+       "Two children get off on their side.",
+       "The cars in your direction keep moving."
+      ],
+      "need": "The children must be safe, and you must follow the rule.",
+      "ask": "What does the rule say for you?",
+      "options": [
+       {
+        "t": "You must stop until the red lights are off.",
+        "why": "That is the rule on a road with one lane each way. Here are two or more lanes each way."
+       },
+       {
+        "t": "You must stop, but only for ten seconds.",
+        "why": "No rule gives you a number of seconds. On this road, the other side does not need to stop."
+       },
+       {
+        "t": "You need not stop, but watch for children.",
+        "why": "The bus is on the other side of a road with two lanes each way, so you may go on."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Now you see the school. It is about 450 feet away, and the street sign before it says 35.",
+      "see": [
+       "Children walk on the sidewalk.",
+       "One of them plays with a ball.",
+       "No sign shows a special limit for the school."
+      ],
+      "need": "It is 2:50, and you still have a little time.",
+      "ask": "How fast may you go now?",
+      "options": [
+       {
+        "t": "35, until you reach the school itself.",
+        "why": "The school rule begins 500 feet away. You are already inside."
+       },
+       {
+        "t": "25, because children are outside here.",
+        "why": "You are within 500 feet of a school, and children are outside."
+       },
+       {
+        "t": "30, because you are still a bit away.",
+        "why": "450 feet is less than 500, so you are close enough for the school rule."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "The way to the back door of the school is a small road between two buildings. A blue van blocks half of it.",
+      "see": [
+       "The road is about 20 feet wide.",
+       "You can't see behind the van.",
+       "Lena waves to you from the door."
+      ],
+      "need": "The cupcakes are safe so far, and somebody could be behind the van.",
+      "ask": "How do you go on?",
+      "options": [
+       {
+        "t": "Slowly past the van, never above 15.",
+        "why": "This is an alley with a limit of 15. You can't see behind the van, so go even slower."
+       },
+       {
+        "t": "At 25, because it is still near the school.",
+        "why": "The alley has its own limit, and it is lower than 25."
+       },
+       {
+        "t": "At 20, because nobody walks in this road.",
+        "why": "You can't know that, because the van hides a part of it. The limit is 15."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "It is 2:56, and 48 cupcakes arrive in one piece. The class cheers so loudly that you hear it outside. Lena hands you number 49, which she hid in her desk this morning."
+   }
   },
   {
    "id": 8,
