@@ -66,7 +66,7 @@ def skiboot(x,y,z,m,s=1.): box(x,y,z+.12*s,.8*s,1.7*s,.24*s,rubber,bev=.06*s); b
 def glove(x,y,z,m,s=1.):   # hangs with the fingers down; z = top
     box(x,y,z-.24*s,.56*s,.3*s,.46*s,wool,bev=.12*s,seg=3); box(x,y,z-.85*s,.66*s,.28*s,.85*s,m,bev=.13*s,seg=3); [rod((x-.24*s+k*.16*s,y,z-1.2*s),(x-.26*s+k*.175*s,y,z-1.62*s+.06*abs(k-1.4)*s),.085*s,m,None,12) for k in range(4)]; rod((x+.26*s,y,z-.8*s),(x+.52*s,y,z-1.15*s),.1*s,m,None,12)
 def mitten(x,y,z,m,s=1.): box(x,y,z+.3*s,.6*s,.3*s,.5*s,m,bev=.13*s,seg=3)
-def beanie(x,y,z,m,s=1.,m2=None): ball(x,y,z+.28*s,.62*s,m,None,(1,1,1.05)); rod((x,y,z),(x,y,z+.34*s),.67*s,m2 or cream,None,26); ball(x,y,z+1.02*s,.22*s,m2 or cream)
+def beanie(x,y,z,m,s=1.,m2=None): ball(x,y,z+.46*s,.62*s,m,None,(1,1,.8)); rod((x,y,z),(x,y,z+.34*s),.67*s,m2 or cream,None,26); ball(x,y,z+1.02*s,.22*s,m2 or cream)
 def goggles(x,y,z,m,s=1.): box(x,y,z+.36*s,1.35*s,.34*s,.66*s,rubber,bev=.2*s,seg=4); box(x,y-.16*s,z+.36*s,1.16*s,.16*s,.48*s,m,bev=.16*s,seg=4); box(x,y+.22*s,z+.36*s,1.2*s,.5*s,.24*s,dark,bev=.06)
 def scarf(x,y,z,a,b,s=1.): [box(x,y,z+(.1+k*.19)*s,1.3*s,.9*s,.18*s,a if k%2 else b,bev=.08*s,seg=3) for k in range(4)]
 def sled(x,y,z,rot=0,s=1.,m=None,stand=False):   # a wooden sled with runners
@@ -259,7 +259,7 @@ def w17():   # lost and found
         for c,q in enumerate(row): it[r*7+c](*q)
     box(1.,1.,1.75,19.,2.8,3.5,wood2,bev=.08); logs(1.,-.45,.05,19.,3.4,.29); box(1.,.8,3.7,19.8,3.6,.34,wood,bev=.08); [rod((1.+s*9.5,-.5,0),(1.+s*9.5,-.5,3.6),.34,wood2,None,14) for s in(-1,1)]
     bell(-2.4,-.1,3.9); crate(4.8,.6,3.86,3.2,1.8,1.2); [mitten(3.9+k*.6,.5+.2*(k%2),4.5,COL[k],1.25) for k in range(4)]; laptop2(-5.4,.7,3.87,lambda P:row_ui(P,[(0,1.6,2.4,.22,uik),(0,1.15,2.4,.22,uik),(0,.7,2.4,.22,uik)]),0,False,1.1); mug(.4,.1,3.87,teal); beanie(8.6,.4,3.87,redm,1.1)
-    box(-13.2,4.6,.9,4.4,1.8,.26,wood,bev=.06); [box(-13.2+a,4.6,.4,.3,1.5,.8,wood2) for a in(-1.8,1.8)]; boot(-14.3,4.4,1.03,blu,1.15); boot(-13.2,4.4,1.03,blu,1.15); boot(-12.,4.4,1.03,amber,1.15); skis(13.6,4.6,.2,redm,7.6,0,True); rug(1.,-4.,17,3.2,redm,cream)
+    box(-13.2,4.6,.9,4.4,1.8,.26,wood,bev=.06); [box(-13.2+a,4.6,.4,.3,1.5,.8,wood2) for a in(-1.8,1.8)]; scarf(-14.2,4.5,1.03,plum,cream,1.2); carton(-12.4,4.6,1.03,1.7,1.2,1.2); skis(13.6,4.6,.2,redm,7.6,0,True); rug(1.,-4.,17,3.2,redm,cream)
 def w18():   # sled race night
     light((-2.6,-7.,8.),1500,2.,'#FFE2B8'); light((-2.6,6.,9.),900,1.5,'#FFD79A')
     f=lambda x,y: 0 if y<4 else ((y-4)/40)**1.1*13; tr=lambda x,y:max(math.exp(-((x-c)/1.9)**6) for c in(-7.5,-2.5,2.5))*(y>-1)

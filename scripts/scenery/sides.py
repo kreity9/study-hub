@@ -237,7 +237,7 @@ if KIND=='py':           # a ski slope: chairlift, cabin, snowmen, sleds, skis a
         for k in range(4):
             y=y0+k*YP*.06; x=float(track(y))+(3.2 if k%2 else -3.2); taken.append((x,y,.8)); m=(m1,m2)[k%2]
             thrice(lambda dy:(rod((x,y+dy,gz(x,y)-.2),(x,y+dy,gz(x,y)+3.),.09,m,seg=8),box(x+.55,y+dy,gz(x,y)+2.55,1.05,.08,.75,m,None,.03,1)))
-    if SIDE=='left': snowman(-.42,-YP*.08,1.25,RD); sled(-.36,YP*.17,.6,RD); skirack(-.27,YP*.43); sled(-.10,YP*.06,-.5,BL); lampost(-.40,YP*.32); lampost(-.38,-YP*.30); flags(-YP*.46,OR,BL)
+    if SIDE=='left': snowman(-.42,-YP*.08,1.25,RD); sled(-.36,YP*.17,.6,RD); skirack(-.27,YP*.43); sled(-.22,YP*.05,-.5,BL); lampost(-.40,YP*.32); lampost(-.38,-YP*.30); flags(-YP*.46,OR,BL)
     else: skirack(.27,YP*.22); snowman(-.30,YP*.34,1.15,BL); sled(-.36,-YP*.02,-.6,YL); snowman(.33,YP*.44,1.,TL); lampost(-.40,YP*.12); lampost(-.38,-YP*.40); sled(.24,-YP*.38,.5,TL); flags(-YP*.32,RD,TL)
 n=0
 for _ in range(5200):                                  # trees: thick on the outside, thin near the lesson
