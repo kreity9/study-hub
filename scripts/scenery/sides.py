@@ -1,5 +1,5 @@
 """The hill beside every lesson: a picture that repeats down the page without a seam. Run:
-/Applications/Blender.app/Contents/MacOS/Blender -b -P sides.py -- llm|permit|azure left|right day|night OUT.png [--px 1.5] [--samples 48]
+/Applications/Blender.app/Contents/MacOS/Blender -b -P sides.py -- llm|permit|azure|py left|right day|night OUT.png [--px 1.5] [--samples 48]
 It borrows the trees, cabin and robot from scenery.py, so the sides match the header picture.
 How the repeat works: the camera has no perspective, and everything is copied one page-tile up and one down."""
 import bpy, sys, math, ast, os
@@ -9,7 +9,7 @@ A=sys.argv[sys.argv.index('--')+1:]; arg=lambda k,d:type(d)(A[A.index(k)+1]) if 
 KIND,SIDE,TIME,OUT=A[:4]; NIGHT=TIME=='night'; PX=arg('--px',1.5); SPP=arg('--samples',48)
 W,H,U,EL=800,1500,13.,math.radians(38)          # tile in page pixels, pixels per unit, camera angle above the ground
 XW,YP=W/U,H/U/math.sin(EL)                       # tile size on the ground
-R=np.random.default_rng({'left':41,'right':77}[SIDE]+{'permit':9,'azure':23}.get(KIND,0)); HALF=3.3 if KIND=='permit' else 0; F=1000; ntree=0; road=None
+R=np.random.default_rng({'left':41,'right':77}[SIDE]+{'permit':9,'azure':23,'py':31}.get(KIND,0)); HALF=3.3 if KIND=='permit' else 0; F=1000; ntree=0; road=None
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 # ---------- borrow the parts ----------
 src=ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scenery.py')).read())
@@ -183,6 +183,62 @@ if KIND=='azure':        # flag, balls, a golf bag, a cart, tee markers and a sm
     s0=.0 if SIDE=='left' else .33
     cart(-.27,YP*(.40-s0*1.2),.5*sgn); golfbag(.02,YP*(-.02+s0*1.15),.3,bagm); golfbag(-.36,YP*(-.40+s0*.7),-.6,red); tee(-.22,YP*(-.18+s0*1.6 if s0 else -.20))
     cx,cy=put(.30,YP*(-.24 if SIDE=='left' else .30),8.5); thrice(lambda dy:cabin(V((cx,cy+dy,gz(cx,cy)-.2)),.25*sgn,1.05))
+if KIND=='py':           # a ski slope: chairlift, cabin, snowmen, sleds, skis and lanterns
+    c_=lambda n,h,r=.6:mat(n,lin(h),r); RD,BL,YL,TL,OR=c_('s_r','#C8412B'),c_('s_b','#2A6FA8'),c_('s_y','#F2B927'),c_('s_t','#2F8C86'),c_('s_o','#E0762A'); coal=c_('coal','#23282C',.8); warmg=mat('warmg',lin('#FFC765'),.4,emit=8 if NIGHT else 1.5)
+    cx,cy=put(.27,YP*(.30 if SIDE=='left' else -.12),8.5); thrice(lambda dy:cabin(V((cx,cy+dy,gz(cx,cy)-.2)),.25*sgn,1.12))
+    lx=sgn*XW*.045; ps=[(lx+sgn*math.sin(k*1.9)*.0,-YP/2+YP*(k+.5)/4) for k in range(4)]; taken+=[(x,y,2.2) for x,y in ps]
+    def liftline(dy):        # towers, two cables and the chairs
+        for k in range(4):
+            x,y=ps[k]; x2,y2=ps[(k+1)%4]; y2+=YP if k==3 else 0; h=11.5; z,z2=gz(x,y)+h,gz(x2,y2 if k<3 else y2-YP)+h
+            rod((x,y+dy,gz(x,y)-.4),(x,y+dy,z+.3),.34,steel,seg=14,r2=.24); box(x,y+dy,gz(x,y)+.2,1.5,1.5,.6,stone,None,.1,2); box(x,y+dy,z,5.,.34,.36,steel,None,.05,2); box(x,y+dy,z+.24,5.,.4,.16,snowm,None,.06,2)
+            for s in(-1,1):
+                for w_ in(-.5,.5): rod((x+s*2.2-.12,y+dy+w_,z+.1),(x+s*2.2+.12,y+dy+w_,z+.1),.3,dark,seg=14)
+                pr=None
+                for t in np.linspace(0,1,17):
+                    c=V((x+s*2.2,y+dy+(y2-y)*t,z+(z2-z)*t+.42-4*t*(1-t)*1.3)); 
+                    if pr is not None: rod(pr,c,.06,dark,seg=6)
+                    pr=c
+                for j,t in enumerate((.2,.5,.8)):
+                    c=V((x+s*2.2,y+dy+(y2-y)*t,z+(z2-z)*t+.42-4*t*(1-t)*1.3)); m=(RD,BL,YL)[(j+k)%3]; b=c-V((0,0,3.6)); rod(c,b+V((0,0,1.2)),.07,steel,seg=8); rod(b+V((-1.1,0,1.2)),b+V((1.1,0,1.2)),.07,steel,seg=8)
+                    for q in(-1.1,1.1): rod(b+V((q,0,1.2)),b+V((q,-.1,-.2)),.06,steel,seg=8)
+                    box(b.x,b.y+.25,b.z+.55,2.1,.2,1.,m,None,.08,3); box(b.x,b.y-.35,b.z-.1,2.1,1.1,.22,m,None,.08,3); rod(b+V((-1.1,-.9,.35)),b+V((1.1,-.9,.35)),.06,steel,seg=8)
+    thrice(liftline)
+    def snowman(ox,y,s,m):
+        x,y=put(ox,y,2.4*s)
+        def f(dy):
+            E=empty((x,y+dy,gz(x,y)-.15),R.uniform(-.3,.3),s); ball(0,0,1.35,1.6,snowm,E); ball(0,0,3.45,1.15,snowm,E); ball(0,0,5.,.82,snowm,E); rod((0,0,4.1),(0,0,4.45),.92,m,E,24); box(.55,-.95,3.6,.42,.16,1.3,m,E,.06,2)
+            [ball(a,-.74,5.2,.1,coal,E) for a in(-.28,.28)]; rod((0,-.7,4.98),(0,-1.6,4.9),.15,OR,E,12,.02); [ball(0,-1.13,q,.1,coal,E) for q in(3.1,3.55)]; [ball(math.sin(a)*.42,-.76,4.78-math.cos(a)*.16,.055,coal,E) for a in(-.9,-.45,0,.45,.9)]
+            rod((0,0,5.55),(0,0,5.72),.82,m,E,24); ball(0,0,5.75,.66,m,E); ball(0,0,6.5,.24,snowm,E)
+            for q in(-1,1): e_=V((q*2.5,-.2,4.3)); rod((q*1.,0,3.6),e_,.08,wood2,E,8); rod(e_-V((q*.5,0,.2)),e_+V((q*.1,0,.45)),.05,wood2,E,6)
+        thrice(f)
+    def sled(ox,y,rot,m,s=1.35):
+        x,y=put(ox,y,2.6)
+        def f(dy):
+            E=empty((x,y+dy,gz(x,y)+.05),rot,s)
+            for a in(-.75,0,.75): box(a,0,.75,.62,3.6,.14,wood,E,.04,2)
+            for q in(-1.2,1.2): box(0,q,.62,2.2,.3,.14,wood2,E,.03,2)
+            for q in(-.95,.95): rod((q,-1.9,.1),(q,1.5,.1),.09,m,E,10); rod((q,1.5,.1),(q,2.3,.45),.09,m,E,10); rod((q,2.3,.45),(q,2.2,.95),.09,m,E,10); [rod((q,w_,.1),(q*.9,w_,.65),.07,m,E,8) for w_ in(-1.2,1.2)]
+            rod((-.95,2.2,.95),(.95,2.2,.95),.09,m,E,10)
+        thrice(f)
+    def skirack(ox,y):
+        x,y=put(ox,y,3.2)
+        def f(dy):
+            E=empty((x,y+dy,gz(x,y)),R.uniform(-.2,.2),1.15); [rod((a,0,-.3),(a,0,3.),.16,wood2,E,10) for a in(-2.5,2.5)]; box(0,0,2.9,5.6,.3,.3,wood,E,.05,2); box(0,0,3.12,5.6,.36,.16,snowm,E,.06,2); box(0,.1,1.,5.4,.2,.24,wood,E,.04,2)
+            for k in range(5): m=(RD,YL,TL,BL,OR)[k]; a=-1.9+k*.95; [(box(a+d,-.35,2.6,.24,.1,5.2,m,E,.03,2),box(a+d,-.42,2.5,.26,.12,.5,coal,E,.03,2),box(a+d,-.41,4.1,.25,.11,.2,snowm,E,.02,1)) for d in(-.16,.16)]
+        thrice(f)
+    def lampost(ox,y):
+        x,y=put(ox,y,1.6)
+        def f(dy):
+            z=gz(x,y); Y_=y+dy; rod((x,Y_,z-.3),(x,Y_,z+5.4),.18,wood2,seg=10); rod((x,Y_,z+5.2),(x+1.5,Y_,z+5.2),.12,wood2,seg=8); rod((x+1.3,Y_,z+5.2),(x+1.3,Y_,z+4.7),.04,dark,seg=6); box(x+1.3,Y_,z+4.05,.74,.74,1.05,warmg,None,.06,2)
+            [rod((x+1.3+a*.4,Y_+b*.4,z+3.5),(x+1.3+a*.4,Y_+b*.4,z+4.6),.06,dark,seg=6) for a in(-1,1) for b in(-1,1)]; [box(x+1.3,Y_,q,1.,1.,.14,dark,None,.04,2) for q in(z+3.45,z+4.65)]; box(x,Y_,z+5.5,.6,.6,.24,snowm,None,.1,3); box(x+1.3,Y_,z+4.82,.95,.95,.2,snowm,None,.08,3)
+            if NIGHT: lamp((x+1.3,Y_-1.6,z+3.6),300,.5,'#FFC765')
+        thrice(f)
+    def flags(y0,m1,m2):     # small gate poles beside the ski track
+        for k in range(4):
+            y=y0+k*YP*.06; x=float(track(y))+(3.2 if k%2 else -3.2); taken.append((x,y,.8)); m=(m1,m2)[k%2]
+            thrice(lambda dy:(rod((x,y+dy,gz(x,y)-.2),(x,y+dy,gz(x,y)+3.),.09,m,seg=8),box(x+.55,y+dy,gz(x,y)+2.55,1.05,.08,.75,m,None,.03,1)))
+    if SIDE=='left': snowman(-.42,-YP*.08,1.25,RD); sled(-.36,YP*.17,.6,RD); skirack(-.27,YP*.43); sled(-.10,YP*.06,-.5,BL); lampost(-.40,YP*.32); lampost(-.38,-YP*.30); flags(-YP*.46,OR,BL)
+    else: skirack(.27,YP*.22); snowman(-.30,YP*.34,1.15,BL); sled(-.36,-YP*.02,-.6,YL); snowman(.33,YP*.44,1.,TL); lampost(-.40,YP*.12); lampost(-.38,-YP*.40); sled(.24,-YP*.38,.5,TL); flags(-YP*.32,RD,TL)
 n=0
 for _ in range(5200):                                  # trees: thick on the outside, thin near the lesson
     o=R.uniform(-.5,.5); x,y=sgn*o*XW,R.uniform(-YP/2,YP/2); big=R.random()<.62; h=R.uniform(8.5,13) if big else R.uniform(3.2,6)
