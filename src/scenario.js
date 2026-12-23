@@ -75,7 +75,7 @@ function run(o) {
     } }, said(st, op)));
     if (st.codeopts) bs.forEach(b => b.classList.add("copt"));
     const head = el("div", {}, dots()), h = el("h3", { tabindex: "-1" }, st.ask);
-    const card = el("section", { class: "card dec" }, head, el("p", { class: "nth" }, `Decision ${k + 1} of ${n}`), st.plain ? el("p", {}, st.plain) : el("dl", { class: "sfacts" }, row("What happened", st.happened), row("What you can see", st.see), row(sc.needs || "What you need", st.need)), h, el("div", { class: "opts" }, UI.mixed(bs, st.ask + (st.plain || st.happened))), fb);
+    const card = el("section", { class: "card dec" }, head, el("p", { class: "nth" }, `Decision ${k + 1} of ${n}`), st.plain ? el("p", {}, st.plain) : el("dl", { class: "sfacts" }, row("What happened", st.happened), row("What you can see", st.see), row(sc.needs || "What you need", st.need)), prog(st), h, el("div", { class: "opts" }, UI.mixed(bs, st.ask + (st.plain || st.happened))), fb);
     area.replaceChildren(card);
     if (jump) { (pic ? pic.fig : card).scrollIntoView({ behavior: UI.reduce() ? "auto" : "smooth", block: "start" }); h.focus({ preventScroll: true }); }
   }

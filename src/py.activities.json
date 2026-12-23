@@ -136,44 +136,78 @@
     ]
    ]
   },
-  "order": {
-   "title": "A greeting program, step by step",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Python shows the question and pauses",
-    "The user types an answer and presses Enter",
-    "input() hands the typed text back to your code",
-    "The text is stored in a variable",
-    "An f-string swaps the variable's value into your message",
-    "print() shows the finished message"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Read each program from the top and type exactly what shows on the screen.",
    "items": [
     {
-     "before": "text = \"3\"; print(",
-     "answer": "int",
-     "after": "(text) + 1)",
-     "hint": "Make the text a number first"
+     "code": "flag = \"red\"\nprint(flag.upper())\nprint(flag)",
+     "hint": "upper() makes a new string. What is still in flag?",
+     "why": "The first line shows the new text. flag itself never changed.",
+     "output": "RED\nred"
     },
     {
-     "before": "word = \"snowflake\"; print(word[",
-     "answer": "0",
-     "after": "])",
-     "hint": "Counting starts here"
+     "code": "animal = \"penguin\"\nprint(animal[0])\nprint(animal[-1])",
+     "hint": "Place 0 is the first letter. Place -1 is the last one.",
+     "why": "Place 0 is p, and -1 always means the last letter, which is n.",
+     "output": "p\nn"
     },
     {
-     "before": "name = \"Davon\"; print(f\"Hi {",
-     "answer": "name",
-     "after": "}!\")",
-     "hint": "The variable goes in the braces"
+     "code": "a = \"7\"\nb = int(a)\nprint(a + a)\nprint(b + b)",
+     "hint": "a is text and b is a number. What does + do to each?",
+     "why": "Text gets glued to 77. Numbers get added to 14.",
+     "output": "77\n14"
     },
     {
-     "before": "Whatever a user types in is always a",
-     "answer": "string",
-     "after": "even if it looks like a number.",
-     "hint": "The type called str"
+     "code": "song = \"Jingle Bells\"\nprint(song[7:])\nprint(len(song))",
+     "hint": "J is place 0, so the space is place 6. Then count every character, with the space.",
+     "why": "Place 7 is the B, and an empty side means go to the end. The title has 11 letters and 1 space, so 12.",
+     "output": "Bells\n12"
+    },
+    {
+     "code": "kids = 4\neach = 1.5\nprint(f\"{kids} kids pay ${kids * each:.2f}\")",
+     "hint": "Work out 4 times 1.5 first. Then show it with 2 digits after the point.",
+     "why": "4 times 1.5 is 6.0, and .2f shows it as 6.00.",
+     "output": "4 kids pay $6.00"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, read what Python says, and repair it.",
+   "items": [
+    {
+     "goal": "It should print the year someone turns 100. Someone born in 2007 gets 2107.",
+     "code": "born = input(\"Birth year? \")\nprint(born + 100)",
+     "stdin": "2007",
+     "tests": "assert \"2107\" in __run__([\"2007\"]).split(\"\\n\")[-1], \"For 2007 the last line should show 2107.\"\nassert \"2090\" in __run__([\"1990\"]).split(\"\\n\")[-1], \"For 1990 it should show 2090.\"\nprint(\"PASS\")",
+     "hint": "input() gives text. What turns text into a whole number?",
+     "solution": "born = int(input(\"Birth year? \"))\nprint(born + 100)",
+     "why": "int() turned the typed year into a number, so + could add."
+    },
+    {
+     "goal": "It should print the last letter of the password hint, which is y.",
+     "code": "hint = \"Snowy\"\nprint(hint[5])",
+     "tests": "assert __out__.strip() == \"y\", \"It should print y. It printed: \" + __out__\nprint(\"PASS\")",
+     "hint": "Snowy has 5 letters, and the first one is place 0. So what is the last place?",
+     "solution": "hint = \"Snowy\"\nprint(hint[4])",
+     "why": "Five letters sit in places 0 to 4. You could also write hint[-1]."
+    },
+    {
+     "goal": "It should print: Row 3, Seat 11",
+     "code": "row = 3\nseat = 11\nprint(\"Row {row}, Seat {seat}\")",
+     "tests": "assert __out__.strip() == \"Row 3, Seat 11\", \"It should say Row 3, Seat 11. It says: \" + __out__\nprint(\"PASS\")",
+     "hint": "The braces are showing up on the screen. What is missing right before the first quote?",
+     "solution": "row = 3\nseat = 11\nprint(f\"Row {row}, Seat {seat}\")",
+     "why": "The f tells Python to fill in the braces."
+    },
+    {
+     "goal": "It should print the coach's name with no extra spaces: Coach Kim!",
+     "code": "coach = \"  Kim  \"\ncoach.strip()\nprint(\"Coach \" + coach + \"!\")",
+     "tests": "assert __out__.strip() == \"Coach Kim!\", \"It should say Coach Kim! It says: \" + __out__\nassert \"  Kim  \" in __src__, \"Keep the messy name on line 1 and clean it with strip().\"\nprint(\"PASS\")",
+     "hint": "strip() hands back a new string. Is anyone saving it?",
+     "solution": "coach = \"  Kim  \"\ncoach = coach.strip()\nprint(\"Coach \" + coach + \"!\")",
+     "why": "Now the cleaned text goes back into coach."
     }
    ]
   }

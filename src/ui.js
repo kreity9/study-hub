@@ -176,6 +176,12 @@ function explain(err) {
   return "Python stopped with an error." + at;
 }
 // Run code and show what happened. tests may be empty (just run it).
+// What you type when a program asks with input(): one line for each question. Nothing shows if the program never asks.
+function typed(answers, code) {
+  if (!/input\(/.test(code)) return { box: null, value: () => answers || "" };
+  const t = el("textarea", { class: "ans", rows: String((answers || "").split("\n").length), spellcheck: "false", autocapitalize: "off", autocorrect: "off", id: "ty" + Math.random().toString(36).slice(2, 8) }); t.value = answers || "";
+  return { box: el("div", { class: "typed" }, el("label", { class: "lab2", for: t.id }, "What gets typed when it asks", el("small", {}, "One answer on each line. Change it if you like.")), t), value: () => t.value };
+}
 async function runInto(out, src, tests, stdin) {
   out.replaceChildren(el("div", { class: "msg info", role: "status" }, "Running. The first run takes a few seconds."));
   let runPy; try { runPy = await PyEngine.get(); } catch (e) { out.replaceChildren(el("div", { class: "msg bad" }, "Python could not start: " + e.message + ". Check the internet and try again.")); return null; }
@@ -224,5 +230,5 @@ function quiz(o) {
   o.body.append(el("p", { class: "lead" }, `${n} questions. ${need(n)} right is a pass, and you can retake it as often as you like.`), el("div", { class: "quiz" }, cards.map(c => c.box)), el("div", { class: "gobar" }, go, left), result);
   tell();
 }
-return { mixed, el, svg, icon, btn, mergeAct, mergeTurn, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
+return { typed, mixed, el, svg, icon, btn, mergeAct, mergeTurn, mergeSkip, mergeScore, skipped, setSkip, scene, trailMap, courseHome, modHead, codeView, editor, explain, runInto, quiz, need, paint, reduce };
 })();

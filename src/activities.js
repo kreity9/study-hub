@@ -49,11 +49,11 @@ const R = {
     A.items.forEach((it, k) => {
       const out = el("div", {}), more = el("div", {}); let shown = 0;
       const go = async () => {
-        run.disabled = true; const r = await UI.runInto(out, ed.value, it.tests, it.stdin || ""); run.disabled = false;
+        run.disabled = true; const r = await UI.runInto(out, ed.value, it.tests, ty.value()); run.disabled = false;
         if (r && r.ok) { ok.add(k); out.append(good("Fixed. " + it.why)); if (ok.size === A.items.length) win("All " + A.items.length + " bugs fixed."); }
       };
-      const ed = UI.editor({ value: it.code, label: "Broken program " + (k + 1), min: 3, onrun: go }), run = UI.btn("Run it", go, "", "play");
-      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.goal), ed.box, el("div", { class: "row2" }, run,
+      const ed = UI.editor({ value: it.code, label: "Broken program " + (k + 1), min: 3, onrun: go }), ty = UI.typed(it.stdin, it.code + it.solution), run = UI.btn("Run it", go, "", "play");
+      box.append(el("div", { class: "item" }, el("p", { class: "want" }, it.goal), ed.box, ty.box, el("div", { class: "row2" }, run,
         UI.btn("Hint", () => { shown++; more.replaceChildren(el("div", { class: "msg info" }, it.hint), shown > 1 ? UI.codeView(it.solution) : el("small", {}, "Tap Hint again to see the answer.")); }, "alt", "hint")), out, more));
     });
   },

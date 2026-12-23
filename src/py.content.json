@@ -635,111 +635,803 @@
   {
    "id": 2,
    "title": "Input, Strings, and f-strings",
-   "minutes": 25,
+   "minutes": 60,
    "goals": [
-    "Ask the user a question with input()",
-    "Convert text to numbers with int() and float()",
-    "Use common string methods like upper(), strip(), and len()",
-    "Pick out letters with indexing and slicing",
-    "Build messages with f-strings"
+    "Ask a question with input() and use the answer",
+    "Turn typed text into a number with int() or float()",
+    "Clean up and count text with strip(), upper(), lower(), title() and len()",
+    "Take one letter or a piece out of a word",
+    "Build neat messages with f-strings, and show money with 2 decimals"
    ],
    "lesson": [
     {
-     "heading": "Asking a question with input()",
-     "text": "The input() function pauses the program and waits for the user to type something and press Enter. Whatever they type is handed back to your code. Store it in a variable so you can use it later.",
-     "code": "name = input(\"What is your name? \")\nprint(\"Welcome, \" + name)"
+     "id": "input",
+     "heading": "Asking a question",
+     "words": [
+      [
+       "input()",
+       "Shows a question, waits, and gives back what the person typed"
+      ]
+     ],
+     "idea": "So far your programs only talk. The instruction input() lets them listen. It shows your question, then waits until the person types something and presses Enter. Whatever they typed is handed back to your code, so save it in a variable.",
+     "picture": "It's like a cashier who asks \"Name for the order?\" and then waits with the pen ready.",
+     "examples": [
+      {
+       "say": "Ask for a name, save it, use it.",
+       "code": "name = input(\"What is your name? \")\nprint(\"Welcome,\", name)",
+       "stdin": "Davon",
+       "after": "Change the name in the box below the code, then run it again.",
+       "output": "What is your name? Davon\nWelcome, Davon"
+      },
+      {
+       "say": "Two questions. Python waits at each one before it moves on.",
+       "code": "drink = input(\"Drink? \")\nsize = input(\"Size? \")\nprint(\"Making a\", size, drink)",
+       "stdin": "cocoa\nlarge",
+       "output": "Drink? cocoa\nSize? large\nMaking a large cocoa"
+      },
+      {
+       "say": "The answer can be used more than once.",
+       "code": "pet = input(\"Name of your dog? \")\nprint(\"Sit,\", pet)\nprint(\"Good job,\", pet)",
+       "stdin": "Biscuit",
+       "output": "Name of your dog? Biscuit\nSit, Biscuit\nGood job, Biscuit"
+      },
+      {
+       "say": "Leave a space at the end of your question. Without it, the answer sticks to the question.",
+       "code": "a = input(\"Color?\")\nb = input(\"Color? \")\nprint(a, b)",
+       "stdin": "blue\nred",
+       "output": "Color?blue\nColor? red\nblue red"
+      }
+     ],
+     "mistake": {
+      "say": "Asking, but not saving the answer. Python hears it and forgets it right away.",
+      "code": "input(\"What is your name? \")\nprint(\"Welcome,\", name)",
+      "fix": "name = input(\"What is your name? \")\nprint(\"Welcome,\", name)",
+      "stdin": "Davon",
+      "error": "NameError: name 'name' is not defined",
+      "silent": false,
+      "output": "What is your name? Davon\nWelcome, Davon"
+     },
+     "turn": {
+      "task": "Ask for the person's favorite trail and save the answer. Then print a line that says See you on, followed by the trail they typed.",
+      "starter": "# 1: ask with input() and save the answer\n\n# 2: print See you on, and then the trail\n",
+      "stdin": "Bear Paw",
+      "tests": "one, two = __run__([\"Bear Paw\"]), __run__([\"Moonlight\"])\nassert \"input(\" in __src__, \"Nothing gets asked yet. Use input( with your question inside.\"\nassert \"Bear Paw\" in one.split(\"\\n\")[-1], \"The last line should have the trail that was typed. It says: \" + one.split(\"\\n\")[-1]\nassert \"Moonlight\" in two.split(\"\\n\")[-1], \"When someone types a different trail, your line still says the old one. Print the variable, not the trail name itself.\"\nassert \"see you on\" in two.lower(), \"The trail shows up. Now add the words See you on before it.\"\nprint(\"PASS\")",
+      "hint": "Save it like this: trail = input(\"Favorite trail? \"). Then print the words, a comma, and trail.",
+      "answer": "trail = input(\"Favorite trail? \")\nprint(\"See you on\", trail)"
+     }
     },
     {
-     "heading": "Input is always a string",
-     "text": "Even if the user types 5, input() gives you the text \"5\", not the number 5. To do math you must convert it with int() for whole numbers or float() for decimals. Forgetting this is one of the most common beginner mistakes.",
-     "code": "text = \"3\"\ncups = int(text)\nprint(cups + 1)\nprint(text + \"1\")",
-     "output": "4\n31"
+     "id": "int",
+     "heading": "What people type is always text",
+     "words": [
+      [
+       "int()",
+       "Turns text into a whole number"
+      ],
+      [
+       "float()",
+       "Turns text into a decimal number"
+      ]
+     ],
+     "idea": "Here is the surprise: input() always gives you a string. If someone types 3, you get the text \"3\", not the number 3. Text can't do math. Wrap it in int() to get a whole number, or in float() to get a number with a decimal point.",
+     "picture": "A 5 written on paper is just ink until you punch it into a calculator. Then you can add with it.",
+     "fig": {
+      "boxes": [
+       {
+        "name": "text",
+        "value": "\"3\"",
+        "note": "a string"
+       },
+       {
+        "name": "cups",
+        "value": "3",
+        "note": "a whole number"
+       }
+      ],
+      "arrow": "int(text)",
+      "caption": "Same looking 3. Only the second one can do math."
+     },
+     "examples": [
+      {
+       "say": "The same 3, twice. As a number it adds. As text it gets glued.",
+       "code": "text = \"3\"\ncups = int(text)\nprint(cups + 1)\nprint(text + \"1\")",
+       "output": "4\n31"
+      },
+      {
+       "say": "Most people wrap the question itself. Ask first, turn it into a number, then save it.",
+       "code": "age = int(input(\"How old are you? \"))\nprint(\"Next year you will be\", age + 1)",
+       "stdin": "19",
+       "output": "How old are you? 19\nNext year you will be 20"
+      },
+      {
+       "say": "Use float() when the answer can have a decimal point.",
+       "code": "miles = float(input(\"Miles today? \"))\nprint(miles + 0.5)",
+       "stdin": "2.5",
+       "output": "Miles today? 2.5\n3.0"
+      },
+      {
+       "say": "type() shows what you are holding before and after.",
+       "code": "answer = input(\"Lift number? \")\nprint(type(answer))\nprint(type(int(answer)))",
+       "stdin": "7",
+       "output": "Lift number? 7\n<class 'str'>\n<class 'int'>"
+      }
+     ],
+     "mistake": {
+      "say": "Doing math with the typed text. Python won't add a number to a string.",
+      "code": "cups = input(\"How many cups? \")\nprint(cups + 1)",
+      "fix": "cups = int(input(\"How many cups? \"))\nprint(cups + 1)",
+      "stdin": "3",
+      "error": "TypeError: can only concatenate str (not \"int\") to str",
+      "silent": false,
+      "output": "How many cups? 3\n4"
+     },
+     "turn": {
+      "task": "Ask how many pairs of skis there are. Print how many single skis that makes, which is the number times 2.",
+      "starter": "pairs = input(\"Pairs of skis? \")\n# make pairs a number, then print it times 2\nprint(pairs * 2)\n",
+      "stdin": "6",
+      "tests": "last = __run__([\"6\"]).split(\"\\n\")[-1]\nassert \"66\" not in last, \"It printed 66. That is the text 6 repeated twice. Turn the answer into a number with int() first.\"\nassert \"12\" in last, \"For 6 pairs the last line should show 12. It says: \" + last\nassert \"30\" in __run__([\"15\"]).split(\"\\n\")[-1], \"It works for 6 but not for 15. Use the typed number, not 6 itself.\"\nprint(\"PASS\")",
+      "hint": "Wrap the question: int(input(\"Pairs of skis? \")).",
+      "answer": "pairs = int(input(\"Pairs of skis? \"))\nprint(pairs * 2)"
+     }
     },
     {
-     "heading": "String methods",
-     "text": "A method is a built-in action that belongs to a value, written with a dot. Strings have many: upper() and lower() change the case, strip() removes extra spaces from the ends, and title() capitalizes each word. The len() function counts the characters. Methods return a new string and do not change the original.",
-     "code": "drink = \"  hot cocoa  \"\nprint(drink.strip())\nprint(drink.strip().upper())\nprint(drink.strip().title())\nprint(len(drink.strip()))",
-     "output": "hot cocoa\nHOT COCOA\nHot Cocoa\n9"
+     "id": "methods",
+     "heading": "Cleaning up text",
+     "words": [
+      [
+       ".strip()",
+       "Removes extra spaces from both ends"
+      ],
+      [
+       ".upper()  .lower()",
+       "All capitals, or all small letters"
+      ],
+      [
+       ".title()",
+       "A capital at the start of each word"
+      ],
+      [
+       "len()",
+       "Counts the characters"
+      ]
+     ],
+     "idea": "People type messy answers, with extra spaces or odd capitals. A string comes with its own tools for that, called methods. You write a dot after the string, then the tool's name and brackets. To count characters there is len(), and the string goes inside its brackets.",
+     "picture": "It's like a coat with a zipper and a hood already on it. The tools are part of the coat.",
+     "examples": [
+      {
+       "say": "strip() cuts the spaces off both ends. Spaces in the middle stay.",
+       "code": "drink = \"  hot cocoa  \"\nprint(drink.strip())",
+       "output": "hot cocoa"
+      },
+      {
+       "say": "Three ways to change the capitals.",
+       "code": "trail = \"bear paw\"\nprint(trail.upper())\nprint(trail.title())\nprint(\"LOUD\".lower())",
+       "output": "BEAR PAW\nBear Paw\nloud"
+      },
+      {
+       "say": "Use two in a row. Python does the left one first, then the next one.",
+       "code": "name = \"   maya LOPEZ \"\nprint(name.strip().title())",
+       "output": "Maya Lopez"
+      },
+      {
+       "say": "len() counts every character. A space counts too.",
+       "code": "print(len(\"snow\"))\nprint(len(\"hot cocoa\"))",
+       "after": "hot cocoa has 8 letters and 1 space, so 9.",
+       "output": "4\n9"
+      }
+     ],
+     "mistake": {
+      "say": "Leaving off the brackets. Then you are pointing at the tool, not using it.",
+      "code": "trail = \"bear paw\"\nprint(trail.upper + \"!\")",
+      "fix": "trail = \"bear paw\"\nprint(trail.upper() + \"!\")",
+      "error": "TypeError: unsupported operand type(s) for +: 'builtin_function_or_method' and 'str'",
+      "silent": false,
+      "output": "BEAR PAW!"
+     },
+     "turn": {
+      "task": "The sign maker sent this town name with spaces and wrong capitals. Print it as Aspen Falls, using methods and not by typing it yourself.",
+      "starter": "town = \"   aSPEN falls  \"\nprint(town)\n",
+      "tests": "assert \"aSPEN\" in __src__, \"Keep the messy town name on the first line. The point is to clean it with code.\"\nassert \"Aspen Falls\" not in __src__, \"You typed the clean name yourself. Let strip() and title() do it.\"\nL = __out__.split(\"\\n\")[-1]\nassert L.strip() == \"Aspen Falls\", \"It should say Aspen Falls. It says: \" + L\nassert L == \"Aspen Falls\", \"The capitals are right, but there are still spaces around it. Add .strip().\"\nprint(\"PASS\")",
+      "hint": "You need two methods in a row: .strip() and then .title().",
+      "answer": "town = \"   aSPEN falls  \"\nprint(town.strip().title())"
+     }
     },
     {
-     "heading": "Indexing and slicing",
-     "text": "Each character in a string has a position called an index, and counting starts at 0. Use square brackets to grab one character. A slice like word[0:4] gives characters from index 0 up to but not including index 4. A negative index counts from the end, so -1 is the last character.",
-     "code": "word = \"snowflake\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:4])\nprint(word[4:])",
-     "output": "s\ne\nsnow\nflake"
+     "id": "newstring",
+     "heading": "Methods give you a new string",
+     "words": [
+      [
+       "name = name.upper()",
+       "Makes the new text and saves it in the same box"
+      ]
+     ],
+     "idea": "A method never changes the text you started with. It makes a new string and hands it back to you. If you don't save the new one or print it, it's gone. To keep it, put it back into a variable.",
+     "picture": "It's like a photocopy with fixes on it. The page you started with stays the same.",
+     "fig": {
+      "boxes": [
+       {
+        "name": "name",
+        "value": "\"ana\"",
+        "note": "still the same"
+       },
+       {
+        "name": "big",
+        "value": "\"ANA\"",
+        "note": "the new string"
+       }
+      ],
+      "arrow": "name.upper()",
+      "caption": "The old text stays in its box. The new text needs a box of its own."
+     },
+     "examples": [
+      {
+       "say": "The old text is still there after upper().",
+       "code": "name = \"ana\"\nbig = name.upper()\nprint(name)\nprint(big)",
+       "output": "ana\nANA"
+      },
+      {
+       "say": "You can put the new text back in the same variable.",
+       "code": "city = \"  tahoe \"\ncity = city.strip()\ncity = city.title()\nprint(city)",
+       "output": "Tahoe"
+      },
+      {
+       "say": "Clean the answer on the same line that asks for it.",
+       "code": "color = input(\"Color? \").strip().lower()\nprint(\"You picked\", color)",
+       "stdin": "  BLUE ",
+       "output": "Color?   BLUE \nYou picked blue"
+      }
+     ],
+     "mistake": {
+      "say": "Using a method on its own line and expecting the variable to change.",
+      "code": "name = \"ana\"\nname.upper()\nprint(name)",
+      "fix": "name = \"ana\"\nname = name.upper()\nprint(name)",
+      "silent": true,
+      "error": "ana",
+      "output": "ANA"
+     },
+     "turn": {
+      "task": "This badge should say MILES, all in capitals. The method runs, but nothing changes. Fix it so the new text is kept.",
+      "starter": "badge = \"miles\"\nbadge.upper()\nprint(badge)\n",
+      "tests": "assert '\"MILES\"' not in __src__ and \"'MILES'\" not in __src__, \"You typed the capitals yourself. Keep miles small and let upper() change it.\"\nassert __out__.strip() == \"MILES\", \"It still says: \" + __out__ + \". Save the new text with badge = in front.\"\nprint(\"PASS\")",
+      "hint": "Line 2 makes new text and throws it away. Start the line with badge =",
+      "answer": "badge = \"miles\"\nbadge = badge.upper()\nprint(badge)"
+     }
     },
     {
-     "heading": "f-strings: the easy way to build text",
-     "text": "Put the letter f before the opening quote, then write variables inside curly braces. Python swaps in their values. This is much easier than gluing pieces together with + and str(). Python even converts numbers for you.",
-     "code": "name = \"Davon\"\ncups = 3\nprint(f\"{name} drank {cups} cups of cocoa.\")",
-     "output": "Davon drank 3 cups of cocoa."
+     "id": "index",
+     "heading": "Picking one letter",
+     "words": [
+      [
+       "word[0]",
+       "The first letter"
+      ],
+      [
+       "word[-1]",
+       "The last letter"
+      ],
+      [
+       "index",
+       "The number of a letter's place, counted from 0"
+      ]
+     ],
+     "idea": "Every letter in a string has a place number, called an index. Counting starts at 0, not 1. Write the index in square brackets to get that one letter. A minus sign counts from the end, so -1 is always the last letter.",
+     "picture": "In many countries the ground floor of a building is floor 0, and you go up one flight to reach floor 1. Letters work the same way.",
+     "fig": {
+      "boxes": [
+       {
+        "name": "[0]",
+        "value": "\"s\""
+       },
+       {
+        "name": "[1]",
+        "value": "\"n\""
+       },
+       {
+        "name": "[2]",
+        "value": "\"o\""
+       },
+       {
+        "name": "[3]",
+        "value": "\"w\"",
+        "note": "also [-1]"
+       }
+      ],
+      "caption": "The word \"snow\" has 4 letters. Their places are 0, 1, 2 and 3."
+     },
+     "examples": [
+      {
+       "say": "First letter, second letter, last letter.",
+       "code": "word = \"snowflake\"\nprint(word[0])\nprint(word[1])\nprint(word[-1])",
+       "output": "s\nn\ne"
+      },
+      {
+       "say": "Make initials from two names.",
+       "code": "first = \"Davon\"\nlast = \"Llopis\"\nprint(first[0] + last[0])",
+       "output": "DL"
+      },
+      {
+       "say": "The answer from a person works too.",
+       "code": "name = input(\"Name? \")\nprint(\"Your locker is\", name[0].upper())",
+       "stdin": "maya",
+       "output": "Name? maya\nYour locker is M"
+      }
+     ],
+     "mistake": {
+      "say": "Asking for a place that isn't there. A word with 4 letters stops at index 3.",
+      "code": "word = \"snow\"\nprint(word[4])",
+      "fix": "word = \"snow\"\nprint(word[3])",
+      "error": "IndexError: string index out of range",
+      "silent": false,
+      "output": "w"
+     },
+     "turn": {
+      "task": "Lockers are marked with the first and last letter of the person's name. Print those two letters next to each other. For Rosa that is Ra.",
+      "starter": "name = \"Rosa\"\n# print the first letter and the last letter together\n",
+      "tests": "assert __out__.strip() != \"\", \"Nothing printed yet. Start with print(name[0]).\"\nassert __out__.strip() == \"Ra\", \"For Rosa it should be Ra. It says: \" + __out__\nassert \"[\" in \"\".join(x.split(\"#\")[0] for x in __src__.splitlines()), \"You typed the letters yourself. Use name[0] and name[-1].\"\nprint(\"PASS\")",
+      "hint": "The first letter is name[0] and the last one is name[-1]. Glue them with +.",
+      "answer": "name = \"Rosa\"\nprint(name[0] + name[-1])"
+     }
     },
     {
-     "heading": "Formatting numbers inside f-strings",
-     "text": "After a colon inside the braces you can control how a number looks. :.2f means 2 digits after the decimal point, which is perfect for money. You can also do small calculations right inside the braces.",
-     "code": "price = 3.5\ncups = 2\nprint(f\"Total: ${price * cups:.2f}\")",
-     "output": "Total: $7.00"
+     "id": "slice",
+     "heading": "Cutting out a piece",
+     "words": [
+      [
+       "word[0:4]",
+       "From place 0 up to place 4, but not place 4 itself"
+      ],
+      [
+       "word[4:]",
+       "From place 4 to the end"
+      ],
+      [
+       "word[:4]",
+       "From the start, up to place 4"
+      ]
+     ],
+     "idea": "To take more than one letter, write two place numbers with a colon between them. That is called a slice. The slice starts at the first number and stops just before the second one. Leave a side empty and Python goes all the way to that end.",
+     "picture": "Think of cutting a loaf of bread. You cut at two marks and keep what is between them.",
+     "examples": [
+      {
+       "say": "Places 0, 1, 2 and 3. Place 4 is left out.",
+       "code": "word = \"snowflake\"\nprint(word[0:4])",
+       "output": "snow"
+      },
+      {
+       "say": "An empty side means go all the way.",
+       "code": "word = \"snowflake\"\nprint(word[:4])\nprint(word[4:])",
+       "output": "snow\nflake"
+      },
+      {
+       "say": "Start somewhere in the middle.",
+       "code": "day = \"Saturday\"\nprint(day[3:6])",
+       "after": "Place 3 is u, place 4 is r and place 5 is d. Place 6 is not included.",
+       "output": "urd"
+      },
+      {
+       "say": "The last three letters, whatever the word is.",
+       "code": "file = \"photo.png\"\nprint(file[-3:])",
+       "output": "png"
+      }
+     ],
+     "mistake": {
+      "say": "Thinking the second number is included. It's where the cut happens, so that letter is left out.",
+      "code": "month = \"December\"\nprint(month[0:2])",
+      "fix": "month = \"December\"\nprint(month[0:3])",
+      "silent": true,
+      "error": "De",
+      "output": "Dec"
+     },
+     "turn": {
+      "task": "A pass code looks like WT-2041. Print only the part after the dash. Use a slice, so it works for any code of that shape.",
+      "starter": "code = \"WT-2041\"\nprint(code)\n",
+      "tests": "assert \"WT-2041\" in __src__, \"Keep the code WT-2041 on the first line.\"\nassert __out__.strip() != \"-2041\", \"Very close. The dash is still there, so start one place later.\"\nassert __out__.strip() == \"2041\", \"It should show 2041. It shows: \" + __out__\nassert \":\" in \"\".join(x.split(\"#\")[0] for x in __src__.splitlines()), \"Use a slice, with a colon inside the square brackets.\"\nprint(\"PASS\")",
+      "hint": "W is place 0, T is 1 and the dash is 2. So the number starts at place 3.",
+      "answer": "code = \"WT-2041\"\nprint(code[3:])"
+     }
+    },
+    {
+     "id": "fstrings",
+     "heading": "f-strings: sentences with blanks",
+     "words": [
+      [
+       "f\"...\"",
+       "Text with blanks that Python fills in"
+      ],
+      [
+       "{name}",
+       "A blank: Python puts the value here"
+      ]
+     ],
+     "idea": "Gluing text with + and str() gets messy. An f-string is easier. Put the letter f right before the first quote, then write variable names inside curly braces. Python swaps each one for its value, and numbers are fine too.",
+     "picture": "It's a form letter: Dear {name}, your lesson is at {time}. You write it once and the blanks get filled in.",
+     "examples": [
+      {
+       "say": "The same sentence twice. The second one is much easier to read.",
+       "code": "name = \"Davon\"\ncups = 3\nprint(name + \" drank \" + str(cups) + \" cups.\")\nprint(f\"{name} drank {cups} cups.\")",
+       "output": "Davon drank 3 cups.\nDavon drank 3 cups."
+      },
+      {
+       "say": "You can do math inside the braces.",
+       "code": "cups = 3\nprint(f\"With one more that is {cups + 1} cups.\")",
+       "output": "With one more that is 4 cups."
+      },
+      {
+       "say": "Methods work inside the braces as well.",
+       "code": "town = \"tracy\"\nprint(f\"Bus to {town.title()} leaves soon.\")",
+       "output": "Bus to Tracy leaves soon."
+      },
+      {
+       "say": "Save the finished sentence, then use it later.",
+       "code": "run = \"Bear Paw\"\nsnow = 6\nreport = f\"{run}: {snow} inches\"\nprint(report)\nprint(len(report))",
+       "output": "Bear Paw: 6 inches\n18"
+      }
+     ],
+     "mistake": {
+      "say": "Forgetting the f. Then the braces are just normal characters and print as they are.",
+      "code": "cups = 3\nprint(\"I drank {cups} cups\")",
+      "fix": "cups = 3\nprint(f\"I drank {cups} cups\")",
+      "silent": true,
+      "error": "I drank {cups} cups",
+      "output": "I drank 3 cups"
+     },
+     "turn": {
+      "task": "Use one f-string to print: Lift 4 opens at 9. Both numbers must come from the variables.",
+      "starter": "lift = 4\nhour = 9\n# print the sentence with an f-string\n",
+      "tests": "src = \"\\n\".join(x.split(\"#\")[0] for x in __src__.splitlines())\nassert __out__.strip() != \"\", \"Nothing printed yet. Start with print(f and a quote.\"\nassert \"{\" not in __out__, \"The braces are showing. Put the letter f right before the first quote.\"\nassert __out__.strip().rstrip(\".\") == \"Lift 4 opens at 9\", \"It should say Lift 4 opens at 9. It says: \" + __out__\nassert \"{lift}\" in src and \"{hour}\" in src, \"The sentence is right, but the numbers are typed in. Use {lift} and {hour}.\"\nprint(\"PASS\")",
+      "hint": "Start with print(f\"Lift {lift} and keep writing the sentence.",
+      "answer": "lift = 4\nhour = 9\nprint(f\"Lift {lift} opens at {hour}\")"
+     }
+    },
+    {
+     "id": "money",
+     "heading": "Showing money the right way",
+     "words": [
+      [
+       "{total:.2f}",
+       "Show the number with exactly 2 digits after the point"
+      ]
+     ],
+     "idea": "Python drops zeros it doesn't need, so 3.50 shows as 3.5. That looks wrong on a receipt. Inside the braces of an f-string, add a colon and .2f after the number. It means: show 2 digits after the decimal point. The dollar sign is just text that you type yourself.",
+     "picture": "A price tag always says $4.00, never $4.0. The .2f is the tag's fixed layout.",
+     "examples": [
+      {
+       "say": "Before and after.",
+       "code": "price = 3.5\nprint(f\"${price}\")\nprint(f\"${price:.2f}\")",
+       "output": "$3.5\n$3.50"
+      },
+      {
+       "say": "Do the math and the layout in the same braces.",
+       "code": "price = 3.5\ncups = 2\nprint(f\"Total: ${price * cups:.2f}\")",
+       "output": "Total: $7.00"
+      },
+      {
+       "say": "Extra digits get rounded away. The number after the point sets how many you keep.",
+       "code": "miles = 4.6789\nprint(f\"{miles:.2f} miles\")\nprint(f\"{miles:.1f} miles\")",
+       "output": "4.68 miles\n4.7 miles"
+      },
+      {
+       "say": "A small receipt, from question to total.",
+       "code": "name = input(\"Name? \").strip().title()\ncount = int(input(\"How many tickets? \"))\nprint(f\"{name}: {count} tickets, ${count * 12.5:.2f}\")",
+       "stdin": " sam\n3",
+       "output": "Name?  sam\nHow many tickets? 3\nSam: 3 tickets, $37.50"
+      }
+     ],
+     "mistake": {
+      "say": "Putting .2f outside the braces. Then Python prints it as text.",
+      "code": "total = 7.5\nprint(f\"Total: ${total}:.2f\")",
+      "fix": "total = 7.5\nprint(f\"Total: ${total:.2f}\")",
+      "silent": true,
+      "error": "Total: $7.5:.2f",
+      "output": "Total: $7.50"
+     },
+     "turn": {
+      "task": "Three friends split the cost of a cabin. Print each person's part as money, like this: Each pays $46.67",
+      "starter": "cabin = 140\nfriends = 3\n# print: Each pays $46.67\nprint(cabin / friends)\n",
+      "tests": "L = __out__.strip().split(\"\\n\")[-1]\nassert \"46.67\" in L, \"Each part should show as 46.67. Add :.2f inside the braces. It shows: \" + L\nassert \"$\" in L, \"The number is right. Now put a dollar sign right before the brace.\"\nassert L == \"Each pays $46.67\", \"Almost. The line should be exactly: Each pays $46.67\"\nassert \"46.67\" not in \"\".join(x.split(\"#\")[0] for x in __src__.splitlines()), \"You typed the amount. Let Python work it out from cabin and friends.\"\nprint(\"PASS\")",
+      "hint": "The braces hold the math and the layout: {cabin / friends:.2f}",
+      "answer": "cabin = 140\nfriends = 3\nprint(f\"Each pays ${cabin / friends:.2f}\")"
+     }
     }
    ],
    "quiz": [
     {
-     "q": "What type of value does input() always give back?",
+     "q": "Nora runs this and types 8. What happens next?",
+     "code": "floor = input(\"Floor? \")\nprint(floor + 2)",
+     "breaks": true,
      "options": [
-      "int",
-      "float",
-      "str",
-      "bool"
+      "It prints 10",
+      "It prints 82",
+      "It stops with a TypeError",
+      "It prints floor2"
      ],
      "answer": 2,
-     "why": "input() always returns a string, even when the user types digits. Use int() or float() to convert."
+     "stdin": "8",
+     "why": "input() gives back the text \"8\". Python refuses to add the number 2 to text. int() around the input would fix it."
     },
     {
-     "q": "What does this code print?",
-     "code": "name = \"snowflake\"\nprint(name[0:4])",
+     "q": "What does this print?",
+     "code": "tag = \"  LOST GLOVE \"\nprint(tag.strip().lower())",
      "options": [
-      "snow",
-      "snowf",
-      "flak",
-      "now"
-     ],
-     "answer": 0,
-     "why": "A slice [0:4] takes indexes 0, 1, 2, 3 and stops before 4, giving snow."
-    },
-    {
-     "q": "What does this code print?",
-     "code": "cups = 3\nprint(f\"I drank {cups} cups\")",
-     "options": [
-      "I drank {cups} cups",
-      "I drank cups 3",
-      "f I drank 3 cups",
-      "I drank 3 cups"
-     ],
-     "answer": 3,
-     "why": "In an f-string, anything in curly braces is replaced by its value, so {cups} becomes 3."
-    },
-    {
-     "q": "What does this code print?",
-     "code": "word = \" Cocoa \"\nprint(word.strip().upper())",
-     "options": [
-      "cocoa",
-      "COCOA",
-      " COCOA ",
-      "Cocoa"
+      "LOST GLOVE",
+      "lost glove",
+      "Lost Glove",
+      "lostglove"
      ],
      "answer": 1,
-     "why": "strip() removes the spaces on both ends, then upper() makes every letter a capital."
+     "why": "strip() cuts the spaces at both ends and lower() makes the letters small. The space in the middle stays."
+    },
+    {
+     "q": "What does this print?",
+     "code": "river = \"Truckee\"\nprint(river[1])",
+     "options": [
+      "T",
+      "u",
+      "r",
+      "e"
+     ],
+     "answer": 2,
+     "why": "Counting starts at 0. T is place 0, so place 1 is r."
+    },
+    {
+     "q": "What does this print?",
+     "code": "sport = \"snowboard\"\nprint(sport[4:])",
+     "options": [
+      "snow",
+      "board",
+      "wboard",
+      "oard"
+     ],
+     "answer": 1,
+     "why": "It starts at place 4, which is b, and goes to the end."
+    },
+    {
+     "q": "What does this print?",
+     "code": "gate = \"north\"\ngate.title()\nprint(gate)",
+     "options": [
+      "north",
+      "North",
+      "NORTH",
+      "gate"
+     ],
+     "answer": 0,
+     "why": "title() makes a new string, but nobody saved it. The variable gate never changed."
+    },
+    {
+     "q": "What does this print?",
+     "code": "bus = 12\nprint(\"Take bus {bus}\")",
+     "options": [
+      "Take bus 12",
+      "Take bus bus",
+      "Take bus {bus}",
+      "Take bus"
+     ],
+     "answer": 2,
+     "why": "There is no f before the quote, so the braces are plain text."
+    },
+    {
+     "q": "What does this print?",
+     "code": "fine = 2.5\nprint(f\"${fine:.2f}\")",
+     "options": [
+      "$2.5",
+      "$2.50",
+      "$3.00",
+      "$2.5:.2f"
+     ],
+     "answer": 1,
+     "why": ".2f always shows 2 digits after the point, so a zero gets added."
+    },
+    {
+     "q": "A form asks for a person's weight, like 150.5. Which line saves it as a number?",
+     "asks": "other",
+     "options": [
+      "w = input(float(\"Weight? \"))",
+      "w = int(input(\"Weight? \"))",
+      "w = input(\"Weight? \")",
+      "w = float(input(\"Weight? \"))"
+     ],
+     "answer": 3,
+     "why": "The question runs first, then float() turns the typed text into a decimal number. int() would break on 150.5."
+    },
+    {
+     "q": "What does this print?",
+     "code": "print(len(\"ice cave\"))",
+     "options": [
+      "8",
+      "7",
+      "2",
+      "9"
+     ],
+     "answer": 0,
+     "why": "There are 7 letters and 1 space. len() counts every character, and a space is one."
+    },
+    {
+     "q": "What does this print?",
+     "code": "seat = \"14\"\nprint(seat + \"6\")",
+     "options": [
+      "20",
+      "146",
+      "14 6",
+      "seat6"
+     ],
+     "answer": 1,
+     "why": "Both are text, so + glues them together with nothing in between."
     }
    ],
    "exercise": {
-    "title": "Cocoa Stand Receipt",
-    "instructions": "You run a cocoa stand. Cocoa costs $3.50 plus $0.25 for each marshmallow. Write cocoa_receipt(name, marshmallows) which returns a string exactly like: Receipt for Davon: 2 marshmallows, total $4.00 (clean up the name with strip() and title(), and format the total with :.2f). Then write ask_and_receipt() which uses input() to ask for the name, then the number of marshmallows (convert it with int()), and returns cocoa_receipt(...) for them.",
-    "starter": "def cocoa_receipt(name, marshmallows):\n    # TODO 1: clean the name using strip() and title()\n    # TODO 2: work out the total: 3.50 + 0.25 per marshmallow\n    # TODO 3: return an f-string like\n    #   Receipt for Davon: 2 marshmallows, total $4.00\n    pass\n\n\ndef ask_and_receipt():\n    # TODO 4: ask for the name with input()\n    # TODO 5: ask for the marshmallow count with input() and convert to int\n    # TODO 6: return cocoa_receipt(name, count)\n    pass\n",
+    "title": "Cocoa stand receipt",
+    "instructions": "Ask for a name and a number of marshmallows, then print a receipt line.",
+    "starter": "# 1: ask for the name, and clean it up\n\n# 2: ask how many marshmallows, as a whole number\n\n# 3: total = 3.50 plus 0.25 for each marshmallow\n\n# 4: print the receipt line\n",
     "hints": [
-     "total = 3.50 + 0.25 * marshmallows",
-     "f\"Receipt for {clean}: {marshmallows} marshmallows, total ${total:.2f}\"",
-     "In ask_and_receipt, input() gives text. Use int(input(\"...\")) to get a whole number."
+     "Put the cleaning right after the question: input(\"Name? \").strip().title()",
+     "The marshmallow answer needs int() around the whole input(). Then total = 3.50 + 0.25 * count.",
+     "The last line is one f-string: f\"Receipt for {name}: {count} marshmallows, total ${total:.2f}\""
     ],
-    "tests": "import builtins, io, contextlib\nr = cocoa_receipt('  davon ', 2)\nassert isinstance(r, str), 'cocoa_receipt must return a string with return, not print it. It returned: ' + repr(r)\nassert r == 'Receipt for Davon: 2 marshmallows, total $4.00', 'Expected Receipt for Davon: 2 marshmallows, total $4.00 but got: ' + r\nr = cocoa_receipt('SNOW white', 0)\nassert r == 'Receipt for Snow White: 0 marshmallows, total $3.50', 'Expected Receipt for Snow White: 0 marshmallows, total $3.50 but got: ' + str(r)\nanswers = iter(['  frosty', '4'])\nreal_input = builtins.input\nbuiltins.input = lambda prompt='': next(answers)\ntry:\n    with contextlib.redirect_stdout(io.StringIO()):\n        out = ask_and_receipt()\nfinally:\n    builtins.input = real_input\nassert out == 'Receipt for Frosty: 4 marshmallows, total $4.50', 'ask_and_receipt should ask for a name, then a number, and return the receipt. Expected Receipt for Frosty: 4 marshmallows, total $4.50 but got: ' + repr(out)\nprint('PASS')\n",
-    "solution": "def cocoa_receipt(name, marshmallows):\n    clean = name.strip().title()\n    total = 3.50 + 0.25 * marshmallows\n    return f\"Receipt for {clean}: {marshmallows} marshmallows, total ${total:.2f}\"\n\n\ndef ask_and_receipt():\n    name = input(\"Name? \")\n    count = int(input(\"How many marshmallows? \"))\n    return cocoa_receipt(name, count)\n"
+    "tests": "one = __run__([\"  davon \", \"2\"]).split(\"\\n\")[-1].strip()\nassert \"receipt\" in one.lower(), \"The last line should be the receipt. It says: \" + one\nassert \"  davon\" not in one and \"davon\" not in one, \"Clean the name with strip() and title(). It says: \" + one\nassert \"$4.00\" in one, \"The total should show as $4.00. It says: \" + one\nassert one == \"Receipt for Davon: 2 marshmallows, total $4.00\", \"It should say: Receipt for Davon: 2 marshmallows, total $4.00. It says: \" + one\ntwo = __run__([\"MAYA lopez\", \"5\"]).split(\"\\n\")[-1].strip()\nassert two == \"Receipt for Maya Lopez: 5 marshmallows, total $4.75\", \"It works for Davon, but for MAYA lopez with 5 marshmallows it says: \" + two\nthree = __run__([\"Bo\", \"0\"]).split(\"\\n\")[-1].strip()\nassert three == \"Receipt for Bo: 0 marshmallows, total $3.50\", \"With 0 marshmallows the total should be $3.50. It says: \" + three\nprint(\"PASS\")",
+    "solution": "name = input(\"Name? \").strip().title()\ncount = int(input(\"How many marshmallows? \"))\ntotal = 3.50 + 0.25 * count\nprint(f\"Receipt for {name}: {count} marshmallows, total ${total:.2f}\")\n",
+    "intro": "You run a cocoa stand. Write a program that asks two questions and prints a receipt. A cup of cocoa costs $3.50, and each marshmallow adds $0.25.",
+    "steps": [
+     "Ask for the customer's name. Clean it with strip() and title().",
+     "Ask how many marshmallows they want. Turn the answer into a whole number.",
+     "Work out the total: 3.50 plus 0.25 for each marshmallow.",
+     "Print one line, exactly like this: Receipt for Davon: 2 marshmallows, total $4.00"
+    ],
+    "stdin": "  davon \n2"
+   },
+   "scenario": {
+    "title": "The rental counter",
+    "setup": [
+     "It's Saturday at 8 in the morning. Imani runs the counter at a small ski rental shop in the mountains, and a line of families is already at the door.",
+     "Until now every rental was written by hand. Last night Imani started a small Python program that asks a few questions and prints a tag for the boots.",
+     "The tag has to come out right the first time, because the family behind them is waiting. You are at the laptop next to Imani."
+    ],
+    "needs": "What the tag needs",
+    "picture": {
+     "src": "img/pic/py-2-story.webp",
+     "alt": "Inside a ski rental shop: racks of skis and boots, a wooden counter with a laptop, and snow behind the window"
+    },
+    "steps": [
+     {
+      "happened": "The first customer, a dad with two kids, says their last name. Imani needs the program to ask for it and remember it for the tag.",
+      "see": [
+       "The program is still empty",
+       "The name is needed again later, on the tag"
+      ],
+      "need": "The typed name has to be kept so later lines can use it.",
+      "ask": "Which line should come first?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "last = input(\"Last name? \")",
+        "why": "It asks, waits, and saves the answer in last. Now any later line can use it."
+       },
+       {
+        "t": "print(\"Last name? \", last)",
+        "why": "print() only shows things. It doesn't wait for an answer, and last doesn't exist yet, so this stops with a NameError."
+       },
+       {
+        "t": "input(\"Last name? \", last)",
+        "why": "This doesn't save anything. The answer has to be saved with a variable name and = in front. Here last doesn't exist, so Python stops."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Next the program asks for the shoe size. Boots here run one size bigger than shoes, so Imani adds 1. The dad types 9 and the program stops.",
+      "see": [
+       "The question showed up and the 9 was typed",
+       "The error is on the line with + 1"
+      ],
+      "need": "A 9 has to turn into boot size 10.",
+      "code": "size = input(\"Shoe size? \")\nprint(\"Boot size:\", size + 1)",
+      "stdin": "9",
+      "ask": "What went wrong?",
+      "options": [
+       {
+        "t": "The dad typed 9, but the program can only add to 9.0",
+        "why": "A 9 is a fine answer. Typing 9.0 would give the same error, because that is also saved as text."
+       },
+       {
+        "t": "The typed 9 is text, and text can't be added to a number",
+        "why": "Right. input() always gives back a string. Put int() around it and 9 + 1 becomes 10."
+       },
+       {
+        "t": "The name size is already used by Python for something else",
+        "why": "size is a normal name you may use. The error talks about str and int, so look at what kind of value is in the box."
+       }
+      ],
+      "answer": 1,
+      "output": "Shoe size? 9",
+      "error": "TypeError: can only concatenate str (not \"int\") to str"
+     },
+     {
+      "happened": "The sizes work now. The second family is in a hurry and types the name with extra spaces and small letters. The tag comes out messy.",
+      "see": [
+       "They typed two spaces, then reyes-cole",
+       "The tag should say REYES-COLE in big letters"
+      ],
+      "need": "Clean capitals on the tag, with no spaces before the name.",
+      "code": "last = \"  reyes-cole\"\nprint(last)",
+      "ask": "Which line should go between these two?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "last = last.strip().title()",
+        "why": "The spaces are gone, but title() gives Reyes-Cole. The tag needs every letter to be a capital."
+       },
+       {
+        "t": "print(last.strip().upper())",
+        "why": "This shows clean text once, but nothing saves it. The next line still prints the messy name, so the tag has both."
+       },
+       {
+        "t": "last = last.strip().upper()",
+        "why": "strip() removes the spaces, upper() makes the capitals, and last = keeps the result."
+       }
+      ],
+      "answer": 2,
+      "output": "  reyes-cole",
+      "error": ""
+     },
+     {
+      "happened": "To keep the shelves in order, each pair of boots gets a short code: the first three letters of the name. Imani's code gives only two letters.",
+      "see": [
+       "The name in the box is REYES",
+       "The shelf label should start with REY"
+      ],
+      "need": "Exactly the first three letters, for any name.",
+      "code": "last = \"REYES\"\nprint(last[0:2])",
+      "ask": "How should the brackets look?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "last[1:3]",
+        "why": "Place 1 is the second letter, so this gives EY. The first letter is at place 0."
+       },
+       {
+        "t": "last[0:3]",
+        "why": "It starts at place 0 and stops just before place 3. That is places 0, 1 and 2: three letters."
+       },
+       {
+        "t": "last[0:4]",
+        "why": "This gives four letters, places 0 to 3. The second number is where the slice stops, and it is left out."
+       }
+      ],
+      "answer": 1,
+      "output": "RE",
+      "error": ""
+     },
+     {
+      "happened": "Last comes the price line. A pair costs 27.5 dollars and the dad has 3 pairs. The program should print one line for the tag.",
+      "see": [
+       "price holds 27.5 and pairs holds 3",
+       "The old paper tags always showed prices like $82.50"
+      ],
+      "need": "One line that says: 3 pairs, $82.50",
+      "ask": "Which line prints it that way?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "print(f\"{pairs} pairs, ${price * pairs:.2f}\")",
+        "why": "The f fills in the braces, the math happens inside them, and .2f shows two digits after the point."
+       },
+       {
+        "t": "print(f\"{pairs} pairs, ${price * pairs}:.2f\")",
+        "why": "The .2f sits outside the braces, so it prints as text: 3 pairs, $82.5:.2f"
+       },
+       {
+        "t": "print(\"{pairs} pairs, ${price * pairs:.2f}\")",
+        "why": "Without the f, nothing gets filled in. The tag would show the braces and the names inside them."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "By noon the line is gone and every pair of boots has a clean tag. Imani tapes the program's first tag above the counter."
+   },
+   "picture": {
+    "src": "img/pic/py-2.webp",
+    "alt": "A wooden cocoa stand in the snow with a bell, stacked paper cups, a tip jar and a blank order pad on the counter",
+    "text": "A cocoa stand works like this module. Someone gives an order, you write it down neatly, and you hand back a receipt."
    }
   },
   {

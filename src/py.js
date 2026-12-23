@@ -66,7 +66,7 @@ function addSides(m, body, tab, s) {
   const todo = () => C("This module", Lesson.checklist([[`Your turns: ${turns()} of ${m.lesson.length}`, turns() === m.lesson.length], ["Activities", activityTab.done(m.id)], m.scenario ? ["Scenario", s.scen] : null, ["Quiz", s.quizDone], ["Code", s.ex]].filter(Boolean)));
   const P = {
     lesson: () => ({ title: "In this lesson", parts: m.lesson.map(c => ({ label: c.heading, node: document.getElementById(`py-${m.id}-${c.id}`), done: () => (s.turn || {})[c.id] })),
-      right: k => [(m.lesson[k].words || []).length ? C("New code here", el("dl", { class: "rwords code" }, m.lesson[k].words.map(([w, d]) => el("div", {}, el("dt", {}, el("code", {}, w)), el("dd", {}, d))))) : null, C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done")), todo()] }),
+      right: k => [(m.lesson[k].words || []).length ? C("New code here", el("dl", { class: "rwords rcode" }, m.lesson[k].words.map(([w, d]) => el("div", {}, el("dt", {}, el("code", {}, w)), el("dd", {}, d))))) : null, C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done")), todo()] }),
     activity: () => ({ title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong try tells you what happened, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] }),
     scenario: () => ({ title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished.")), todo()] }),
     quiz: () => ({ title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.quiz ? el("p", {}, `Best so far: ${s.quiz} of ${s.quizOf || 4}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } }),
@@ -82,10 +82,10 @@ function boxes(f) {
 }
 function example(x, id) {
   const out = el("div", { class: "exout" }), ran = el("div", {});
-  const go = async () => { run.disabled = true; await UI.runInto(ran, ed.value, "", x.stdin || ""); out.hidden = true; run.disabled = false; };
-  const ed = UI.editor({ value: x.code, id, label: "Example: " + x.say, onrun: go }), run = UI.btn("Run", go, "run", "play");
+  const go = async () => { run.disabled = true; await UI.runInto(ran, ed.value, "", ty.value()); out.hidden = true; run.disabled = false; };
+  const ed = UI.editor({ value: x.code, id, label: "Example: " + x.say, onrun: go }), ty = UI.typed(x.stdin, x.code), run = UI.btn("Run", go, "run", "play");
   out.append(el("div", { class: "prt" }, el("span", {}, "Prints"), el("pre", { class: "out" }, x.output)));
-  return el("div", { class: "exa" }, el("p", {}, x.say), el("div", { class: "edbox" }, ed.box, run), out, ran, x.after ? el("p", { class: "aft" }, x.after) : null);
+  return el("div", { class: "exa" }, el("p", {}, x.say), el("div", { class: "edbox" }, ed.box, run), ty.box, out, ran, x.after ? el("p", { class: "aft" }, x.after) : null);
 }
 function lesson(m, body, i) {
   const s = ms(m.id);
@@ -111,10 +111,10 @@ function lesson(m, body, i) {
     if (u) {
       const out = el("div", {}), help = el("div", {}), T = s.turn || (s.turn = {}); let n = 0;
       const mark = el("span", { class: "was" }), did = () => { if (T[c.id]) mark.replaceChildren(UI.icon("check"), "Done"); };
-      const go = async () => { run.disabled = true; const r = await UI.runInto(out, ed.value, u.tests, u.stdin || ""); run.disabled = false; if (r && r.ok) { T[c.id] = true; save(); did(); out.append(el("div", { class: "msg ok" }, u.good || "That works. You wrote that yourself.")); } };
-      const ed = UI.editor({ value: u.starter, id: `py${m.id}-${c.id}-turn`, label: "Your turn: " + c.heading, min: 4, onrun: go }), run = UI.btn("Check it", go, "", "play");
+      const go = async () => { run.disabled = true; const r = await UI.runInto(out, ed.value, u.tests, ty.value()); run.disabled = false; if (r && r.ok) { T[c.id] = true; save(); did(); out.append(el("div", { class: "msg ok" }, u.good || "That works. You wrote that yourself.")); } };
+      const ed = UI.editor({ value: u.starter, id: `py${m.id}-${c.id}-turn`, label: "Your turn: " + c.heading, min: 4, onrun: go }), ty = UI.typed(u.stdin, u.answer), run = UI.btn("Check it", go, "", "play");
       did();
-      sec.append(el("div", { class: "turn" }, el("h3", {}, "Your turn ", mark), el("p", {}, u.task), ed.box, el("div", { class: "row2" }, run, UI.btn("Hint", () => { n++; help.replaceChildren(el("div", { class: "msg info" }, u.hint), n > 1 ? UI.codeView(u.answer) : el("small", {}, "Tap Hint again to see one answer.")); }, "alt", "hint")), out, help));
+      sec.append(el("div", { class: "turn" }, el("h3", {}, "Your turn ", mark), el("p", {}, u.task), ed.box, ty.box, el("div", { class: "row2" }, run, UI.btn("Hint", () => { n++; help.replaceChildren(el("div", { class: "msg info" }, u.hint), n > 1 ? UI.codeView(u.answer) : el("small", {}, "Tap Hint again to see one answer.")); }, "alt", "hint")), out, help));
     }
     body.append(sec);
   });
@@ -158,9 +158,9 @@ function githubBox(m, i, onpass) {
 function exercise(m, body, i) {
   const s = ms(m.id), ex = m.exercise, out = el("div", {}), help = el("div", {});
   const nextBtns = () => [modDone(m.id) ? (i + 1 < N ? UI.btn("Next module", () => openMod(i + 1), "", "next") : el("div", { class: "msg ok" }, "You finished the whole course.")) : UI.btn("Go to the quiz", () => openMod(i, "quiz"), "", "next")];
-  const stdin = el("textarea", { class: "ans", rows: "3", spellcheck: "false", id: "stdin" + m.id, placeholder: "One answer per line" });
+  const ty = UI.typed(ex.stdin, ex.starter + ex.solution);
   const go = async () => {
-    run.disabled = true; const r = await UI.runInto(out, ed.value, ex.tests, stdin.value); run.disabled = false;
+    run.disabled = true; const r = await UI.runInto(out, ed.value, ex.tests, ty.value()); run.disabled = false;
     if (r && r.ok) { s.ex = true; save(); out.append(el("div", { class: "msg ok", role: "status" }, "Every check passed. Nice work."), ...nextBtns()); }
   };
   const ed = UI.editor({ value: s.code != null ? s.code : ex.starter, id: `py${m.id}-ex`, label: ex.title, min: 14, onrun: go, onchange: v => { s.code = v; save(); } }), run = UI.btn("Run and check", go, "", "play");
@@ -169,7 +169,7 @@ function exercise(m, body, i) {
   body.append(el("section", { class: "les first" }, el("h2", {}, ex.title), ex.steps ? [el("p", {}, ex.intro), el("ol", { class: "steps" }, ex.steps.map(x => el("li", {}, x)))] : el("p", { style: "white-space:pre-wrap" }, ex.instructions)),
     githubBox(m, i, nextBtns),
     el("section", { class: "les" }, el("h2", {}, "Or write it right here"), ed.box,
-      /input\(/.test(ex.starter + ex.solution) ? el("div", { class: "paste" }, el("label", { for: stdin.id }, "Answers for input()"), stdin) : null,
+      ty.box,
       el("div", { class: "row2" }, run, UI.btn("Hint", () => hint(true), "alt", "hint"), UI.btn("Start this over", () => { ed.value = ex.starter; }, "alt", "undo")), out, help));
   if (s.hints) hint(false);
 }

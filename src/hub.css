@@ -304,4 +304,5 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 /* code inside stories */
 .scode{margin:4px 0 18px}.scode .prt .err{margin:0}
 .opt.copt{padding:8px}.opt.copt pre{flex:1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
-.srecap pre.code,.rwords.code code{white-space:pre-wrap;overflow-wrap:anywhere}
+.srecap pre.code,.rwords.rcode code{white-space:pre-wrap;overflow-wrap:anywhere}
+.typed{margin:10px 0 14px}.typed label small{display:block;font-weight:400;color:var(--mute)}.typed textarea{max-width:340px;display:block}
