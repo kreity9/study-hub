@@ -38,6 +38,9 @@ function home() {
     after: el("details", { class: "more" }, el("summary", {}, "About the real test, and starting over"), el("ul", {}, COURSE.test_notes.map(n => el("li", {}, n))), el("p", {}, el("small", {}, "Source: " + COURSE.source)),
       UI.btn("Erase my permit progress", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("permit"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt"))
   });
+  const ss = COURSE.modules.map(stateOf), done = ss.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "permit", title: "Modules", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("permit-st-" + m.id).closest("li"), done: () => ss[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("In module " + m.id, m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null, el("ul", { class: "rgoals" }, m.lesson.map(c => el("li", {}, c.heading)))), Lesson.card("Your progress", Lesson.meter(done, N, "modules finished"))]; } });
 }
 
 function openMod(i, t) {
@@ -119,6 +122,10 @@ function startTest() {
   } }, "Finish and grade the test");
   app.replaceChildren(el("header", { class: "band small" }, UI.scene("permit"), el("div", { class: "in" }, el("div", { class: "toprow" }, UI.btn("Permit course", home, "ghost", "back")), el("h1", {}, "Practice test"), el("p", {}, `${qs.length} random questions. The pass mark is 80%. You see the explanations after you finish.`))),
     el("div", { class: "in" }, set.box, btn, res));
+  const cards = [...set.box.querySelectorAll(".card")], old = state.tests.slice(-5).reverse().map(t => `${t.score} of ${t.total}`), need = Math.ceil(qs.length * PASS);   // the sides: questions on the left, help on the right
+  Lesson.sides(app.querySelector(":scope > .in"), { kind: "permit", title: "Questions", grid: true, parts: cards.map(c => ({ node: c, done: () => !!c.querySelector("input:checked") })),
+    right: () => [Lesson.card("How this works", el("p", {}, `Get ${need} of ${qs.length} right to pass. Aim for ${Math.ceil(qs.length * READY)}, then you are ready for the real test.`), el("p", {}, "The questions come from all ten modules. Each test is a new mix.")),
+      Lesson.card("Your progress", Lesson.meter(set.answered(), qs.length, "answered")), Lesson.card("Your last tests", el("p", {}, old.length ? old.join(", ") : "None yet. This is your first one."))] });
   window.scrollTo(0, 0);
 }
 function openById(id, t) { const idx = COURSE.modules.findIndex(m => m.id == id); if (idx >= 0) openMod(idx, t); else home(); }
