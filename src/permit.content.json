@@ -6604,172 +6604,867 @@
    ],
    "lesson": [
     {
-     "heading": "Alcohol, drugs and DUI",
-     "text": "California DUI laws apply to both alcohol and drugs. The law does not treat illegal drugs and medicines from a doctor or pharmacy differently if they affect your driving. Cough syrup counts as alcohol in any form. If an officer thinks you are under the influence, they can ask for a blood or urine test, and if you refuse, DMV will suspend or revoke your driving privilege for one year.",
-     "key": [
-      "DUI applies to alcohol AND drugs, including prescriptions and over-the-counter medicine",
-      "Refusing a blood or urine test: suspend or revoke for one year",
-      "Even one drink can affect your driving"
-     ]
+     "id": "drugs",
+     "heading": "Not only beer: what counts",
+     "idea": [
+      "DUI means that you drive while alcohol or a drug changes how you drive. It is against the law.",
+      "The law looks at alcohol and drugs in the same way.",
+      "It does not matter where the drug comes from. A pill from your doctor or from a pharmacy counts too, if it affects your driving.",
+      "Cough syrup can have alcohol in it, so it counts as alcohol.",
+      "Even one drink can change how well you drive."
+     ],
+     "terms": [
+      [
+       "DUI",
+       "driving under the influence of alcohol or drugs"
+      ],
+      [
+       "Affect",
+       "to change how something works"
+      ],
+      [
+       "Pharmacy",
+       "a store that sells medicine"
+      ]
+     ],
+     "picture": "Your brain is the driver, and your hands only follow. Anything that makes the brain slow makes the whole car slow.",
+     "example": {
+      "say": "Which of these can be a DUI, if you drive badly because of it?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "What a person took",
+        "Can it be a DUI?"
+       ],
+       "rows": [
+        [
+         "Two beers",
+         "Yes"
+        ],
+        [
+         "Pills from a doctor that make you sleepy",
+         "Yes"
+        ],
+        [
+         "Cough syrup",
+         "Yes"
+        ],
+        [
+         "Cannabis from a legal shop",
+         "Yes"
+        ]
+       ]
+      },
+      "after": "So read the label of your medicine before you drive."
+     },
+     "mistake": {
+      "wrong": "My doctor gave me these pills, so I may drive.",
+      "right": "Not if they make you sleepy or slow. Then it is a DUI, just like with beer."
+     },
+     "turn": {
+      "q": "Mia has a bad allergy. The label of her pills says that they can make you sleepy. She needs to go to work. What should she think?",
+      "options": [
+       {
+        "t": "They are legal pills, so she can drive.",
+        "why": "Legal is not the point. What counts is how they change her driving."
+       },
+       {
+        "t": "If they make her slow, it is a DUI.",
+        "why": "Right. She should take the bus or ask somebody for a ride."
+       },
+       {
+        "t": "Only alcohol can lead to a DUI.",
+        "why": "Drugs and medicine count in the same way as alcohol."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Does it change your driving? Then it counts."
     },
     {
-     "heading": "Alcohol and cannabis in your vehicle",
-     "text": "It is illegal to drink alcohol, or to smoke or eat a cannabis product, while driving or riding as a passenger. Containers must be sealed and unopened. An open container must be kept in the trunk or where passengers do not sit, and it is illegal to keep an open container in the glove box. The law does not apply to passengers in a bus, taxi, camper or motorhome.",
-     "key": [
-      "No drinking or cannabis while driving or as a passenger",
-      "Open container: keep in the trunk or where no passengers sit",
-      "Open container in the glove box is illegal"
-     ]
+     "id": "limits",
+     "heading": "Three numbers for alcohol",
+     "idea": [
+      "BAC tells you how much alcohol is in your blood. Police can measure it.",
+      "Are you over 21? Then 0.08% or higher is against the law.",
+      "Are you under 21? Then the number is 0.01%. That is almost nothing.",
+      "The same 0.01% counts for a person of any age who is on DUI probation.",
+      "Some people drive a big truck with a commercial license, or they get money for driving a passenger. For them it is 0.04% or higher.",
+      "You can also get a DUI below these numbers, if you drive badly because of the alcohol."
+     ],
+     "terms": [
+      [
+       "BAC",
+       "how much alcohol is in your blood"
+      ],
+      [
+       "Probation",
+       "a time after a crime when a court watches you closely"
+      ],
+      [
+       "Commercial license",
+       "a license for big trucks and buses"
+      ],
+      [
+       "For hire",
+       "somebody pays you for the ride"
+      ]
+     ],
+     "picture": "Think of a glass. Over 21, a small bit may be in it. For paid drivers it is only half of that, and under 21 the glass must be empty.",
+     "example": {
+      "say": "What is one drink? All three have about the same alcohol.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Drink",
+        "How much is one drink"
+       ],
+       "rows": [
+        [
+         "Beer with 5% alcohol",
+         "12 ounces"
+        ],
+        [
+         "Wine with 12% alcohol",
+         "5 ounces"
+        ],
+        [
+         "Liquor of 80 proof",
+         "1.5 ounces"
+        ]
+       ]
+      },
+      "after": "So a small glass of liquor is as strong as a whole can of beer."
+     },
+     "mistake": {
+      "wrong": "My BAC is below the number, so nothing can happen to me.",
+      "right": "If you drive badly because of alcohol, it can still be a DUI."
+     },
+     "turn": {
+      "q": "Carl is 45. He drives his own car home from work, and he works as a taxi driver. Which number counts while he has a guest in his taxi?",
+      "options": [
+       {
+        "t": "0.08%, because he is over 21.",
+        "why": "That is for his private car. A paying guest changes the number."
+       },
+       {
+        "t": "0.01%, because guests need more safety.",
+        "why": "0.01% is for drivers under 21 and for DUI probation."
+       },
+       {
+        "t": "0.04%, because he is paid to drive.",
+        "why": "Right. With a passenger for hire, it is 0.04% or higher."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Over 21: 0.08. For pay: 0.04. Under 21: 0.01."
     },
     {
-     "heading": "BAC limits",
-     "text": "BAC is the amount of alcohol in your blood. It is illegal to drive with a BAC of 0.08% or higher if you are over 21. The limit is 0.01% or higher if you are under 21 or at any age on DUI probation, and 0.04% or higher if you drive a vehicle requiring a commercial license or drive a passenger for hire. You can be convicted of DUI even below legal limits if you are impaired. One drink is 1.5 oz of 80 proof liquor, 12 oz of 5% beer or 5 oz of 12% wine.",
-     "key": [
-      "Over 21: 0.08% or higher",
-      "Under 21: 0.01% or higher",
-      "DUI probation (any age): 0.01% or higher",
-      "Commercial license or passenger for hire: 0.04% or higher",
-      "1 drink = 1.5 oz 80 proof liquor, 12 oz 5% beer, or 5 oz 12% wine"
-     ]
+     "id": "open",
+     "heading": "Bottles and cans in the car",
+     "idea": [
+      "Nobody in the car may drink alcohol, and nobody may smoke or eat cannabis. This counts for the driver and for the passengers.",
+      "Do you bring alcohol home from the store? The containers must be sealed and unopened.",
+      "Is a bottle already open? Keep it in the trunk, or in a place where no passenger sits.",
+      "The glove box is not allowed for an open bottle.",
+      "There is an exception for passengers in a bus, a taxi, a camper or a motorhome."
+     ],
+     "terms": [
+      [
+       "Container",
+       "a bottle, a can or a box that holds something"
+      ],
+      [
+       "Sealed",
+       "closed by the factory and never opened"
+      ],
+      [
+       "Trunk",
+       "the closed space at the back of the car"
+      ],
+      [
+       "Glove box",
+       "the small drawer in front of the passenger"
+      ]
+     ],
+     "picture": "It is like a cookie jar and a small child. The jar must be so far away that nobody in the seats can reach it.",
+     "example": {
+      "say": "Joe drives home from a picnic. A half-full bottle of wine is left over.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Where he could put it",
+        "Allowed?"
+       ],
+       "rows": [
+        [
+         "In the trunk",
+         "Yes"
+        ],
+        [
+         "In the glove box",
+         "No"
+        ],
+        [
+         "Under his seat",
+         "No"
+        ]
+       ]
+      },
+      "after": "The rule is the same if the bottle has a cork in it again. It was opened."
+     },
+     "mistake": {
+      "wrong": "I am only the passenger, so I can have a beer.",
+      "right": "In a normal car, passengers may not drink either."
+     },
+     "turn": {
+      "q": "Four friends ride in a taxi, and one of them drinks from a can of beer. Is this against the law on the drinking of passengers?",
+      "options": [
+       {
+        "t": "Yes, because the can is open.",
+        "why": "In a normal car it would be. But a taxi is an exception."
+       },
+       {
+        "t": "Yes, because the driver could smell it.",
+        "why": "The rule is about who drinks and where, not about the smell."
+       },
+       {
+        "t": "No, because they are taxi passengers.",
+        "why": "Right. Bus, taxi, camper and motorhome passengers are an exception."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Open? Then it goes into the trunk."
     },
     {
-     "heading": "DUI arrests and convictions",
-     "text": "By driving in California, you consent to a breath, blood or urine test if an officer suspects DUI. After a DUI arrest, DMV suspends your driving privilege under Administrative Per Se, you get a 30-day temporary license, and you may request a DMV hearing within 10 days of the arrest. A DUI conviction means a one-year suspension or revocation, a DUI program, an SR 22/SR 1P insurance certificate and possibly an ignition interlock device. You could also face up to six months in jail. A DUI stays on your record for 10 years.",
-     "key": [
-      "Temporary license after DUI arrest: 30 days",
-      "Request a DMV hearing within 10 days of the arrest",
-      "DUI conviction: one-year suspension or revocation",
-      "Up to six months in jail; DUI stays on record 10 years"
-     ]
+     "id": "arrest",
+     "heading": "What happens after a DUI",
+     "idea": [
+      "Who drives in California has already said yes to a test. It can be a breath, blood or urine test, if an officer thinks that it is a DUI.",
+      "Do you refuse the blood or urine test? Then DMV takes away your license for one year.",
+      "After an arrest, you get a paper license that is good for 30 days. You can ask DMV for a hearing within 10 days.",
+      "Does a court say that you are guilty? Then you lose your license for one year, and you must take a DUI class.",
+      "You also need a special insurance paper, called SR 22 or SR 1P. You may need a lock in your car that tests your breath.",
+      "You can go to jail for up to six months. The DUI stays on your record for 10 years."
+     ],
+     "terms": [
+      [
+       "Refuse",
+       "to say no"
+      ],
+      [
+       "Arrest",
+       "the police take you with them"
+      ],
+      [
+       "Hearing",
+       "a meeting where you can tell your side"
+      ],
+      [
+       "Ignition interlock",
+       "a lock that starts the car only after a clean breath test"
+      ]
+     ],
+     "picture": "It is like a library card. When you signed for it, you said yes to the rules, even if you never read them.",
+     "example": {
+      "say": "These are the numbers after a DUI, from short to long.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Number",
+        "What it is"
+       ],
+       "rows": [
+        [
+         "10 days",
+         "Time to ask for a hearing"
+        ],
+        [
+         "30 days",
+         "How long the paper license is good"
+        ],
+        [
+         "Six months",
+         "The longest time in jail"
+        ],
+        [
+         "1 year",
+         "How long you lose your license"
+        ],
+        [
+         "10 years",
+         "How long it stays on your record"
+        ]
+       ]
+      },
+      "after": "The shortest time comes first, so read your papers on the same day."
+     },
+     "mistake": {
+      "wrong": "I say no to the test, so they can't prove anything.",
+      "right": "Saying no costs you your license for one year all by itself."
+     },
+     "turn": {
+      "q": "Rob was arrested for a DUI on March 1. He wants to tell DMV his side of the story. By when must he ask for a hearing?",
+      "options": [
+       {
+        "t": "By March 11, because he has 10 days.",
+        "why": "Right. He must ask within 10 days of the arrest."
+       },
+       {
+        "t": "By March 31, because he has 30 days.",
+        "why": "The paper license is good for 30 days, but the hearing has a shorter time."
+       },
+       {
+        "t": "By March 2, because he has 24 hours.",
+        "why": "24 hours is for another rule, the police report after a crash."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "10 days to ask, 30 days to drive, 10 years to remember."
     },
     {
-     "heading": "Drivers under 21",
-     "text": "Under 21, you may not carry any alcohol in a vehicle unless a person 21 or older is with you, and the container must be full, sealed and unopened. If caught with alcohol, your vehicle can be impounded for up to 30 days, and the court may fine you and suspend your license for one year. If a PAS test shows a BAC of 0.05% or higher, the officer may require a breath or blood test. If convicted of DUI with a BAC of 0.01% or higher, DMV may revoke your privilege for one year. If 13 to 20 and convicted of riding a bicycle under the influence, your driving privilege may be suspended or delayed for one year.",
-     "key": [
-      "Alcohol in a vehicle: need a person 21 or older, container full, sealed, unopened",
-      "Impound up to 30 days; court may suspend your license for one year",
-      "PAS of 0.05% or higher: officer may require a breath or blood test",
-      "Bicycle DUI at age 13 to 20: driving privilege suspended or delayed one year"
-     ]
+     "id": "young",
+     "heading": "Under 21: extra strict",
+     "idea": [
+      "Are you under 21? Then you may have alcohol in the car only if a person who is 21 or older is with you.",
+      "And the container must be full, sealed and unopened.",
+      "If the police find alcohol, they can take your car for up to 30 days. A court can take your license for one year, and you may have to pay a fine.",
+      "The police have a small breath tester, called a PAS. If it shows 0.05% or higher, the officer can ask for another breath or blood test.",
+      "Does a court find you guilty of a DUI with 0.01% or higher? Then DMV can take your license for one year.",
+      "This counts on a bicycle too. If you are 13 to 20 and ride drunk, you can lose your license for one year. Or you must wait one year longer for it."
+     ],
+     "terms": [
+      [
+       "PAS",
+       "a small breath tester that a police officer holds"
+      ],
+      [
+       "Impound",
+       "the police take your car and keep it"
+      ],
+      [
+       "Fine",
+       "money that you must pay as a punishment"
+      ]
+     ],
+     "picture": "It is like a white shirt. On a dark shirt nobody sees one drop, but on a white one every drop shows.",
+     "example": {
+      "say": "Zoe is 18. Her mother, who is 50, sits next to her. A closed and full bottle of wine for grandpa lies on the back seat.",
+      "after": "This is allowed. An adult is with her, and the bottle is full, sealed and unopened. Without her mother, it would not be allowed."
+     },
+     "mistake": {
+      "wrong": "I am 19, and I only drive the beer to my uncle. I do not drink it.",
+      "right": "Without a person of 21 or older in the car, you may not even carry it."
+     },
+     "turn": {
+      "q": "Finn is 17 and has no license yet. The police stop him because he rode his bicycle home drunk, and a court finds him guilty. What can happen?",
+      "options": [
+       {
+        "t": "Nothing with his license, it was a bike.",
+        "why": "It counts on a bicycle too, for everybody from 13 to 20."
+       },
+       {
+        "t": "He may wait one year longer for it.",
+        "why": "Right. DMV can delay the license for one year."
+       },
+       {
+        "t": "He can never get a license any more.",
+        "why": "It is a delay of one year, not forever."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Under 21: 0.01, and never alone with a bottle."
     },
     {
-     "heading": "Insurance",
-     "text": "You must carry proof of financial responsibility (insurance) when you drive and for a drive test. Your insurance must cover at least $30,000 for a single death or injury, $60,000 for death or injury to more than one person, and $15,000 for property damage. If you are in a collision without proper insurance, your driving privilege is suspended for up to four years, no matter who was at fault. Drivers 18 and older take on their own financial responsibility.",
-     "key": [
-      "Minimum: $30,000 one person / $60,000 more than one / $15,000 property damage",
-      "No insurance + collision: suspended up to four years",
-      "SR 22/SR 1P can restore your license during the last three years"
-     ]
+     "id": "insure",
+     "heading": "Insurance: 30, 60, 15",
+     "idea": [
+      "Insurance pays when you hurt somebody or break something with your car.",
+      "Always have proof of your insurance with you when you drive. You need it for your drive test too.",
+      "Your insurance must pay at least $30,000 if one person is hurt or killed.",
+      "It must pay at least $60,000 if more than one person is hurt or killed.",
+      "It must pay at least $15,000 for things, like a car or a fence.",
+      "Do you have a crash without insurance? You lose your license for up to four years, and it does not matter who caused it.",
+      "During the last three years, you can get it back with the insurance paper SR 22 or SR 1P.",
+      "At 18 or older, you are responsible for the costs yourself."
+     ],
+     "terms": [
+      [
+       "Insurance",
+       "you pay a little each month, and it pays after a crash"
+      ],
+      [
+       "Proof",
+       "a paper or a card that shows that something is true"
+      ],
+      [
+       "Property",
+       "things that belong to somebody"
+      ],
+      [
+       "Responsible",
+       "you must take care of it and pay for it"
+      ]
+     ],
+     "picture": "Insurance is like an umbrella. You carry it on many dry days, and you are happy on the one wet day.",
+     "example": {
+      "say": "The law asks for three amounts. Remember 30, 60, 15.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "What happened",
+        "Pays at least"
+       ],
+       "rows": [
+        [
+         "One person is hurt",
+         "$30,000"
+        ],
+        [
+         "More than one person is hurt",
+         "$60,000"
+        ],
+        [
+         "Things are broken",
+         "$15,000"
+        ]
+       ]
+      },
+      "after": "60 is two times 30. And 15 is half of 30."
+     },
+     "mistake": {
+      "wrong": "The other driver caused the crash, so my missing insurance is no problem.",
+      "right": "It is. Without insurance you lose your license, no matter who caused the crash."
+     },
+     "turn": {
+      "q": "Kim has the lowest insurance that the law allows. She slides into a parked car and breaks it. How much does her insurance pay for the car, at most?",
+      "options": [
+       {
+        "t": "$15,000, the amount for things.",
+        "why": "Right. A car is property."
+       },
+       {
+        "t": "$30,000, the amount for one person.",
+        "why": "That is for a person who is hurt. Here only a car is broken."
+       },
+       {
+        "t": "$60,000, the biggest of the amounts.",
+        "why": "That is for two or more people who are hurt."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "30 one person, 60 more people, 15 things."
     },
     {
-     "heading": "Collisions, reporting and registration",
-     "text": "If you are in a collision you must stop; leaving is a hit-and-run. Call 911 if anyone is hurt, and show your license, registration, insurance and current address. Report to law enforcement within 24 hours if anyone is injured or killed. You must report to DMV within 10 days (form SR 1) if damage is more than $1,000 or anyone was injured or killed, whoever caused it. If you hit a parked car and cannot find the owner, leave a note with your name, phone number and address. When you buy a vehicle you have 10 days to transfer ownership, and when you sell you must notify DMV within five days.",
-     "key": [
-      "Stop at the scene; leaving = hit-and-run",
-      "Report to law enforcement within 24 hours if anyone is injured or killed",
-      "Report to DMV within 10 days: more than $1,000 damage or any injury",
-      "Buy a vehicle: 10 days to transfer; sell: notify DMV within five days"
-     ]
+     "id": "crash",
+     "heading": "Right after a crash",
+     "idea": [
+      "You must stop after every crash. Do you drive away? That is a hit-and-run, and it is a crime.",
+      "Is somebody hurt? Call 911.",
+      "Then show the other driver your license, your registration card, your insurance and the address where you live now.",
+      "Sometimes you hit a parked car, and nobody is there. Try to find the owner first.",
+      "You can't find the owner? Leave a note with your name, your phone number and your address. Also tell the police."
+     ],
+     "terms": [
+      [
+       "Collision",
+       "another word for a crash"
+      ],
+      [
+       "Hit-and-run",
+       "to drive away after a crash"
+      ],
+      [
+       "Registration card",
+       "a paper that shows who owns the car"
+      ]
+     ],
+     "picture": "It is like breaking a neighbor's window with a ball. You ring the bell. If nobody opens, you put a note on the door.",
+     "example": {
+      "say": "Ana backs into a mailbox and breaks it. She rings at the house, but nobody is home.",
+      "after": "She writes a note with her name, phone number and address, and she fixes it to the door. Then she calls the police."
+     },
+     "mistake": {
+      "wrong": "It is only a small scratch, so I can drive on.",
+      "right": "You must stop after every crash, also after a small one."
+     },
+     "turn": {
+      "q": "At a green light, a man drives into the back of your car. You both stop. Nobody is hurt. What do you show him?",
+      "options": [
+       {
+        "t": "Your insurance, but nothing else.",
+        "why": "He also needs your license, your registration and your address."
+       },
+       {
+        "t": "Nothing, because he caused the crash.",
+        "why": "Both drivers show their papers. It does not matter who caused it."
+       },
+       {
+        "t": "Your license, papers and address.",
+        "why": "Right. License, registration card, insurance and your address."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Stop, help, show, write."
+    },
+    {
+     "id": "report",
+     "heading": "Who gets a report, and when",
+     "idea": [
+      "Is somebody hurt or killed in a crash? Report it to the police within 24 hours.",
+      "DMV wants to know about it too. You have 10 days for this, and you use the form SR 1.",
+      "You must send this form if the damage is more than $1,000, or if anybody was hurt or killed.",
+      "It does not matter who caused the crash. The police do not send the form for you.",
+      "There are two more times to know. Do you buy a car? You have 10 days to put it in your name.",
+      "Do you sell a car? Tell DMV within five days."
+     ],
+     "terms": [
+      [
+       "Report",
+       "to tell an office what happened"
+      ],
+      [
+       "SR 1",
+       "the DMV form for a crash"
+      ],
+      [
+       "Damage",
+       "what is broken, and what the repair costs"
+      ]
+     ],
+     "picture": "The police are like the doctor, so you call right away. DMV is like the school office. It gets a paper a little later.",
+     "example": {
+      "say": "Which clock is running?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "What happened",
+        "Who must know",
+        "By when"
+       ],
+       "rows": [
+        [
+         "Somebody is hurt",
+         "The police",
+         "24 hours"
+        ],
+        [
+         "Hurt, or more than $1,000",
+         "DMV",
+         "10 days"
+        ],
+        [
+         "You bought a car",
+         "DMV",
+         "10 days"
+        ],
+        [
+         "You sold a car",
+         "DMV",
+         "Five days"
+        ]
+       ]
+      },
+      "after": "Is somebody hurt? Then both of the first two clocks run."
+     },
+     "mistake": {
+      "wrong": "The police came to the crash, so DMV knows everything.",
+      "right": "The police do not send the SR 1 form. You must do it yourself."
+     },
+     "turn": {
+      "q": "In a crash, a woman breaks her arm. The damage on both cars is only $400. Which reports do you need?",
+      "options": [
+       {
+        "t": "Only one, for the police.",
+        "why": "DMV needs a report too, because somebody was hurt."
+       },
+       {
+        "t": "Two, for the police and for DMV.",
+        "why": "Right. 24 hours for the police, and 10 days for DMV."
+       },
+       {
+        "t": "None, because it is under $1,000.",
+        "why": "The money does not matter when somebody is hurt."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Hurt: police in 24 hours. DMV: 10 days."
     }
    ],
    "quiz": [
     {
-     "q": "What is the illegal BAC for drivers over 21?",
+     "q": "Dana is 34. Which is the lowest BAC that is against the law in her own car?",
      "options": [
-      "0.04% or higher",
-      "0.01% or higher",
-      "0.08% or higher",
-      "0.10% or higher"
+      "0.01%",
+      "0.04%",
+      "0.08%",
+      "0.10%"
      ],
      "answer": 2,
-     "why": "It is illegal to drive with a BAC of 0.08% or higher if you are over 21.",
+     "why": "Over 21, it is 0.08% or higher. 0.04% is for paid drivers, and 0.01% is for drivers under 21.",
      "ref": "Section 9: Blood Alcohol Concentration (BAC) Limits"
     },
     {
-     "q": "What is the illegal BAC for a driver under 21?",
+     "q": "Omar is 20. Which is the lowest BAC that is against the law for him?",
      "options": [
-      "0.04% or higher",
-      "0.05% or higher",
-      "0.01% or higher",
-      "0.08% or higher"
+      "0.01%",
+      "0.02%",
+      "0.05%",
+      "0.08%"
      ],
-     "answer": 2,
-     "why": "The limit is 0.01% or higher if you are under 21.",
+     "answer": 0,
+     "why": "Under 21, it is 0.01% or higher.",
      "ref": "Section 9: Blood Alcohol Concentration (BAC) Limits"
     },
     {
-     "q": "What BAC limit applies if you drive a passenger for hire?",
+     "q": "Which BAC number counts for a woman who drives a truck with a commercial license?",
      "options": [
       "0.01% or higher",
+      "0.02% or higher",
       "0.08% or higher",
-      "0.10% or higher",
       "0.04% or higher"
      ],
      "answer": 3,
-     "why": "The limit is 0.04% or higher for a passenger-for-hire driver or a driver of a vehicle requiring a commercial license.",
+     "why": "With a commercial license it is 0.04% or higher, and also with a passenger for hire.",
      "ref": "Section 9: Blood Alcohol Concentration (BAC) Limits"
     },
     {
-     "q": "You have an opened bottle of alcohol in your car. Where must it be?",
+     "q": "A bottle of rum in your car is half empty. Where may it be?",
      "options": [
-      "In the glove box",
-      "Under the front seat",
-      "On the passenger seat",
-      "In the trunk or where passengers do not sit"
+      "In the locked glove box",
+      "Under the seat, in a bag",
+      "Next to you, with its cap on",
+      "In the trunk of the car"
      ],
      "answer": 3,
-     "why": "Keep an open container in the trunk or a place where passengers do not sit. The glove box is illegal.",
+     "why": "An open bottle belongs in the trunk, or in a place where no passenger sits. The glove box is not allowed.",
      "ref": "Section 9: Alcohol and Drugs"
     },
     {
-     "q": "An officer asks you to take a blood or urine test and you refuse. What does DMV do?",
+     "q": "An officer thinks that you drove drunk. You say no to the blood test. What does DMV do?",
      "options": [
-      "Nothing",
-      "Issues a warning",
-      "Suspends for 30 days",
-      "Suspends or revokes your driving privilege for one year"
+      "It asks you to pay a fine of $1,000",
+      "It takes your license for one year",
+      "It takes your license for 30 days",
+      "It sends you to a DUI class instead"
      ],
-     "answer": 3,
-     "why": "If you refuse, DMV will suspend or revoke your driving privilege for one year.",
+     "answer": 1,
+     "why": "Saying no costs you your license for one year.",
      "ref": "Section 9: Alcohol and Drugs"
     },
     {
-     "q": "How long does a DUI conviction remain on your driver's record?",
+     "q": "Lee had a DUI in 2026. When will it be gone from Lee's record?",
      "options": [
-      "1 year",
-      "3 years",
-      "10 years",
-      "36 months"
+      "In 2027",
+      "In 2029",
+      "In 2036",
+      "In 2046"
      ],
      "answer": 2,
-     "why": "All DUI convictions remain on your driver's record for 10 years.",
+     "why": "A DUI stays on your record for 10 years.",
      "ref": "Section 9: DUI Arrests and Convictions"
     },
     {
-     "q": "What is the minimum property damage coverage required?",
+     "q": "You drive over a garden fence. How much must your insurance pay for things like this, at least?",
      "options": [
-      "$5,000",
-      "$30,000",
       "$15,000",
+      "$10,000",
+      "$30,000",
       "$60,000"
      ],
-     "answer": 2,
-     "why": "Insurance must cover at least $30,000 for one death or injury, $60,000 for more than one person, and $15,000 for property damage.",
+     "answer": 0,
+     "why": "It is $15,000 for things. $30,000 is for one person, and $60,000 is for more than one.",
      "ref": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions"
     },
     {
-     "q": "You are in a collision with more than $1,000 of property damage and nobody is hurt. When must you report it to DMV?",
+     "q": "You buy a used car from a neighbor. How long do you have to put it in your name?",
      "options": [
-      "Not at all",
+      "24 hours",
+      "10 days",
+      "Five days",
+      "30 days"
+     ],
+     "answer": 1,
+     "why": "The buyer has 10 days. The person who sells it must tell DMV within five days.",
+     "ref": "Section 11: Vehicle Registration Requirements"
+    },
+    {
+     "q": "In a crash, a boy hurts his knee. How fast must the police get a report?",
+     "options": [
       "Within 24 hours",
-      "Within 30 days",
-      "Within 10 days, since damage is more than $1,000"
+      "Within five days",
+      "Within 10 days",
+      "Within 30 days"
+     ],
+     "answer": 0,
+     "why": "If somebody is hurt, the police must know within 24 hours. DMV has a longer time, 10 days.",
+     "ref": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions"
+    },
+    {
+     "q": "Your car was hit, and you had no insurance. The other driver caused it. What can happen to you?",
+     "options": [
+      "Nothing, because you did not cause it",
+      "You pay, but you keep your license",
+      "You lose it for up to 30 days",
+      "You lose it for up to four years"
      ],
      "answer": 3,
-     "why": "You must report within 10 days if damage was more than $1,000 or anyone was injured or killed.",
+     "why": "Without insurance you can lose your license for up to four years, no matter who caused the crash.",
      "ref": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-9.webp",
+    "alt": "On a snowy street, two drivers stand next to their cars after a small crash and show each other their papers",
+    "text": "A crash is a bad moment. It gets much worse only if you drive away."
+   },
+   "scenario": {
+    "title": "The dent and the deal",
+    "setup": [
+     "You are 19, and you have your license. It is Friday evening. Your cousin Ray, who is 24, asks you for a ride to a family dinner. He carries a box with six cans of beer for his dad.",
+     "It is cold, and the parking lot in front of the store is full of ice."
+    ],
+    "needs": "What you and Ray need",
+    "picture": {
+     "src": "img/pic/permit-9-story.webp",
+     "alt": "A small teal car and a blue car stand in an icy parking lot in front of a store at dusk. Two people walk to the teal car."
+    },
+    "steps": [
+     {
+      "happened": "Ray wants to put the box into your car.",
+      "see": [
+       "All six cans are full and closed.",
+       "Ray is 24, and he rides with you.",
+       "You are 19."
+      ],
+      "need": "You do not want to break the law on the way.",
+      "ask": "Can the beer ride with you?",
+      "options": [
+       {
+        "t": "No, a driver who is 19 may never carry beer.",
+        "why": "It is allowed when a person of 21 or older is with you, and everything is closed."
+       },
+       {
+        "t": "Yes, because Ray is with you and all is closed.",
+        "why": "He is over 21, and the cans are full, sealed and unopened. Both must be true."
+       },
+       {
+        "t": "Yes, because it belongs to Ray and not to you.",
+        "why": "It does not matter who bought it. What counts is his age, and that the cans are closed."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "You start the engine. You hear a click. Ray has opened a can, and he takes a sip.",
+      "see": [
+       "The car still stands in the lot.",
+       "There is a glove box in front of Ray.",
+       "The trunk is empty."
+      ],
+      "need": "The open can must go to a place where it is allowed.",
+      "ask": "What do you tell Ray?",
+      "options": [
+       {
+        "t": "You may drink it, but only I must not.",
+        "why": "In a normal car, passengers may not drink either."
+       },
+       {
+        "t": "Close the glove box over it, and wait.",
+        "why": "An open can in the glove box is against the law too."
+       },
+       {
+        "t": "Stop drinking, and put it in the trunk.",
+        "why": "Nobody drinks in the car, and an open can belongs in the trunk."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Now you back up. The car slides on the ice and hits a parked car. You ask in every shop, but nobody knows the owner.",
+      "see": [
+       "The other car has a big dent.",
+       "Nobody is hurt.",
+       "You have a pen and paper."
+      ],
+      "need": "The owner must be able to find you.",
+      "ask": "What do you leave on the car, before you call the police?",
+      "options": [
+       {
+        "t": "A note with your name, phone and address.",
+        "why": "These three things belong on the note. Then the owner can reach you."
+       },
+       {
+        "t": "A note with your phone number and a sorry.",
+        "why": "That is kind, but your name and your address are missing."
+       },
+       {
+        "t": "Nothing, if you took a photo of the dent.",
+        "why": "A photo on your phone does not help the owner. Without a note, it looks like a hit-and-run."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The next day, the owner calls. Her name is Rosa. The repair shop wants $1,400 for the dent.",
+      "see": [
+       "Nobody was hurt.",
+       "It is one day after the crash.",
+       "Rosa says that she is not angry."
+      ],
+      "need": "You must know which office still needs a paper from you.",
+      "ask": "Which report is a must now?",
+      "options": [
+       {
+        "t": "A report to DMV, within 10 days.",
+        "why": "The damage is more than $1,000, so DMV needs the form SR 1."
+       },
+       {
+        "t": "No report, because nobody was hurt.",
+        "why": "Nobody was hurt, but the damage is more than $1,000. That is enough."
+       },
+       {
+        "t": "A report to DMV, within 24 hours.",
+        "why": "24 hours is the time for the police, when somebody is hurt. DMV gives you 10 days."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Rosa does not want to repair the car. Ray likes it, with the dent and all, and he buys it from her on Monday.",
+      "see": [
+       "Ray now has the keys.",
+       "Rosa has the money.",
+       "Both have to tell DMV."
+      ],
+      "need": "Nobody should miss a date.",
+      "ask": "Who has how much time?",
+      "options": [
+       {
+        "t": "Ray has five days, and Rosa has 10 days.",
+        "why": "It is the other way around. The seller has the shorter time."
+       },
+       {
+        "t": "Both of them have 10 days for it.",
+        "why": "This is right for Ray. But Rosa sold the car, and she has only five days."
+       },
+       {
+        "t": "Ray has 10 days, and Rosa has five days.",
+        "why": "The buyer has 10 days to put it in his name. The seller tells DMV within five days."
+       }
+      ],
+      "answer": 2
+     }
+    ],
+    "end": "Ray drives his new old car to the next family dinner. Rosa is invited too. Everybody wants to see the dent. Ray says that he will never repair it, because it is how he found the car."
+   }
   },
   {
    "id": 10,

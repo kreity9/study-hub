@@ -1,0 +1,56 @@
+{
+ "match": {
+  "DUI": "drugs",
+  "BAC": "limits",
+  "PAS": "young",
+  "SR 1": "report",
+  "Impound": "young",
+  "Hit-and-run": "crash",
+  "Proof": "insure"
+ },
+ "sort": [
+  "open",
+  "open",
+  "open",
+  "young",
+  "open",
+  "young",
+  "drugs",
+  "open"
+ ],
+ "decide": [
+  "limits",
+  "crash",
+  "crash",
+  "insure"
+ ],
+ "quiz": [
+  "limits",
+  "limits",
+  "limits",
+  "open",
+  "arrest",
+  "arrest",
+  "insure",
+  "report",
+  "report",
+  "insure"
+ ],
+ "scenario": [
+  [
+   "young"
+  ],
+  [
+   "open"
+  ],
+  [
+   "crash"
+  ],
+  [
+   "report"
+  ],
+  [
+   "report"
+  ]
+ ]
+}

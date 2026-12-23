@@ -1308,5 +1308,169 @@
     }
    ]
   }
+ },
+ "9": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "DUI",
+     "Driving under the influence of alcohol or drugs"
+    ],
+    [
+     "BAC",
+     "How much alcohol is in your blood"
+    ],
+    [
+     "PAS",
+     "A small breath tester that an officer holds"
+    ],
+    [
+     "SR 1",
+     "The DMV form that you send after a crash"
+    ],
+    [
+     "Impound",
+     "The police take your car and keep it"
+    ],
+    [
+     "Hit-and-run",
+     "To drive away after a crash"
+    ],
+    [
+     "Proof",
+     "A card or paper that shows that something is true"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "Allowed or against the law?",
+   "intro": "Each card shows something in a car. Put it in the right group.",
+   "groups": [
+    "Allowed",
+    "Against the law"
+   ],
+   "items": [
+    {
+     "t": "Pat, 40, drives home. A sealed box of beer from the store stands on the back seat.",
+     "g": 0,
+     "why": "Sealed and unopened containers are allowed."
+    },
+    {
+     "t": "On a camping trip, a guest in the back of a motorhome drinks a glass of wine.",
+     "g": 0,
+     "why": "Passengers in a motorhome are an exception. The driver still may not drink."
+    },
+    {
+     "t": "Eve, 30, drives with an open bottle of whiskey. It is locked in the trunk.",
+     "g": 0,
+     "why": "An open bottle is allowed in the trunk."
+    },
+    {
+     "t": "Kai, 18, drives with his aunt, who is 38. Her new, sealed wine is in the car.",
+     "g": 0,
+     "why": "A person of 21 or older is with him, and the wine is full, sealed and unopened."
+    },
+    {
+     "t": "Ben, 35, drives. His wife eats a cannabis cookie next to him.",
+     "g": 1,
+     "why": "Passengers may not smoke or eat cannabis in a normal car."
+    },
+    {
+     "t": "Lin, 20, drives alone. A sealed bottle of vodka for a party is in the bag.",
+     "g": 1,
+     "why": "Under 21, you may not carry alcohol without a person of 21 or older."
+    },
+    {
+     "t": "Max, 50, took strong pain pills from his doctor. He drives and can't stay in his lane.",
+     "g": 1,
+     "why": "Medicine counts too, when it changes how you drive."
+    },
+    {
+     "t": "Amy, 28, drives to a lake. An open can of beer lies in the glove box.",
+     "g": 1,
+     "why": "The glove box is not allowed for an open container."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "You and your friend are both 19. At a party, each of you had one beer. Your friend wants to drive you home.",
+     "options": [
+      {
+       "t": "Ride along, because one beer is not much.",
+       "why": "Under 21, even 0.01% is against the law, and one drink can change how they drive."
+      },
+      {
+       "t": "Drive home yourself, very slowly.",
+       "why": "You had a beer too. Under 21, you may not drive with 0.01% or more."
+      },
+      {
+       "t": "Call your parents for a ride for you both.",
+       "why": "Now nobody drives after a drink, and both of you come home."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You back out of a parking space, and you break the light of a car. A woman sits in it. She is fine.",
+     "options": [
+      {
+       "t": "Stop, and show her all your papers.",
+       "why": "License, registration card, insurance and address. That is what she needs."
+      },
+      {
+       "t": "Wave to say sorry, and drive on slowly.",
+       "why": "Then it is a hit-and-run. You must stop after every crash."
+      },
+      {
+       "t": "Leave a note on her car, and drive on.",
+       "why": "A note is for a car whose owner you can't find. She is right there."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "A man fell off his bike when your car touched him. His leg bleeds. You have stopped.",
+     "options": [
+      {
+       "t": "Ask for his address, and send the SR 1.",
+       "why": "The form comes later. First, he needs help."
+      },
+      {
+       "t": "Call 911, and stay there with him.",
+       "why": "If somebody is hurt, you call 911. The reports come after that."
+      },
+      {
+       "t": "Drive him home, and then call the police.",
+       "why": "He may have injuries that you can't see. Call 911 at the place of the crash."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Tomorrow is your drive test at DMV. You pack your bag tonight.",
+     "options": [
+      {
+       "t": "Pack the card that shows your insurance.",
+       "why": "You need proof of insurance for the drive test."
+      },
+      {
+       "t": "Leave the card at home for safety.",
+       "why": "Without it, you can't take the test. You need it on every drive too."
+      },
+      {
+       "t": "Ask the insurance to call DMV for you.",
+       "why": "You bring the proof with you."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  }
  }
 }
