@@ -18,7 +18,8 @@ def story(sc, where):
         t = x.pop("check", None)
         if x.get("codeopts") and not t: raise SystemExit(w + ": code choices need a check")
         for i, op in enumerate(x["options"] if t else []):
-            code = op.pop("run", None) or t["code"].replace("@@", op["t"])
+            r = op.pop("run", None)   # run = the code behind a choice written in words
+            code = r if r and "\n" in r else t["code"].replace("@@", r or op["t"])
             ok, why = graded(code, t["tests"], t.get("stdin", ""))
             if ok != (i == x["answer"]): raise SystemExit("%s: choice %r passes=%s (%s)\n%s" % (w, op["t"], ok, why, code))
     return sc
@@ -30,7 +31,10 @@ def main():
         if not os.path.exists(f): continue
         s = importlib.util.spec_from_file_location("mod", f); M = importlib.util.module_from_spec(s); s.loader.exec_module(M)
         for c in M.LESSON:
-            for x in c["examples"]: x["output"] = must(x["code"], c["id"], x.get("stdin", ""))
+            for x in c["examples"]:   # breaks=True: this example is meant to stop with an error
+                o, e = run(x["code"], x.get("stdin", "")); x["output"] = o
+                if bool(e) != bool(x.pop("breaks", False)): raise SystemExit("%s: example breaks or not?\n%s\n%s" % (c["id"], x["code"], e))
+                if e: x["error"] = e.split("\n")[-1]
             w = c["mistake"]; o, e = run(w["code"], w.get("stdin", ""))
             w["error"] = e.split("\n")[-1] if e else (o or "(nothing)")
             w["silent"] = not e; w["output"] = must(w["fix"], c["id"] + " fix", w.get("stdin", "")) or ""

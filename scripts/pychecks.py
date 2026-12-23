@@ -66,12 +66,13 @@ def module(m, a, here, strict):
     G = {"turn": [c["turn"]["task"] + " " + c["turn"]["answer"] for c in m["lesson"]], "predict": [x["code"] for x in a["predict"]["items"]], "fix": [x["goal"] + " " + x["solution"] for x in a["fix"]["items"]],
          "quiz": [q["q"] + " " + (q.get("code") or q["options"][q["answer"]]) for q in m["quiz"]], "story": [x["happened"] + " " + x["ask"] + " " + (x.get("code") or "") for x in (sc or {}).get("steps", [])],
          "exercise": [m["exercise"]["intro"] + " " + m["exercise"]["solution"]] if m["exercise"].get("intro") else []}
+    FILES = set() if int(n) < 8 else {"open", "read", "write", "file", "line", "strip", "except", "filenotfounderror"}   # nearly every file program needs these
     names = list(G)
     for i, g in enumerate(names):
         for h in names[i + 1:]:
             for x in G[g]:
                 for y in G[h]:
-                    X, Y = big(x), big(y); k = len(X & Y)
+                    X, Y = big(x) - FILES, big(y) - FILES; k = len(X & Y)
                     if k >= 4 and k / min(len(X), len(Y)) >= .5: say(f"too alike, {g} and {h}: {sorted(X & Y)}")
     if strict or m["exercise"].get("steps"):
         if "input(" in m["exercise"]["solution"] and not m["exercise"].get("stdin"): say("exercise asks for input but has no starting answers")

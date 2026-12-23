@@ -744,72 +744,105 @@
  },
  "8": {
   "match": {
-   "title": "Files and errors",
-   "intro": "Match each word to its job.",
+   "title": "Match the word to its job",
    "pairs": [
     [
      "with",
-     "closes the file for you automatically"
+     "Closes the file for you at the end"
     ],
     [
      "\"w\"",
-     "write mode that erases old contents"
+     "Erases the old text and writes new text"
     ],
     [
      "\"a\"",
-     "mode that adds to the end"
+     "Keeps the old text and adds more"
     ],
     [
      "try",
-     "holds the risky code"
+     "Holds the line that might go wrong"
     ],
     [
      "except",
-     "says what to do about a specific error"
+     "Says what to do when it did go wrong"
     ],
     [
      "traceback",
-     "the message shown when an exception stops the program"
+     "The message you see when a program stops"
     ]
    ]
   },
-  "order": {
-   "title": "How try/except saves your program",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Python starts running the try block",
-    "int(text) fails with a ValueError",
-    "Python jumps to the matching except block",
-    "The except block runs, setting a safe value",
-    "The program keeps going instead of crashing"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Keep a small piece of paper for the file, and write down what goes in.",
    "items": [
     {
-     "before": "try:\n    number = int(\"abc\")\n",
-     "answer": "except",
-     "after": " ValueError:\n    number = 0\nprint(number)",
-     "hint": "The word that catches the error"
+     "code": "with open(\"pets.txt\", \"w\") as f:\n    f.write(\"cat\\n\")\nwith open(\"pets.txt\", \"a\") as f:\n    f.write(\"dog\\n\")\nwith open(\"pets.txt\") as f:\n    print(f.read().strip())",
+     "hint": "The second time it's opened with \"a\". What happens to cat?",
+     "why": "\"a\" keeps the old line and adds dog below it.",
+     "output": "cat\ndog"
     },
     {
-     "before": "with open(\"cocoa_log.txt\", \"",
-     "answer": "w",
-     "after": "\") as f:\n    f.write(\"hi\")",
-     "hint": "Erases old contents"
+     "code": "total = 0\nfor t in [\"4\", \"x\", \"5\"]:\n    try:\n        total += int(t)\n    except ValueError:\n        print(\"skip\")\nprint(total)",
+     "hint": "Which one of the three can't become a number?",
+     "why": "x goes to the except part and prints skip. 4 and 5 get added.",
+     "output": "skip\n9"
     },
     {
-     "before": "text = \"abc\"\ntry:\n    n = int(text)\nexcept ",
-     "answer": "ValueError",
-     "after": ":\n    n = 0\nprint(n)",
-     "hint": "Bad value for int()"
+     "code": "def look(d, k):\n    try:\n        return d[k]\n    except KeyError:\n        return 0\n\nprint(look({\"sun\": 7}, \"sun\"))\nprint(look({\"sun\": 7}, \"rain\"))",
+     "hint": "Is the key there or not?",
+     "why": "sun is there, so you get 7. rain isn't, so plan B hands back 0.",
+     "output": "7\n0"
     },
     {
-     "before": "Reading a file that does not exist raises",
-     "answer": "FileNotFoundError",
-     "after": "",
-     "hint": "The error name says it all"
+     "code": "tickets = 0\nfor group in [4, 1, 3]:\n    if group > 3:\n        print(\"big\")\n        continue\n    tickets += group\nprint(tickets)",
+     "hint": "What does continue do with the lines below it?",
+     "why": "4 is a big group, so continue skips the adding. Only 1 and 3 are left, and that's 4.",
+     "output": "big\n4"
+    },
+    {
+     "code": "with open(\"n.txt\", \"w\") as f:\n    f.write(\"6\")\nwith open(\"n.txt\") as f:\n    t = f.read()\nprint(t + t)\nprint(int(t) + int(t))",
+     "hint": "What comes out of a file is always text.",
+     "why": "Two texts get glued to 66. Two numbers get added to 12.",
+     "output": "66\n12"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, look at what happens, and repair it.",
+   "items": [
+    {
+     "goal": "It should put the age 12 into the file, and print: 12",
+     "code": "age = 12\nwith open(\"dog.txt\", \"w\") as f:\n    f.write(age)\nwith open(\"dog.txt\") as f:\n    print(f.read())",
+     "tests": "assert __out__.strip() == \"12\", \"It should print 12. It prints: \" + (__out__ or \"nothing\")\nassert \"write(\" in __src__, \"The 12 has to go into the file first.\"\nprint(\"PASS\")",
+     "hint": "Read the last line of the message. What kind of thing does write() want?",
+     "solution": "age = 12\nwith open(\"dog.txt\", \"w\") as f:\n    f.write(str(age))\nwith open(\"dog.txt\") as f:\n    print(f.read())",
+     "why": "Files hold text, so the number has to become text first."
+    },
+    {
+     "goal": "It should print a random number from 1 to 3.",
+     "code": "pick = random.randint(1, 3)\nprint(pick)",
+     "tests": "assert __out__.strip() in [\"1\", \"2\", \"3\"], \"It should print 1, 2 or 3. It prints: \" + (__out__ or \"nothing\")\nassert \"randint(\" in __src__, \"Let randint() pick the number.\"\nprint(\"PASS\")",
+     "hint": "Python doesn't know the name random. Where do you get it from?",
+     "solution": "import random\npick = random.randint(1, 3)\nprint(pick)",
+     "why": "random is a box of extra tools. You bring it in with import, at the top."
+    },
+    {
+     "goal": "It should print one more than the number in the file: 31",
+     "code": "with open(\"day.txt\", \"w\") as f:\n    f.write(\"30\")\nwith open(\"day.txt\") as f:\n    day = f.read()\nprint(day + 1)",
+     "tests": "assert __out__.strip() != \"301\", \"It glued a 1 on. Turn the text from the file into a number.\"\nassert __out__.strip() == \"31\", \"It should print 31. It prints: \" + (__out__ or \"nothing\")\nassert \"read(\" in __src__, \"Take the number out of the file.\"\nprint(\"PASS\")",
+     "hint": "It says 30 in the file. But is that a number or a text?",
+     "solution": "with open(\"day.txt\", \"w\") as f:\n    f.write(\"30\")\nwith open(\"day.txt\") as f:\n    day = int(f.read())\nprint(day + 1)",
+     "why": "Everything you read from a file is text. int() makes it a number again."
+    },
+    {
+     "goal": "It should print Ann and Joe, with no empty line between them.",
+     "code": "with open(\"team.txt\", \"w\") as f:\n    f.write(\"Ann\\nJoe\\n\")\nwith open(\"team.txt\") as f:\n    for line in f:\n        print(line)",
+     "tests": "assert \"\\n\\n\" not in __out__, \"There is still an empty line. Each line from the file brings its own \\\\n along.\"\nassert __out__.strip() == \"Ann\\nJoe\", \"It should print Ann and then Joe.\"\nassert \"for \" in __src__, \"Keep the loop and repair it.\"\nprint(\"PASS\")",
+     "hint": "The line has a \\n at the end, and print() adds another one.",
+     "solution": "with open(\"team.txt\", \"w\") as f:\n    f.write(\"Ann\\nJoe\\n\")\nwith open(\"team.txt\") as f:\n    for line in f:\n        print(line.strip())",
+     "why": "strip() takes the \\n off, so only the one from print() is left."
     }
    ]
   }

@@ -36,7 +36,7 @@ for m in C["modules"]:
         if len(c["examples"]) < 3: say(w, "fewer than 3 examples")
         for x in c["examples"]:
             o, e = run(x["code"], x.get("stdin", ""))
-            if e or o != x["output"]: say(w, f"example prints {o!r}, page says {x['output']!r} {e[-120:]}")
+            if (e.split("\n")[-1] if e else "") != x.get("error", "") or o != x["output"]: say(w, f"example prints {o!r}, page says {x['output']!r} {e[-120:]}")
         k = c["mistake"]; o, e = run(k["code"], k.get("stdin", ""))
         if k["silent"] == bool(e): say(w, "mistake breaks/doesn't break, page says the opposite")
         if (e.split("\n")[-1] if e else o or "(nothing)") != k["error"]: say(w, "mistake message differs")

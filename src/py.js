@@ -84,7 +84,7 @@ function example(x, id) {
   const out = el("div", { class: "exout" }), ran = el("div", {});
   const go = async () => { run.disabled = true; await UI.runInto(ran, ed.value, "", ty.value()); out.hidden = true; run.disabled = false; };
   const ed = UI.editor({ value: x.code, id, label: "Example: " + x.say, onrun: go }), ty = UI.typed(x.stdin, x.code), run = UI.btn("Run", go, "run", "play");
-  out.append(el("div", { class: "prt" }, el("span", {}, "Prints"), el("pre", { class: "out" }, x.output)));
+  out.append(el("div", { class: "prt" }, el("span", {}, x.error ? "Stops with" : "Prints"), el("pre", { class: x.error ? "err" : "out" }, (x.output ? x.output + "\n" : "") + (x.error || ""))));
   return el("div", { class: "exa" }, el("p", {}, x.say), el("div", { class: "edbox" }, ed.box, run), ty.box, out, ran, x.after ? el("p", { class: "aft" }, x.after) : null);
 }
 function lesson(m, body, i) {
