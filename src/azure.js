@@ -1,5 +1,5 @@
 // ---------- Azure golf course section (own scope) ----------
-// State slice "azure" = { mods: { "<id>": {quiz, quizDone, scen, scenBest, widget, act} }, check: { "<i>": true } }
+// State slice "azure" = { mods: { "<id>": {quiz, quizDone, scen, scenBest, widget, act, turn} }, check: { "<i>": true } }
 // Hashes: azure, azure-module-N. Widgets live in azure.widgets.js (AZW).
 const AZ = (function () {
 const COURSE = __AZ_CONTENT__;
@@ -13,7 +13,7 @@ function mergeState(remote) {
     if (!b || typeof b !== "object") continue;
     if (!a) { state.mods[id] = b; continue; }
     a.quizDone = a.quizDone || b.quizDone; a.scen = a.scen || b.scen; a.widget = a.widget || b.widget;
-    UI.mergeAct(a, b); UI.mergeSkip(a, b); UI.mergeScore(a, b, "quiz", 4);
+    UI.mergeAct(a, b); UI.mergeTurn(a, b); UI.mergeSkip(a, b); UI.mergeScore(a, b, "quiz", 4);
     UI.mergeScore(a, b, "scenBest", 3);   // the first stories had 3 decisions, new ones have 5
   }
   const rc = (remote && remote.check) || {};
@@ -30,19 +30,7 @@ function skip(i) { UI.setSkip(ms(COURSE.modules[i].id), true); save(); }
 
 const app = document.getElementById("azure-app");
 const el = hubEl;
-const LAB = { VERIFIED: "v", REPORTED: "r", "NOT CONFIRMED": "n" };
-function lab(l) { return l ? el("span", { class: "lab " + (LAB[l] || "n") }, l) : null; }
-function svgBox(svg, caption) {
-  const d = el("div", { class: "fig" });
-  d.innerHTML = String(svg).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+\s*=/gi, " data-x=");
-  if (caption) d.append(el("div", { class: "cap" }, caption));
-  return d;
-}
-function table(t) {
-  return el("div", { style: "overflow-x:auto" }, el("table", {},
-    el("thead", {}, el("tr", {}, t.head.map(h => el("th", {}, h)))),
-    el("tbody", {}, t.rows.map(r => el("tr", {}, r.map(c => el("td", {}, c)))))));
-}
+const lab = Lesson.label;
 
 // ---------- Home ----------
 let armed = 0;
@@ -57,6 +45,9 @@ function home() {
     after: el("div", {}, checklist(), el("details", { class: "more" }, el("summary", {}, "Where the lessons come from, and starting over"), about(),
       UI.btn("Erase my progress in this course", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("azure"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt")))
   });
+  const st = COURSE.modules.map(stateOf), done = st.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "azure", title: "Holes", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("azure-st-" + m.id).closest("li"), done: () => st[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("On hole " + m.id, m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null, el("ul", { class: "rgoals" }, m.goals.map(g => el("li", {}, g)))), Lesson.card("Your progress", Lesson.meter(done, N, "holes finished"))]; } });
 }
 function about() {
   return [el("p", {}, `Built on the official AZ-900 study guide (${COURSE.research.outline}). Every fact in the lessons carries a label:`),
@@ -89,21 +80,26 @@ function openMod(i, t) {
     skip: () => { skip(i); i + 1 < N ? openMod(i + 1) : home(); }, unskip: () => { UI.setSkip(s, false); save(); openMod(i, tab); }
   }), body);
   ({ lesson, widget: widgetTab, activity: activityTab, scenario, quiz, recap })[tab](m, body, i);
+  addSides(m, body, i, tab, s);
   window.scrollTo(0, 0);
 }
-function lesson(m, body, i) {
-  body.append(el("section", { class: "les first" }, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
-    m.video ? el("details", { class: "more" }, el("summary", {}, "Watch the lesson video"), el("video", { src: m.video, controls: true, preload: "metadata", playsinline: true })) : null));
-  for (const sec of m.lesson) {
-    const c = el("div", { class: "card" }, el("h3", {}, sec.heading, lab(sec.label)), el("p", {}, sec.text));
-    if (sec.terms) c.append(el("ul", {}, sec.terms.map(([t, d]) => el("li", {}, el("span", { class: "term" }, t + ": "), d))));
-    if (sec.table) c.append(table(sec.table));
-    if (sec.figure) c.append(svgBox(sec.figure, sec.caption));
-    if (sec.golf) c.append(el("div", { class: "msg golf" }, "In golf terms: " + sec.golf));
-    body.append(c);
-  }
-  body.append(el("button", { onclick: () => openMod(i, "widget") }, "Next: try it yourself"));
+// Left: where you are on this page. Right: help that fits the page. Activities and quiz never show key words.
+function addSides(m, body, i, tab, s) {
+  const C = Lesson.card, act = ACT[m.id], kinds = [...body.querySelectorAll("[data-act]")], qs = [...body.querySelectorAll("fieldset.q")], cards = [...body.querySelectorAll(":scope > .card")];
+  const turns = () => m.lesson.filter(c => (s.turn || {})[c.id]).length, acts = () => kinds.filter(x => (s.act || {})[x.dataset.act]).length;
+  const todo = () => C("This hole", Lesson.checklist([[`Your turns: ${turns()} of ${m.lesson.length}`, turns() === m.lesson.length], ["Try it", s.widget], ["Activities", activityTab.done(m.id)], ["Scenario", s.scen], ["Quiz", s.quizDone]]));
+  const P = {
+    lesson: { title: "In this lesson", parts: m.lesson.map(c => ({ label: c.heading, node: document.getElementById(Lesson.id("azure", m, c)), done: () => (s.turn || {})[c.id] })),
+      right: k => [C("Key words here", el("dl", { class: "rwords" }, m.lesson[k].terms.map(([w, d]) => el("div", {}, el("dt", {}, w), el("dd", {}, d))))), C("On the golf course", el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }), el("p", {}, m.lesson[k].cue)), C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done"))] },
+    widget: { title: "On this page", parts: [{ label: m.widget.title, node: cards[0], done: () => s.widget }], right: () => [C("Things to try", el("ol", { class: "rtry" }, m.widget.tries.map(t => el("li", {}, t)))), todo()] },
+    activity: { title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong pick tells you why, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] },
+    scenario: { title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished.")), todo()] },
+    quiz: { title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.quiz ? el("p", {}, `Best so far: ${s.quiz} of ${s.quizOf || 4}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } },
+    recap: { title: "On this page", parts: [{ label: "What you learned", node: cards[0] }, { label: "Words to know", node: cards[1] }], right: () => [todo()] }
+  };
+  Lesson.sides(body, Object.assign({ kind: "azure" }, P[tab]));
 }
+function lesson(m, body, i) { Lesson.render({ kind: "azure", m, body, s: ms(m.id), save, next: ["Next: try it yourself", () => openMod(i, "widget")] }); }
 function widgetTab(m, body, i) {
   const w = m.widget, s = ms(m.id);
   const box = el("div", { class: "card" }, el("h3", {}, w.title), el("p", {}, w.intro));

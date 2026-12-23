@@ -1,5 +1,5 @@
 """The hill beside every lesson: a picture that repeats down the page without a seam. Run:
-/Applications/Blender.app/Contents/MacOS/Blender -b -P sides.py -- llm|permit left|right day|night OUT.png [--px 1.5] [--samples 48]
+/Applications/Blender.app/Contents/MacOS/Blender -b -P sides.py -- llm|permit|azure left|right day|night OUT.png [--px 1.5] [--samples 48]
 It borrows the trees, cabin and robot from scenery.py, so the sides match the header picture.
 How the repeat works: the camera has no perspective, and everything is copied one page-tile up and one down."""
 import bpy, sys, math, ast, os
@@ -9,7 +9,7 @@ A=sys.argv[sys.argv.index('--')+1:]; arg=lambda k,d:type(d)(A[A.index(k)+1]) if 
 KIND,SIDE,TIME,OUT=A[:4]; NIGHT=TIME=='night'; PX=arg('--px',1.5); SPP=arg('--samples',48)
 W,H,U,EL=800,1500,13.,math.radians(38)          # tile in page pixels, pixels per unit, camera angle above the ground
 XW,YP=W/U,H/U/math.sin(EL)                       # tile size on the ground
-R=np.random.default_rng({'left':41,'right':77}[SIDE]+(9 if KIND=='permit' else 0)); HALF=3.3 if KIND=='permit' else 0; F=1000; ntree=0; road=None
+R=np.random.default_rng({'left':41,'right':77}[SIDE]+{'permit':9,'azure':23}.get(KIND,0)); HALF=3.3 if KIND=='permit' else 0; F=1000; ntree=0; road=None
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 # ---------- borrow the parts ----------
 src=ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scenery.py')).read())
@@ -26,19 +26,37 @@ CODE=compile(ast.Module(bot,[]),'robot','exec')
 def per(x,y,k,s): a=2*math.pi*y/YP; return noise(x/k+s,np.cos(a)*YP/k/6.3+s*.7)+noise(x/k-s,np.sin(a)*YP/k/6.3+9)
 sgn=-1 if SIDE=='left' else 1                    # which way is "outside": x*sgn grows away from the lesson
 track=lambda y,o=0:sgn*(-XW*.20+np.sin(2*math.pi*y/YP+o)*6.5+np.sin(4*math.pi*y/YP+1+o)*2.2)
+if KIND=='azure':        # one green with its flag and two or three bunkers on each tile
+    GREEN=[(sgn*XW*.20,YP*(.20 if SIDE=='left' else -.12),9.)]; gx,gy,_=GREEN[0]
+    BUNK=[(gx-sgn*11.5,gy+5,4.6,3.2,.4),(gx+sgn*9,gy-10,5.,3.2,-.3),(sgn*XW*.02,gy+YP*.47,5.4,3.6,.2)]
+    def bun(x,y,bx,by,rx,ry,a): u,w=x-bx,y-by; p,q=u*math.cos(a)+w*math.sin(a),-u*math.sin(a)+w*math.cos(a); return np.hypot(p/rx,q/ry)*(1+.13*np.sin(np.arctan2(q,p)*3+bx))
 def ground(x,y):
     z=per(x,y,26,3.)*1.5+per(x,y,9,8.)*.35+per(x,y,3,5.)*.06
     if HALF: a=np.abs(x-track(y)); return z*np.clip((a-HALF)/7,0,1)+.55*np.exp(-((a-HALF-1.1)/.6)**2)+.12*np.clip((a-HALF)/1.,0,1)
+    if KIND=='azure':
+        for e in(-1,0,1):
+            for gx,gy,w in GREEN: d=np.hypot((x-gx)/w,(y-gy-e*YP)/w); z=z*(1-np.exp(-d**4))+.9*np.exp(-d**4)
+            for bx,by,rx,ry,a in BUNK: d=bun(x,y-e*YP,bx,by,rx,ry,a); z=z-np.clip(1-d,0,1)**.6*.9+np.exp(-((d-1.12)/.14)**2)*.28
+        return z
     k=np.abs(np.abs(x-track(y))-1.05); return z*np.clip(np.abs(x-track(y))/6,.25,1)-.42*np.exp(-(k/.38)**2)+.16*np.exp(-((k-.75)/.3)**2)
 nx,ny=560,1500; xs=np.linspace(-XW*.62,XW*.62,nx); ys=np.linspace(-YP*1.05,YP*1.05,ny); X,Y=np.meshgrid(xs,ys); Z=ground(X,Y)
 gz=lambda x,y:float(ground(np.array([x]),np.array([y]))[0])
 me=bpy.data.meshes.new('land'); me.vertices.add(nx*ny); me.vertices.foreach_set('co',np.stack([X,Y,Z],-1).reshape(-1)); i=np.arange(nx*(ny-1)).reshape(ny-1,nx)[:,:-1].ravel(); q=np.stack([i,i+1,i+nx+1,i+nx],1).ravel()
-me.loops.add(len(q)); me.loops.foreach_set('vertex_index',q); me.polygons.add(len(i)); me.polygons.foreach_set('loop_start',np.arange(0,len(q),4)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(i),bool)); me.materials.append(mat('land',lin('#E4EDF3'),.95)); obj(me)
+me.loops.add(len(q)); me.loops.foreach_set('vertex_index',q); me.polygons.add(len(i)); me.polygons.foreach_set('loop_start',np.arange(0,len(q),4)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(i),bool)); me.materials.append(mat('land',lin('#E4EDF3'),.95,attr='Col' if KIND=='azure' else None)); obj(me)
+if KIND=='azure':        # grass: rough, striped fairway, green, sand
+    C=lambda h:np.array(lin(h)); ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+    spot=(per(X,Y,2.2,4.)*.5+per(X,Y,7,2.))[...,None]; col=C('#4E7A3C')*(1+.16*spot)
+    f=(1-ss(6.4,7.2,np.abs(X-track(Y))+per(X,Y,6,1.)*.5))[...,None]; st=(np.sin(2*math.pi*(Y/YP*14)+X*.35)>0)[...,None]; col=col*(1-f)+C('#6FA04A')*np.where(st,1.,.86)*f
+    for e in(-1,0,1):
+        for a,b,w in GREEN:
+            d=np.hypot(X-a,Y-b-e*YP)*(1+.05*np.sin(np.arctan2(Y-b-e*YP,X-a)*3)); k=(1-ss(w*1.12,w*1.16,d))[...,None]; col=col*(1-k)+C('#5C9443')*k; k=(1-ss(w*.90,w*.93,d))[...,None]; col=col*(1-k)+C('#8CC765')*np.where((np.sin(X*2.1)>0)[...,None],1.,.92)*k
+        for b in BUNK: k=(1-ss(.96,1.03,bun(X,Y-e*YP,*b)))[...,None]; col=col*(1-k)+C('#EBDDB6')*(1+.05*np.sin(Y*5))[...,None]*k
+    at=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); at.data.foreach_set('color',np.concatenate([col.clip(0,1),np.ones((ny,nx,1))],-1).reshape(-1))
 # ---------- things: each one is placed three times (this tile, the one above, the one below) ----------
 def thrice(fn):
     st=R.bit_generator.state
     for k in(-1,0,1): R.bit_generator.state=st; fn(k*YP)
-SN=True; TREES=[pine(k,15,12,True,5) for k in range(5)]; taken=[]
+SN=KIND!='azure'; GREENS[:]=['#2B5F3A','#22523A','#3B7040'] if not SN else GREENS; TREES=[pine(k,15,12,SN,5) for k in range(5)]; taken=[]
 def free(x,y,r): return all(math.hypot(x-a,min(abs(y-b),YP-abs(y-b)))>r+c for a,b,c in taken)
 def tree(x,y,h):
     def f(dy): obj(TREES[R.integers(5)],(x,y+dy,gz(x,y)-.1),R.uniform(0,6.28),(h*R.uniform(.9,1.2),)*2+(h,))
@@ -128,6 +146,43 @@ if KIND=='permit':     # a two-lane winter road with cars, warning signs, lamps 
     sg=('curve','stop') if SIDE=='left' else ('cross','yield')
     sign(-YP*.16,5.6,sg[0]); sign(YP*.22,-5.6*1.,sg[1]); street(-YP*.42,-5.4); street(YP*.10,5.4); street(YP*.46,-5.4)
     cx,cy=put(.27,YP*.05 if SIDE=='left' else -YP*.30,8.5); thrice(lambda dy:cabin(V((cx,cy+dy,gz(cx,cy)-.2)),-.25*sgn,1.12))
+if KIND=='azure':        # flag, balls, a golf bag, a cart, tee markers and a small clubhouse hut
+    snowm=mat('roof',lin('#7E3F33'),.85); cabin.__globals__['snowm']=snowm      # no snow on the golf course: a tiled roof
+    wh=mat('wh',lin('#F4F6F4'),.5); gold=mat('gold',lin('#F2B927'),.35); bagm=mat('bag',lin('#2A5F92'),.7); navy=mat('navy',lin('#23415F'),.7); tyre=mat('tyre',lin('#22282C'),.8); seat=mat('seat',lin('#D9C7A2'),.8); mark=mat('mark',lin('#2F6FB0'),.5); warm=mat('bulb',lin('#FFD98E'),.4,emit=10 if NIGHT else 1.1)
+    gx,gy,gw=GREEN[0]; taken+=[(gx,gy,gw*.95)]+[(b[0],b[1],b[2]) for b in BUNK]
+    def flag(dy):
+        E=empty((gx,gy+dy,gz(gx,gy))); rod((0,0,-.2),(0,0,8.2),.11,wh,E,12); rod((0,0,.01),(0,0,.04),.5,dark,E,24); ball(0,0,8.35,.22,gold,E); v,f=[],[]
+        for i in range(15):
+            for j in range(6): a=i/14; v.append((.08+a*3.9,-math.sin(a*7+.4)*.34*a,8.1-.28*a*a-(1.2+1.2*(1-a))*(j/5)+.1*math.sin(a*6)))
+        for i in range(14):
+            for j in range(5): k=i*6+j; f.append((k,k+6,k+7,k+1))
+        obj(mesh('flag',v,f,red,smooth=True),parent=E); ball(-2.6,-2.8,.38,.36,wh,E); ball(3.2,1.4,.38,.36,wh,E)
+        if NIGHT: lamp((gx+1.,gy+dy-3.,gz(gx,gy)+7),420,.8,'#FFC765')
+    thrice(flag)
+    def golfbag(ox,y,rot,m):
+        x,y=put(ox,y,2.2)
+        def f(dy):
+            E=empty((x,y+dy,gz(x,y)),rot,1.9); rod((0,0,.1),(.35,0,2.4),.46,m,E,18,.54); rod((.05,0,.55),(.1,0,.85),.51,dark,E,18); rod((.28,0,1.9),(.32,0,2.15),.57,dark,E,18); box(.0,-.46,1.1,.5,.3,.9,m,E,.08,3); rod((.2,.3,1.6),(-1.,.8,0),.05,steel,E,6); rod((.2,-.3,1.6),(-1.,-.8,0),.05,steel,E,6)
+            for i in range(6): a=i*1.05; b=V((.35+math.cos(a)*.27,math.sin(a)*.27,2.3)); e_=b+V((.18+math.cos(a)*.14,math.sin(a)*.14,1.05+.12*(i%3))); rod(b,e_,.04,steel,E,6); box(e_.x+.12,e_.y,e_.z,.4,.14,.2,dark if i%2 else steel,E,.03)
+        thrice(f)
+    def cart(ox,y,rot):
+        x,y=put(ox,y,4.)
+        def f(dy):
+            E=empty((x,y+dy,gz(x,y)+.05),rot,1.65); box(0,0,.75,2.,3.7,.5,wh,E,.16,4); box(0,1.45,1.15,1.9,.9,.6,wh,E,.2,4); box(0,1.93,1.05,.9,.06,.28,mark,E,.02); box(0,-.35,1.25,1.8,.95,.3,seat,E,.1,3); box(0,-.85,1.75,1.8,.2,.8,seat,E,.09,3); box(0,-1.5,1.15,1.8,.8,.35,navy,E,.06,3)
+            for sx in(-1,1):
+                [rod((sx*.72,wy,.42),(sx*1.06,wy,.42),.42,tyre,E,seg=20) for wy in(-1.25,1.3)]; [rod((sx*1.05,wy,.42),(sx*1.08,wy,.42),.2,steel,E,seg=14) for wy in(-1.25,1.3)]; rod((sx*.86,1.1,1.3),(sx*.8,.75,3.),.05,steel,E,8); rod((sx*.86,-1.05,1.3),(sx*.8,-1.05,3.),.05,steel,E,8); box(sx*.6,1.93,1.25,.3,.08,.2,warm,E,.03)
+            box(0,-.15,3.06,2.05,2.6,.14,wh,E,.06,3); rod((.4,.55,1.5),(.4,.35,1.95),.05,dark,E,8); rod((.4,.33,1.93),(.4,.30,2.),.3,dark,E,18)
+            rod((-.45,-1.5,1.2),(-.45,-1.65,2.6),.28,bagm,E,14); [rod((-.45+d,-1.6,2.5),(-.45+d*1.6,-1.7,3.),.035,steel,E,6) for d in(-.14,0,.14)]
+            if NIGHT: lamp((x-math.sin(rot)*5,y+dy+math.cos(rot)*5,2.),150,.5,'#FFE2A0')
+        thrice(f)
+    def tee(ox,y):
+        x,y=put(ox,y,2.6)
+        def f(dy):
+            z=gz(x,y); [ball(x+d,y+dy,z+.32,.38,mark) for d in(-1.5,1.5)]; rod((x,y+dy,z),(x,y+dy,z+.4),.05,wood,seg=8); ball(x,y+dy,z+.62,.3,wh); box(x+2.6,y+dy+.8,z+1.5,1.7,.14,1.1,wood2,None,.05,2); rod((x+2.6,y+dy+.85,z-.2),(x+2.6,y+dy+.85,z+1.2),.11,wood2); box(x+2.6,y+dy+.7,z+1.55,1.3,.05,.7,wh,None,.03,2); rod((x+2.35,y+dy+.66,z+1.3),(x+2.35,y+dy+.66,z+1.8),.035,dark); box(x+2.52,y+dy+.66,z+1.7,.32,.03,.2,red)
+        thrice(f)
+    s0=.0 if SIDE=='left' else .33
+    cart(-.27,YP*(.40-s0*1.2),.5*sgn); golfbag(.02,YP*(-.02+s0*1.15),.3,bagm); golfbag(-.36,YP*(-.40+s0*.7),-.6,red); tee(-.22,YP*(-.18+s0*1.6 if s0 else -.20))
+    cx,cy=put(.30,YP*(-.24 if SIDE=='left' else .30),8.5); thrice(lambda dy:cabin(V((cx,cy+dy,gz(cx,cy)-.2)),.25*sgn,1.05))
 n=0
 for _ in range(5200):                                  # trees: thick on the outside, thin near the lesson
     o=R.uniform(-.5,.5); x,y=sgn*o*XW,R.uniform(-YP/2,YP/2); big=R.random()<.62; h=R.uniform(8.5,13) if big else R.uniform(3.2,6)
@@ -139,6 +194,7 @@ for _ in range(5200):                                  # trees: thick on the out
 for _ in range(46):                                    # small snowy rocks
     x,y=R.uniform(-.5,.5)*XW,R.uniform(-YP/2,YP/2); s=R.uniform(.25,.8)
     if abs(x-track(y))<2.4+HALF or not free(x,y,s): continue
+    if KIND=='azure': thrice(lambda dy:ball(x,y+dy,gz(x,y),s*.8,stone,None,(1.3,1,.7))); continue
     thrice(lambda dy:(ball(x,y+dy,gz(x,y),s,stone,None,(1.3,1,.7)),ball(x,y+dy,gz(x,y)+s*.28,s*.93,snowm,None,(1.25,1,.55))))
 print('trees',n,flush=True)
 for m in bpy.data.materials:                           # no distance haze here: it would show the seam

@@ -19,8 +19,14 @@ const FIG = {
   // plain shares in percent, no raw scores: f.head = [first column, second column]
   bars: f => el("div", { class: "stab", role: "table", "aria-label": f.head.join(" and ") }, el("div", { class: "shead pl", role: "row" }, [...f.head, ""].map(t => el("span", { role: "columnheader" }, t))),
     f.rows.map(([w, p]) => el("div", { class: "sline pl", role: "row" }, el("b", { role: "cell" }, w), el("span", { class: "sbar", role: "cell" }, el("i", { style: `width:${p}%` })), el("span", { class: "spc", role: "cell" }, p + "%")))),
-  map: f => UI.svg(mapSvg(f.pts, null))
+  map: f => UI.svg(mapSvg(f.pts, null)),
+  table: f => el("div", { class: "tscroll", tabindex: "0", role: "region", "aria-label": f.cap || f.head.join(", ") }, el("table", { class: "ltab" }, el("thead", {}, el("tr", {}, f.head.map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, f.rows.map(r => el("tr", {}, r.map((c, i) => i ? el("td", {}, c) : el("th", { scope: "row" }, c))))))),
+  // a drawing made for this course (scripts, never typed by a visitor)
+  svg: f => { const d = el("div", { class: "fig" }); d.innerHTML = String(f.svg).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+\s*=/gi, " data-x="); return d; }
 };
+// where a fact comes from: read on an official page, or not checked yet (Azure course)
+const LAB = { VERIFIED: "v", REPORTED: "r", "NOT CONFIRMED": "n" };
+const label = l => l ? el("span", { class: "lab " + (LAB[l] || "n") }, l) : null;
 // Words as dots on a flat map. pts = [[word, x, y]], x 0 to 640, y 0 to 300. sel = the dot he tapped.
 const far = (a, b) => Math.hypot(a[1] - b[1], a[2] - b[2]);
 function mapSvg(P, sel) {
@@ -55,7 +61,7 @@ const TOY = {
   // tick parts of a work order, watch what is left to guess
   build(t, box) {
     const on = t.parts.map(() => false), out = el("p", { class: "slip" }), say = el("div", { class: "aft", role: "status" });
-    const draw = () => { out.textContent = [t.start, ...t.parts.filter((p, i) => on[i]).map(p => p.text)].join(" "); const g = t.parts.filter((p, i) => !on[i]).map(p => p.guess); say.replaceChildren(g.length ? el("p", {}, `The model still has to guess: ${g.join("; ")}.`) : el("p", {}, t.full)); };
+    const draw = () => { out.textContent = [t.start, ...t.parts.filter((p, i) => on[i]).map(p => p.text)].join(" "); const g = t.parts.filter((p, i) => !on[i]).map(p => p.guess); say.replaceChildren(g.length ? el("p", {}, `${t.left || "The model still has to guess"}: ${g.join("; ")}.`) : el("p", {}, t.full)); };
     box.append(el("div", { class: "ticks" }, t.parts.map((p, i) => { const c = el("input", { type: "checkbox" }); c.addEventListener("change", () => { on[i] = c.checked; draw(); }); return el("label", {}, c, el("span", {}, p.label)); })), out, say); draw();
   },
   // top-k and top-p: cut the menu, then share the wheel again
@@ -121,8 +127,9 @@ function render(o) {
     el("ol", {}, m.lesson.map(c => el("li", {}, el("button", { class: "link", type: "button", onclick: () => jump(document.getElementById(sid(kind, m, c))) }, c.heading), T[c.id] ? el("span", { class: "was" }, UI.icon("check"), "Done") : null)))));
   m.lesson.forEach((c, k) => {
     const x = c.example, toy = c.toy ? el("div", { class: "toy" }, el("h3", {}, "Play with it"), el("p", {}, c.toy.say)) : null; if (toy) TOY[c.toy.kind](c.toy, toy);
-    body.append(el("section", { class: "les part", id: sid(kind, m, c) }, el("p", { class: "nth" }, `Part ${k + 1} of ${L}`), el("h2", {}, c.heading), c.idea.map((t, j) => el("p", { class: j ? "" : "idea" }, t)),
+    body.append(el("section", { class: "les part", id: sid(kind, m, c) }, el("p", { class: "nth" }, `Part ${k + 1} of ${L}`), el("h2", {}, c.heading, label(c.label)), c.idea.map((t, j) => el("p", { class: j ? "" : "idea" }, t)),
       el("dl", { class: "words" }, c.terms.map(([w, d]) => el("div", {}, el("dt", {}, w), el("dd", {}, d)))),
+      (c.notes || []).map(([l, t]) => el("p", { class: "lnote" }, label(l), t)),
       el("p", { class: "life" }, el("b", {}, "Picture it like this. "), c.picture), c.fig ? fig(c.fig) : null,
       x ? [el("h3", {}, "One worked example"), el("p", {}, x.say), x.fig ? fig(x.fig) : null, x.after ? el("p", {}, x.after) : null] : null, toy,
       c.mistake ? [el("h3", {}, "An easy mix-up"), el("div", { class: "two mix" }, el("div", { class: "cbox no" }, el("small", {}, "Not true"), el("p", {}, c.mistake.wrong)), el("div", { class: "cbox yes" }, el("small", {}, "True"), el("p", {}, c.mistake.right)))] : null,
@@ -160,5 +167,5 @@ document.addEventListener("hub:save", () => { if (on()) live.draw(); });
 const card = (h, ...k) => el("section", { class: "rcard" }, el("h2", {}, h), k);
 const meter = (n, of, what) => el("div", { class: "rmeter" }, el("p", {}, el("b", {}, `${n} of ${of}`), " " + what), el("div", { class: "bar" }, el("i", { style: `width:${of ? n / of * 100 : 0}%` })));
 const checklist = rows => el("ul", { class: "rlist" }, rows.map(([t, d]) => el("li", { class: d ? "did" : "" }, el("span", { class: "n" }, d ? UI.icon("check") : ""), t)));
-return { FIG, render, sides, card, meter, checklist, step: i => { if (on()) live.go(i); }, is: m => !!(m.lesson[0] && Array.isArray(m.lesson[0].idea)), id: sid };
+return { FIG, label, render, sides, card, meter, checklist, step: i => { if (on()) live.go(i); }, is: m => !!(m.lesson[0] && Array.isArray(m.lesson[0].idea)), id: sid };
 })();
