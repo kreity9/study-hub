@@ -80,7 +80,7 @@ part('practice', 'Free practice later, if you want', V,
  notes=[["Students and credit", "Who can get Azure for Students, and the exact credit of the free account, are NOT CONFIRMED here."]]),
 ]
 module(8,
- ("Two golf courses side by side with the same kind of holes, one with orange signs and one with blue signs, and a player with a map between them", "The holes are the same. Only the signs have a different color. If you can play one course, you can find your way on the other one."),
+ ("Two golf courses side by side with the same kind of holes, one with orange signs and one with blue signs, and a signpost with a map between them", "The holes are the same. Only the signs have a different color. If you can play one course, you can find your way on the other one."),
  L,
  ["Say the job in your own words first: a computer, a place for files, a network. Then pick.", "Read the note after each card. Is there a real difference?", "Do the cards again tomorrow. The names stay better after a night."],
  [("Your uncle runs small code with AWS Lambda. What is the closest service in Azure?", ["App Service", "Azure Functions", "Virtual Machines", "Azure Arc"], 1, "Both run small pieces of code when something happens."),
