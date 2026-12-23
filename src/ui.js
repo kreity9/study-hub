@@ -51,7 +51,7 @@ const laneX = (L, i, y) => L.cx + (TRAIL_A[i] + .07 * Math.sin((y - L.v0) / (L.v
 const FLAG = '<path class="pole" d="M0 0V-19"/><path class="pen" d="M.6-18.6L13-14 .6-9.4z"/>';
 const SKIER = '<path class="ski" d="M-11 2.2L9 .4q2-.2 2.6-1.5M-9 3.6L11 1.8"/><path class="pol" d="M6.5-9.5L11.5 1M-5-10.5L-9.5 0"/><path class="leg" d="M-2-10L2.6-6 .4 0M-2-10L1.2-5.4-1.6.8"/><path class="bod" d="M-1.8-10.6L2.4-17.2"/><path class="sle" d="M2-16.6L3.4-11.6 6.8-10M1.4-16.4L-1.8-12.6-4.6-11"/><circle class="hed" cx="4" cy="-20.8" r="2.7"/><path class="hat" d="M1.1-21a3 3 0 015.8-.4z"/><circle class="hat" cx="3.4" cy="-24.4" r="1"/>';
 const CABIN = '<path class="arm" d="M0 0V7"/><rect class="cab" x="-9.5" y="7" width="19" height="16" rx="4"/><path class="win" d="M-6.5 10.5h5.6v5.5h-5.6zM.9 10.5h5.6v5.5H.9z"/>';
-function trailMap(runs, open) {
+function trailMap(runs) {
   const box = el("div", { class: "map" });
   function draw() {
     const narrow = box.clientWidth < 700, stack = box.clientWidth < 960, H = narrow ? 640 : 560, W = narrow ? 600 : Math.max(stack ? 700 : 1100, H * box.clientWidth / (box.clientHeight || 560)), cx = narrow ? 300 : stack ? W / 2 : Math.min(W / 2 + 90, 1090);
@@ -70,7 +70,6 @@ function trailMap(runs, open) {
     // line the picture up with the flags: its peak is at 1090 (wide) or 350 (phone)
     const cw = box.clientWidth, ch = box.clientHeight, z = Math.max(cw / W, ch / H), pw = narrow ? 700 : 2400;
     box.querySelector(".mappic").style.cssText = `left:${(cw - W * z) / 2 + (cx - L.cx) * z}px;top:${ch - H * z}px;width:${pw * z}px;height:${H * z}px`;
-    box.append(el("div", { class: "signs" }, runs.map(r => el("a", { class: "sgn r-" + r.k, href: "#" + r.k, onclick: e => { e.preventDefault(); open(r.k); } }, el("b", {}, r.name), el("span", {}, `${r.done} of ${r.total}`)))));
   }
   requestAnimationFrame(draw);
   let w = 0; const ro = new ResizeObserver(() => { const n = box.clientWidth; if (w !== n) { w = n; draw(); } }); ro.observe(box);

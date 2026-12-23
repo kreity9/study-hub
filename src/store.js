@@ -161,7 +161,7 @@ function dash() {
   const app = document.getElementById("dash-app"), el = hubEl, last = Store.data.last, label = routeLabel(last);
   const P = Object.keys(SECS).map(k => Object.assign({ k, name: SECS[k].name }, api(k).progress())), all = P.reduce((a, p) => a + p.done, 0), of = P.reduce((a, p) => a + p.total, 0);
   app.replaceChildren(
-    el("header", { class: "hero" }, UI.trailMap(P, k => api(k).home()),
+    el("header", { class: "hero" }, UI.trailMap(P),
       el("div", { class: "herotext" }, el("h1", {}, "Davon's Study Hub"), el("p", {}, `Four runs down one mountain. You have finished ${all} of ${of} stops.`),
         UI.btn(label ? "Keep going" : "Start Python", () => label ? route(last.h, last.t) : PY.home(), "big", "play"), label ? el("small", {}, label) : null)),
     el("div", { class: "in" },
@@ -171,6 +171,13 @@ function dash() {
         el("span", { class: "what" }, el("b", {}, SECS[p.k].kind), el("span", {}, p.done === p.total ? "Finished" : p.next ? "Next: " + p.next.title : "Go back to a skipped one")),
         el("span", { class: "pips", role: "img", "aria-label": `${p.done} of ${p.total} finished` }, p.states.map(x => el("i", { class: x }))), el("span", { class: "tally" }, `${p.done} of ${p.total}`)))),
       syncCard()));
+  // the sides of the front page: jump list on the left, how far you are on the right
+  const rows = [...app.querySelectorAll(".runrow")], near = P.filter(p => p.done < p.total).sort((a, b) => b.done / b.total - a.done / a.total)[0], sync = app.querySelector(".cont.sync");
+  Lesson.sides(app.querySelector(":scope > .in"), { kind: "py", title: "On this page",
+    parts: [{ label: "Trail map", node: app.querySelector(".hero") }, ...P.map((p, i) => ({ label: p.name, node: rows[i], done: () => p.done === p.total })), ...(sync ? [{ label: "Copy progress", node: sync }] : [])],
+    right: () => [Lesson.card("All four runs", Lesson.meter(all, of, "stops finished")),
+      near ? Lesson.card("Closest to the lodge", el("p", {}, `${near.name}: ${near.total - near.done} ${near.total - near.done === 1 ? "stop" : "stops"} to go.`), near.next ? UI.btn("Open " + near.name, () => api(near.k).home(), "") : null) : null,
+      Lesson.card("Permit practice test", el("p", {}, "Mixed questions from every permit module."), UI.btn("Start the test", () => PERMIT.startTest(), ""))] });
   window.scrollTo(0, 0);
 }
 // Davon's confirmed progress (12/19, from his phone + library PC): Permit 4/10, LLM 2/8, Azure 2/8.

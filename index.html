@@ -66,7 +66,6 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:none}
 .you path{fill:none;stroke:var(--man);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.you .ski{stroke-width:1.3}.you .pol{stroke-width:.8}.you .bod{stroke:var(--acc);stroke-width:5.2}.you .sle{stroke:var(--acc);stroke-width:2.4}.you .hed{fill:#D9A27E}.you .hat{fill:var(--acc);stroke:none}
 .lift .arm{stroke:var(--man);stroke-width:1.8}.lift .cab{fill:var(--acc);stroke:var(--flagedge);stroke-width:1.2}.lift .win{fill:var(--glass)}.lift text{font:700 12px Overpass,"Arial Narrow",Arial,sans-serif;text-anchor:middle;fill:var(--ink);stroke:var(--halo);stroke-width:3.5;paint-order:stroke;stroke-linejoin:round}
 .map .mapkey{max-width:none;position:absolute;left:0;right:0;bottom:6px;margin:0;padding:0 12px;text-align:center;font-size:14px;line-height:1.35;color:var(--ink)}
-.signs{display:none}
 .runs{margin:8px 0 34px}
 .runrow{display:grid;grid-template-columns:150px 1fr auto;gap:4px 22px;align-items:center;padding:18px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
 .plate{background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:19px;padding:9px 26px 8px 14px;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%);border-radius:4px 0 0 4px}
@@ -108,7 +107,7 @@ button.stgo:not(:disabled):hover{text-decoration:underline;text-underline-offset
 .goals{list-style:none;padding:0;columns:2 280px;column-gap:28px}.goals li{position:relative;padding-left:28px;break-inside:avoid;margin:0 0 9px}
 .goals li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:12px;border:3px solid var(--acc);border-radius:50%}
 .tip{color:var(--mute)}.tip:empty{display:none}
-.jump ol{columns:2 280px;column-gap:28px}.jump li{margin:0;break-inside:avoid;padding:9px 0}.jump li::marker{font-weight:700;color:var(--mute)}.jump a{font-weight:700;margin-right:12px}h2:focus{outline:0}
+.jump ol{columns:2 280px;column-gap:28px}.jump li{margin:0;break-inside:avoid;padding:9px 0}.jump li::marker{font-weight:700;color:var(--mute)}.jump a,.jump button{font-weight:700;margin-right:12px;text-align:left}h2:focus{outline:0}
 .exa{margin:0 0 24px}.exa>p{margin-bottom:6px}.aft{margin-top:10px}
 pre{margin:0;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .code,.ed{background:var(--code);color:var(--codeink);border-radius:9px}.code{padding:12px 16px;margin:6px 0 12px}
@@ -557,7 +556,7 @@ function dash() {
   const app = document.getElementById("dash-app"), el = hubEl, last = Store.data.last, label = routeLabel(last);
   const P = Object.keys(SECS).map(k => Object.assign({ k, name: SECS[k].name }, api(k).progress())), all = P.reduce((a, p) => a + p.done, 0), of = P.reduce((a, p) => a + p.total, 0);
   app.replaceChildren(
-    el("header", { class: "hero" }, UI.trailMap(P, k => api(k).home()),
+    el("header", { class: "hero" }, UI.trailMap(P),
       el("div", { class: "herotext" }, el("h1", {}, "Davon's Study Hub"), el("p", {}, `Four runs down one mountain. You have finished ${all} of ${of} stops.`),
         UI.btn(label ? "Keep going" : "Start Python", () => label ? route(last.h, last.t) : PY.home(), "big", "play"), label ? el("small", {}, label) : null)),
     el("div", { class: "in" },
@@ -567,6 +566,13 @@ function dash() {
         el("span", { class: "what" }, el("b", {}, SECS[p.k].kind), el("span", {}, p.done === p.total ? "Finished" : p.next ? "Next: " + p.next.title : "Go back to a skipped one")),
         el("span", { class: "pips", role: "img", "aria-label": `${p.done} of ${p.total} finished` }, p.states.map(x => el("i", { class: x }))), el("span", { class: "tally" }, `${p.done} of ${p.total}`)))),
       syncCard()));
+  // the sides of the front page: jump list on the left, how far you are on the right
+  const rows = [...app.querySelectorAll(".runrow")], near = P.filter(p => p.done < p.total).sort((a, b) => b.done / b.total - a.done / a.total)[0], sync = app.querySelector(".cont.sync");
+  Lesson.sides(app.querySelector(":scope > .in"), { kind: "py", title: "On this page",
+    parts: [{ label: "Trail map", node: app.querySelector(".hero") }, ...P.map((p, i) => ({ label: p.name, node: rows[i], done: () => p.done === p.total })), ...(sync ? [{ label: "Copy progress", node: sync }] : [])],
+    right: () => [Lesson.card("All four runs", Lesson.meter(all, of, "stops finished")),
+      near ? Lesson.card("Closest to the lodge", el("p", {}, `${near.name}: ${near.total - near.done} ${near.total - near.done === 1 ? "stop" : "stops"} to go.`), near.next ? UI.btn("Open " + near.name, () => api(near.k).home(), "") : null) : null,
+      Lesson.card("Permit practice test", el("p", {}, "Mixed questions from every permit module."), UI.btn("Start the test", () => PERMIT.startTest(), ""))] });
   window.scrollTo(0, 0);
 }
 // Davon's confirmed progress (12/19, from his phone + library PC): Permit 4/10, LLM 2/8, Azure 2/8.
@@ -695,7 +701,7 @@ const laneX = (L, i, y) => L.cx + (TRAIL_A[i] + .07 * Math.sin((y - L.v0) / (L.v
 const FLAG = '<path class="pole" d="M0 0V-19"/><path class="pen" d="M.6-18.6L13-14 .6-9.4z"/>';
 const SKIER = '<path class="ski" d="M-11 2.2L9 .4q2-.2 2.6-1.5M-9 3.6L11 1.8"/><path class="pol" d="M6.5-9.5L11.5 1M-5-10.5L-9.5 0"/><path class="leg" d="M-2-10L2.6-6 .4 0M-2-10L1.2-5.4-1.6.8"/><path class="bod" d="M-1.8-10.6L2.4-17.2"/><path class="sle" d="M2-16.6L3.4-11.6 6.8-10M1.4-16.4L-1.8-12.6-4.6-11"/><circle class="hed" cx="4" cy="-20.8" r="2.7"/><path class="hat" d="M1.1-21a3 3 0 015.8-.4z"/><circle class="hat" cx="3.4" cy="-24.4" r="1"/>';
 const CABIN = '<path class="arm" d="M0 0V7"/><rect class="cab" x="-9.5" y="7" width="19" height="16" rx="4"/><path class="win" d="M-6.5 10.5h5.6v5.5h-5.6zM.9 10.5h5.6v5.5H.9z"/>';
-function trailMap(runs, open) {
+function trailMap(runs) {
   const box = el("div", { class: "map" });
   function draw() {
     const narrow = box.clientWidth < 700, stack = box.clientWidth < 960, H = narrow ? 640 : 560, W = narrow ? 600 : Math.max(stack ? 700 : 1100, H * box.clientWidth / (box.clientHeight || 560)), cx = narrow ? 300 : stack ? W / 2 : Math.min(W / 2 + 90, 1090);
@@ -714,7 +720,6 @@ function trailMap(runs, open) {
     // line the picture up with the flags: its peak is at 1090 (wide) or 350 (phone)
     const cw = box.clientWidth, ch = box.clientHeight, z = Math.max(cw / W, ch / H), pw = narrow ? 700 : 2400;
     box.querySelector(".mappic").style.cssText = `left:${(cw - W * z) / 2 + (cx - L.cx) * z}px;top:${ch - H * z}px;width:${pw * z}px;height:${H * z}px`;
-    box.append(el("div", { class: "signs" }, runs.map(r => el("a", { class: "sgn r-" + r.k, href: "#" + r.k, onclick: e => { e.preventDefault(); open(r.k); } }, el("b", {}, r.name), el("span", {}, `${r.done} of ${r.total}`)))));
   }
   requestAnimationFrame(draw);
   let w = 0; const ro = new ResizeObserver(() => { const n = box.clientWidth; if (w !== n) { w = n; draw(); } }); ro.observe(box);
