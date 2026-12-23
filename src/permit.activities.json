@@ -1472,5 +1472,170 @@
     }
    ]
   }
+ },
+ "10": {
+  "match": {
+   "title": "Match the number to its rule",
+   "intro": "Pick a number, and then pick the rule that it belongs to.",
+   "pairs": [
+    [
+     "18 inches",
+     "The most between your wheels and the curb"
+    ],
+    [
+     "20 feet",
+     "How far you park from a normal crosswalk"
+    ],
+    [
+     "400 feet",
+     "How far before a highway exit you signal"
+    ],
+    [
+     "1,000 feet",
+     "If you can't see this far, turn on your headlights"
+    ],
+    [
+     "One-third of a mile",
+     "How far away a hill must be if you want to pass"
+    ],
+    [
+     "24 hours",
+     "The time to tell the police about a hurt person"
+    ],
+    [
+     "36 months",
+     "Your record keeps things for this long or longer"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "100, 200 or 300 feet?",
+   "intro": "Each card needs one of three distances. Put it in the right group.",
+   "groups": [
+    "100 feet",
+    "200 feet",
+    "300 feet"
+   ],
+   "items": [
+    {
+     "t": "You come near a bridge. This close to it, you may not pass a car.",
+     "g": 0,
+     "why": "Do not pass within 100 feet of a bridge, a tunnel, an intersection or a crossing."
+    },
+    {
+     "t": "Heavy rain falls. If you can't see farther than this, do not drive faster than 30.",
+     "g": 0,
+     "why": "100 feet is very little road, so more than 30 is not safe."
+    },
+    {
+     "t": "You come to train tracks behind a tall wall. This close to them, 15 is the most.",
+     "g": 0,
+     "why": "Within 100 feet of a crossing where you can't see the tracks, it is 15."
+    },
+    {
+     "t": "You turn right soon. This far before the corner, you may enter the bike lane.",
+     "g": 1,
+     "why": "You may enter the bike lane 200 feet before your turn."
+    },
+    {
+     "t": "You want to turn around on a street. You must see at least this far to both sides.",
+     "g": 1,
+     "why": "Never make a U-turn if you can't see 200 feet to both sides."
+    },
+    {
+     "t": "You turn around in front of your house. No car may be closer than this.",
+     "g": 1,
+     "why": "Where people live, no car may be within 200 feet."
+    },
+    {
+     "t": "A fire truck with a siren drives in front of you. Stay this far behind it.",
+     "g": 2,
+     "why": "Stay 300 feet behind an emergency vehicle."
+    },
+    {
+     "t": "At night, you come up behind a slow van. Turn down your high beams at this distance.",
+     "g": 2,
+     "why": "When you follow a car, it is 300 feet. Toward you, it is 500."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "You drive around a cliff on a narrow mountain road. You can see only about 120 feet ahead.",
+     "options": [
+      {
+       "t": "Use the horn before the curve.",
+       "why": "You can't see 200 feet, so the horn tells others that you come."
+      },
+      {
+       "t": "Flash your high beams at the rock.",
+       "why": "Nobody behind the rock can see that. The horn goes around the corner."
+      },
+      {
+       "t": "Drive on the left, to see more.",
+       "why": "Then you meet the next car on its own side."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Red lights flash at a railroad crossing. A freight train is coming.",
+     "options": [
+      {
+       "t": "Stop with your front at the first track.",
+       "why": "The train is wider than the tracks. You need at least 15 feet."
+      },
+      {
+       "t": "Stop one car length before the first track.",
+       "why": "One car length is about 15 feet, and that is the least."
+      },
+      {
+       "t": "Stop 5 feet before the first track.",
+       "why": "This is too close. Stop at least 15 feet away."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The limit is 50. Today, packed snow covers the road.",
+     "options": [
+      {
+       "t": "Drive 45, because snow is like water.",
+       "why": "5 to 10 slower is for a wet road."
+      },
+      {
+       "t": "Drive 5, because snow is like ice.",
+       "why": "5 is for ice. On packed snow, half as fast is the rule."
+      },
+      {
+       "t": "Drive 25, because that is half of 50.",
+       "why": "On packed snow, go half as fast."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "You drive your grandfather's car. The seat is far in front, and the wheel almost touches you.",
+     "options": [
+      {
+       "t": "Lean your head back while you drive.",
+       "why": "Your chest is still too close to the air bag."
+      },
+      {
+       "t": "Move the seat until you have 10 inches.",
+       "why": "At least 10 inches between you and the cover of the air bag."
+      },
+      {
+       "t": "Leave it, because the air bag is soft.",
+       "why": "It comes out with great force. You need at least 10 inches."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  }
  }
 }

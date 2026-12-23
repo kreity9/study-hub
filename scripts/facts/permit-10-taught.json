@@ -1,0 +1,56 @@
+{
+ "match": {
+  "18 inches": "park",
+  "20 feet": "park",
+  "400 feet": "turn",
+  "1,000 feet": "light",
+  "One-third of a mile": "space",
+  "24 hours": "time",
+  "36 months": "time"
+ },
+ "sort": [
+  "space",
+  "light",
+  "speed",
+  "turn",
+  "turn",
+  "turn",
+  "space",
+  "light"
+ ],
+ "decide": [
+  "turn",
+  "park",
+  "speed",
+  "age"
+ ],
+ "quiz": [
+  "turn",
+  "speed",
+  "speed",
+  "money",
+  "money",
+  "park",
+  "light",
+  "time",
+  "time",
+  "time"
+ ],
+ "scenario": [
+  [
+   "turn"
+  ],
+  [
+   "park"
+  ],
+  [
+   "time"
+  ],
+  [
+   "age"
+  ],
+  [
+   "age"
+  ]
+ ]
+}

@@ -7476,98 +7476,609 @@
    ],
    "lesson": [
     {
-     "heading": "Distances: signaling and turning",
-     "text": "Many rules use distances in feet. Read each one aloud and test yourself.",
-     "key": [
-      "Signal at least 100 feet before a turn",
-      "Horn/visibility on mountain roads: 200 feet",
-      "Center left turn lane: only 200 feet; enter a bike lane within 200 feet of a turn",
-      "Residential U-turn: no vehicle within 200 feet; never when you cannot see 200 feet each way",
-      "Exit a highway: signal five seconds (about 400 feet) before"
-     ]
+     "id": "turn",
+     "heading": "Feet before you turn",
+     "idea": [
+      "You know the rules already. Now you only collect their numbers.",
+      "Before a turn, signal for at least 100 feet.",
+      "200 feet belongs to the middle of the road. In a center left turn lane, you may drive for only 200 feet.",
+      "You may enter a bike lane 200 feet before your turn.",
+      "Do you want to make a U-turn where people live? Then no car may be closer than 200 feet. Never do it if you can't see 200 feet to both sides.",
+      "On a narrow mountain road where you can't see 200 feet ahead, use your horn.",
+      "Do you leave a highway? Signal for five seconds before. That is about 400 feet."
+     ],
+     "terms": [
+      [
+       "Signal",
+       "to show with your blinker where you will go"
+      ],
+      [
+       "U-turn",
+       "to turn around and drive back"
+      ]
+     ],
+     "picture": "A normal car is about 15 feet long. So 100 feet is a line of almost seven cars, and 200 feet is two of these lines.",
+     "example": {
+      "say": "Put the numbers on steps, from small to big.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Feet",
+        "What it is for"
+       ],
+       "rows": [
+        [
+         "100",
+         "Signal before a turn"
+        ],
+        [
+         "200",
+         "Center lane, bike lane, U-turn, mountain horn"
+        ],
+        [
+         "400",
+         "Signal before you leave a highway"
+        ]
+       ]
+      },
+      "after": "Only the first one and the last one are signals. The ones in the middle are all 200."
+     },
+     "mistake": {
+      "wrong": "I signal at the corner, so everybody can see it.",
+      "right": "That is too late. Start at least 100 feet before the turn."
+     },
+     "turn": {
+      "q": "You drive on a highway, and your exit comes soon. About how far before the exit do you start to signal?",
+      "options": [
+       {
+        "t": "100 feet, like before a turn.",
+        "why": "On a highway you are fast. 100 feet are gone in about one second."
+       },
+       {
+        "t": "400 feet, or five seconds.",
+        "why": "Right. The cars behind you need more time at high speed."
+       },
+       {
+        "t": "200 feet, or two seconds.",
+        "why": "200 feet is for the center lane and for U-turns."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Turn 100, middle 200, exit 400."
     },
     {
-     "heading": "Distances: space and passing",
-     "text": "Space to merge or enter, and where passing is not allowed.",
-     "key": [
-      "Merge or enter: city half block (about 150 feet); highway full block (about 300 feet)",
-      "Do not pass within 100 feet of an intersection, bridge, tunnel or railroad crossing",
-      "Hill or curve must be at least one-third of a mile ahead to pass",
-      "Do not follow within 300 feet of an emergency vehicle with siren or flashing lights",
-      "55 mph stopping: car about 300 feet, large vehicle up to 400 feet"
-     ]
+     "id": "space",
+     "heading": "Room to merge, pass and stop",
+     "idea": [
+      "To merge in a city, you need a space of half a block. That is about 150 feet.",
+      "On a highway you need a full block. That is about 300 feet.",
+      "Do not pass another car within 100 feet of an intersection, a bridge, a tunnel or a railroad crossing.",
+      "Is a hill or a curve ahead? You may pass only if it is at least one-third of a mile away.",
+      "Stay 300 feet behind a fire truck, a police car or an ambulance with a siren or flashing lights.",
+      "At 55 miles per hour, a car needs about 300 feet to stop. A large truck can need up to 400."
+     ],
+     "terms": [
+      [
+       "Merge",
+       "to drive into a line of moving cars"
+      ],
+      [
+       "Block",
+       "the part of a street between two corners"
+      ],
+      [
+       "Pass",
+       "to drive around a slower car"
+      ]
+     ],
+     "picture": "300 feet is a football field from one goal line to the other. Picture the field between you and a fire truck.",
+     "example": {
+      "say": "What is as long as a football field?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "About 300 feet",
+        "Why"
+       ],
+       "rows": [
+        [
+         "A gap to merge on a highway",
+         "Cars are fast there"
+        ],
+        [
+         "The space to a fire truck",
+         "It may stop suddenly"
+        ],
+        [
+         "Stopping at 55",
+         "You need all of it"
+        ]
+       ]
+      },
+      "after": "One picture, and you know three rules."
+     },
+     "mistake": {
+      "wrong": "The truck ahead can stop as fast as I can.",
+      "right": "At 55, a car needs about 300 feet, and a large truck can need 400."
+     },
+     "turn": {
+      "q": "You want to pass a slow tractor on a country road. Ahead is a curve. How far away must it be?",
+      "options": [
+       {
+        "t": "At least 100 feet away.",
+        "why": "100 feet is for an intersection, a bridge, a tunnel or a crossing."
+       },
+       {
+        "t": "At least 300 feet away.",
+        "why": "300 feet is much too short to pass a car on a country road."
+       },
+       {
+        "t": "At least one-third of a mile.",
+        "why": "Right. That is more than 1,700 feet. Passing takes a lot of road."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "City 150, highway 300, hill one-third of a mile."
     },
     {
-     "heading": "Distances: lights, parking and railroad",
-     "text": "Lights, curbs and railroad crossings.",
-     "key": [
-      "Dim high beams: 500 feet from oncoming, 300 feet behind a vehicle you follow",
-      "Headlights on if you cannot see 1,000 feet; heavy rain: not safe above 30 mph if you cannot see 100 feet",
-      "Park no closer than 15 feet to a fire hydrant; 20 feet to a crosswalk (15 feet with a curb extension); 3 feet to a disabled-access ramp",
-      "Parallel park within 18 inches of the curb; space 3 feet longer than your car",
-      "Stop at least 15 feet from the nearest railroad track"
-     ]
+     "id": "light",
+     "heading": "Lights: who gets blinded?",
+     "idea": [
+      "Turn on your headlights 30 minutes after the sun goes down. Leave them on until 30 minutes before it comes up.",
+      "Also turn them on when you can't see 1,000 feet ahead.",
+      "Does a car come toward you? Turn down your high beams 500 feet before it.",
+      "Do you follow a car? Turn them down when you are 300 feet behind it.",
+      "In heavy rain you may see less than 100 feet. Then more than 30 miles per hour is not safe."
+     ],
+     "terms": [
+      [
+       "Headlights",
+       "the big lights at the front of the car"
+      ],
+      [
+       "High beams",
+       "the strong lights that shine far"
+      ]
+     ],
+     "picture": "Two people who walk toward each other meet faster than one who follows the other. So the car that comes toward you gets the bigger number.",
+     "example": {
+      "say": "It is dark. When do you turn down your high beams?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "The other car",
+        "Distance"
+       ],
+       "rows": [
+        [
+         "Comes toward you",
+         "500 feet"
+        ],
+        [
+         "Drives in front of you",
+         "300 feet"
+        ]
+       ]
+      },
+      "after": "Face to face is 500. Behind is 300."
+     },
+     "mistake": {
+      "wrong": "It is noon, so I never need my headlights.",
+      "right": "If fog or snow lets you see less than 1,000 feet, turn them on."
+     },
+     "turn": {
+      "q": "It snows at 2 PM. You can see a barn that is 700 feet away, but nothing behind it. Do you need headlights?",
+      "options": [
+       {
+        "t": "Yes, because 700 is less than 1,000.",
+        "why": "Right. You can't see 1,000 feet, so turn them on."
+       },
+       {
+        "t": "No, because the sun is still up.",
+        "why": "The time is not the only reason. What counts here is how far you can see."
+       },
+       {
+        "t": "No, because 700 is more than 500.",
+        "why": "500 feet is for high beams and cars that come toward you."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Toward 500, behind 300, can't see 1,000."
     },
     {
-     "heading": "Speed numbers",
-     "text": "Speed limits unless otherwise posted.",
-     "key": [
-      "25 mph: business or residential districts, and within 500 feet of a school with children present",
-      "15 mph: alleys, blind intersections, near railroad crossings (within 100 feet, no view for 400 feet), some school zones",
-      "65 mph: ideal max on most highways; 55 mph: two-lane undivided highways and towing",
-      "10 mph: passing a stopped bus/streetcar at a safety zone",
-      "Slippery roads: wet road minus 5 to 10 mph; packed snow half; ice no more than 5 mph"
-     ]
+     "id": "park",
+     "heading": "Inches and feet when you park",
+     "idea": [
+      "Park at least 15 feet away from a fire hydrant.",
+      "Stay 20 feet away from a crosswalk. If the sidewalk reaches out into the street there, 15 feet is enough.",
+      "Stay 3 feet away from a sidewalk ramp for people with disabilities.",
+      "When you park next to the curb, your wheels must be within 18 inches of it.",
+      "To park between two cars, look for a space that is 3 feet longer than your car.",
+      "Do you stop for a train? Stop at least 15 feet before the first track."
+     ],
+     "terms": [
+      [
+       "Hydrant",
+       "firefighters get their water from it"
+      ],
+      [
+       "Curb",
+       "the stone edge between the street and the sidewalk"
+      ],
+      [
+       "Ramp",
+       "a place without a step, for wheelchairs"
+      ]
+     ],
+     "picture": "Your own car is about 15 feet long. So keep one car length free at a hydrant and at a train track.",
+     "example": {
+      "say": "Which number goes with which thing?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Thing",
+        "Distance"
+       ],
+       "rows": [
+        [
+         "Crosswalk",
+         "20 feet"
+        ],
+        [
+         "Hydrant, train track",
+         "15 feet"
+        ],
+        [
+         "Wheelchair ramp",
+         "3 feet"
+        ],
+        [
+         "Curb",
+         "18 inches"
+        ]
+       ]
+      },
+      "after": "18 inches is about as long as your arm from the elbow to the fingers."
+     },
+     "mistake": {
+      "wrong": "My wheels are two feet from the curb. That is close enough.",
+      "right": "Two feet is 24 inches. The most that is allowed is 18."
+     },
+     "turn": {
+      "q": "You want to park near a normal crosswalk. The sidewalk does not reach out into the street. How much room do you leave?",
+      "options": [
+       {
+        "t": "At least 15 feet.",
+        "why": "This is enough only where the sidewalk reaches out into the street."
+       },
+       {
+        "t": "At least 20 feet.",
+        "why": "Right. So drivers can see people who step out."
+       },
+       {
+        "t": "At least 3 feet.",
+        "why": "3 feet is for a wheelchair ramp."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Crosswalk 20, hydrant 15, ramp 3, curb 18 inches."
     },
     {
-     "heading": "Time and count numbers",
-     "text": "How long, how many, and how soon.",
-     "key": [
-      "Three attempts at the knowledge test; minors wait 7 days (knowledge) or 14 days (drive test)",
-      "Address change: ten days; collision report to DMV: 10 days; report to police within 24 hours (injury or death)",
-      "Following distance: 3 seconds (also behind motorcycles); scan 10 seconds ahead",
-      "Headlights: 30 minutes after sunset to 30 minutes before sunrise",
-      "Points: 4 in 12 months, 6 in 24 months, 8 in 36 months; records stay 36 months or longer; DUI stays 10 years"
-     ]
+     "id": "speed",
+     "heading": "Miles per hour",
+     "idea": [
+      "These speeds count when no sign says something else.",
+      "25 is for streets with shops and streets where people live. It also counts within 500 feet of a school when children are outside.",
+      "15 is for alleys and for intersections where you can't see to the sides. Some school zones have 15 too.",
+      "15 also counts within 100 feet of a railroad crossing where you can't see the tracks for 400 feet to both sides.",
+      "65 is the most on most highways. On a road with one lane each way, and when you tow something, it is 55.",
+      "10 is for passing a stopped bus or streetcar at a safety zone.",
+      "On a wet road, go 5 to 10 slower. On packed snow, go half as fast. On ice, go no more than 5."
+     ],
+     "terms": [
+      [
+       "Alley",
+       "a narrow street behind houses"
+      ],
+      [
+       "Safety zone",
+       "a marked place in the road for people who wait"
+      ],
+      [
+       "Tow",
+       "to pull something behind your car"
+      ]
+     ],
+     "picture": "Think of what is near you. People very close, 10 or 15. People near, 25. Only cars, 55 or 65.",
+     "example": {
+      "say": "You drive from your house to a cabin.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Road",
+        "Most"
+       ],
+       "rows": [
+        [
+         "The alley behind your house",
+         "15"
+        ],
+        [
+         "Your street",
+         "25"
+        ],
+        [
+         "A country road, one lane each way",
+         "55"
+        ],
+        [
+         "The highway",
+         "65"
+        ],
+        [
+         "A road with ice",
+         "5"
+        ]
+       ]
+      },
+      "after": "The wider and emptier the road is, the bigger the number."
+     },
+     "mistake": {
+      "wrong": "There is no sign, so there is no limit.",
+      "right": "These numbers count when there is no sign."
+     },
+     "turn": {
+      "q": "A road through the fields has one lane each way and no divider. You see no speed sign. What is the most?",
+      "options": [
+       {
+        "t": "55",
+        "why": "Right. A road with one lane each way and no divider has 55."
+       },
+       {
+        "t": "65",
+        "why": "65 is for most highways, but not for one with only one lane each way."
+       },
+       {
+        "t": "25",
+        "why": "25 is for shops, houses and schools."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "10, 15, 25, 55, 65."
     },
     {
-     "heading": "BAC limits and money numbers",
-     "text": "Alcohol limits and dollar amounts.",
-     "key": [
-      "BAC: 0.08% over 21; 0.01% under 21 or on DUI probation; 0.04% commercial or passenger for hire",
-      "PAS of 0.05% or higher under 21: officer may require a breath or blood test",
-      "Insurance minimum: $30,000 / $60,000 / $15,000",
-      "Work zone fines $1,000 or more; school bus fine up to $1,000; assault on a highway worker up to $2,000",
-      "Report a collision to DMV when damage is more than $1,000 or anyone is hurt"
-     ]
+     "id": "time",
+     "heading": "Seconds, days and points",
+     "idea": [
+      "Look 10 seconds ahead, and stay 3 seconds behind the car in front. Behind a motorcycle it is 3 seconds too.",
+      "You have three tries for the written test. If you are under 18, wait 7 days after a written test and 14 days after a drive test.",
+      "Did you move? Tell DMV within 10 days. After a crash, DMV has the same 10 days.",
+      "The police need to know within 24 hours if somebody was hurt or killed.",
+      "Bad driving gives you points. You can lose your license with 4 points in 12 months, 6 in 24 months or 8 in 36 months.",
+      "Your record keeps things for 36 months or longer. A DUI stays there for 10 years."
+     ],
+     "terms": [
+      [
+       "Points",
+       "marks on your record for tickets and crashes"
+      ],
+      [
+       "Record",
+       "the list that DMV keeps about you"
+      ]
+     ],
+     "picture": "DMV likes the number 10. New address, crash or new car, it is always 10 days.",
+     "example": {
+      "say": "Points go up in twos, and the months go up in twelves.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Points",
+        "In how many months"
+       ],
+       "rows": [
+        [
+         "4",
+         "12"
+        ],
+        [
+         "6",
+         "24"
+        ],
+        [
+         "8",
+         "36"
+        ]
+       ]
+      },
+      "after": "4, 6, 8 and one, two, three years. That is the whole trick."
+     },
+     "mistake": {
+      "wrong": "I moved, but my license is still good, so I do nothing.",
+      "right": "The license is still good, but DMV must get your new address within 10 days."
+     },
+     "turn": {
+      "q": "You move to a new apartment on May 2. Which is the last day to tell DMV?",
+      "options": [
+       {
+        "t": "May 3, one day later.",
+        "why": "24 hours is for the police, after a crash with hurt people."
+       },
+       {
+        "t": "May 16, two weeks later.",
+        "why": "14 days is how long a minor waits after a drive test."
+       },
+       {
+        "t": "May 12, 10 days later.",
+        "why": "Right. DMV must know your new address within 10 days."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "DMV 10 days, police 24 hours, points 4, 6, 8."
     },
     {
+     "id": "money",
+     "heading": "Alcohol and money",
+     "idea": [
+      "Over 21, a BAC of 0.08% or higher is against the law.",
+      "Under 21, or on DUI probation, it is 0.01% or higher.",
+      "With a commercial license or a paying passenger, it is 0.04% or higher.",
+      "The small tester of the police is the PAS. If it shows 0.05% or more for a driver under 21, the officer can ask for another test.",
+      "Insurance must pay at least $30,000 for one hurt person, $60,000 for more people and $15,000 for things.",
+      "A fine in a work zone can be $1,000 or more. Passing a school bus with red lights can cost up to $1,000.",
+      "Who attacks a highway worker can pay up to $2,000.",
+      "DMV needs a crash report if the damage is more than $1,000 or if somebody is hurt."
+     ],
+     "terms": [
+      [
+       "BAC",
+       "how much alcohol is in your blood"
+      ],
+      [
+       "Work zone",
+       "a place where people repair the road"
+      ],
+      [
+       "Fine",
+       "money that you pay as a punishment"
+      ]
+     ],
+     "picture": "Learn the insurance like a phone number: 30, 60, 15. The big one is in the middle.",
+     "example": {
+      "say": "Which numbers have 1,000 in them?",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "What",
+        "How much"
+       ],
+       "rows": [
+        [
+         "Work zone fine",
+         "$1,000 or more"
+        ],
+        [
+         "School bus fine",
+         "Up to $1,000"
+        ],
+        [
+         "Crash report to DMV",
+         "Damage over $1,000"
+        ]
+       ]
+      },
+      "after": "So if you see 1,000 dollars in a question, ask yourself which of the three it is."
+     },
+     "mistake": {
+      "wrong": "0.08% is the number for everybody.",
+      "right": "It is only for drivers over 21 in their own car. For others it is 0.01% or 0.04%."
+     },
+     "turn": {
+      "q": "You slide into a fence post. Nobody is hurt, and the repair costs $700. Does DMV need a crash report?",
+      "options": [
+       {
+        "t": "Yes, because every crash needs one.",
+        "why": "Only if somebody is hurt, or if the damage is more than $1,000."
+       },
+       {
+        "t": "No, because $700 is under the limit.",
+        "why": "Right. The report is for more than $1,000, or for hurt people."
+       },
+       {
+        "t": "Yes, because $700 is over the limit.",
+        "why": "The limit is $1,000, not $500."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "0.08, 0.04, 0.01. And 30, 60, 15."
+    },
+    {
+     "id": "age",
      "heading": "Ages and sizes",
-     "text": "Ages, heights, weights and sizes.",
-     "key": [
-      "Permit under 18: at least 15½; practice supervisor at least 18 (25 for minors)",
-      "Rear-facing seat: under 2 years, under 40 pounds, under 3 feet 4 inches",
-      "Child restraint in rear seat: under 8 or less than 4 feet 9 inches",
-      "Sit at least 10 inches from the air bag; leaving a child six or younger alone is illegal",
-      "Tire tread at least 1/32-inch; brake pedal clearance one inch; horn heard from 200 feet"
-     ]
+     "idea": [
+      "You can get a permit when you are 15 and a half years old.",
+      "Who practices with you? This person must be at least 18. If you are under 18 yourself, the person must be at least 25.",
+      "A child who is under 2 years, under 40 pounds and under 3 feet 4 inches looks to the back of the car.",
+      "A child under 8, or under 4 feet 9 inches, needs a car seat or a booster in the rear seat.",
+      "Sit at least 10 inches from the air bag. Never leave a child alone who is six or younger.",
+      "Your tires need at least 1/32 of an inch of tread. The brake pedal must stop at least one inch above the floor.",
+      "People must hear your horn from 200 feet away."
+     ],
+     "terms": [
+      [
+       "Permit",
+       "a paper that lets you practice driving"
+      ],
+      [
+       "Tread",
+       "the pattern of lines in a tire"
+      ],
+      [
+       "Minor",
+       "a person under 18"
+      ]
+     ],
+     "picture": "Think of the signs at a roller coaster. You must be this tall and this old, and nobody makes an exception.",
+     "example": {
+      "say": "Check a car before the drive test.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Part",
+        "At least"
+       ],
+       "rows": [
+        [
+         "Tread of the tires",
+         "1/32 inch"
+        ],
+        [
+         "Room under the brake pedal",
+         "1 inch"
+        ],
+        [
+         "Horn",
+         "Heard from 200 feet"
+        ]
+       ]
+      },
+      "after": "One small number, one bigger number and one very big number."
+     },
+     "mistake": {
+      "wrong": "My brother is 20, so he can practice with me. I am 16.",
+      "right": "You are under 18, so the person next to you must be at least 25."
+     },
+     "turn": {
+      "q": "Lucy turned 15 last week. She wants a permit. How long must she still wait?",
+      "options": [
+       {
+        "t": "About one year, until she is 16.",
+        "why": "It is earlier. She can get it with 15 and a half."
+       },
+       {
+        "t": "Not at all, because she is 15 now.",
+        "why": "15 is not enough. The half year counts."
+       },
+       {
+        "t": "About six months, until 15 and a half.",
+        "why": "Right. 15 and a half is the youngest age for a permit."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "15 and a half, 18, 25. Then 2, 8, and 6."
     }
    ],
    "quiz": [
     {
-     "q": "How far before a turn should you signal?",
-     "options": [
-      "At least 100 feet",
-      "At least 25 feet",
-      "At least 300 feet",
-      "At least 1,000 feet"
-     ],
-     "answer": 0,
-     "why": "Signal at least 100 feet before you turn.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "What is the farthest you may drive in a center left turn lane?",
+     "q": "What is the longest that you may drive in a center left turn lane?",
      "options": [
       "100 feet",
       "200 feet",
@@ -7575,82 +8086,262 @@
       "500 feet"
      ],
      "answer": 1,
-     "why": "You may only drive for 200 feet in the center left turn lane.",
+     "why": "You may drive in it for only 200 feet, and only to get ready for a left turn or a U-turn.",
      "ref": "Numbers cheat sheet (all sections)"
     },
     {
-     "q": "What is the speed limit within 500 feet of a school when children are outside, unless otherwise posted?",
+     "q": "You drive behind a row of garages in an alley. There is no sign. What is the most?",
      "options": [
-      "10 mph",
-      "35 mph",
-      "25 mph",
-      "55 mph"
-     ],
-     "answer": 2,
-     "why": "The speed limit is 25 mph within 500 feet of a school while children are outside or crossing.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "What following distance does the three-second rule give you?",
-     "options": [
-      "Three seconds behind the vehicle ahead",
-      "One second",
-      "Six seconds",
-      "Ten seconds"
-     ],
-     "answer": 0,
-     "why": "Use the three-second rule to ensure a safe following distance.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "You are under 21. Which BAC is the legal limit that makes driving illegal?",
-     "options": [
-      "0.04% or higher",
-      "0.01% or higher",
-      "0.08% or higher",
-      "0.10% or higher"
-     ],
-     "answer": 1,
-     "why": "Under 21: 0.01% or higher.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "What must your insurance cover at minimum for property damage?",
-     "options": [
-      "$5,000",
-      "$30,000",
-      "$60,000",
-      "$15,000"
-     ],
-     "answer": 3,
-     "why": "Insurance must cover at least $15,000 for property damage.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "How far from a fire hydrant must you park?",
-     "options": [
-      "No closer than 10 feet",
-      "No closer than 20 feet",
-      "No closer than 15 feet",
-      "No closer than 3 feet"
-     ],
-     "answer": 2,
-     "why": "Never park within 15 feet of a fire hydrant or fire station driveway.",
-     "ref": "Numbers cheat sheet (all sections)"
-    },
-    {
-     "q": "In an alley the speed limit is what?",
-     "options": [
+      "5 mph",
       "10 mph",
       "25 mph",
-      "35 mph",
       "15 mph"
      ],
      "answer": 3,
-     "why": "The speed limit in an alley is 15 mph.",
+     "why": "In an alley it is 15.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "A school has recess, and children are on the sidewalk. You are 300 feet away, and no sign shows another number. What is the most?",
+     "options": [
+      "25 mph",
+      "15 mph",
+      "35 mph",
+      "40 mph"
+     ],
+     "answer": 0,
+     "why": "Within 500 feet of a school with children outside, it is 25.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "Which BAC is the lowest that is against the law at 18?",
+     "options": [
+      "0.08%",
+      "0.05%",
+      "0.01%",
+      "0.04%"
+     ],
+     "answer": 2,
+     "why": "Under 21, it is 0.01% or higher.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "Your car breaks a shop window. How much must your insurance be able to pay for this, at least?",
+     "options": [
+      "$5,000",
+      "$15,000",
+      "$30,000",
+      "$60,000"
+     ],
+     "answer": 1,
+     "why": "For things it is at least $15,000.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "You have parked along the street. How far from the curb may your wheels be?",
+     "options": [
+      "Up to 6 inches",
+      "Up to 12 inches",
+      "Up to 36 inches",
+      "Up to 18 inches"
+     ],
+     "answer": 3,
+     "why": "Your wheels must be within 18 inches of the curb.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "It is night, and your high beams are on. Now a truck comes toward you. When must you turn them down, at the latest?",
+     "options": [
+      "500 feet before you meet",
+      "300 feet before you meet",
+      "200 feet before you meet",
+      "100 feet before you meet"
+     ],
+     "answer": 0,
+     "why": "Toward you is 500 feet. When you follow a car, it is 300 feet.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "Two people were hurt in a crash. How soon must the police know about it?",
+     "options": [
+      "Within 10 days",
+      "Within 5 days",
+      "Within 24 hours",
+      "Within 48 hours"
+     ],
+     "answer": 2,
+     "why": "The police need a report within 24 hours. DMV has 10 days.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "How many points in 12 months can cost you your license?",
+     "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "answer": 0,
+     "why": "4 points in 12 months, 6 in 24 months or 8 in 36 months.",
+     "ref": "Numbers cheat sheet (all sections)"
+    },
+    {
+     "q": "A 16-year-old fails the written test on a Monday. When can they try again?",
+     "options": [
+      "On the next day",
+      "14 days later",
+      "7 days later",
+      "30 days later"
+     ],
+     "answer": 2,
+     "why": "Under 18, you wait 7 days after the written test. 14 days is for the drive test.",
      "ref": "Numbers cheat sheet (all sections)"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-10.webp",
+    "alt": "A person measures the street with a tape between a yellow fire hydrant and a parked teal car in the snow",
+    "text": "Numbers are easy when you can see them. Think of a real car, a real street and a real hydrant."
+   },
+   "scenario": {
+    "title": "Aunt Lena's practice course",
+    "setup": [
+     "Your aunt Lena teaches people how to drive. Today is her big winter day. At noon, five students come to an empty parking lot, and they want to practice everything.",
+     "You help her. You have a long tape measure, 40 orange cones and a warm hat. Lena has hot chocolate and a list."
+    ],
+    "needs": "What Lena needs",
+    "picture": {
+     "src": "img/pic/permit-10-story.webp",
+     "alt": "On a cleared lot between snow piles, orange cones make a small street with a corner. A teal car waits, and two people stand next to it with a paper."
+    },
+    "steps": [
+     {
+      "happened": "You build a street with a corner out of cones. Lena gives you a small sign that says SIGNAL HERE.",
+      "see": [
+       "The street is 250 feet long.",
+       "The students drive slowly to the corner.",
+       "The tape measure starts at the corner."
+      ],
+      "need": "The sign must stand at the last place where it is still early enough.",
+      "ask": "Where do you put it?",
+      "options": [
+       {
+        "t": "50 feet before the corner.",
+        "why": "This is too late. A driver behind needs more time."
+       },
+       {
+        "t": "100 feet before the corner.",
+        "why": "At least 100 feet before a turn, so 100 is the last good place."
+       },
+       {
+        "t": "200 feet before the corner.",
+        "why": "This is early enough, but it is not the last good place."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Next to the street, you put a red bucket. It is the fire hydrant. Lena wants a parking place as close to it as the law allows.",
+      "see": [
+       "A second bucket is a crosswalk, far away.",
+       "You have white chalk for the lines."
+      ],
+      "need": "The place must be legal, but not farther away than it has to be.",
+      "ask": "How far from the bucket does the place begin?",
+      "options": [
+       {
+        "t": "3 feet, so that one person fits through.",
+        "why": "3 feet is for a wheelchair ramp. Firefighters need more room."
+       },
+       {
+        "t": "20 feet, so that a fire truck has room.",
+        "why": "This is legal, but 20 is for a crosswalk. At a hydrant you may be closer."
+       },
+       {
+        "t": "15 feet, about as long as one car.",
+        "why": "At least 15 feet from a hydrant is the law."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "The first students drive in a row. A student named Theo passes a cone two seconds after the car ahead. Lena asks you to fix that.",
+      "see": [
+       "Both cars drive at the same speed.",
+       "The ground is dry.",
+       "Theo thinks that he is far enough away."
+      ],
+      "need": "Theo must have enough space to stop.",
+      "ask": "What do you tell Theo?",
+      "options": [
+       {
+        "t": "You need one more second behind that car.",
+        "why": "Three seconds is the rule, and he has only two."
+       },
+       {
+        "t": "You need eight more seconds behind that car.",
+        "why": "10 seconds is how far ahead you look. The space is three seconds."
+       },
+       {
+        "t": "You need no more, two seconds is enough.",
+        "why": "Two is too close. The rule is three seconds."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Lena has three old cars for the students. You check them before the drive test on Monday.",
+      "see": [
+       "Red car: the brake pedal stops two inches above the floor.",
+       "Blue car: you hear the horn only up to 150 feet.",
+       "Gray car: the tires have 3/32 of an inch of tread."
+      ],
+      "need": "One car would fail the check.",
+      "ask": "Which car needs a repair?",
+      "options": [
+       {
+        "t": "The red car, because of its brake pedal.",
+        "why": "It needs at least one inch, and it has two."
+       },
+       {
+        "t": "The gray car, because of its old tires.",
+        "why": "It needs at least 1/32 of an inch, and it has 3/32."
+       },
+       {
+        "t": "The blue car, because of its quiet horn.",
+        "why": "People must hear the horn from 200 feet."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "At four, everybody goes home. Theo is 17 and has a permit. He wants to drive home, and somebody must sit next to him.",
+      "see": [
+       "His sister is 22 and has a license.",
+       "His neighbor is 19 and has a license.",
+       "Lena is 47 and has a license."
+      ],
+      "need": "Theo must drive home in the legal way.",
+      "ask": "Who can sit next to Theo?",
+      "options": [
+       {
+        "t": "Lena, because she is 47, over 25.",
+        "why": "Theo is under 18, so the person must be at least 25."
+       },
+       {
+        "t": "His sister, because she is over 21.",
+        "why": "21 is for alcohol in a car. Theo needs a person of 25 or older."
+       },
+       {
+        "t": "Any of them, because all are over 18.",
+        "why": "18 is enough only for a student who is an adult. Theo is 17."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "Theo drives home with Lena, and he keeps three seconds all the way. You collect 40 cones. One of them has a tire track on it. Lena writes the name of the student on it, and she puts it on a shelf with the others."
+   }
   }
  ],
  "pool": [

@@ -1,0 +1,272 @@
+[
+ [
+  "Signal 100",
+  "turn",
+  "Before a turn, signal for at least 100 feet."
+ ],
+ [
+  "Mountain horn 200",
+  "turn",
+  "On a narrow mountain road where you can't see 200 feet ahead, use your horn."
+ ],
+ [
+  "Center lane 200",
+  "turn",
+  "In a center left turn lane, you may drive for only 200 feet."
+ ],
+ [
+  "Bike lane 200",
+  "turn",
+  "You may enter a bike lane 200 feet before your turn."
+ ],
+ [
+  "U-turn home 200",
+  "turn",
+  "Then no car may be closer than 200 feet."
+ ],
+ [
+  "U-turn sight 200",
+  "turn",
+  "Never do it if you can't see 200 feet to both sides."
+ ],
+ [
+  "Exit 5 s, 400",
+  "turn",
+  "Signal for five seconds before. That is about 400 feet."
+ ],
+ [
+  "Merge city",
+  "space",
+  "That is about 150 feet."
+ ],
+ [
+  "Merge highway",
+  "space",
+  "On a highway you need a full block. That is about 300 feet."
+ ],
+ [
+  "No passing 100",
+  "space",
+  "Do not pass another car within 100 feet of an intersection, a bridge, a tunnel or a railroad crossing."
+ ],
+ [
+  "One-third mile",
+  "space",
+  "at least one-third of a mile away"
+ ],
+ [
+  "Emergency 300",
+  "space",
+  "Stay 300 feet behind a fire truck, a police car or an ambulance with a siren or flashing lights."
+ ],
+ [
+  "Stopping",
+  "space",
+  "a car needs about 300 feet to stop. A large truck can need up to 400."
+ ],
+ [
+  "Headlight times",
+  "light",
+  "Turn on your headlights 30 minutes after the sun goes down. Leave them on until 30 minutes before it comes up."
+ ],
+ [
+  "1,000",
+  "light",
+  "when you can't see 1,000 feet ahead"
+ ],
+ [
+  "500",
+  "light",
+  "Turn down your high beams 500 feet before it."
+ ],
+ [
+  "300",
+  "light",
+  "Turn them down when you are 300 feet behind it."
+ ],
+ [
+  "100, 30",
+  "light",
+  "Then more than 30 miles per hour is not safe."
+ ],
+ [
+  "Hydrant",
+  "park",
+  "Park at least 15 feet away from a fire hydrant."
+ ],
+ [
+  "Crosswalk",
+  "park",
+  "Stay 20 feet away from a crosswalk."
+ ],
+ [
+  "Curb extension",
+  "park",
+  "15 feet is enough"
+ ],
+ [
+  "Ramp",
+  "park",
+  "Stay 3 feet away from a sidewalk ramp"
+ ],
+ [
+  "18 inches",
+  "park",
+  "your wheels must be within 18 inches of it"
+ ],
+ [
+  "Space",
+  "park",
+  "a space that is 3 feet longer than your car"
+ ],
+ [
+  "Tracks",
+  "park",
+  "Stop at least 15 feet before the first track."
+ ],
+ [
+  "25",
+  "speed",
+  "25 is for streets with shops and streets where people live. It also counts within 500 feet of a school when children are outside."
+ ],
+ [
+  "15",
+  "speed",
+  "15 is for alleys and for intersections where you can't see to the sides. Some school zones have 15 too."
+ ],
+ [
+  "15 tracks",
+  "speed",
+  "within 100 feet of a railroad crossing where you can't see the tracks for 400 feet"
+ ],
+ [
+  "65, 55",
+  "speed",
+  "65 is the most on most highways. On a road with one lane each way, and when you tow something, it is 55."
+ ],
+ [
+  "10",
+  "speed",
+  "10 is for passing a stopped bus or streetcar at a safety zone."
+ ],
+ [
+  "Slippery",
+  "speed",
+  "On a wet road, go 5 to 10 slower. On packed snow, go half as fast. On ice, go no more than 5."
+ ],
+ [
+  "10 and 3 seconds",
+  "time",
+  "Look 10 seconds ahead, and stay 3 seconds behind the car in front. Behind a motorcycle it is 3 seconds too."
+ ],
+ [
+  "Tries",
+  "time",
+  "You have three tries for the written test. If you are under 18, wait 7 days after a written test and 14 days after a drive test."
+ ],
+ [
+  "Address",
+  "time",
+  "Tell DMV within 10 days."
+ ],
+ [
+  "Crash",
+  "time",
+  "After a crash, DMV has the same 10 days."
+ ],
+ [
+  "Police",
+  "time",
+  "The police need to know within 24 hours if somebody was hurt or killed."
+ ],
+ [
+  "Points",
+  "time",
+  "4 points in 12 months, 6 in 24 months or 8 in 36 months"
+ ],
+ [
+  "Record",
+  "time",
+  "Your record keeps things for 36 months or longer. A DUI stays there for 10 years."
+ ],
+ [
+  "0.08",
+  "money",
+  "Over 21, a BAC of 0.08% or higher"
+ ],
+ [
+  "0.01",
+  "money",
+  "Under 21, or on DUI probation, it is 0.01% or higher."
+ ],
+ [
+  "0.04",
+  "money",
+  "it is 0.04% or higher"
+ ],
+ [
+  "PAS",
+  "money",
+  "If it shows 0.05% or more for a driver under 21"
+ ],
+ [
+  "Insurance",
+  "money",
+  "at least $30,000 for one hurt person, $60,000 for more people and $15,000 for things"
+ ],
+ [
+  "Work zone",
+  "money",
+  "A fine in a work zone can be $1,000 or more."
+ ],
+ [
+  "School bus",
+  "money",
+  "can cost up to $1,000"
+ ],
+ [
+  "Worker",
+  "money",
+  "up to $2,000"
+ ],
+ [
+  "Report",
+  "money",
+  "if the damage is more than $1,000 or if somebody is hurt"
+ ],
+ [
+  "15 and a half",
+  "age",
+  "when you are 15 and a half years old"
+ ],
+ [
+  "18 and 25",
+  "age",
+  "This person must be at least 18. If you are under 18 yourself, the person must be at least 25."
+ ],
+ [
+  "Rear-facing",
+  "age",
+  "under 2 years, under 40 pounds and under 3 feet 4 inches"
+ ],
+ [
+  "Restraint",
+  "age",
+  "A child under 8, or under 4 feet 9 inches"
+ ],
+ [
+  "Air bag, six",
+  "age",
+  "Sit at least 10 inches from the air bag. Never leave a child alone who is six or younger."
+ ],
+ [
+  "Tread, pedal",
+  "age",
+  "at least 1/32 of an inch of tread. The brake pedal must stop at least one inch above the floor."
+ ],
+ [
+  "Horn",
+  "age",
+  "People must hear your horn from 200 feet away."
+ ]
+]
