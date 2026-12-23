@@ -162,6 +162,7 @@ function explain(err) {
   const last = String(err).trim().split("\n").pop(), q = (last.match(/'([^']*)'/) || [])[1], ln = [...String(err).matchAll(/line (\d+)/g)].map(m => m[1]).pop();
   const at = ln ? ` Look at line ${ln}.` : "";
   if (/^AssertionError/.test(last)) return last.replace(/^AssertionError:?\s*/, "") || "One check did not match yet.";
+  if (/EndlessLoop/.test(last)) return "This loop never stops, so the page stopped it for you. Something inside the loop has to change until the while line is no longer True." + at;
   if (/^NameError/.test(last)) return `Python does not know the name ${q || "you used"}. Check the spelling, make it before you use it, or put quotes around it if it is text.` + at;
   if (/^IndentationError|^TabError/.test(last)) return "The spaces at the start of a line are off. Lines that belong together start at the same place." + at;
   if (/^SyntaxError/.test(last)) return "Python could not read this line. Usual causes: a missing quote, a missing ) or a missing colon." + at;
@@ -184,7 +185,7 @@ async function runInto(out, src, tests, stdin) {
   if (printed) nodes.push(el("div", { class: "prt" }, el("span", {}, "Printed"), el("pre", { class: "out" }, printed)));
   if (err) {
     nodes.push(el("div", { class: "msg bad", role: "status" }, explain(err)));
-    if (!check) nodes.push(el("details", { class: "raw" }, el("summary", {}, "See Python's own error"), el("pre", { class: "err" }, err.trim().split("\n").slice(-6).join("\n"))));
+    if (!check) nodes.push(el("details", { class: "raw" }, el("summary", {}, /EndlessLoop/.test(err) ? "Where it was running" : "See Python's own error"), el("pre", { class: "err" }, err.trim().split("\n").slice(-6).join("\n"))));
   } else if (!printed && !tests) nodes.push(el("div", { class: "msg info" }, "It ran, but nothing was printed. Use print(...) to see something."));
   out.replaceChildren(...nodes);
   return { ok: r[2] === true && !err, printed, err };

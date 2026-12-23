@@ -57,6 +57,9 @@ function run(o) {
   if (s.scen) body.append(was);
   body.append(intro, again, pic ? pic.fig : "", area);
   const dots = () => el("ol", { class: "sdots", "aria-label": "Your decisions" }, S.map((x, i) => el("li", { class: got[i] == null ? (i === k ? "on" : "") : got[i] ? "yes" : "no", "aria-label": `Decision ${i + 1}` + (got[i] == null ? "" : got[i] ? ", best choice" : ", not the best choice") }, got[i] ? UI.icon("check") : String(i + 1))));
+  // Python stories: a step can show a program and what it printed, and the choices can be code
+  const prog = st => st.code ? el("div", { class: "scode" }, UI.codeView(st.code), st.output ? el("div", { class: "prt" }, el("span", {}, "Prints"), el("pre", { class: "out" }, st.output)) : null, st.error ? el("div", { class: "prt" }, el("span", {}, "Then stops"), el("pre", { class: "err" }, st.error)) : null) : null;
+  const said = (st, op) => st.codeopts ? UI.codeView(op.t) : op.t;
   const row = (h, t) => t ? el("div", {}, el("dt", {}, h), el("dd", {}, Array.isArray(t) ? el("ul", {}, t.map(x => el("li", {}, x))) : t)) : null;
   function draw(jump) {
     if (k >= n) return finish();
@@ -69,7 +72,8 @@ function run(o) {
       head.replaceChildren(dots());
       fb.replaceChildren(el("div", { class: "after" }, y ? el("p", {}, el("b", {}, "Best choice. "), op.why) : [el("p", {}, el("b", {}, "Why yours does not work. "), op.why), el("p", {}, el("b", {}, "Why the green one works best. "), best.why)]),
         UI.btn(k + 1 < n ? "Next decision" : "See how the story ends", () => { k++; draw(true); }, "", "next"));
-    } }, op.t));
+    } }, said(st, op)));
+    if (st.codeopts) bs.forEach(b => b.classList.add("copt"));
     const head = el("div", {}, dots()), h = el("h3", { tabindex: "-1" }, st.ask);
     const card = el("section", { class: "card dec" }, head, el("p", { class: "nth" }, `Decision ${k + 1} of ${n}`), st.plain ? el("p", {}, st.plain) : el("dl", { class: "sfacts" }, row("What happened", st.happened), row("What you can see", st.see), row(sc.needs || "What you need", st.need)), h, el("div", { class: "opts" }, UI.mixed(bs, st.ask + (st.plain || st.happened))), fb);
     area.replaceChildren(card);
@@ -79,7 +83,7 @@ function run(o) {
     was.remove();   // the old score would sit next to the new one
     const best = got.filter(Boolean).length; s.scen = true; UI.mergeScore(s, { scenBest: best, scenBestOf: n }, "scenBest", 3); save();
     area.replaceChildren(el("section", { class: "card dec" }, dots(), el("div", { class: "msg ok" }, `Story finished. You made the best choice ${best} of ${n} times.`), sc.end ? el("p", {}, sc.end) : null,
-      el("h3", { tabindex: "-1" }, "The best choice each time"), el("ol", { class: "srecap" }, S.map(x => el("li", {}, el("span", {}, x.ask + " "), el("b", {}, x.options[x.answer].t)))),
+      el("h3", { tabindex: "-1" }, "The best choice each time"), el("ol", { class: "srecap" }, S.map(x => el("li", {}, el("span", {}, x.ask + " "), x.codeopts ? said(x, x.options[x.answer]) : el("b", {}, x.options[x.answer].t)))),
       el("div", { class: "gobar" }, UI.btn(o.next[0], o.next[1], "", "next"), UI.btn("Play it again", () => { k = 0; got.length = 0; draw(true); }, "alt", "undo"))));
     area.querySelector("h3").focus({ preventScroll: true }); area.scrollIntoView({ behavior: UI.reduce() ? "auto" : "smooth", block: "nearest" });
   }

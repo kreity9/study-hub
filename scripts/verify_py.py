@@ -1,7 +1,7 @@
 """Run everything on the Python pages in real Python and report anything that is not true.
 Usage: python3 scripts/verify_py.py"""
-import json, os, re, subprocess, sys, tempfile
-PY = "/usr/local/bin/python3"
+import json, os, sys
+import pychecks, pyrun
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, "..", "src")
 C = json.load(open(os.path.join(SRC, "py.content.json"), encoding="utf-8"))
 A = json.load(open(os.path.join(SRC, "py.activities.json"), encoding="utf-8"))
@@ -11,31 +11,12 @@ bad, count = [], {"programs": 0, "checks": 0, "questions": 0}
 
 def run(code, stdin=""):
     count["programs"] += 1
-    with tempfile.TemporaryDirectory() as d:
-        open(os.path.join(d, "program.py"), "w").write(code)
-        p = subprocess.run([PY, "-I", "program.py"], cwd=d, input=stdin, capture_output=True, text=True, timeout=30)
-    return p.stdout.rstrip("\n"), p.stderr.strip()
+    return pyrun.run(code, stdin)
 
 
 def graded(code, tests, stdin=""):
-    """Same rules as the page: run the code, then the checks with __out__ and __src__."""
     count["checks"] += 1
-    boot = f"""
-import builtins, io, contextlib
-src, tests, lines = {code!r}, {tests!r}, {stdin.split(chr(10)) if stdin else []!r}
-buf = io.StringIO()
-def fake(p=""):
-    print(p, end="")
-    if lines: return lines.pop(0)
-    raise EOFError("EOF when reading a line")
-builtins.input = fake
-ns = {{"__name__": "__main__"}}
-with contextlib.redirect_stdout(buf): exec(src, ns)
-ns["__out__"], ns["__src__"] = buf.getvalue(), src
-exec(tests, ns)
-"""
-    out, err = run(boot)
-    return (not err and "PASS" in out), (err.split("\n")[-1] if err else out)
+    return pyrun.graded(code, tests, stdin)
 
 
 def say(tag, what): bad.append(f"{tag}: {what}")
@@ -87,7 +68,7 @@ for m in C["modules"]:
     if new or ROLL:
         if set(a) != {"match", "predict", "fix"}: say(t, f"activities are {list(a)}")
         for x in a.get("predict", {}).get("items", []):
-            o, e = run(x["code"])
+            o, e = run(x["code"], x.get("stdin", ""))
             if e or o != x["output"]: say(t, f"predict prints {o!r}, page says {x['output']!r}")
         for x in a.get("fix", {}).get("items", []):
             ok, why = graded(x["solution"], x["tests"], x.get("stdin", ""))
@@ -99,5 +80,7 @@ for m in C["modules"]:
     if not ok: say(t, f"exercise ANSWER fails: {why}")
     ok, why = graded(x["starter"], x["tests"], x.get("stdin", ""))
     if ok: say(t, "exercise passes before doing anything")
+    if new or ROLL:
+        for z in pychecks.module(m, a, HERE, ROLL): say(t, z)
 print(count, "new-style modules:", [m["id"] for m in C["modules"] if m["lesson"][0].get("examples")])
 print("\n".join("PROBLEM  " + b for b in bad) or "ALL PYTHON CONTENT IS TRUE"); sys.exit(bool(bad))

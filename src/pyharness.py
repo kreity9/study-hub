@@ -120,16 +120,85 @@ def _fmt():
         return traceback.format_exc()
 
 
+_MAX_TURNS = 20000   # a while loop in this course never needs this many turns
+
+
+class EndlessLoop(BaseException):
+    pass
+
+
+def _colon(line, i):
+    # where the colon that ends "while ..." is. Skips quotes and brackets. -1 if it is not on this line.
+    deep, quote = 0, ""
+    while i < len(line):
+        c = line[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = ""
+        elif c in "'\"":
+            quote = c
+        elif c == "#":
+            return -1
+        elif c in "([{":
+            deep += 1
+        elif c in ")]}":
+            deep -= 1
+        elif c == ":" and not deep and line[i + 1:i + 2] != "=":
+            return i
+        i += 1
+    return -1
+
+
+def _guard(src):
+    # Puts a counter in every while loop, on the same line, so a loop that never ends is stopped instead of freezing the page.
+    lines, swaps = src.split("\n"), []
+    for n, line in enumerate(lines):
+        body = line.lstrip()
+        if not body.startswith("while") or body[5:6] not in (" ", "("):
+            continue
+        at = len(line) - len(body) + 5
+        end = _colon(line, at)
+        if end < 0:
+            continue
+        lines[n] = line[:at] + " __turn__() and (" + line[at:end].strip() + ")" + line[end:]
+        swaps.append((lines[n].strip(), line.strip()))
+    return "\n".join(lines), swaps
+
+
 def _run(user_src, tests, stdin_text):
     out = []
     lines = stdin_text.split("\n") if stdin_text else []
+    turns = [0]
 
     def _input(prompt=""):
-        if prompt:
-            out.append(str(prompt))
+        out.append(str(prompt))
         if lines:
-            return lines.pop(0)
+            answer = lines.pop(0)
+            out.append(answer + "\n")   # a real terminal shows what you type
+            return answer
         raise EOFError("EOF when reading a line")
+
+    def _turn():
+        turns[0] += 1
+        if turns[0] > _MAX_TURNS:
+            raise EndlessLoop("this loop never stops")
+        return True
+
+    guarded, swaps = _guard(user_src)
+
+    def _again(typed=()):   # tests use this to run the whole program again with other answers
+        keep_out, keep_lines = out[:], lines[:]
+        del out[:]
+        lines[:] = [str(t) for t in typed]
+        turns[0] = 0
+        try:
+            exec(guarded, {"__name__": "__main__", "__turn__": _turn})
+            return "".join(out).rstrip("\n")
+        finally:
+            out[:] = keep_out
+            lines[:] = keep_lines
 
     saved = (sys.stdout, sys.stderr, builtins.input, builtins.open, os.path.exists, os.path.isfile, os.remove)
     _files.clear()
@@ -143,15 +212,19 @@ def _run(user_src, tests, stdin_text):
     passed = False
     user_out = ""
     try:
-        ns = {"__name__": "__main__"}
+        ns = {"__name__": "__main__", "__turn__": _turn}
         try:
-            exec(user_src, ns)
+            exec(guarded, ns)
         except BaseException:
             err = _fmt()
+            for new, old in swaps:
+                err = err.replace(new, old)
         user_out = "".join(out)
+        if "EndlessLoop" in err and user_out.count("\n") > 12:
+            user_out = "\n".join(user_out.split("\n")[:12]) + "\n... and on, and on"
         if not err:
             del out[:]
-            ns["__out__"], ns["__src__"] = user_out, user_src   # what it printed, and the code itself
+            ns["__out__"], ns["__src__"], ns["__run__"] = user_out.rstrip("\n"), user_src, _again   # what it printed, the code itself, and a way to run it again
             try:
                 exec(tests, ns)
             except BaseException:

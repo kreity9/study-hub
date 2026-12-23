@@ -274,6 +274,7 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .rail ul.rgoals{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:6px;margin-top:10px}
 .rail ol.rtry{list-style:decimal;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:8px}
 .sd-llm .side.l::before{background-image:url(img/side-llm-left-day.webp)}.sd-llm .side.r::before{background-image:url(img/side-llm-right-day.webp)}
+.sd-py .side.l::before{background-image:url(img/side-py-left-day.webp)}.sd-py .side.r::before{background-image:url(img/side-py-right-day.webp)}
 .sd-permit .side.l::before{background-image:url(img/side-permit-left-day.webp)}.sd-permit .side.r::before{background-image:url(img/side-permit-right-day.webp)}
 .sd-azure .side.l::before{background-image:url(img/side-azure-left-day.webp)}.sd-azure .side.r::before{background-image:url(img/side-azure-right-day.webp)}
 }
@@ -308,6 +309,12 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .opts .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
 .srecap{display:grid;gap:10px;padding-left:22px;margin:0 0 16px}
 @media (max-width:699px){.sfacts>div{grid-template-columns:1fr;gap:2px}.spic{margin-left:-6px;margin-right:-6px}.sdots li{width:30px;height:30px}}
+@media (min-width:1300px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .sd-py .side.l::before{background-image:url(img/side-py-left-night.webp)}:root:not([data-theme=light]) .sd-py .side.r::before{background-image:url(img/side-py-right-night.webp)}}
+@media (min-width:1300px){:root[data-theme=dark] .sd-py .side.l::before{background-image:url(img/side-py-left-night.webp)}:root[data-theme=dark] .sd-py .side.r::before{background-image:url(img/side-py-right-night.webp)}.page .jump{display:none}}
+/* code inside stories */
+.scode{margin:4px 0 18px}.scode .prt .err{margin:0}
+.opt.copt pre{margin:0;background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.sum pre.code,.rwords.code code{white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -798,6 +805,7 @@ function explain(err) {
   const last = String(err).trim().split("\n").pop(), q = (last.match(/'([^']*)'/) || [])[1], ln = [...String(err).matchAll(/line (\d+)/g)].map(m => m[1]).pop();
   const at = ln ? ` Look at line ${ln}.` : "";
   if (/^AssertionError/.test(last)) return last.replace(/^AssertionError:?\s*/, "") || "One check did not match yet.";
+  if (/EndlessLoop/.test(last)) return "This loop never stops, so the page stopped it for you. Something inside the loop has to change until the while line is no longer True." + at;
   if (/^NameError/.test(last)) return `Python does not know the name ${q || "you used"}. Check the spelling, make it before you use it, or put quotes around it if it is text.` + at;
   if (/^IndentationError|^TabError/.test(last)) return "The spaces at the start of a line are off. Lines that belong together start at the same place." + at;
   if (/^SyntaxError/.test(last)) return "Python could not read this line. Usual causes: a missing quote, a missing ) or a missing colon." + at;
@@ -820,7 +828,7 @@ async function runInto(out, src, tests, stdin) {
   if (printed) nodes.push(el("div", { class: "prt" }, el("span", {}, "Printed"), el("pre", { class: "out" }, printed)));
   if (err) {
     nodes.push(el("div", { class: "msg bad", role: "status" }, explain(err)));
-    if (!check) nodes.push(el("details", { class: "raw" }, el("summary", {}, "See Python's own error"), el("pre", { class: "err" }, err.trim().split("\n").slice(-6).join("\n"))));
+    if (!check) nodes.push(el("details", { class: "raw" }, el("summary", {}, /EndlessLoop/.test(err) ? "Where it was running" : "See Python's own error"), el("pre", { class: "err" }, err.trim().split("\n").slice(-6).join("\n"))));
   } else if (!printed && !tests) nodes.push(el("div", { class: "msg info" }, "It ran, but nothing was printed. Use print(...) to see something."));
   out.replaceChildren(...nodes);
   return { ok: r[2] === true && !err, printed, err };
@@ -1249,6 +1257,9 @@ function run(o) {
   if (s.scen) body.append(was);
   body.append(intro, again, pic ? pic.fig : "", area);
   const dots = () => el("ol", { class: "sdots", "aria-label": "Your decisions" }, S.map((x, i) => el("li", { class: got[i] == null ? (i === k ? "on" : "") : got[i] ? "yes" : "no", "aria-label": `Decision ${i + 1}` + (got[i] == null ? "" : got[i] ? ", best choice" : ", not the best choice") }, got[i] ? UI.icon("check") : String(i + 1))));
+  // Python stories: a step can show a program and what it printed, and the choices can be code
+  const prog = st => st.code ? el("div", { class: "scode" }, UI.codeView(st.code), st.output ? el("div", { class: "prt" }, el("span", {}, "Prints"), el("pre", { class: "out" }, st.output)) : null, st.error ? el("div", { class: "prt" }, el("span", {}, "Then stops"), el("pre", { class: "err" }, st.error)) : null) : null;
+  const said = (st, op) => st.codeopts ? UI.codeView(op.t) : op.t;
   const row = (h, t) => t ? el("div", {}, el("dt", {}, h), el("dd", {}, Array.isArray(t) ? el("ul", {}, t.map(x => el("li", {}, x))) : t)) : null;
   function draw(jump) {
     if (k >= n) return finish();
@@ -1261,7 +1272,8 @@ function run(o) {
       head.replaceChildren(dots());
       fb.replaceChildren(el("div", { class: "after" }, y ? el("p", {}, el("b", {}, "Best choice. "), op.why) : [el("p", {}, el("b", {}, "Why yours does not work. "), op.why), el("p", {}, el("b", {}, "Why the green one works best. "), best.why)]),
         UI.btn(k + 1 < n ? "Next decision" : "See how the story ends", () => { k++; draw(true); }, "", "next"));
-    } }, op.t));
+    } }, said(st, op)));
+    if (st.codeopts) bs.forEach(b => b.classList.add("copt"));
     const head = el("div", {}, dots()), h = el("h3", { tabindex: "-1" }, st.ask);
     const card = el("section", { class: "card dec" }, head, el("p", { class: "nth" }, `Decision ${k + 1} of ${n}`), st.plain ? el("p", {}, st.plain) : el("dl", { class: "sfacts" }, row("What happened", st.happened), row("What you can see", st.see), row(sc.needs || "What you need", st.need)), h, el("div", { class: "opts" }, UI.mixed(bs, st.ask + (st.plain || st.happened))), fb);
     area.replaceChildren(card);
@@ -1271,7 +1283,7 @@ function run(o) {
     was.remove();   // the old score would sit next to the new one
     const best = got.filter(Boolean).length; s.scen = true; UI.mergeScore(s, { scenBest: best, scenBestOf: n }, "scenBest", 3); save();
     area.replaceChildren(el("section", { class: "card dec" }, dots(), el("div", { class: "msg ok" }, `Story finished. You made the best choice ${best} of ${n} times.`), sc.end ? el("p", {}, sc.end) : null,
-      el("h3", { tabindex: "-1" }, "The best choice each time"), el("ol", { class: "srecap" }, S.map(x => el("li", {}, el("span", {}, x.ask + " "), el("b", {}, x.options[x.answer].t)))),
+      el("h3", { tabindex: "-1" }, "The best choice each time"), el("ol", { class: "srecap" }, S.map(x => el("li", {}, el("span", {}, x.ask + " "), x.codeopts ? said(x, x.options[x.answer]) : el("b", {}, x.options[x.answer].t)))),
       el("div", { class: "gobar" }, UI.btn(o.next[0], o.next[1], "", "next"), UI.btn("Play it again", () => { k = 0; got.length = 0; draw(true); }, "alt", "undo"))));
     area.querySelector("h3").focus({ preventScroll: true }); area.scrollIntoView({ behavior: UI.reduce() ? "auto" : "smooth", block: "nearest" });
   }
@@ -1550,7 +1562,7 @@ return {
 // feeds input() from the "Program input" box and gives open()/os.path an in-memory file store.
 const PyEngine = (function () {
   const BASE = "https://cdn.jsdelivr.net/npm/brython@3.15.0/";
-  const HARNESS = "import sys, builtins, os, traceback\nfrom browser import window\n\n_files = {}\n\n\nclass _VFile:\n    def __init__(self, name, mode):\n        self.name = name\n        self.mode = mode\n        self.closed = False\n        self._pos = 0\n        if \"w\" in mode:\n            self._buf = \"\"\n            _files[name] = \"\"\n        elif \"a\" in mode:\n            self._buf = _files.get(name, \"\")\n            _files[name] = self._buf\n            self._pos = len(self._buf)\n        else:\n            if name not in _files:\n                raise FileNotFoundError(2, \"No such file or directory\", name)\n            self._buf = _files[name]\n\n    def read(self, n=-1):\n        if n is None or n < 0:\n            out = self._buf[self._pos:]\n        else:\n            out = self._buf[self._pos:self._pos + n]\n        self._pos += len(out)\n        return out\n\n    def readline(self):\n        i = self._buf.find(\"\\n\", self._pos)\n        end = len(self._buf) if i < 0 else i + 1\n        out = self._buf[self._pos:end]\n        self._pos = end\n        return out\n\n    def readlines(self):\n        lines = []\n        while True:\n            line = self.readline()\n            if not line:\n                return lines\n            lines.append(line)\n\n    def __iter__(self):\n        return iter(self.readlines())\n\n    def write(self, s):\n        if not isinstance(s, str):\n            raise TypeError(\"write() argument must be str, not \" + type(s).__name__)\n        if \"r\" in self.mode and \"+\" not in self.mode:\n            raise OSError(\"not writable\")\n        self._buf = self._buf[:self._pos] + s + self._buf[self._pos + len(s):]\n        self._pos += len(s)\n        _files[self.name] = self._buf\n        return len(s)\n\n    def writelines(self, lines):\n        for line in lines:\n            self.write(line)\n\n    def close(self):\n        self.closed = True\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *args):\n        self.close()\n        return False\n\n\ndef _open(file, mode=\"r\", *args, **kwargs):\n    return _VFile(str(file), mode)\n\n\ndef _exists(path):\n    return str(path) in _files\n\n\ndef _remove(path):\n    path = str(path)\n    if path not in _files:\n        raise FileNotFoundError(2, \"No such file or directory\", path)\n    del _files[path]\n\n\nclass _Out:\n    def __init__(self, parts):\n        self.parts = parts\n\n    def write(self, s):\n        self.parts.append(str(s))\n        return len(str(s))\n\n    def flush(self):\n        pass\n\n\ndef _same_words(text):\n    # Say it the way Python on a computer says it, so the lesson and the screen match.\n    head, sep, tail = text.rpartition(\"TypeError: unsupported operand type(s) for +\")\n    if sep:\n        names = tail.split(\"'\")\n        if len(names) >= 4 and names[1] in (\"str\", \"list\", \"tuple\"):\n            return head + 'TypeError: can only concatenate %s (not \"%s\") to %s\\n' % (names[1], names[3], names[1])\n    return text\n\n\ndef _fmt():\n    et, ev, tb = sys.exc_info()\n    try:\n        frames = [f for f in traceback.extract_tb(tb) if f.filename == \"<string>\"]\n        parts = ([\"Traceback (most recent call last):\\n\"] + traceback.format_list(frames)) if frames else []\n        return _same_words(\"\".join(parts + traceback.format_exception_only(et, ev)))\n    except Exception:\n        return traceback.format_exc()\n\n\ndef _run(user_src, tests, stdin_text):\n    out = []\n    lines = stdin_text.split(\"\\n\") if stdin_text else []\n\n    def _input(prompt=\"\"):\n        if prompt:\n            out.append(str(prompt))\n        if lines:\n            return lines.pop(0)\n        raise EOFError(\"EOF when reading a line\")\n\n    saved = (sys.stdout, sys.stderr, builtins.input, builtins.open, os.path.exists, os.path.isfile, os.remove)\n    _files.clear()\n    sys.stdout = sys.stderr = _Out(out)\n    builtins.input = _input\n    builtins.open = _open\n    os.path.exists = _exists\n    os.path.isfile = _exists\n    os.remove = _remove\n    err = \"\"\n    passed = False\n    user_out = \"\"\n    try:\n        ns = {\"__name__\": \"__main__\"}\n        try:\n            exec(user_src, ns)\n        except BaseException:\n            err = _fmt()\n        user_out = \"\".join(out)\n        if not err:\n            del out[:]\n            ns[\"__out__\"], ns[\"__src__\"] = user_out, user_src   # what it printed, and the code itself\n            try:\n                exec(tests, ns)\n            except BaseException:\n                err = _fmt()\n            passed = (not err) and (\"PASS\" in \"\".join(out))\n    finally:\n        sys.stdout, sys.stderr, builtins.input, builtins.open, os.path.exists, os.path.isfile, os.remove = saved\n    return [user_out.rstrip(\"\\n\"), err, passed]\n\n\nwindow.hubPyRun = _run\n";
+  const HARNESS = "import sys, builtins, os, traceback\nfrom browser import window\n\n_files = {}\n\n\nclass _VFile:\n    def __init__(self, name, mode):\n        self.name = name\n        self.mode = mode\n        self.closed = False\n        self._pos = 0\n        if \"w\" in mode:\n            self._buf = \"\"\n            _files[name] = \"\"\n        elif \"a\" in mode:\n            self._buf = _files.get(name, \"\")\n            _files[name] = self._buf\n            self._pos = len(self._buf)\n        else:\n            if name not in _files:\n                raise FileNotFoundError(2, \"No such file or directory\", name)\n            self._buf = _files[name]\n\n    def read(self, n=-1):\n        if n is None or n < 0:\n            out = self._buf[self._pos:]\n        else:\n            out = self._buf[self._pos:self._pos + n]\n        self._pos += len(out)\n        return out\n\n    def readline(self):\n        i = self._buf.find(\"\\n\", self._pos)\n        end = len(self._buf) if i < 0 else i + 1\n        out = self._buf[self._pos:end]\n        self._pos = end\n        return out\n\n    def readlines(self):\n        lines = []\n        while True:\n            line = self.readline()\n            if not line:\n                return lines\n            lines.append(line)\n\n    def __iter__(self):\n        return iter(self.readlines())\n\n    def write(self, s):\n        if not isinstance(s, str):\n            raise TypeError(\"write() argument must be str, not \" + type(s).__name__)\n        if \"r\" in self.mode and \"+\" not in self.mode:\n            raise OSError(\"not writable\")\n        self._buf = self._buf[:self._pos] + s + self._buf[self._pos + len(s):]\n        self._pos += len(s)\n        _files[self.name] = self._buf\n        return len(s)\n\n    def writelines(self, lines):\n        for line in lines:\n            self.write(line)\n\n    def close(self):\n        self.closed = True\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *args):\n        self.close()\n        return False\n\n\ndef _open(file, mode=\"r\", *args, **kwargs):\n    return _VFile(str(file), mode)\n\n\ndef _exists(path):\n    return str(path) in _files\n\n\ndef _remove(path):\n    path = str(path)\n    if path not in _files:\n        raise FileNotFoundError(2, \"No such file or directory\", path)\n    del _files[path]\n\n\nclass _Out:\n    def __init__(self, parts):\n        self.parts = parts\n\n    def write(self, s):\n        self.parts.append(str(s))\n        return len(str(s))\n\n    def flush(self):\n        pass\n\n\ndef _same_words(text):\n    # Say it the way Python on a computer says it, so the lesson and the screen match.\n    head, sep, tail = text.rpartition(\"TypeError: unsupported operand type(s) for +\")\n    if sep:\n        names = tail.split(\"'\")\n        if len(names) >= 4 and names[1] in (\"str\", \"list\", \"tuple\"):\n            return head + 'TypeError: can only concatenate %s (not \"%s\") to %s\\n' % (names[1], names[3], names[1])\n    return text\n\n\ndef _fmt():\n    et, ev, tb = sys.exc_info()\n    try:\n        frames = [f for f in traceback.extract_tb(tb) if f.filename == \"<string>\"]\n        parts = ([\"Traceback (most recent call last):\\n\"] + traceback.format_list(frames)) if frames else []\n        return _same_words(\"\".join(parts + traceback.format_exception_only(et, ev)))\n    except Exception:\n        return traceback.format_exc()\n\n\n_MAX_TURNS = 20000   # a while loop in this course never needs this many turns\n\n\nclass EndlessLoop(BaseException):\n    pass\n\n\ndef _colon(line, i):\n    # where the colon that ends \"while ...\" is. Skips quotes and brackets. -1 if it is not on this line.\n    deep, quote = 0, \"\"\n    while i < len(line):\n        c = line[i]\n        if quote:\n            if c == \"\\\\\":\n                i += 1\n            elif c == quote:\n                quote = \"\"\n        elif c in \"'\\\"\":\n            quote = c\n        elif c == \"#\":\n            return -1\n        elif c in \"([{\":\n            deep += 1\n        elif c in \")]}\":\n            deep -= 1\n        elif c == \":\" and not deep and line[i + 1:i + 2] != \"=\":\n            return i\n        i += 1\n    return -1\n\n\ndef _guard(src):\n    # Puts a counter in every while loop, on the same line, so a loop that never ends is stopped instead of freezing the page.\n    lines, swaps = src.split(\"\\n\"), []\n    for n, line in enumerate(lines):\n        body = line.lstrip()\n        if not body.startswith(\"while\") or body[5:6] not in (\" \", \"(\"):\n            continue\n        at = len(line) - len(body) + 5\n        end = _colon(line, at)\n        if end < 0:\n            continue\n        lines[n] = line[:at] + \" __turn__() and (\" + line[at:end].strip() + \")\" + line[end:]\n        swaps.append((lines[n].strip(), line.strip()))\n    return \"\\n\".join(lines), swaps\n\n\ndef _run(user_src, tests, stdin_text):\n    out = []\n    lines = stdin_text.split(\"\\n\") if stdin_text else []\n    turns = [0]\n\n    def _input(prompt=\"\"):\n        out.append(str(prompt))\n        if lines:\n            answer = lines.pop(0)\n            out.append(answer + \"\\n\")   # a real terminal shows what you type\n            return answer\n        raise EOFError(\"EOF when reading a line\")\n\n    def _turn():\n        turns[0] += 1\n        if turns[0] > _MAX_TURNS:\n            raise EndlessLoop(\"this loop never stops\")\n        return True\n\n    guarded, swaps = _guard(user_src)\n\n    def _again(typed=()):   # tests use this to run the whole program again with other answers\n        keep_out, keep_lines = out[:], lines[:]\n        del out[:]\n        lines[:] = [str(t) for t in typed]\n        turns[0] = 0\n        try:\n            exec(guarded, {\"__name__\": \"__main__\", \"__turn__\": _turn})\n            return \"\".join(out).rstrip(\"\\n\")\n        finally:\n            out[:] = keep_out\n            lines[:] = keep_lines\n\n    saved = (sys.stdout, sys.stderr, builtins.input, builtins.open, os.path.exists, os.path.isfile, os.remove)\n    _files.clear()\n    sys.stdout = sys.stderr = _Out(out)\n    builtins.input = _input\n    builtins.open = _open\n    os.path.exists = _exists\n    os.path.isfile = _exists\n    os.remove = _remove\n    err = \"\"\n    passed = False\n    user_out = \"\"\n    try:\n        ns = {\"__name__\": \"__main__\", \"__turn__\": _turn}\n        try:\n            exec(guarded, ns)\n        except BaseException:\n            err = _fmt()\n            for new, old in swaps:\n                err = err.replace(new, old)\n        user_out = \"\".join(out)\n        if \"EndlessLoop\" in err and user_out.count(\"\\n\") > 12:\n            user_out = \"\\n\".join(user_out.split(\"\\n\")[:12]) + \"\\n... and on, and on\"\n        if not err:\n            del out[:]\n            ns[\"__out__\"], ns[\"__src__\"], ns[\"__run__\"] = user_out.rstrip(\"\\n\"), user_src, _again   # what it printed, the code itself, and a way to run it again\n            try:\n                exec(tests, ns)\n            except BaseException:\n                err = _fmt()\n            passed = (not err) and (\"PASS\" in \"\".join(out))\n    finally:\n        sys.stdout, sys.stderr, builtins.input, builtins.open, os.path.exists, os.path.isfile, os.remove = saved\n    return [user_out.rstrip(\"\\n\"), err, passed]\n\n\nwindow.hubPyRun = _run\n";
   const diag = [];
   document.addEventListener("securitypolicyviolation", e => diag.push("blocked " + (e.blockedURI || "?") + " (" + e.violatedDirective + ")"));
   let ready = null;
@@ -1589,11 +1601,11 @@ function mergeState(remote) {
   for (const id in remote) {
     const a = state[id], b = remote[id];
     if (!a) { state[id] = b; continue; }
-    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex; a.gh = a.gh || b.gh;
+    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex; a.gh = a.gh || b.gh; a.scen = a.scen || b.scen;
     a.hints = Math.max(a.hints || 0, b.hints || 0);
     if (a.code == null && b.code != null) a.code = b.code;
     if (b.turn) { a.turn = a.turn || {}; for (const k in b.turn) a.turn[k] = a.turn[k] || b.turn[k]; }
-    UI.mergeScore(a, b, "quiz", 4); UI.mergeAct(a, b); UI.mergeSkip(a, b);
+    UI.mergeScore(a, b, "quiz", 4); UI.mergeScore(a, b, "scenBest", 5); UI.mergeAct(a, b); UI.mergeSkip(a, b);
   }
 }
 Store.register("python", mergeState);
@@ -1620,7 +1632,11 @@ function home() {
       el("ul", {}, (COURSE.research.sources || []).map(s => el("li", {}, s.label + ": ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.url)))),
       UI.btn("Erase my Python progress", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("python"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt"))
   });
+  const st = COURSE.modules.map((m, i) => stateOf(m, i)), done = st.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "py", title: "Modules", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("py-st-" + m.id).closest("li"), done: () => st[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("In module " + m.id, pic(m), el("ul", { class: "rgoals" }, m.goals.map(g => el("li", {}, g)))), Lesson.card("Your progress", Lesson.meter(done, N, "modules finished"))]; } });
 }
+const pic = m => m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null;
 
 // ---------- Module ----------
 function openMod(i, t) {
@@ -1628,12 +1644,29 @@ function openMod(i, t) {
   Hub.nav("py-module-" + m.id, tab);
   app.replaceChildren(UI.modHead({
     kind: "py", word: "Module", m, sub: `Module ${m.id} of ${N}, about ${m.minutes} minutes`, s, done: modDone(m.id), cur: tab, back: home, go: k => openMod(i, k),
-    tabs: [["lesson", "Lesson"], ["activity", "Activities", activityTab.done(m.id)], ["quiz", "Quiz", s.quizDone], ["exercise", "Code", s.ex]],
+    tabs: [["lesson", "Lesson"], ["activity", "Activities", activityTab.done(m.id)], m.scenario ? ["scenario", "Scenario", s.scen] : null, ["quiz", "Quiz", s.quizDone], ["exercise", "Code", s.ex]].filter(Boolean),
     skip: () => { skip(i); i + 1 < N ? openMod(i + 1) : home(); }, unskip: () => { UI.setSkip(s, false); save(); openMod(i, tab); }
   }), body);
-  ({ lesson, activity: activityTab, quiz, exercise })[tab](m, body, i);
+  ({ lesson, activity: activityTab, scenario, quiz, exercise })[tab](m, body, i);
+  addSides(m, body, tab, s);
   window.scrollTo(0, 0);
 }
+// Left: where you are on this page. Right: help that fits the page. Only the lesson shows the new code words.
+function addSides(m, body, tab, s) {
+  const C = Lesson.card, act = ACT[m.id], kinds = [...body.querySelectorAll("[data-act]")], qs = [...body.querySelectorAll("fieldset.q")], secs = [...body.querySelectorAll(":scope > section")];
+  const turns = () => m.lesson.filter(c => (s.turn || {})[c.id]).length, acts = () => kinds.filter(x => (s.act || {})[x.dataset.act]).length;
+  const todo = () => C("This module", Lesson.checklist([[`Your turns: ${turns()} of ${m.lesson.length}`, turns() === m.lesson.length], ["Activities", activityTab.done(m.id)], m.scenario ? ["Scenario", s.scen] : null, ["Quiz", s.quizDone], ["Code", s.ex]].filter(Boolean)));
+  const P = {
+    lesson: () => ({ title: "In this lesson", parts: m.lesson.map(c => ({ label: c.heading, node: document.getElementById(`py-${m.id}-${c.id}`), done: () => (s.turn || {})[c.id] })),
+      right: k => [(m.lesson[k].words || []).length ? C("New code here", el("dl", { class: "rwords code" }, m.lesson[k].words.map(([w, d]) => el("div", {}, el("dt", {}, el("code", {}, w)), el("dd", {}, d))))) : null, C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done")), todo()] }),
+    activity: () => ({ title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong try tells you what happened, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] }),
+    scenario: () => ({ title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished.")), todo()] }),
+    quiz: () => ({ title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.quiz ? el("p", {}, `Best so far: ${s.quiz} of ${s.quizOf || 4}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } }),
+    exercise: () => ({ title: "On this page", parts: secs.map((x, k) => ({ label: ["The job", "Write it on GitHub", "Write it here"][k], node: x, done: () => k === 0 ? false : s.ex && (k === 1 ? s.gh : !s.gh) })), right: () => [C("How this works", el("p", {}, "Read the job first. Write one small piece, run it, then add the next piece. When a check fails, it tells you which part to look at.")), todo()] })
+  };
+  if (m.lesson[0].examples) Lesson.sides(body, Object.assign({ kind: "py" }, P[tab]()));
+}
+function scenario(m, body, i) { Scenario.run({ sc: m.scenario, s: ms(m.id), body, save, next: ["Next: quiz", () => openMod(i, "quiz")] }); }
 // small drawings: a variable is a box with a name tag
 function boxes(f) {
   return el("figure", { class: "boxes" }, el("div", { class: "brow" }, f.boxes.map((b, k) => [k && f.arrow ? el("span", { class: "arrow" }, el("small", {}, f.arrow), UI.icon("next")) : null,
@@ -1648,7 +1681,7 @@ function example(x, id) {
 }
 function lesson(m, body, i) {
   const s = ms(m.id);
-  body.append(el("section", { class: "les first" }, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
+  body.append(el("section", { class: "les first" }, m.picture ? el("img", { class: "hero-pic", src: m.picture.src, alt: m.picture.alt, width: "1528", height: "680" }) : null, m.picture ? el("p", { class: "idea" }, m.picture.text) : null, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
     m.video ? el("details", { class: "more" }, el("summary", {}, "Watch the lesson video"), el("video", { src: m.video, controls: true, preload: "metadata", playsinline: true })) : null));
   if (m.lesson[0].examples) {
     const T = s.turn || {}, n = m.lesson.filter(c => T[c.id]).length;

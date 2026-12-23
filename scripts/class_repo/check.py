@@ -17,8 +17,18 @@ def run(code, tests, answers=""):
     def fake_input(prompt=""):
         print(prompt, end="")
         if waiting:
-            return waiting.pop(0)
+            answer = waiting.pop(0)
+            print(answer)  # a real terminal shows what you type
+            return answer
         raise EOFError("your code asked for more answers than the checker has")
+
+    def run_again(typed=()):
+        """Run your whole program again with other answers, and give back what it printed."""
+        waiting[:] = [str(t) for t in typed]
+        again = io.StringIO()
+        with contextlib.redirect_stdout(again):
+            exec(compile(code, "exercise.py", "exec"), {"__name__": "__main__"})
+        return again.getvalue().rstrip("\n")
 
     real_input, folder = builtins.input, os.getcwd()
     builtins.input = fake_input
@@ -32,7 +42,7 @@ def run(code, tests, answers=""):
                 where = f"Line {line}: " if line else ""
                 return False, f"{where}{type(e).__name__}: {e}", screen.getvalue()
             printed = screen.getvalue()
-            names["__out__"], names["__src__"] = printed.rstrip("\n"), code
+            names["__out__"], names["__src__"], names["__run__"] = printed.rstrip("\n"), code, run_again
             try:
                 exec(tests, names)
             except AssertionError as e:

@@ -9,11 +9,11 @@ function mergeState(remote) {
   for (const id in remote) {
     const a = state[id], b = remote[id];
     if (!a) { state[id] = b; continue; }
-    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex; a.gh = a.gh || b.gh;
+    a.quizDone = a.quizDone || b.quizDone; a.ex = a.ex || b.ex; a.gh = a.gh || b.gh; a.scen = a.scen || b.scen;
     a.hints = Math.max(a.hints || 0, b.hints || 0);
     if (a.code == null && b.code != null) a.code = b.code;
     if (b.turn) { a.turn = a.turn || {}; for (const k in b.turn) a.turn[k] = a.turn[k] || b.turn[k]; }
-    UI.mergeScore(a, b, "quiz", 4); UI.mergeAct(a, b); UI.mergeSkip(a, b);
+    UI.mergeScore(a, b, "quiz", 4); UI.mergeScore(a, b, "scenBest", 5); UI.mergeAct(a, b); UI.mergeSkip(a, b);
   }
 }
 Store.register("python", mergeState);
@@ -40,7 +40,11 @@ function home() {
       el("ul", {}, (COURSE.research.sources || []).map(s => el("li", {}, s.label + ": ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.url)))),
       UI.btn("Erase my Python progress", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("python"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt"))
   });
+  const st = COURSE.modules.map((m, i) => stateOf(m, i)), done = st.filter(x => x === "done").length, body = app.querySelector(":scope > .in");   // the sides of the course page
+  Lesson.sides(body, { kind: "py", title: "Modules", parts: COURSE.modules.map((m, i) => ({ label: m.title, node: document.getElementById("py-st-" + m.id).closest("li"), done: () => st[i] === "done" })),
+    right: k => { const m = COURSE.modules[k]; return [Lesson.card("In module " + m.id, pic(m), el("ul", { class: "rgoals" }, m.goals.map(g => el("li", {}, g)))), Lesson.card("Your progress", Lesson.meter(done, N, "modules finished"))]; } });
 }
+const pic = m => m.picture ? el("img", { src: m.picture.src, alt: "", width: "1528", height: "680" }) : null;
 
 // ---------- Module ----------
 function openMod(i, t) {
@@ -48,12 +52,29 @@ function openMod(i, t) {
   Hub.nav("py-module-" + m.id, tab);
   app.replaceChildren(UI.modHead({
     kind: "py", word: "Module", m, sub: `Module ${m.id} of ${N}, about ${m.minutes} minutes`, s, done: modDone(m.id), cur: tab, back: home, go: k => openMod(i, k),
-    tabs: [["lesson", "Lesson"], ["activity", "Activities", activityTab.done(m.id)], ["quiz", "Quiz", s.quizDone], ["exercise", "Code", s.ex]],
+    tabs: [["lesson", "Lesson"], ["activity", "Activities", activityTab.done(m.id)], m.scenario ? ["scenario", "Scenario", s.scen] : null, ["quiz", "Quiz", s.quizDone], ["exercise", "Code", s.ex]].filter(Boolean),
     skip: () => { skip(i); i + 1 < N ? openMod(i + 1) : home(); }, unskip: () => { UI.setSkip(s, false); save(); openMod(i, tab); }
   }), body);
-  ({ lesson, activity: activityTab, quiz, exercise })[tab](m, body, i);
+  ({ lesson, activity: activityTab, scenario, quiz, exercise })[tab](m, body, i);
+  addSides(m, body, tab, s);
   window.scrollTo(0, 0);
 }
+// Left: where you are on this page. Right: help that fits the page. Only the lesson shows the new code words.
+function addSides(m, body, tab, s) {
+  const C = Lesson.card, act = ACT[m.id], kinds = [...body.querySelectorAll("[data-act]")], qs = [...body.querySelectorAll("fieldset.q")], secs = [...body.querySelectorAll(":scope > section")];
+  const turns = () => m.lesson.filter(c => (s.turn || {})[c.id]).length, acts = () => kinds.filter(x => (s.act || {})[x.dataset.act]).length;
+  const todo = () => C("This module", Lesson.checklist([[`Your turns: ${turns()} of ${m.lesson.length}`, turns() === m.lesson.length], ["Activities", activityTab.done(m.id)], m.scenario ? ["Scenario", s.scen] : null, ["Quiz", s.quizDone], ["Code", s.ex]].filter(Boolean)));
+  const P = {
+    lesson: () => ({ title: "In this lesson", parts: m.lesson.map(c => ({ label: c.heading, node: document.getElementById(`py-${m.id}-${c.id}`), done: () => (s.turn || {})[c.id] })),
+      right: k => [(m.lesson[k].words || []).length ? C("New code here", el("dl", { class: "rwords code" }, m.lesson[k].words.map(([w, d]) => el("div", {}, el("dt", {}, el("code", {}, w)), el("dd", {}, d))))) : null, C("Your progress", Lesson.meter(turns(), m.lesson.length, "turns done")), todo()] }),
+    activity: () => ({ title: "Activities", parts: kinds.map(x => ({ label: act[x.dataset.act].title, node: x, done: () => (s.act || {})[x.dataset.act] })), right: () => [C("How this works", el("p", {}, "Nothing here is graded. A wrong try tells you what happened, and you can try again as many times as you want.")), C("Your progress", Lesson.meter(acts(), kinds.length, "activities done")), todo()] }),
+    scenario: () => ({ title: m.scenario.title, parts: m.scenario.steps.map((x, k) => ({ label: "Decision " + (k + 1), node: null })), right: () => [C("How this works", el("p", {}, "One story, five decisions. The choices sit in a new order each time, so read them all. After each pick you see why it works or why it does not. Reach the end and the story counts as finished.")), todo()] }),
+    quiz: () => ({ title: "Questions", grid: true, parts: qs.map(q => ({ node: q, done: () => !!q.querySelector("input:checked") })), right: () => { const n = qs.filter(q => q.querySelector("input:checked")).length; return [C("How this works", el("p", {}, `Get ${UI.need(m.quiz.length)} of ${m.quiz.length} right to pass. You can take it again as often as you want.`), s.quiz ? el("p", {}, `Best so far: ${s.quiz} of ${s.quizOf || 4}.`) : null), C("Your progress", Lesson.meter(n, qs.length, "answered")), todo()]; } }),
+    exercise: () => ({ title: "On this page", parts: secs.map((x, k) => ({ label: ["The job", "Write it on GitHub", "Write it here"][k], node: x, done: () => k === 0 ? false : s.ex && (k === 1 ? s.gh : !s.gh) })), right: () => [C("How this works", el("p", {}, "Read the job first. Write one small piece, run it, then add the next piece. When a check fails, it tells you which part to look at.")), todo()] })
+  };
+  if (m.lesson[0].examples) Lesson.sides(body, Object.assign({ kind: "py" }, P[tab]()));
+}
+function scenario(m, body, i) { Scenario.run({ sc: m.scenario, s: ms(m.id), body, save, next: ["Next: quiz", () => openMod(i, "quiz")] }); }
 // small drawings: a variable is a box with a name tag
 function boxes(f) {
   return el("figure", { class: "boxes" }, el("div", { class: "brow" }, f.boxes.map((b, k) => [k && f.arrow ? el("span", { class: "arrow" }, el("small", {}, f.arrow), UI.icon("next")) : null,
@@ -68,7 +89,7 @@ function example(x, id) {
 }
 function lesson(m, body, i) {
   const s = ms(m.id);
-  body.append(el("section", { class: "les first" }, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
+  body.append(el("section", { class: "les first" }, m.picture ? el("img", { class: "hero-pic", src: m.picture.src, alt: m.picture.alt, width: "1528", height: "680" }) : null, m.picture ? el("p", { class: "idea" }, m.picture.text) : null, el("h2", {}, "What you will be able to do"), el("ul", { class: "goals" }, m.goals.map(g => el("li", {}, g))),
     m.video ? el("details", { class: "more" }, el("summary", {}, "Watch the lesson video"), el("video", { src: m.video, controls: true, preload: "metadata", playsinline: true })) : null));
   if (m.lesson[0].examples) {
     const T = s.turn || {}, n = m.lesson.filter(c => T[c.id]).length;

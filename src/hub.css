@@ -264,6 +264,7 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .rail ul.rgoals{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:6px;margin-top:10px}
 .rail ol.rtry{list-style:decimal;padding-left:20px;font-size:16px;line-height:1.45;display:grid;gap:8px}
 .sd-llm .side.l::before{background-image:url(img/side-llm-left-day.webp)}.sd-llm .side.r::before{background-image:url(img/side-llm-right-day.webp)}
+.sd-py .side.l::before{background-image:url(img/side-py-left-day.webp)}.sd-py .side.r::before{background-image:url(img/side-py-right-day.webp)}
 .sd-permit .side.l::before{background-image:url(img/side-permit-left-day.webp)}.sd-permit .side.r::before{background-image:url(img/side-permit-right-day.webp)}
 .sd-azure .side.l::before{background-image:url(img/side-azure-left-day.webp)}.sd-azure .side.r::before{background-image:url(img/side-azure-right-day.webp)}
 }
@@ -298,3 +299,9 @@ nav.rail .rgrid button.on{box-shadow:none;outline:2px solid var(--acc);outline-o
 .opts .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
 .srecap{display:grid;gap:10px;padding-left:22px;margin:0 0 16px}
 @media (max-width:699px){.sfacts>div{grid-template-columns:1fr;gap:2px}.spic{margin-left:-6px;margin-right:-6px}.sdots li{width:30px;height:30px}}
+@media (min-width:1300px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .sd-py .side.l::before{background-image:url(img/side-py-left-night.webp)}:root:not([data-theme=light]) .sd-py .side.r::before{background-image:url(img/side-py-right-night.webp)}}
+@media (min-width:1300px){:root[data-theme=dark] .sd-py .side.l::before{background-image:url(img/side-py-left-night.webp)}:root[data-theme=dark] .sd-py .side.r::before{background-image:url(img/side-py-right-night.webp)}.page .jump{display:none}}
+/* code inside stories */
+.scode{margin:4px 0 18px}.scode .prt .err{margin:0}
+.opt.copt{padding:8px}.opt.copt pre{flex:1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.srecap pre.code,.rwords.code code{white-space:pre-wrap;overflow-wrap:anywhere}

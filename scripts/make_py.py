@@ -1,19 +1,27 @@
 """Put the hand-written lessons in scripts/py_modules/mN.py into src/py.content.json and src/py.activities.json.
 Every program is run in real Python here, so the outputs and error messages on the page are real.
 Usage: python3 scripts/make_py.py"""
-import importlib.util, json, os, re, subprocess, tempfile
+import importlib.util, json, os
+from pyrun import run, graded
 D = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(D, "..", "src")
-PY = "/usr/local/bin/python3"
-def run(code, stdin="", pre=None):
-    with tempfile.TemporaryDirectory() as d:
-        for k, v in (pre or {}).items(): open(os.path.join(d, k), "w").write(v)
-        f = os.path.join(d, "program.py"); open(f, "w").write(code)
-        p = subprocess.run([PY, "-I", f], cwd=d, input=stdin, capture_output=True, text=True, timeout=20)
-    return p.stdout.rstrip("\n"), p.stderr.strip()
 def must(code, what, stdin=""):
     o, e = run(code, stdin)
     if e: raise SystemExit("%s broke:\n%s\n%s" % (what, code, e))
     return o
+def story(sc, where):
+    """Run the program in every decision, and check that only the marked choice reaches the goal."""
+    for k, x in enumerate(sc["steps"]):
+        w = "%s decision %d" % (where, k + 1)
+        if x.get("code"):
+            o, e = run(x["code"], x.get("stdin", "")); x["output"], x["error"] = o, e.split("\n")[-1] if e else ""
+            if bool(e) != bool(x.pop("breaks", False)): raise SystemExit("%s: breaks or not? %s" % (w, e or o))
+        t = x.pop("check", None)
+        if x.get("codeopts") and not t: raise SystemExit(w + ": code choices need a check")
+        for i, op in enumerate(x["options"] if t else []):
+            code = op.pop("run", None) or t["code"].replace("@@", op["t"])
+            ok, why = graded(code, t["tests"], t.get("stdin", ""))
+            if ok != (i == x["answer"]): raise SystemExit("%s: choice %r passes=%s (%s)\n%s" % (w, op["t"], ok, why, code))
+    return sc
 def main():
     cp, ap = os.path.join(SRC, "py.content.json"), os.path.join(SRC, "py.activities.json")
     C, A = json.load(open(cp)), json.load(open(ap))
@@ -29,7 +37,9 @@ def main():
         for x in M.ACT["predict"]["items"]: x["output"] = must(x["code"], "predict", x.get("stdin", ""))
         m.update(goals=M.GOALS, lesson=M.LESSON, quiz=M.QUIZ); m["exercise"].update(M.EXERCISE)
         if getattr(M, "MINUTES", None): m["minutes"] = M.MINUTES
-        A[str(m["id"])] = dict(match=A[str(m["id"])]["match"], **M.ACT)
+        if getattr(M, "STORY", None): m["scenario"] = story(M.STORY, "module %s" % m["id"])
+        if getattr(M, "PICTURE", None): m["picture"] = M.PICTURE
+        A[str(m["id"])] = {**dict(match=A[str(m["id"])]["match"]), **M.ACT}
         print("module", m["id"], ":", len(M.LESSON), "ideas,", sum(len(c["examples"]) for c in M.LESSON), "examples,", len(M.QUIZ), "quiz questions")
     json.dump(C, open(cp, "w"), ensure_ascii=False, indent=1); json.dump(A, open(ap, "w"), ensure_ascii=False, indent=1)
 main()
