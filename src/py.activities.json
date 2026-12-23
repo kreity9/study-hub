@@ -214,72 +214,106 @@
  },
  "3": {
   "match": {
-   "title": "Operators and decisions",
-   "intro": "Match each operator or word to what it does.",
+   "title": "Match the sign to its job",
    "pairs": [
     [
      "//",
-     "divides and drops the decimal part"
+     "How many full groups fit"
     ],
     [
      "%",
-     "gives the remainder"
+     "What stays left over after dividing"
     ],
     [
      "==",
-     "checks if two things are equal"
+     "Asks if two values are the same"
     ],
     [
      "!=",
-     "checks if two things are different"
+     "Asks if two values are different"
     ],
     [
      "and",
-     "True only if both sides are True"
+     "Both sides have to be True"
     ],
     [
      "or",
-     "True if at least one side is True"
+     "One side being True is enough"
     ]
    ]
   },
-  "order": {
-   "title": "How elif picks a block (inches = 4)",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Python checks the first condition, inches >= 10",
-    "It is False, so that block is skipped",
-    "Python checks the elif condition, inches >= 3",
-    "It is True, so that block runs",
-    "Python skips the rest, including else"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Read each program from the top and type exactly what shows on the screen.",
    "items": [
     {
-     "before": "snowballs = 17; print(snowballs ",
-     "answer": "%",
-     "after": " 5)",
-     "hint": "Gives the remainder"
+     "code": "print(9 / 3)\nprint(9 // 3)",
+     "hint": "Which of the two always gives a number with a point?",
+     "why": "The single slash gives 3.0. The double slash gives the full groups, 3.",
+     "output": "3.0\n3"
     },
     {
-     "before": "temp = 20\nif temp < 32",
-     "answer": ":",
-     "after": "\n    print(\"Wear a coat!\")",
-     "hint": "Every if line ends with this"
+     "code": "print(1 + 2 ** 3)\nprint((1 + 2) * 3)",
+     "hint": "Powers go before plus. Parentheses go before everything.",
+     "why": "2 ** 3 is 8, plus 1 is 9. In the second line 1 + 2 is 3, times 3 is also 9.",
+     "output": "9\n9"
     },
     {
-     "before": "print(8 ",
-     "answer": "/",
-     "after": " 2)",
-     "hint": "Always gives a float, so 4.0"
+     "code": "stamps = 52\npage = 8\nprint(stamps // page)\nprint(stamps % page)",
+     "hint": "6 pages of 8 hold 48 stamps. How many are left?",
+     "why": "6 full pages hold 48 stamps, so 4 are left over.",
+     "output": "6\n4"
     },
     {
-     "before": "The word not flips True into",
-     "answer": "False",
-     "after": "and False into True.",
-     "hint": "The opposite of True"
+     "code": "stars = 3\nif stars >= 5:\n    print(\"Wow\")\nelif stars >= 3:\n    print(\"Good\")\nelif stars >= 1:\n    print(\"Okay\")\nprint(\"Thanks\")",
+     "hint": "Only the first question that is True gets its block. Then look at the last line's left edge.",
+     "why": "3 is not 5 or more, but it is 3 or more. Okay is skipped, and Thanks always prints.",
+     "output": "Good\nThanks"
+    },
+    {
+     "code": "key = True\ncode = False\nprint(key and code)\nprint(key or code)\nprint(not code)",
+     "hint": "and needs both. or needs one. not flips the answer.",
+     "why": "Only one of the two is True. So and says False, or says True, and not flips code to True.",
+     "output": "False\nTrue\nTrue"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, read what Python says, and repair it.",
+   "items": [
+    {
+     "goal": "It should print: Lamp is on",
+     "code": "lamp = \"on\"\nif lamp = \"on\":\n    print(\"Lamp is on\")",
+     "tests": "assert __out__.strip() == \"Lamp is on\", \"It should say Lamp is on. It says: \" + __out__\nassert \"==\" in __src__, \"Keep the if, and make it ask a real question.\"\nprint(\"PASS\")",
+     "hint": "One equal sign stores. How many equal signs ask a question?",
+     "solution": "lamp = \"on\"\nif lamp == \"on\":\n    print(\"Lamp is on\")",
+     "why": "Now the if asks whether both sides are the same."
+    },
+    {
+     "goal": "It should print the average of the two test scores: 80.0",
+     "code": "first = 70\nsecond = 90\nprint(first + second / 2)",
+     "tests": "assert __out__.strip() == \"80.0\", \"It should print 80.0. It prints: \" + __out__\nprint(\"PASS\")",
+     "hint": "Python divides before it adds. How do you make the adding go first?",
+     "solution": "first = 70\nsecond = 90\nprint((first + second) / 2)",
+     "why": "The parentheses add both scores first. Then the total gets divided."
+    },
+    {
+     "goal": "It should say Free shipping only for orders of 35 dollars or more. An order of 12 pays for shipping.",
+     "code": "order = input(\"Order total? \")\nif order >= 35:\n    print(\"Free shipping\")\nelse:\n    print(\"Shipping is 6 dollars\")",
+     "stdin": "12",
+     "tests": "assert \"Free\" in __run__([\"50\"]), \"An order of 50 should get free shipping.\"\nassert \"6 dollars\" in __run__([\"12\"]), \"An order of 12 should pay 6 dollars.\"\nassert \"Free\" in __run__([\"35\"]), \"Exactly 35 counts too.\"\nprint(\"PASS\")",
+     "hint": "What does input() always give you, and can it be compared with 35?",
+     "solution": "order = float(input(\"Order total? \"))\nif order >= 35:\n    print(\"Free shipping\")\nelse:\n    print(\"Shipping is 6 dollars\")",
+     "why": "The typed text became a number, so Python can compare it. int() works as well for whole dollars."
+    },
+    {
+     "goal": "Only cats and dogs may stay at this hotel. A snake should get: Sorry",
+     "code": "pet = \"snake\"\nif pet == \"cat\" or \"dog\":\n    print(\"Welcome\")\nelse:\n    print(\"Sorry\")",
+     "tests": "assert __out__.strip() == \"Sorry\", \"A snake still gets: \" + __out__\nassert '\"snake\"' in __src__ and '\"dog\"' in __src__, \"Keep the snake and the dog in the code. Only repair the question.\"\nprint(\"PASS\")",
+     "hint": "The right side of or has to be a whole question of its own.",
+     "solution": "pet = \"snake\"\nif pet == \"cat\" or pet == \"dog\":\n    print(\"Welcome\")\nelse:\n    print(\"Sorry\")",
+     "why": "Now both sides compare pet with something, so a snake gets a no both times."
     }
    ]
   }

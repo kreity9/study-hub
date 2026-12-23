@@ -1437,110 +1437,763 @@
   {
    "id": 3,
    "title": "Numbers, Operators, and if/elif/else",
-   "minutes": 30,
+   "minutes": 60,
    "goals": [
-    "Do math with + - * / // % and **",
-    "Compare values with ==, !=, <, >, <=, >=",
-    "Make decisions with if, elif, and else",
-    "Combine conditions with and, or, not"
+    "Do math with + - * / ** and tidy a long answer with round()",
+    "Find full groups and leftovers with // and %",
+    "Compare values with ==, !=, <, >, <= and >=",
+    "Make decisions with if, elif and else",
+    "Join questions with and, or and not"
    ],
    "lesson": [
     {
-     "heading": "Math operators",
-     "text": "Python works like a calculator. Use + - * for the basics, and ** for powers. A regular / always gives a float, even when the answer is whole, so 8 / 2 is 4.0. Python follows the normal order of operations, and you can use parentheses to be clear.",
-     "code": "print(8 + 4)\nprint(8 / 2)\nprint(2 ** 3)\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)",
-     "output": "12\n4.0\n8\n14\n20"
+     "id": "math",
+     "heading": "Python as a calculator",
+     "words": [
+      [
+       "+  -  *  /",
+       "Add, subtract, multiply, divide"
+      ],
+      [
+       "**",
+       "Power: 2 ** 3 means 2 times 2 times 2"
+      ],
+      [
+       "round(x, 2)",
+       "Rounds x to 2 digits after the point"
+      ]
+     ],
+     "idea": "Python does math right in your code. The star * multiplies and the slash / divides. Two stars ** make a power. One thing to remember: the slash always gives a decimal number, even when the answer is whole. So 8 / 2 is 4.0, not 4. When an answer has too many digits, round() shortens it.",
+     "picture": "Think of a kitchen scale that always shows one decimal. Two pounds of flour still reads 2.0.",
+     "examples": [
+      {
+       "say": "The four basics.",
+       "code": "print(8 + 4)\nprint(8 - 4)\nprint(8 * 4)\nprint(8 / 4)",
+       "after": "Only the last one has a point in it. That is the slash at work.",
+       "output": "12\n4\n32\n2.0"
+      },
+      {
+       "say": "A power. This is 2 times 2 times 2.",
+       "code": "print(2 ** 3)\nprint(5 ** 2)",
+       "output": "8\n25"
+      },
+      {
+       "say": "A long answer, and the same answer rounded to 2 digits.",
+       "code": "print(10 / 3)\nprint(round(10 / 3, 2))",
+       "output": "3.3333333333333335\n3.33"
+      },
+      {
+       "say": "Math works with variables too, of course.",
+       "code": "miles = 26\nhours = 4\nprint(miles / hours, \"miles per hour\")",
+       "output": "6.5 miles per hour"
+      }
+     ],
+     "mistake": {
+      "say": "Using x or ^ like on paper. In Python, ^ is a different tool that is not a power.",
+      "code": "side = 6\nprint(side ^ 2)",
+      "fix": "side = 6\nprint(side ** 2)",
+      "silent": true,
+      "error": "4",
+      "output": "36"
+     },
+     "turn": {
+      "task": "A square ice rink is 30 feet on each side. Its area is the side to the power of 2. Print the area using side and **.",
+      "starter": "side = 30\n# print the area: side to the power of 2\n",
+      "tests": "assert __out__.strip() != \"\", \"Nothing printed yet. Put your math inside print( ).\"\nassert __out__.strip() != \"60\", \"60 is 30 times 2. A power of 2 means 30 times 30, and that needs two stars.\"\nassert __out__.strip() == \"900\", \"The area should be 900. It shows: \" + __out__\nassert \"**\" in \"\".join(x.split(\"#\")[0] for x in __src__.splitlines()), \"The number is right. Now get it with ** for practice.\"\nprint(\"PASS\")",
+      "hint": "Two stars make a power: side ** 2",
+      "answer": "side = 30\nprint(side ** 2)"
+     }
     },
     {
-     "heading": "Floor division and remainder",
-     "text": "The // operator divides and throws away the decimal part. The % operator, called modulo, gives the remainder. They are great for questions like how many full boxes, and how many are left over.",
-     "code": "snowballs = 17\nprint(snowballs // 5)\nprint(snowballs % 5)",
-     "output": "3\n2"
+     "id": "order",
+     "heading": "Which part goes first",
+     "words": [
+      [
+       "( )",
+       "Do this part first"
+      ]
+     ],
+     "idea": "Python doesn't just read math from left to right. Powers go first, then times and divide, then plus and minus. That is the same order you learned in school. Parentheses beat everything, so put them around the part you want done first.",
+     "picture": "It's like getting dressed for snow. Socks go before boots, whatever order they lie on the floor.",
+     "examples": [
+      {
+       "say": "Times goes first: 3 * 4 is 12, then add 2.",
+       "code": "print(2 + 3 * 4)",
+       "output": "14"
+      },
+      {
+       "say": "Parentheses change that: 2 + 3 is 5, then times 4.",
+       "code": "print((2 + 3) * 4)",
+       "output": "20"
+      },
+      {
+       "say": "An average. Add everything first, then divide.",
+       "code": "mon = 4\ntue = 8\nprint((mon + tue) / 2)",
+       "output": "6.0"
+      },
+      {
+       "say": "A power goes before times.",
+       "code": "print(3 * 2 ** 2)\nprint((3 * 2) ** 2)",
+       "output": "12\n36"
+      }
+     ],
+     "mistake": {
+      "say": "Forgetting the parentheses in an average. Python divides only the last number.",
+      "code": "print(4 + 8 / 2)",
+      "fix": "print((4 + 8) / 2)",
+      "silent": true,
+      "error": "8.0",
+      "output": "6.0"
+     },
+     "turn": {
+      "task": "A bus ride costs 2 dollars and a snack costs 3 dollars. You do both on 5 days. The answer should be 25, but the code says 17. Fix it.",
+      "starter": "ride = 2\nsnack = 3\ndays = 5\nprint(ride + snack * days)\n",
+      "tests": "assert __out__.strip() != \"17\", \"Still 17. Python does snack * days first. Put parentheses around the part that should go first.\"\nassert __out__.strip() == \"25\", \"It should print 25. It shows: \" + __out__\nassert \"(ride + snack)\" in __src__ or \"(snack + ride)\" in __src__, \"The number is right. Now get it with parentheses around ride + snack.\"\nprint(\"PASS\")",
+      "hint": "One day costs ride + snack. That sum has to happen before the times.",
+      "answer": "ride = 2\nsnack = 3\ndays = 5\nprint((ride + snack) * days)"
+     }
     },
     {
-     "heading": "Comparisons give True or False",
-     "text": "Comparison operators ask a question and answer with a bool. == checks if two things are equal, != checks if they are different, and < > <= >= compare sizes. Be careful: a single = stores a value, while a double == compares.",
-     "code": "inches = 6\nprint(inches > 5)\nprint(inches == 6)\nprint(inches != 6)\nprint(inches <= 3)",
-     "output": "True\nTrue\nFalse\nFalse"
+     "id": "leftover",
+     "heading": "Full groups and leftovers",
+     "words": [
+      [
+       "//",
+       "Divides and drops the part after the point"
+      ],
+      [
+       "%",
+       "What is left over after dividing. Its name is modulo"
+      ]
+     ],
+     "idea": "Sometimes you don't want a decimal. You want to know how many full groups there are, and how many are left over. Two slashes // give the full groups. The percent sign % gives the leftover, called the remainder. It has nothing to do with percent.",
+     "picture": "Pack 17 snowballs into boxes of 5. You fill 3 boxes, and 2 snowballs stay in your hands.",
+     "fig": {
+      "boxes": [
+       {
+        "name": "17 // 5",
+        "value": "3",
+        "note": "full boxes"
+       },
+       {
+        "name": "17 % 5",
+        "value": "2",
+        "note": "left over"
+       }
+      ],
+      "caption": "Both answers come from the same division."
+     },
+     "examples": [
+      {
+       "say": "17 snowballs, 5 in each box.",
+       "code": "snowballs = 17\nprint(snowballs // 5)\nprint(snowballs % 5)",
+       "output": "3\n2"
+      },
+      {
+       "say": "Compare it with the normal slash.",
+       "code": "print(17 / 5)\nprint(17 // 5)",
+       "output": "3.4\n3"
+      },
+      {
+       "say": "Is a number even? Then nothing is left over when you divide by 2.",
+       "code": "print(8 % 2)\nprint(9 % 2)",
+       "after": "0 means even. 1 means odd.",
+       "output": "0\n1"
+      },
+      {
+       "say": "When the total is smaller than one group, everything is left over.",
+       "code": "print(3 // 5)\nprint(3 % 5)",
+       "output": "0\n3"
+      }
+     ],
+     "mistake": {
+      "say": "Mixing the two up. This should say how many are left over, but // counts full boxes.",
+      "code": "gloves = 23\nprint(\"Left over:\", gloves // 10)",
+      "fix": "gloves = 23\nprint(\"Left over:\", gloves % 10)",
+      "silent": true,
+      "error": "Left over: 2",
+      "output": "Left over: 3"
+     },
+     "turn": {
+      "task": "A film is 100 minutes long. Print the full hours on the first line, and the minutes left over on the second line. Use // and %.",
+      "starter": "film = 100\n# line 1: full hours\n# line 2: minutes left over\n",
+      "tests": "L = __out__.split()\nassert len(L) == 2, \"Print two lines with one number each. Right now there are \" + str(len(L)) + \".\"\nassert L != [\"40\", \"1\"], \"Both numbers are right, but they are in the wrong order. Hours come first.\"\nassert L[0] == \"1\", \"The first line should be 1 full hour. Use // 60. It shows: \" + L[0]\nassert L[1] == \"40\", \"The second line should be 40 minutes left. Use % 60. It shows: \" + L[1]\nassert \"%\" in __src__ and \"//\" in __src__, \"Right numbers. Now let // and % work them out.\"\nprint(\"PASS\")",
+      "hint": "An hour has 60 minutes. film // 60 is the full hours.",
+      "answer": "film = 100\nprint(film // 60)\nprint(film % 60)"
+     }
     },
     {
-     "heading": "Making a decision with if",
-     "text": "An if statement runs its indented block only when the condition is True. The line ends with a colon, and the block below is indented by 4 spaces. Indentation is how Python knows which lines belong together. An else block runs when the condition is False.",
-     "code": "temp = 20\nif temp < 32:\n    print(\"It is freezing. Wear a coat!\")\nelse:\n    print(\"No coat needed.\")",
-     "output": "It is freezing. Wear a coat!"
+     "id": "compare",
+     "heading": "Questions with a True or False answer",
+     "words": [
+      [
+       "==",
+       "Are they equal?"
+      ],
+      [
+       "!=",
+       "Are they different?"
+      ],
+      [
+       "<  >",
+       "Smaller than, bigger than"
+      ],
+      [
+       "<=  >=",
+       "Smaller or equal, bigger or equal"
+      ]
+     ],
+     "idea": "A comparison is a question. Python answers it with True or False, which is a bool. Watch the equal signs. One = stores a value in a variable. Two == ask whether both sides are the same. The signs <= and >= also say True when both sides are equal.",
+     "picture": "A ride at the fair has a line painted on the wall. Are you as tall as the line? Yes or no, nothing in between.",
+     "examples": [
+      {
+       "say": "Four questions about the same number.",
+       "code": "inches = 6\nprint(inches > 5)\nprint(inches == 6)\nprint(inches != 6)\nprint(inches <= 3)",
+       "output": "True\nTrue\nFalse\nFalse"
+      },
+      {
+       "say": "Exactly on the line: > says no, >= says yes.",
+       "code": "age = 16\nprint(age > 16)\nprint(age >= 16)",
+       "output": "False\nTrue"
+      },
+      {
+       "say": "You can compare text too. Capitals matter.",
+       "code": "color = \"Blue\"\nprint(color == \"blue\")\nprint(color.lower() == \"blue\")",
+       "output": "False\nTrue"
+      },
+      {
+       "say": "Text and a number are never equal, even if they look the same.",
+       "code": "print(\"5\" == 5)\nprint(int(\"5\") == 5)",
+       "output": "False\nTrue"
+      }
+     ],
+     "mistake": {
+      "say": "Comparing typed text with a number. Python can't tell which one is bigger.",
+      "code": "age = input(\"Age? \")\nprint(age >= 16)",
+      "fix": "age = int(input(\"Age? \"))\nprint(age >= 16)",
+      "stdin": "17",
+      "error": "TypeError: '>=' not supported between instances of 'str' and 'int'",
+      "silent": false,
+      "output": "Age? 17\nTrue"
+     },
+     "turn": {
+      "task": "A suitcase may weigh 50 pounds at most. Print True if this one is allowed and False if not. Exactly 50 is still fine.",
+      "starter": "pounds = float(input(\"Weight? \"))\n# print True or False\n",
+      "stdin": "50",
+      "tests": "def last(x): return __run__([x]).split(\"\\n\")[-1].replace(\"Weight?\", \"\").strip()\nassert last(\"40\") in (\"True\", \"False\"), \"The last line should be True or False. Print the comparison itself.\"\nassert last(\"40\") == \"True\", \"40 pounds is allowed, so it should say True. Check which way your sign points.\"\nassert last(\"60\") == \"False\", \"60 pounds is too heavy, so it should say False.\"\nassert last(\"50\") == \"True\", \"Exactly 50 is still allowed. Which sign also says True when both sides are equal?\"\nprint(\"PASS\")",
+      "hint": "Print the question itself: print(pounds <= 50)",
+      "answer": "pounds = float(input(\"Weight? \"))\nprint(pounds <= 50)"
+     }
     },
     {
-     "heading": "elif: more than two choices",
-     "text": "Use elif (short for else if) to check extra conditions in order. Python runs the first block whose condition is True and skips the rest. Put else at the end as the fallback. The order of your checks matters.",
-     "code": "inches = 4\nif inches >= 10:\n    print(\"Big snow day\")\nelif inches >= 3:\n    print(\"Sledding day\")\nelse:\n    print(\"Stay inside\")",
-     "output": "Sledding day"
+     "id": "if",
+     "heading": "if: only when it's True",
+     "words": [
+      [
+       "if ...:",
+       "Runs the lines below it only when the answer is True"
+      ],
+      [
+       "block",
+       "The lines that are pushed in by 4 spaces"
+      ]
+     ],
+     "idea": "An if asks a question and then decides. When the answer is True, Python runs the lines pushed in below it. When it's False, Python skips them. The if line ends with a colon. The lines that belong to it start with 4 spaces, and those spaces are how Python knows what belongs together.",
+     "picture": "It's like a note on the fridge: if the milk is empty, buy more. If it isn't, you just walk past.",
+     "examples": [
+      {
+       "say": "The question is True, so the line runs.",
+       "code": "temp = 20\nif temp < 32:\n    print(\"It is freezing. Wear a coat!\")",
+       "after": "Change 20 to 50 and run it again. Now nothing prints.",
+       "output": "It is freezing. Wear a coat!"
+      },
+      {
+       "say": "The last line has no spaces in front. It always runs.",
+       "code": "temp = 50\nif temp < 32:\n    print(\"Wear a coat!\")\nprint(\"Have a nice walk\")",
+       "output": "Have a nice walk"
+      },
+      {
+       "say": "Two lines can belong to the same if.",
+       "code": "snow = 9\nif snow > 6:\n    print(\"Get the shovel\")\n    print(\"Leave early\")",
+       "output": "Get the shovel\nLeave early"
+      },
+      {
+       "say": "Change a variable inside the block, and use it after.",
+       "code": "price = 20\nmember = \"yes\"\nif member == \"yes\":\n    price = price - 5\nprint(price)",
+       "output": "15"
+      }
+     ],
+     "mistake": {
+      "say": "Forgetting the 4 spaces. Python says it expected an indented block, which means a line pushed in.",
+      "code": "snow = 9\nif snow > 6:\nprint(\"Get the shovel\")",
+      "fix": "snow = 9\nif snow > 6:\n    print(\"Get the shovel\")",
+      "error": "IndentationError: expected an indented block after 'if' statement on line 2",
+      "silent": false,
+      "output": "Get the shovel"
+     },
+     "turn": {
+      "task": "Ask for the battery percent. If it's under 20, print Plug it in. Always print Done at the end, whatever the number is.",
+      "starter": "battery = int(input(\"Battery percent? \"))\n# if it is under 20, print Plug it in\n\nprint(\"Done\")\n",
+      "stdin": "12",
+      "tests": "low, high, edge = __run__([\"12\"]), __run__([\"80\"]), __run__([\"20\"])\nassert \"plug it in\" in low.lower(), \"At 12 percent it should print Plug it in.\"\nassert \"plug it in\" not in high.lower(), \"At 80 percent it should not say Plug it in. Push that line in by 4 spaces, under an if.\"\nassert \"plug it in\" not in edge.lower(), \"Exactly 20 is not under 20, so nothing extra should print.\"\nassert \"done\" in low.lower() and \"done\" in high.lower(), \"Done should print every time. Keep it at the left edge, with no spaces in front.\"\nprint(\"PASS\")",
+      "hint": "if battery < 20: with a colon at the end. The next line starts with 4 spaces.",
+      "answer": "battery = int(input(\"Battery percent? \"))\nif battery < 20:\n    print(\"Plug it in\")\nprint(\"Done\")"
+     }
     },
     {
-     "heading": "Combining conditions: and, or, not",
-     "text": "and is True only if both sides are True. or is True if at least one side is True. not flips True and False. You can chain comparisons too, so 15 <= temp <= 40 checks that temp is between two values.",
-     "code": "temp = 25\nwind = 10\nif 15 <= temp <= 40 and wind < 20:\n    print(\"Good ski day\")\nprint(not True)",
-     "output": "Good ski day\nFalse"
+     "id": "else",
+     "heading": "else: the other path",
+     "words": [
+      [
+       "else:",
+       "Runs when the if was False"
+      ]
+     ],
+     "idea": "Often you want one thing or the other. Put else: under the if, at the same left edge as the if. Its block runs when the answer was False. Exactly one of the two blocks runs, never both. The else has no question of its own, so nothing goes between the word and the colon.",
+     "picture": "At a trail split you go left or right. You can't ski both sides at once.",
+     "examples": [
+      {
+       "say": "20 is under 32, so the first block runs.",
+       "code": "temp = 20\nif temp < 32:\n    print(\"It is freezing. Wear a coat!\")\nelse:\n    print(\"No coat needed.\")",
+       "output": "It is freezing. Wear a coat!"
+      },
+      {
+       "say": "The same code with a warmer day takes the other path.",
+       "code": "temp = 60\nif temp < 32:\n    print(\"It is freezing. Wear a coat!\")\nelse:\n    print(\"No coat needed.\")",
+       "output": "No coat needed."
+      },
+      {
+       "say": "Even or odd, with the leftover trick from before.",
+       "code": "number = int(input(\"A number? \"))\nif number % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
+       "stdin": "7",
+       "output": "A number? 7\nodd"
+      },
+      {
+       "say": "A bool can be the question all by itself. You don't need == True.",
+       "code": "is_open = False\nif is_open:\n    print(\"Come on in\")\nelse:\n    print(\"Closed today\")",
+       "output": "Closed today"
+      }
+     ],
+     "mistake": {
+      "say": "Giving else a question. It doesn't take one. It simply catches everything that is left.",
+      "code": "temp = 60\nif temp < 32:\n    print(\"Coat\")\nelse temp >= 32:\n    print(\"No coat\")",
+      "fix": "temp = 60\nif temp < 32:\n    print(\"Coat\")\nelse:\n    print(\"No coat\")",
+      "error": "SyntaxError: expected ':'",
+      "silent": false,
+      "output": "No coat"
+     },
+     "turn": {
+      "task": "Ask for a secret word. If it's marmot, print Door opens. For anything else, print Try again.",
+      "starter": "word = input(\"Secret word? \")\n# marmot opens the door, anything else does not\n",
+      "stdin": "marmot",
+      "tests": "yes, no = __run__([\"marmot\"]).lower(), __run__([\"badger\"]).lower()\nassert \"door opens\" in yes, \"With the word marmot it should print Door opens.\"\nassert \"try again\" not in yes, \"With the right word both lines print. Put Try again in an else block.\"\nassert \"try again\" in no, \"With a wrong word it should print Try again.\"\nassert \"door opens\" not in no, \"The door opens for badger too! Check the question after if.\"\nprint(\"PASS\")",
+      "hint": "The question is word == \"marmot\", with two equal signs.",
+      "answer": "word = input(\"Secret word? \")\nif word == \"marmot\":\n    print(\"Door opens\")\nelse:\n    print(\"Try again\")"
+     }
+    },
+    {
+     "id": "elif",
+     "heading": "elif: more than two paths",
+     "words": [
+      [
+       "elif ...:",
+       "Short for else if. Asks another question when the ones above were False"
+      ]
+     ],
+     "idea": "For three or more paths, put elif between if and else. Python checks the questions from top to bottom. It runs the first block whose answer is True and skips all the rest. So the order matters: put the hardest one to reach on top. The else at the end catches whatever is left.",
+     "picture": "A mail sorter drops each letter in the first slot that fits. Once it has dropped, no other slot gets it.",
+     "examples": [
+      {
+       "say": "4 is not 10 or more. But it is 3 or more, so the second block runs.",
+       "code": "inches = 4\nif inches >= 10:\n    print(\"Big snow day\")\nelif inches >= 3:\n    print(\"Sledding day\")\nelse:\n    print(\"Stay inside\")",
+       "output": "Sledding day"
+      },
+      {
+       "say": "14 fits both questions. Only the first one that is True gets to run.",
+       "code": "inches = 14\nif inches >= 10:\n    print(\"Big snow day\")\nelif inches >= 3:\n    print(\"Sledding day\")\nelse:\n    print(\"Stay inside\")",
+       "output": "Big snow day"
+      },
+      {
+       "say": "You can have as many elif lines as you need.",
+       "code": "flag = input(\"Flag color? \")\nif flag == \"green\":\n    print(\"Easy trail\")\nelif flag == \"blue\":\n    print(\"Medium trail\")\nelif flag == \"black\":\n    print(\"Hard trail\")\nelse:\n    print(\"Ask at the desk\")",
+       "stdin": "blue",
+       "output": "Flag color? blue\nMedium trail"
+      }
+     ],
+     "mistake": {
+      "say": "Putting the easy question on top. 14 is also 3 or more, so the big snow day never gets a chance.",
+      "code": "inches = 14\nif inches >= 3:\n    print(\"Sledding day\")\nelif inches >= 10:\n    print(\"Big snow day\")",
+      "fix": "inches = 14\nif inches >= 10:\n    print(\"Big snow day\")\nelif inches >= 3:\n    print(\"Sledding day\")",
+      "silent": true,
+      "error": "Sledding day",
+      "output": "Big snow day"
+     },
+     "turn": {
+      "task": "Ask for the hour, from 0 to 23. Before 12 print Morning. Before 18 print Afternoon. Otherwise print Evening.",
+      "starter": "hour = int(input(\"Hour? \"))\n# before 12: Morning\n# before 18: Afternoon\n# otherwise: Evening\n",
+      "stdin": "15",
+      "tests": "def last(x):\n    t = __run__([x]).lower()\n    return [w for w in (\"morning\", \"afternoon\", \"evening\") if w in t]\nassert last(\"9\") == [\"morning\"], \"At hour 9 it should print only Morning. It prints: \" + \" \".join(last(\"9\"))\nassert last(\"15\") == [\"afternoon\"], \"At hour 15 it should print only Afternoon. It prints: \" + \" \".join(last(\"15\"))\nassert last(\"21\") == [\"evening\"], \"At hour 21 it should print only Evening. It prints: \" + \" \".join(last(\"21\"))\nassert last(\"12\") == [\"afternoon\"], \"12 is not before 12, so it should be Afternoon.\"\nassert last(\"18\") == [\"evening\"], \"18 is not before 18, so it should be Evening.\"\nprint(\"PASS\")",
+      "hint": "Start with if hour < 12: and go on with elif hour < 18:",
+      "answer": "hour = int(input(\"Hour? \"))\nif hour < 12:\n    print(\"Morning\")\nelif hour < 18:\n    print(\"Afternoon\")\nelse:\n    print(\"Evening\")"
+     }
+    },
+    {
+     "id": "combine",
+     "heading": "and, or, not",
+     "words": [
+      [
+       "and",
+       "True only when both sides are True"
+      ],
+      [
+       "or",
+       "True when at least one side is True"
+      ],
+      [
+       "not",
+       "Flips True to False, and False to True"
+      ],
+      [
+       "15 <= temp <= 40",
+       "Is temp between 15 and 40?"
+      ]
+     ],
+     "idea": "Real decisions often have two parts. Use and when both parts must be True. Use or when one of them is enough. The word not flips an answer around. To check that a number sits between two others, write it in the middle: 15 <= temp <= 40.",
+     "picture": "To drive you need the key and gas. To pay you need cash or a card.",
+     "examples": [
+      {
+       "say": "Both parts are True, so it's a good ski day.",
+       "code": "temp = 25\nwind = 10\nif 15 <= temp <= 40 and wind < 20:\n    print(\"Good ski day\")\nelse:\n    print(\"Stay warm inside\")",
+       "output": "Good ski day"
+      },
+      {
+       "say": "With or, one True is enough.",
+       "code": "day = \"Sunday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"No school\")",
+       "output": "No school"
+      },
+      {
+       "say": "not turns the answer around.",
+       "code": "raining = False\nprint(not raining)\nif not raining:\n    print(\"Leave the umbrella\")",
+       "output": "True\nLeave the umbrella"
+      },
+      {
+       "say": "All the mixes with one True and one False.",
+       "code": "print(True and False)\nprint(True or False)\nprint(not True)",
+       "output": "False\nTrue\nFalse"
+      }
+     ],
+     "mistake": {
+      "say": "Writing the variable only once. Python reads \"Sunday\" as a question of its own, and text with letters in it counts as True. So this always runs.",
+      "code": "day = \"Monday\"\nif day == \"Saturday\" or \"Sunday\":\n    print(\"No school\")",
+      "fix": "day = \"Monday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"No school\")\nelse:\n    print(\"School day\")",
+      "silent": true,
+      "error": "No school",
+      "output": "School day"
+     },
+     "turn": {
+      "task": "A soup is ready when it cooked at least 30 minutes and it has been salted. Print Ready or Not yet. The answer about salt is yes or no.",
+      "starter": "minutes = int(input(\"Minutes cooked? \"))\nsalted = input(\"Salted? \")\n# both must be right: Ready, otherwise: Not yet\n",
+      "stdin": "35\nyes",
+      "tests": "def got(a, b): return __run__([a, b]).lower()\nassert \"ready\" in got(\"35\", \"yes\"), \"35 minutes and yes should print Ready.\"\nassert \"ready\" not in got(\"10\", \"yes\"), \"Only 10 minutes, but it says Ready. Both parts have to be True.\"\nassert \"ready\" not in got(\"35\", \"no\"), \"There is no salt in it, but it says Ready. Both parts have to be True.\"\nassert \"not yet\" in got(\"10\", \"no\"), \"10 minutes and no salt should print Not yet.\"\nassert \"ready\" in got(\"30\", \"yes\"), \"At least 30 means 30 counts too.\"\nprint(\"PASS\")",
+      "hint": "Join the two questions: minutes >= 30 and salted == \"yes\"",
+      "answer": "minutes = int(input(\"Minutes cooked? \"))\nsalted = input(\"Salted? \")\nif minutes >= 30 and salted == \"yes\":\n    print(\"Ready\")\nelse:\n    print(\"Not yet\")"
+     }
     }
    ],
    "quiz": [
     {
-     "q": "What does 7 / 2 give in Python?",
+     "q": "What does this print?",
+     "code": "eggs = 30\nprint(eggs // 12)\nprint(eggs % 12)",
      "options": [
-      "3",
-      "3.5",
-      "4",
-      "3.0"
-     ],
-     "answer": 1,
-     "why": "A single / always does true division and returns a float, so 7 / 2 is 3.5. Use // if you want 3."
-    },
-    {
-     "q": "What does this code print?",
-     "code": "print(10 % 3)",
-     "options": [
-      "3",
-      "0",
-      "10",
-      "1"
-     ],
-     "answer": 3,
-     "why": "10 divided by 3 is 3 with a remainder of 1, and % gives the remainder."
-    },
-    {
-     "q": "What does this code print?",
-     "code": "inches = 5\nif inches > 6:\n    print(\"Ski day\")\nelif inches >= 3:\n    print(\"Sledding\")\nelse:\n    print(\"Stay in\")",
-     "options": [
-      "Ski day",
-      "Stay in",
-      "Sledding",
-      "Nothing"
-     ],
-     "answer": 2,
-     "why": "5 is not bigger than 6, so the first check fails. 5 >= 3 is True, so Sledding runs and the rest is skipped."
-    },
-    {
-     "q": "Which operator checks whether two values are equal?",
-     "options": [
-      "==",
-      "=",
-      "=>",
-      "!="
+      "2, 6",
+      "2.5, 6",
+      "6, 2",
+      "3, 0"
      ],
      "answer": 0,
-     "why": "== compares two values. A single = is for storing a value in a variable."
+     "why": "30 eggs fill 2 full boxes of 12, and 6 eggs are left over."
+    },
+    {
+     "q": "What does this print?",
+     "code": "print(10 / 5)",
+     "options": [
+      "2",
+      "2.0",
+      "5.0",
+      "0"
+     ],
+     "answer": 1,
+     "why": "A single slash always gives a decimal number, even when the answer is whole."
+    },
+    {
+     "q": "What does this print?",
+     "code": "print(20 - 2 * 3)",
+     "options": [
+      "54",
+      "18",
+      "14",
+      "6"
+     ],
+     "answer": 2,
+     "why": "Times goes before minus. 2 * 3 is 6, and 20 minus 6 is 14."
+    },
+    {
+     "q": "Which sign asks whether two values are the same?",
+     "options": [
+      "=",
+      "!=",
+      "=>",
+      "=="
+     ],
+     "answer": 3,
+     "why": "Two equal signs ask a question. One equal sign stores a value."
+    },
+    {
+     "q": "What does this print?",
+     "code": "gate = 3\nprint(gate != 3)",
+     "options": [
+      "True",
+      "False",
+      "3",
+      "gate"
+     ],
+     "answer": 1,
+     "why": "!= asks if they are different. They are the same, so the answer is False."
+    },
+    {
+     "q": "What does this print?",
+     "code": "books = 5\nif books > 4:\n    print(\"Too many\")\nprint(\"Next please\")",
+     "options": [
+      "Too many",
+      "Next please",
+      "Too many, Next please",
+      "Next please, Too many"
+     ],
+     "answer": 2,
+     "why": "5 is more than 4, so the block runs. The last line isn't pushed in, so it runs every time."
+    },
+    {
+     "q": "What does this print?",
+     "code": "score = 95\nif score >= 60:\n    print(\"Pass\")\nelif score >= 90:\n    print(\"Great\")\nelse:\n    print(\"Again\")",
+     "options": [
+      "Pass",
+      "Great",
+      "Pass, Great",
+      "Again"
+     ],
+     "answer": 0,
+     "why": "95 already fits the first question. Python runs that block and skips the rest, so Great can never print."
+    },
+    {
+     "q": "What does this print?",
+     "code": "hungry = False\nlate = True\nprint(hungry or late)\nprint(hungry and late)",
+     "options": [
+      "True, True",
+      "False, True",
+      "False, False",
+      "True, False"
+     ],
+     "answer": 3,
+     "why": "or needs only one True. and needs both, and hungry is False."
+    },
+    {
+     "q": "What happens when this runs?",
+     "code": "seats = 2\nif seats > 0:\nprint(\"Come in\")",
+     "breaks": true,
+     "options": [
+      "It prints Come in",
+      "It stops with an IndentationError",
+      "It runs but prints nothing at all",
+      "It stops with a NameError"
+     ],
+     "answer": 1,
+     "why": "The line under the if has to be pushed in by 4 spaces. Python stops before it runs anything."
+    },
+    {
+     "q": "A camp takes ages 13 to 19, and both of those ages count. Which question is right?",
+     "asks": "other",
+     "options": [
+      "13 < age < 19",
+      "age >= 13 or age <= 19",
+      "13 <= age <= 19",
+      "age >= 13 and age < 19"
+     ],
+     "answer": 2,
+     "why": "<= lets in 13 and 19 themselves. The one with or is True for every age, because one side is always True."
     }
    ],
    "exercise": {
-    "title": "Ski Lift Ticket Price",
-    "instructions": "Write lift_ticket_price(age, is_weekend) that returns the price in dollars. Kids under 5 ski free (price 0, even on weekends). Ages 5 to 12 pay 30. Ages 13 to 64 pay 60. Ages 65 and up pay 40. On weekends, add 10 to any price that is not free. Return the number (use return, do not print).",
-    "starter": "def lift_ticket_price(age, is_weekend):\n    # TODO 1: under 5 -> return 0\n    # TODO 2: ages 5-12 -> price 30\n    # TODO 3: ages 13-64 -> price 60\n    # TODO 4: ages 65 and up -> price 40\n    # TODO 5: if is_weekend is True, add 10 to the price\n    # TODO 6: return the price\n    pass\n",
+    "title": "Ski lift ticket price",
+    "instructions": "Ask for the age and if it's the weekend, then print the ticket price.",
+    "starter": "# 1: ask for the age, as a whole number\n\n# 2: ask if it is the weekend (yes or no)\n\n# 3: pick the price with if, elif and else\n\n# 4: weekend adds 10, but free stays free\n\n# 5: print the ticket line\n",
     "hints": [
-     "Start with: if age < 5: return 0. Returning early means the later checks are skipped.",
-     "Use if / elif / else to set a variable called price, then add the weekend fee after.",
-     "if is_weekend: price = price + 10 (is_weekend is already True or False, no need for == True)."
+     "Start with if age < 5: price = 0. Then use elif age <= 12: for the next group. You don't need to check 5 again.",
+     "Add the weekend money after the whole if and elif part, at the left edge: if weekend == \"yes\" and price > 0:",
+     "The last line is an f-string: print(f\"Ticket: ${price}\")"
     ],
-    "tests": "cases = [\n    ((3, False), 0), ((3, True), 0), ((4, True), 0),\n    ((5, False), 30), ((12, False), 30), ((12, True), 40),\n    ((13, False), 60), ((40, True), 70), ((64, False), 60),\n    ((65, False), 40), ((80, True), 50),\n]\nfor args, want in cases:\n    got = lift_ticket_price(*args)\n    assert got == want, f'lift_ticket_price{args} should be {want} but your code gave {got!r}. Check the age boundaries and the weekend fee.'\nprint('PASS')\n",
-    "solution": "def lift_ticket_price(age, is_weekend):\n    if age < 5:\n        return 0\n    elif age <= 12:\n        price = 30\n    elif age <= 64:\n        price = 60\n    else:\n        price = 40\n    if is_weekend:\n        price = price + 10\n    return price\n"
+    "tests": "def t(a, w): return __run__([a, w]).split(\"\\n\")[-1].split(\"? \")[-1].strip()\nassert \"ticket\" in t(\"30\", \"no\").lower(), \"The last line should start with Ticket: and then the price. It says: \" + t(\"30\", \"no\")\nfor a, w, p in [(\"30\",\"no\",60),(\"8\",\"no\",30),(\"70\",\"no\",40),(\"3\",\"no\",0),(\"5\",\"no\",30),(\"12\",\"no\",30),(\"13\",\"no\",60),(\"64\",\"no\",60),(\"65\",\"no\",40),(\"30\",\"yes\",70),(\"8\",\"yes\",40),(\"70\",\"yes\",50),(\"3\",\"yes\",0)]:\n    got = t(a, w)\n    assert got == \"Ticket: $\" + str(p), \"Age \" + a + \" with weekend \" + w + \" should give Ticket: $\" + str(p) + \". It says: \" + got\nprint(\"PASS\")",
+    "solution": "age = int(input(\"Age? \"))\nweekend = input(\"Weekend, yes or no? \").strip().lower()\nif age < 5:\n    price = 0\nelif age <= 12:\n    price = 30\nelif age <= 64:\n    price = 60\nelse:\n    price = 40\nif weekend == \"yes\" and price > 0:\n    price = price + 10\nprint(f\"Ticket: ${price}\")\n",
+    "intro": "Write the program for the ticket window at a ski lift. It asks two questions and prints the price. Kids under 5 ski free. Ages 5 to 12 pay $30. Ages 13 to 64 pay $60. Ages 65 and up pay $40. On a weekend, every ticket that isn't free costs $10 more.",
+    "steps": [
+     "Ask for the age, as a whole number.",
+     "Ask if it's the weekend. The answer is yes or no.",
+     "Pick the price with if, elif and else.",
+     "If it's the weekend and the price isn't 0, add 10.",
+     "Print one line, exactly like this: Ticket: $70"
+    ],
+    "stdin": "30\nyes"
+   },
+   "scenario": {
+    "title": "The tubing hill",
+    "setup": [
+     "It's a cold Friday evening. Kofi runs a small snow tubing hill at the edge of town. Kids slide down in big rubber tubes, and a rope pulls them back up.",
+     "Last week the crew at the gate made mistakes: a train left half empty, and a kid who was tall enough got sent home crying.",
+     "So Kofi has a laptop in the ticket hut now. The crew types in the numbers, and a Python program tells them what to do. You are writing it together before the lights go on."
+    ],
+    "needs": "What the gate needs",
+    "picture": {
+     "src": "img/pic/py-3-story.webp",
+     "alt": "A snow tubing hill in the evening: tubes at the bottom, a rope lift, and a small ticket hut with lights"
+    },
+    "steps": [
+     {
+      "happened": "The tubes go down in trains of 6. Right now 47 kids are waiting. Kofi wants to know how many full trains to send, and how many kids are left for the next one.",
+      "see": [
+       "waiting holds 47",
+       "The crew reads the full trains first, then the kids who are left"
+      ],
+      "need": "Two whole numbers: full trains, then kids left over.",
+      "ask": "Which line gives both numbers in that order?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "print(waiting / 6, waiting % 6)",
+        "why": "The single slash gives 7.8333 and more digits. Nobody can send 0.83 of a train."
+       },
+       {
+        "t": "print(waiting % 6, waiting // 6)",
+        "why": "Both numbers are right, but the kids left over come first. The crew would send 5 trains instead of 7."
+       },
+       {
+        "t": "print(waiting // 6, waiting % 6)",
+        "why": "// counts the full trains, 7 of them. % gives the 5 kids who are left over."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "The trains run well. Next is the height rule on the sign: riders must be at least 42 inches tall. A girl stands exactly at the line, and the program sends her away.",
+      "see": [
+       "The sign says: at least 42 inches",
+       "She measures 42 inches, not more and not less"
+      ],
+      "need": "Someone who is exactly 42 inches may ride.",
+      "code": "height = 42\nif height > 42:\n    print(\"You can ride\")\nelse:\n    print(\"Too short\")",
+      "ask": "What went wrong?",
+      "options": [
+       {
+        "t": "The > sign says no when both numbers are the same",
+        "why": "Right. 42 is not bigger than 42. At least 42 needs >=, which also says yes when they are equal."
+       },
+       {
+        "t": "The else block runs every time after an if block",
+        "why": "else runs only when the if was False. Here it ran because the question gave False, so look at the question."
+       },
+       {
+        "t": "The height should be in quotes so it can be compared",
+        "why": "Quotes would make it text, and Python can't compare text with a number like that. The program would stop."
+       }
+      ],
+      "answer": 0,
+      "output": "Too short",
+      "error": ""
+     },
+     {
+      "happened": "Now every rider gets a seat by height. The tall ones sit in the front tube, the others in the middle. A 60 inch rider steps up, and the crew hears two seats at once.",
+      "see": [
+       "The screen shows Front tube and also Middle tube",
+       "Each rider should hear one seat only"
+      ],
+      "need": "Exactly one seat for each rider.",
+      "code": "height = 60\nif height >= 54:\n    print(\"Front tube\")\nif height >= 42:\n    print(\"Middle tube\")\nelse:\n    print(\"Ride with an adult\")",
+      "ask": "Why does the program name two seats?",
+      "options": [
+       {
+        "t": "The first print needs an else of its own right below it",
+        "why": "An else there would add one more seat for short riders. The tall rider would still get the second question."
+       },
+       {
+        "t": "The second if is a new question, so both blocks can run",
+        "why": "Yes. 60 passes both. With elif, Python would skip the second question once the first one was True."
+       },
+       {
+        "t": "The number 60 is too high for the second question to work",
+        "why": "60 works fine in both questions. It's bigger than 42 too, and that is why the second line printed."
+       }
+      ],
+      "answer": 1,
+      "output": "Front tube\nMiddle tube",
+      "error": ""
+     },
+     {
+      "happened": "It's getting windy. From 20 miles an hour only the slow lanes run. From 35 the whole hill has to close. The wind hits 40, and the program keeps the slow lanes open.",
+      "see": [
+       "The wind meter shows 40",
+       "Both rules are in the program, and there is no error"
+      ],
+      "need": "At 40 miles an hour the screen has to say that the hill is closed.",
+      "code": "wind = 40\nif wind >= 20:\n    print(\"Slow lanes only\")\nelif wind >= 35:\n    print(\"Hill closed\")\nelse:\n    print(\"All lanes open\")",
+      "ask": "What should you change?",
+      "options": [
+       {
+        "t": "Turn both signs into > so that they are more strict",
+        "why": "40 is still more than 20, so the first block would still win. The sign isn't the problem here."
+       },
+       {
+        "t": "Turn the elif into else so that it always gets a turn",
+        "why": "else can't have a question, and this program already has one at the end. Python would stop with an error."
+       },
+       {
+        "t": "Put the question about 35 above the one with 20",
+        "why": "Python takes the first question that is True. With 35 on top, strong wind closes the hill, and 25 still gives slow lanes."
+       }
+      ],
+      "answer": 2,
+      "output": "Slow lanes only",
+      "error": ""
+     },
+     {
+      "happened": "The wind dies down. Kofi has one last rule, for the late ride at 9. Riders need a wristband. They also have to be 10 or older, or have a parent with them.",
+      "see": [
+       "band and parent hold True or False, and age holds a number",
+       "A kid of 12 with no wristband should hear no"
+      ],
+      "need": "A wristband every time, plus one of the other two.",
+      "ask": "Which question fits the rule?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "if band and (age >= 10 or parent):",
+        "why": "The wristband has to be there. Inside the parentheses, one of the two is enough. That is Kofi's rule."
+       },
+       {
+        "t": "if (band and age >= 10) or parent:",
+        "why": "Here a parent alone is enough. A kid with a parent but no wristband would get in."
+       },
+       {
+        "t": "if band and (age >= 10 and parent):",
+        "why": "This asks for all three things at once. A 12 year old with a wristband but no parent would hear no."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "The last train slides down at 9:20 with every tube full. The girl from the height line rode six times. Kofi leaves the program running for tomorrow."
+   },
+   "picture": {
+    "src": "img/pic/py-3.webp",
+    "alt": "A ski trail that splits in two at a wooden signpost, one path into the pines and one down an open slope",
+    "text": "A trail split works like this module. You look at the facts, answer yes or no, and take one path."
    }
   },
   {
