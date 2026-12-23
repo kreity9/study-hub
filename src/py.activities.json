@@ -425,73 +425,105 @@
  },
  "5": {
   "match": {
-   "title": "List tools",
-   "intro": "Match each list tool to what it does.",
+   "title": "Match the list tool to its job",
    "pairs": [
     [
      "append()",
-     "adds an item to the end"
+     "Adds an item at the end"
     ],
     [
      "insert()",
-     "adds an item at a chosen position"
+     "Adds an item at the place you choose"
     ],
     [
      "remove()",
-     "deletes an item by its value"
+     "Deletes an item you name"
     ],
     [
      "pop()",
-     "removes by position and hands the item back"
+     "Takes an item out by place and hands it to you"
     ],
     [
      "sorted()",
-     "makes a new sorted list, original untouched"
+     "Gives a new list in order, the old one stays"
     ],
     [
      "enumerate()",
-     "gives the index and item together"
+     "Gives a number and the item in each round"
     ]
    ]
   },
-  "order": {
-   "title": "Changing the gear list",
-   "prompt": "Put these steps in the right order",
-   "steps": [
-    "Make the list gear with hat and scarf",
-    "append() adds gloves to the end",
-    "insert() puts boots at position 0",
-    "remove() deletes scarf by its value",
-    "pop() takes off the last item and hands it back",
-    "Assign to gear[0] to replace boots with snow boots"
-   ]
-  },
-  "fill": {
-   "title": "Fill in the blanks",
+  "predict": {
+   "title": "What will it print?",
+   "intro": "Be the computer. Keep track of the list on paper, and type exactly what shows on the screen.",
    "items": [
     {
-     "before": "toppings = [\"marshmallow\", \"cinnamon\", \"mint\"]; print(toppings[",
-     "answer": "-1",
-     "after": "])",
-     "hint": "Grabs the last item"
+     "code": "tools = [\"saw\", \"file\", \"drill\"]\nprint(tools[-1])\nprint(len(tools))",
+     "hint": "-1 is always the last one. Then count the items.",
+     "why": "The last item is drill, and there are three items.",
+     "output": "drill\n3"
     },
     {
-     "before": "inches = [4, 9, 1, 6]; print(",
-     "answer": "sum",
-     "after": "(inches))",
-     "hint": "Adds up the numbers"
+     "code": "q = [10, 20, 30]\nq.insert(1, 15)\nq.remove(30)\nprint(q)",
+     "hint": "15 goes to place 1 and pushes 20 over. Then 30 goes out.",
+     "why": "After insert() it is 10, 15, 20, 30. Then 30 is taken out.",
+     "output": "[10, 15, 20]"
     },
     {
-     "before": "a = [3, 1, 2]; b = a.",
-     "answer": "copy",
-     "after": "(); b.append(99); print(a)",
-     "hint": "Makes a real copy of the list"
+     "code": "temps = [12, 7, 20]\nprint(max(temps) - min(temps))\nprint(7 in temps)",
+     "hint": "Biggest minus smallest. Then a yes or no question.",
+     "why": "20 minus 7 is 13. The 7 is in the list, so the answer is True.",
+     "output": "13\nTrue"
     },
     {
-     "before": "Asking for an index that does not exist causes an",
-     "answer": "IndexError",
-     "after": "",
-     "hint": "The error name for a bad position"
+     "code": "words = [\"sun\", \"ice\", \"rain\"]\nlong = []\nfor w in words:\n    if len(w) > 3:\n        long.append(w)\nprint(long)",
+     "hint": "Only words with more than 3 letters go into the new list.",
+     "why": "sun and ice have exactly 3 letters. Only rain is longer.",
+     "output": "['rain']"
+    },
+    {
+     "code": "a = [1, 2]\nb = a.copy()\nb.append(9)\na[0] = 5\nprint(a)\nprint(b)",
+     "hint": "A real copy makes two separate lists. Which change goes where?",
+     "why": "The 9 goes only into b. The 5 goes only into a.",
+     "output": "[5, 2]\n[1, 2, 9]"
+    }
+   ]
+  },
+  "fix": {
+   "title": "Fix the bug",
+   "intro": "Each program is broken in one place. Run it, look at what happens, and repair it.",
+   "items": [
+    {
+     "goal": "It should print the last stop of the train: Harbor",
+     "code": "stops = [\"Mill\", \"Park\", \"Harbor\"]\nprint(stops[3])",
+     "tests": "assert __out__.strip() == \"Harbor\", \"It should print Harbor. It prints: \" + __out__\nassert \"[\" in __src__.split(\"print\")[-1], \"Take the stop out of the list, with its place.\"\nprint(\"PASS\")",
+     "hint": "Three stops sit at places 0, 1 and 2.",
+     "solution": "stops = [\"Mill\", \"Park\", \"Harbor\"]\nprint(stops[2])",
+     "why": "The last place is one less than the count. stops[-1] works too."
+    },
+    {
+     "goal": "It should add Lily to the guests and print all three names.",
+     "code": "guests = [\"Max\", \"Ella\"]\nguests = guests.append(\"Lily\")\nprint(guests)",
+     "tests": "assert __out__.strip() != \"None\", \"It still prints None. append() gives nothing back, so there is nothing to save.\"\nassert __out__.strip() == \"['Max', 'Ella', 'Lily']\", \"It should print Max, Ella and Lily. It prints: \" + __out__\nprint(\"PASS\")",
+     "hint": "append() changes the list itself. What does it hand back?",
+     "solution": "guests = [\"Max\", \"Ella\"]\nguests.append(\"Lily\")\nprint(guests)",
+     "why": "Without guests = in front, the changed list stays in its box."
+    },
+    {
+     "goal": "It should print the finish times from fast to slow: [58, 61, 64]",
+     "code": "times = [61, 58, 64]\nsorted(times)\nprint(times)",
+     "tests": "assert __out__.strip() == \"[58, 61, 64]\", \"It should print [58, 61, 64]. It prints: \" + __out__\nassert \"[61, 58, 64]\" in __src__, \"Leave the first line as it is, and let Python put the times in order.\"\nprint(\"PASS\")",
+     "hint": "sorted() makes a new list. Is anyone keeping it?",
+     "solution": "times = [61, 58, 64]\ntimes = sorted(times)\nprint(times)",
+     "why": "Now the new list goes back into times. times.sort() would do it as well."
+    },
+    {
+     "goal": "It should make a new list with every price plus 1 dollar: [5, 8, 3]",
+     "code": "prices = [4, 7, 2]\nfor p in prices:\n    raised = []\n    raised.append(p + 1)\nprint(raised)",
+     "tests": "assert __out__.strip() != \"[3]\", \"Only the last price is left. Look at the line that makes the empty list. How often does it run?\"\nassert __out__.strip() == \"[5, 8, 3]\", \"It should print [5, 8, 3]. It prints: \" + __out__\nassert \"for \" in __src__, \"Keep the loop and repair it.\"\nprint(\"PASS\")",
+     "hint": "The list gets emptied in every round. Where should it be made?",
+     "solution": "prices = [4, 7, 2]\nraised = []\nfor p in prices:\n    raised.append(p + 1)\nprint(raised)",
+     "why": "Make the empty list once, above the loop. Then every round adds to it."
     }
    ]
   }

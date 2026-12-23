@@ -2936,91 +2936,524 @@
   {
    "id": 5,
    "title": "Lists",
-   "minutes": 30,
+   "minutes": 65,
    "goals": [
-    "Create lists and read items by index",
-    "Slice a list to get a piece of it",
-    "Add and remove items with append, insert, remove, and pop",
-    "Use len(), sum(), sorted(), and the in operator",
-    "Avoid the list copy and sort() mistakes"
+    "Keep many things in one list, and count them",
+    "Take one item or a piece out of a list",
+    "Add, change and remove items",
+    "Get the sum, the biggest and a sorted copy, and check what is in a list",
+    "Loop over a list with or without numbers, and make a real copy"
    ],
    "lesson": [
     {
-     "heading": "What is a list?",
-     "text": "A list holds many values in order, inside square brackets separated by commas. It can hold any types, and it keeps the order you gave. Use len() to count the items. Lists are the most used data structure in Python.",
-     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\"]\nprint(toppings)\nprint(len(toppings))",
-     "output": "['marshmallow', 'cinnamon', 'chocolate']\n3"
+     "id": "list",
+     "heading": "Many things in one box",
+     "words": [
+      [
+       "[ ]",
+       "A list. Its items stand between square brackets, with commas"
+      ],
+      [
+       "len(gear)",
+       "Counts the items in the list"
+      ]
+     ],
+     "idea": "Up to now, one variable held one thing. A list holds many things in one variable. Put them in square brackets with commas between them. The items can be text, numbers or a mix, and they stay in the order you gave. To count them, use len(), just like with letters.",
+     "picture": "It's a shopping list on the fridge. One piece of paper, many lines.",
+     "examples": [
+      {
+       "say": "Make a list, print it, and count it.",
+       "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\"]\nprint(toppings)\nprint(len(toppings))",
+       "output": "['marshmallow', 'cinnamon', 'chocolate']\n3"
+      },
+      {
+       "say": "Numbers don't need quotes. A list can mix different kinds.",
+       "code": "snow = [2, 5, 0, 7]\nboots = [\"Kim\", 9.5, True]\nprint(snow)\nprint(boots)",
+       "output": "[2, 5, 0, 7]\n['Kim', 9.5, True]"
+      },
+      {
+       "say": "An empty list is fine. You'll fill it later.",
+       "code": "found = []\nprint(found)\nprint(len(found))",
+       "output": "[]\n0"
+      },
+      {
+       "say": "Did somebody type a line with commas? split() cuts it into a list.",
+       "code": "line = \"hat,scarf,gloves\"\nparts = line.split(\",\")\nprint(parts)\nprint(len(parts))",
+       "after": "The items from split() are always text.",
+       "output": "['hat', 'scarf', 'gloves']\n3"
+      }
+     ],
+     "mistake": {
+      "say": "Forgetting a comma between two strings. Python glues them into one item without a warning.",
+      "code": "colors = [\"red\" \"blue\", \"green\"]\nprint(len(colors))",
+      "fix": "colors = [\"red\", \"blue\", \"green\"]\nprint(len(colors))",
+      "silent": true,
+      "error": "2",
+      "output": "3"
+     },
+     "turn": {
+      "task": "Make a list called pets with the three strings cat, dog and fish, in that order. Print the list, and then print how many there are.",
+      "starter": "# make the list pets\n\n# print the list, then print how many items it has\n",
+      "tests": "L = __out__.split(\"\\n\")\nassert \"pets\" in __src__, \"Call the list pets, so the check can find it.\"\nassert L[0].strip() == \"['cat', 'dog', 'fish']\", \"The first line should be the whole list. It says: \" + L[0]\nassert len(L) > 1 and L[1].strip() == \"3\", \"The second line should be how many there are. Use len(pets).\"\nassert \"len(\" in __src__, \"Let len() do the counting.\"\nprint(\"PASS\")",
+      "hint": "pets = [\"cat\", \"dog\", \"fish\"] and then two prints.",
+      "answer": "pets = [\"cat\", \"dog\", \"fish\"]\nprint(pets)\nprint(len(pets))"
+     }
     },
     {
-     "heading": "Indexing and slicing",
-     "text": "Just like strings, list positions start at 0, and -1 is the last item. A slice list[a:b] gives a new list from index a up to but not including b. Asking for an index that does not exist causes an IndexError.",
-     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\", \"mint\"]\nprint(toppings[0])\nprint(toppings[-1])\nprint(toppings[1:3])",
-     "output": "marshmallow\nmint\n['cinnamon', 'chocolate']"
+     "id": "index",
+     "heading": "Getting one item, or a few",
+     "words": [
+      [
+       "gear[0]",
+       "The first item"
+      ],
+      [
+       "gear[-1]",
+       "The last item"
+      ],
+      [
+       "gear[1:3]",
+       "A new list with the items at places 1 and 2"
+      ],
+      [
+       "IndexError",
+       "You asked for a place that isn't there"
+      ]
+     ],
+     "idea": "You already know this from strings. Places start at 0, and -1 is the last one. A slice like [1:3] gives you a new list. It starts at place 1 and stops before place 3. When you ask for a place that doesn't exist, Python stops with an IndexError.",
+     "picture": "Mailboxes in a hallway. You don't carry the whole wall home, you open one box by its number.",
+     "fig": {
+      "boxes": [
+       {
+        "name": "[0]",
+        "value": "\"hat\""
+       },
+       {
+        "name": "[1]",
+        "value": "\"scarf\""
+       },
+       {
+        "name": "[2]",
+        "value": "\"gloves\"",
+        "note": "also [-1]"
+       }
+      ],
+      "caption": "Three items, but the last place is 2."
+     },
+     "examples": [
+      {
+       "say": "First, last, and a slice from the middle.",
+       "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\", \"mint\"]\nprint(toppings[0])\nprint(toppings[-1])\nprint(toppings[1:3])",
+       "output": "marshmallow\nmint\n['cinnamon', 'chocolate']"
+      },
+      {
+       "say": "Use an item in a sentence.",
+       "code": "runs = [\"Bear Paw\", \"Moonlight\"]\nprint(f\"First we ski {runs[0]}.\")",
+       "output": "First we ski Bear Paw."
+      },
+      {
+       "say": "The first two, whatever is in the list.",
+       "code": "line = [\"Ana\", \"Bo\", \"Cy\", \"Di\"]\nprint(line[:2])",
+       "output": "['Ana', 'Bo']"
+      },
+      {
+       "say": "One item is a string. A slice is always a list, even with one item in it.",
+       "code": "line = [\"Ana\", \"Bo\"]\nprint(line[0])\nprint(line[0:1])",
+       "output": "Ana\n['Ana']"
+      }
+     ],
+     "mistake": {
+      "say": "Using the count as the place. Three items sit at places 0, 1 and 2.",
+      "code": "gear = [\"hat\", \"scarf\", \"gloves\"]\nprint(gear[3])",
+      "fix": "gear = [\"hat\", \"scarf\", \"gloves\"]\nprint(gear[2])",
+      "error": "IndexError: list index out of range",
+      "silent": false,
+      "output": "gloves"
+     },
+     "turn": {
+      "task": "Runners cross the line in this order. Print the winner on the first line. On the second line, print the runner who came last. It should work for a list of any length.",
+      "starter": "runners = [\"Iris\", \"Paul\", \"Noor\", \"Jude\", \"Vera\"]\n# line 1: the winner\n# line 2: the last one\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nsrc = \"\".join(x.split(\"#\")[0] for x in __src__.splitlines())\nassert L, \"Nothing printed yet. Start with print(runners[0])\"\nassert L[0] != \"Paul\", \"Paul is second. Places start at 0.\"\nassert L[0] == \"Iris\", \"The first line should be Iris. It says: \" + L[0]\nassert len(L) > 1 and L[1] == \"Vera\", \"The second line should be Vera.\"\nassert \"[4]\" not in src, \"That works for five runners. Use -1, so it works for any number of them.\"\nprint(\"PASS\")",
+      "hint": "The first is at place 0. The last one is at place -1.",
+      "answer": "runners = [\"Iris\", \"Paul\", \"Noor\", \"Jude\", \"Vera\"]\nprint(runners[0])\nprint(runners[-1])"
+     }
     },
     {
-     "heading": "Changing a list",
-     "text": "Lists are mutable, which means you can change them after creating them. append() adds to the end, insert() adds at a position, remove() deletes by value, and pop() removes by position and hands the item back. You can also replace an item by assigning to its index.",
-     "code": "gear = [\"hat\", \"scarf\"]\ngear.append(\"gloves\")\ngear.insert(0, \"boots\")\ngear.remove(\"scarf\")\nlast = gear.pop()\ngear[0] = \"snow boots\"\nprint(gear)\nprint(last)",
-     "output": "['snow boots', 'hat']\ngloves"
+     "id": "grow",
+     "heading": "Adding and changing items",
+     "words": [
+      [
+       "append(x)",
+       "Adds x at the end"
+      ],
+      [
+       "insert(0, x)",
+       "Adds x at place 0, and the others move over"
+      ],
+      [
+       "gear[0] = x",
+       "Puts x where the old item was"
+      ]
+     ],
+     "idea": "A list can change after you make it. The word for that is mutable. This is different from a string, where every tool gives you new text. The tool append() puts an item at the end. The tool insert() puts it at the place you choose. To swap one item for another, write its place and an equal sign.",
+     "picture": "Coats on a row of hooks. You hang up one more, squeeze one in, or swap one out. It's still the same row.",
+     "examples": [
+      {
+       "say": "New items go to the end.",
+       "code": "gear = [\"hat\", \"scarf\"]\ngear.append(\"gloves\")\nprint(gear)",
+       "output": "['hat', 'scarf', 'gloves']"
+      },
+      {
+       "say": "insert() takes two things: the place first, then the item.",
+       "code": "gear = [\"hat\", \"scarf\"]\ngear.insert(0, \"boots\")\nprint(gear)",
+       "output": "['boots', 'hat', 'scarf']"
+      },
+      {
+       "say": "Swap one item. Nothing moves.",
+       "code": "gear = [\"boots\", \"hat\"]\ngear[0] = \"snow boots\"\nprint(gear)",
+       "output": "['snow boots', 'hat']"
+      },
+      {
+       "say": "Start empty and fill the list in a loop.",
+       "code": "names = []\nfor i in range(3):\n    names.append(input(\"Name? \"))\nprint(names)",
+       "stdin": "Ana\nBo\nCy",
+       "output": "Name? Ana\nName? Bo\nName? Cy\n['Ana', 'Bo', 'Cy']"
+      }
+     ],
+     "mistake": {
+      "say": "Saving the answer of append(). It changes the list itself and hands back None, which means nothing.",
+      "code": "gear = [\"hat\"]\ngear = gear.append(\"scarf\")\nprint(gear)",
+      "fix": "gear = [\"hat\"]\ngear.append(\"scarf\")\nprint(gear)",
+      "silent": true,
+      "error": "None",
+      "output": "['hat', 'scarf']"
+     },
+     "turn": {
+      "task": "The band plays two songs. Add Blue Moon at the end. Then change the first song to Sunrise. Don't type a new list.",
+      "starter": "songs = [\"Rainy Day\", \"Home\"]\n# add \"Blue Moon\" at the end\n# change the first song to \"Sunrise\"\nprint(songs)\n",
+      "tests": "assert '\"Rainy Day\", \"Home\"' in __src__, \"Leave the first line as it is, and change the list with code.\"\nassert \"Blue Moon\" in __out__, \"Blue Moon isn't in the list yet. Use append().\"\nassert \"Rainy Day\" not in __out__, \"Rainy Day is still there. Put Sunrise at place 0 with songs[0] =\"\nassert __out__.strip() == \"['Sunrise', 'Home', 'Blue Moon']\", \"It should print Sunrise, Home, Blue Moon. It prints: \" + __out__\nprint(\"PASS\")",
+      "hint": "songs.append(\"Blue Moon\") and then songs[0] = \"Sunrise\"",
+      "answer": "songs = [\"Rainy Day\", \"Home\"]\nsongs.append(\"Blue Moon\")\nsongs[0] = \"Sunrise\"\nprint(songs)"
+     }
     },
     {
-     "heading": "Handy list tools",
-     "text": "The in operator checks if an item is in a list. sum(), min(), and max() work on lists of numbers. sorted() gives you a new sorted list and leaves the original alone. Add reverse=True to sort from biggest to smallest.",
-     "code": "inches = [4, 9, 1, 6]\nprint(sum(inches))\nprint(max(inches))\nprint(sorted(inches))\nprint(sorted(inches, reverse=True))\nprint(9 in inches)\nprint(inches)",
-     "output": "20\n9\n[1, 4, 6, 9]\n[9, 6, 4, 1]\nTrue\n[4, 9, 1, 6]"
+     "id": "remove",
+     "heading": "Taking items out",
+     "words": [
+      [
+       "remove(x)",
+       "Finds x and deletes it. Only the first one, if there are more"
+      ],
+      [
+       "pop()",
+       "Takes out the last item and hands it to you"
+      ],
+      [
+       "pop(0)",
+       "Takes out the item at place 0"
+      ]
+     ],
+     "idea": "There are two ways to take something out. Use remove() when you know what it is. Use pop() when you know where it is. With empty brackets, pop() takes the last item. It also hands you the item, so you can save it in a variable and use it.",
+     "picture": "With a deck of cards, remove() is \"find the queen and throw it away\". And pop() is \"draw one card and look at it\".",
+     "examples": [
+      {
+       "say": "By name.",
+       "code": "gear = [\"boots\", \"hat\", \"scarf\"]\ngear.remove(\"scarf\")\nprint(gear)",
+       "output": "['boots', 'hat']"
+      },
+      {
+       "say": "The last one. Save what pop() hands you.",
+       "code": "gear = [\"boots\", \"hat\", \"gloves\"]\nlast = gear.pop()\nprint(last)\nprint(gear)",
+       "output": "gloves\n['boots', 'hat']"
+      },
+      {
+       "say": "A waiting line. The first person gets served.",
+       "code": "line = [\"Ana\", \"Bo\", \"Cy\"]\nnow = line.pop(0)\nprint(\"Serving\", now)\nprint(\"Still waiting:\", line)",
+       "output": "Serving Ana\nStill waiting: ['Bo', 'Cy']"
+      },
+      {
+       "say": "Keep going until nobody is left.",
+       "code": "line = [\"Ana\", \"Bo\"]\nwhile len(line) > 0:\n    print(\"Serving\", line.pop(0))\nprint(\"Closed\")",
+       "output": "Serving Ana\nServing Bo\nClosed"
+      }
+     ],
+     "mistake": {
+      "say": "Removing something that isn't there. Python stops with a ValueError.",
+      "code": "gear = [\"boots\", \"hat\"]\ngear.remove(\"scarf\")\nprint(gear)",
+      "fix": "gear = [\"boots\", \"hat\"]\nif \"scarf\" in gear:\n    gear.remove(\"scarf\")\nprint(gear)",
+      "error": "ValueError: list.remove(x): x not in list",
+      "silent": false,
+      "output": "['boots', 'hat']"
+     },
+     "turn": {
+      "task": "A baker has a stack of trays. Take the last tray off the stack and save it in top. Print top on the first line, and the trays that are left on the second line.",
+      "starter": "trays = [\"rolls\", \"bagels\", \"muffins\"]\n# take the last tray off and save it in top\n\n# print top, then print trays\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nassert len(L) >= 2, \"It should print two lines: the tray you took, and then the list.\"\nassert L[0] == \"muffins\", \"The first line should be muffins, the last tray. It says: \" + L[0]\nassert L[1] == \"['rolls', 'bagels']\", \"Two trays should be left. The second line says: \" + L[1]\nassert \"pop(\" in __src__, \"Use pop(), which takes the tray off and hands it to you.\"\nprint(\"PASS\")",
+      "hint": "pop() with empty brackets takes the last one: top = trays.pop()",
+      "answer": "trays = [\"rolls\", \"bagels\", \"muffins\"]\ntop = trays.pop()\nprint(top)\nprint(trays)"
+     }
     },
     {
-     "heading": "Looping over a list",
-     "text": "A for loop is the natural partner of a list. If you also need the position, use enumerate(), which gives you the index and the item together. Pass start=1 if you want to count from 1 like a person would.",
-     "code": "lifts = [\"Bunny Hill\", \"Summit\", \"Backside\"]\nfor number, name in enumerate(lifts, start=1):\n    print(number, name)",
-     "output": "1 Bunny Hill\n2 Summit\n3 Backside"
+     "id": "tools",
+     "heading": "Ask a list a question",
+     "words": [
+      [
+       "x in gear",
+       "True if x is in the list"
+      ],
+      [
+       "sum()  min()  max()",
+       "The total, the smallest, the biggest"
+      ],
+      [
+       "sorted(x)",
+       "A new list in order. The old one stays the same"
+      ],
+      [
+       "reverse=True",
+       "Biggest first"
+      ]
+     ],
+     "idea": "Python has tools that look at a whole list at once. The word in asks if something is there and answers True or False. For numbers there are sum(), min() and max(). The tool sorted() gives you a new list in order and leaves the old one alone. Add reverse=True to put the biggest first.",
+     "picture": "A coach with a sheet of times doesn't read it line by line. One look: best time, worst time, total.",
+     "examples": [
+      {
+       "say": "Three quick answers.",
+       "code": "inches = [4, 9, 1, 6]\nprint(sum(inches))\nprint(min(inches))\nprint(max(inches))",
+       "output": "20\n1\n9"
+      },
+      {
+       "say": "Is it in there?",
+       "code": "gear = [\"hat\", \"scarf\"]\nprint(\"hat\" in gear)\nprint(\"boots\" in gear)\nif \"boots\" not in gear:\n    print(\"Go get your boots\")",
+       "output": "True\nFalse\nGo get your boots"
+      },
+      {
+       "say": "Sorted both ways. Look at the last line: the old list didn't change.",
+       "code": "inches = [4, 9, 1, 6]\nprint(sorted(inches))\nprint(sorted(inches, reverse=True))\nprint(inches)",
+       "output": "[1, 4, 6, 9]\n[9, 6, 4, 1]\n[4, 9, 1, 6]"
+      },
+      {
+       "say": "An average is the sum divided by the count.",
+       "code": "inches = [4, 9, 1, 6]\nprint(sum(inches) / len(inches))",
+       "output": "5.0"
+      },
+      {
+       "say": "The two best scores: sort, then cut.",
+       "code": "scores = [70, 95, 88]\nbest = sorted(scores, reverse=True)\nprint(best[:2])",
+       "output": "[95, 88]"
+      }
+     ],
+     "mistake": {
+      "say": "Calling sorted() and not keeping what it gives you. The old list is still in the old order.",
+      "code": "inches = [4, 9, 1]\nsorted(inches)\nprint(inches)",
+      "fix": "inches = [4, 9, 1]\ninches = sorted(inches)\nprint(inches)",
+      "silent": true,
+      "error": "[4, 9, 1]",
+      "output": "[1, 4, 9]"
+     },
+     "turn": {
+      "task": "These are the prices of a dinner. Print the most expensive one, then the total, then the prices from low to high. One line each.",
+      "starter": "prices = [12, 30, 8, 15]\n# line 1: the highest price\n# line 2: the total\n# line 3: sorted from low to high\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nassert len(L) == 3, \"It should print three lines. There are \" + str(len(L)) + \".\"\nassert L[0] == \"30\", \"The first line should be 30, the highest price. It says: \" + L[0]\nassert L[1] == \"65\", \"The second line should be the total, 65. It says: \" + L[1]\nassert L[2] == \"[8, 12, 15, 30]\", \"The third line should be the sorted list. It says: \" + L[2]\nassert \"[12, 30, 8, 15]\" in __src__, \"Leave the list in its old order and let the tools do the work.\"\nprint(\"PASS\")",
+      "hint": "max(prices), sum(prices) and sorted(prices), each in a print.",
+      "answer": "prices = [12, 30, 8, 15]\nprint(max(prices))\nprint(sum(prices))\nprint(sorted(prices))"
+     }
     },
     {
-     "heading": "Two classic list mistakes",
-     "text": "First, nums.sort() sorts the list in place and returns None, so writing x = nums.sort() makes x useless. Use sorted(nums) if you want a new list. Second, b = a does not copy a list. Both names point to the same list, so changing one changes the other. Make a real copy with a.copy() or a[:].",
-     "code": "a = [3, 1, 2]\nb = a\nb.append(99)\nprint(a)\nc = a.copy()\nc.append(100)\nprint(a)",
-     "output": "[3, 1, 2, 99]\n[3, 1, 2, 99]"
+     "id": "loop",
+     "heading": "Going through a list",
+     "words": [
+      [
+       "for x in gear:",
+       "One item per round"
+      ],
+      [
+       "enumerate(gear, start=1)",
+       "Gives a number and the item together"
+      ]
+     ],
+     "idea": "A for loop and a list belong together. Each round, the loop variable holds the next item. If you also want a number in front, use enumerate(). It gives you two things each round, the number and the item. It counts from 0, so add start=1 to count like people do.",
+     "picture": "A teacher takes attendance. Name after name, down the page, with a number next to each.",
+     "examples": [
+      {
+       "say": "One line for each item.",
+       "code": "for flavor in [\"vanilla\", \"mint\", \"mocha\"]:\n    print(\"Cocoa flavor:\", flavor)",
+       "output": "Cocoa flavor: vanilla\nCocoa flavor: mint\nCocoa flavor: mocha"
+      },
+      {
+       "say": "With numbers. Two names after for: first the number, then the item.",
+       "code": "lifts = [\"Bunny Hill\", \"Summit\", \"Backside\"]\nfor number, name in enumerate(lifts, start=1):\n    print(number, name)",
+       "output": "1 Bunny Hill\n2 Summit\n3 Backside"
+      },
+      {
+       "say": "Add up only the ones you want.",
+       "code": "daily_snow = [2, 5, 0, 7]\nbig = 0\nfor inches in daily_snow:\n    if inches >= 5:\n        big = big + inches\nprint(big)",
+       "output": "12"
+      },
+      {
+       "say": "Build a new list from an old one.",
+       "code": "names = [\" ana \", \"BO\"]\nclean = []\nfor name in names:\n    clean.append(name.strip().title())\nprint(clean)",
+       "output": "['Ana', 'Bo']"
+      }
+     ],
+     "mistake": {
+      "say": "Using the item as if it were its place. Here day is already the snow, not a number of a day.",
+      "code": "snow = [2, 5, 7]\nfor day in snow:\n    print(snow[day])",
+      "fix": "snow = [2, 5, 7]\nfor day in snow:\n    print(day)",
+      "error": "IndexError: list index out of range",
+      "silent": false,
+      "output": "2\n5\n7"
+     },
+     "turn": {
+      "task": "Print the dinner menu with numbers, starting at 1. The first line should be: 1 soup",
+      "starter": "menu = [\"soup\", \"pasta\", \"cake\"]\n# print the number and the dish on each line\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nassert L, \"Nothing printed yet. Start with for number, dish in enumerate(menu, start=1):\"\nassert L[0] != \"0 soup\", \"It starts at 0. Add start=1 inside enumerate( ).\"\nassert L == [\"1 soup\", \"2 pasta\", \"3 cake\"], \"It should print 1 soup, 2 pasta and 3 cake. The first line says: \" + L[0]\nassert \"for \" in __src__, \"Right lines. Now let a loop write them.\"\nprint(\"PASS\")",
+      "hint": "for number, dish in enumerate(menu, start=1): and then print(number, dish)",
+      "answer": "menu = [\"soup\", \"pasta\", \"cake\"]\nfor number, dish in enumerate(menu, start=1):\n    print(number, dish)"
+     }
+    },
+    {
+     "id": "sort",
+     "heading": "sort() and sorted() are not the same",
+     "words": [
+      [
+       "nums.sort()",
+       "Puts the list itself in order. Gives back None"
+      ],
+      [
+       "sorted(nums)",
+       "Gives back a new list in order"
+      ]
+     ],
+     "idea": "These two look alike and trip up almost everybody. With nums.sort() the list itself changes. It hands back None, so there is nothing to save. With sorted(nums) the list stays as it was, and you get a new one that you do have to save. Pick one and stick with it.",
+     "picture": "Tidy your own desk, and the desk is tidy. That's sort(). Or ask for a neat drawing of the desk. That's sorted(), and the desk is still a mess.",
+     "examples": [
+      {
+       "say": "sort() on its own line. The list itself is now in order.",
+       "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums)",
+       "output": "[1, 2, 3]"
+      },
+      {
+       "say": "sorted() with an equal sign. Now you have both.",
+       "code": "nums = [3, 1, 2]\nordered = sorted(nums)\nprint(nums)\nprint(ordered)",
+       "output": "[3, 1, 2]\n[1, 2, 3]"
+      },
+      {
+       "say": "Both work on text too, and go from A to Z.",
+       "code": "names = [\"Mia\", \"Ben\", \"Zoe\"]\nnames.sort()\nprint(names)",
+       "output": "['Ben', 'Mia', 'Zoe']"
+      }
+     ],
+     "mistake": {
+      "say": "Writing x = nums.sort(). The list gets sorted, but x is None and useless.",
+      "code": "nums = [3, 1, 2]\nx = nums.sort()\nprint(x)",
+      "fix": "nums = [3, 1, 2]\nx = sorted(nums)\nprint(x)",
+      "silent": true,
+      "error": "None",
+      "output": "[1, 2, 3]"
+     },
+     "turn": {
+      "task": "The page prints None where the cities should be. Fix it, so the first line shows the cities from A to Z. The second line must still show the old order.",
+      "starter": "trip = [\"Rome\", \"Athens\", \"Lima\"]\nordered = trip.sort()\nprint(ordered)\nprint(trip)\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nassert L[0] != \"None\", \"It still prints None. sort() gives nothing back. Which one gives back a new list?\"\nassert L[0] == \"['Athens', 'Lima', 'Rome']\", \"The first line should be Athens, Lima, Rome. It says: \" + L[0]\nassert len(L) > 1 and L[1] == \"['Rome', 'Athens', 'Lima']\", \"The second line should still be the old order: Rome, Athens, Lima. sorted() doesn't touch the old list.\"\nprint(\"PASS\")",
+      "hint": "Change one line: ordered = sorted(trip)",
+      "answer": "trip = [\"Rome\", \"Athens\", \"Lima\"]\nordered = sorted(trip)\nprint(ordered)\nprint(trip)"
+     }
+    },
+    {
+     "id": "copy",
+     "heading": "Two names, one list",
+     "words": [
+      [
+       "b = a",
+       "Not a copy. Both names point to the same list"
+      ],
+      [
+       "b = a.copy()",
+       "A real copy"
+      ],
+      [
+       "b = a[:]",
+       "Also a real copy"
+      ]
+     ],
+     "idea": "Writing b = a does not copy a list. You get a second name for the very same list. Change it through one name, and the other name sees the change too. When you want two separate lists, make a real copy with a.copy() or a[:].",
+     "picture": "Two people share one notebook. What one writes, the other reads. A photocopy is different: now each has their own.",
+     "examples": [
+      {
+       "say": "One list with two names.",
+       "code": "a = [3, 1, 2]\nb = a\nb.append(99)\nprint(a)",
+       "after": "Nobody touched a, and still it changed.",
+       "output": "[3, 1, 2, 99]"
+      },
+      {
+       "say": "A real copy. Now they are separate.",
+       "code": "a = [3, 1, 2]\nc = a.copy()\nc.append(100)\nprint(a)\nprint(c)",
+       "output": "[3, 1, 2]\n[3, 1, 2, 100]"
+      },
+      {
+       "say": "Numbers and text don't do this. There, the old variable keeps its value.",
+       "code": "x = 5\ny = x\ny = y + 1\nprint(x)\nprint(y)",
+       "output": "5\n6"
+      }
+     ],
+     "mistake": {
+      "say": "Saving the old list with = before you change it. That saves nothing.",
+      "code": "today = [\"milk\", \"bread\"]\nbackup = today\ntoday.remove(\"milk\")\nprint(backup)",
+      "fix": "today = [\"milk\", \"bread\"]\nbackup = today.copy()\ntoday.remove(\"milk\")\nprint(backup)",
+      "silent": true,
+      "error": "['bread']",
+      "output": "['milk', 'bread']"
+     },
+     "turn": {
+      "task": "Two teams start with the same players. Then Omar joins only team B. Fix the code so team A stays as it was.",
+      "starter": "team_a = [\"Lea\", \"Finn\"]\nteam_b = team_a\nteam_b.append(\"Omar\")\nprint(team_a)\nprint(team_b)\n",
+      "tests": "L = [x.strip() for x in __out__.split(\"\\n\") if x.strip()]\nassert L[0] == \"['Lea', 'Finn']\", \"Team A should only be Lea and Finn. It says: \" + L[0] + \". Make a real copy for team B.\"\nassert len(L) > 1 and L[1] == \"['Lea', 'Finn', 'Omar']\", \"Team B should be Lea, Finn and Omar. It says: \" + (L[1] if len(L) > 1 else \"nothing\")\nprint(\"PASS\")",
+      "hint": "Only line 2 has to change: team_b = team_a.copy()",
+      "answer": "team_a = [\"Lea\", \"Finn\"]\nteam_b = team_a.copy()\nteam_b.append(\"Omar\")\nprint(team_a)\nprint(team_b)"
+     }
     }
    ],
    "quiz": [
     {
-     "q": "What does this code print?",
-     "code": "toppings = [\"marshmallow\", \"cinnamon\", \"chocolate\"]\nprint(toppings[-1])",
+     "q": "What does this print?",
+     "code": "fruit = [\"fig\", \"plum\", \"pear\", \"kiwi\"]\nprint(fruit[2])",
      "options": [
-      "marshmallow",
-      "cinnamon",
-      "chocolate",
-      "Error"
+      "fig",
+      "plum",
+      "pear",
+      "kiwi"
      ],
      "answer": 2,
-     "why": "Index -1 means the last item in the list, which is chocolate."
+     "why": "Places start at 0. fig is 0, plum is 1, and pear is 2."
     },
     {
-     "q": "What does this code print?",
-     "code": "nums = [3, 1, 2]\nnums.append(9)\nprint(len(nums))",
+     "q": "What does this print?",
+     "code": "nums = [5, 3, 9]\nnums.append(1)\nprint(len(nums))",
      "options": [
       "3",
       "9",
-      "5",
+      "1",
       "4"
      ],
      "answer": 3,
-     "why": "The list started with 3 items and append(9) added one more, so len() is 4."
+     "why": "There were three items and append() added one more. len() counts items, it doesn't look at the numbers."
     },
     {
-     "q": "If nums is a list, what does x = nums.sort() store in x?",
+     "q": "nums is a list of numbers. What is in x after this line: x = nums.sort()?",
+     "asks": "other",
      "options": [
       "The sorted list",
       "None",
       "An error message",
-      "The original list"
+      "The unsorted list"
      ],
      "answer": 1,
-     "why": "sort() changes the list in place and returns None. Use sorted(nums) when you want a new sorted list back."
+     "why": "sort() changes the list itself and hands back None. sorted(nums) would hand back a new list."
     },
     {
-     "q": "What does this code print?",
-     "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letters[1:3])",
+     "q": "What does this print?",
+     "code": "letters = [\"a\", \"b\", \"c\", \"d\"]\nprint(letters[1:3])",
      "options": [
       "['b', 'c']",
       "['b', 'c', 'd']",
@@ -3028,20 +3461,252 @@
       "['a', 'b', 'c']"
      ],
      "answer": 0,
-     "why": "The slice [1:3] starts at index 1 and stops before index 3, so it gives b and c."
+     "why": "The slice starts at place 1 and stops before place 3. That is places 1 and 2."
+    },
+    {
+     "q": "What does this print?",
+     "code": "jar = [\"red\", \"blue\", \"gold\"]\npick = jar.pop(0)\nprint(pick)",
+     "options": [
+      "gold",
+      "red",
+      "blue",
+      "0"
+     ],
+     "answer": 1,
+     "why": "pop(0) takes out the item at place 0 and hands it over. That is red."
+    },
+    {
+     "q": "What does this print?",
+     "code": "old = [1, 2]\nnew = old\nnew.append(3)\nprint(old)",
+     "options": [
+      "[1, 2]",
+      "[3, 1, 2]",
+      "[1, 2, 3]",
+      "[3]"
+     ],
+     "answer": 2,
+     "why": "new = old makes a second name for the same list. So the 3 shows up under both names."
+    },
+    {
+     "q": "What does this print?",
+     "code": "ages = [31, 8, 24]\nprint(sorted(ages, reverse=True))\nprint(ages[0])",
+     "options": [
+      "[31, 24, 8], 31",
+      "[8, 24, 31], 8",
+      "[24, 8, 31], 24",
+      "[31, 24, 8], 8"
+     ],
+     "answer": 0,
+     "why": "reverse=True puts the biggest first. sorted() makes a new list, so ages still starts with 31."
+    },
+    {
+     "q": "What happens when this runs?",
+     "code": "days = [\"Mon\", \"Tue\"]\nprint(days[2])",
+     "breaks": true,
+     "options": [
+      "It prints Tue",
+      "It prints Mon and Tue",
+      "It prints an empty line",
+      "It stops with an IndexError"
+     ],
+     "answer": 3,
+     "why": "Two items sit at places 0 and 1. There is no place 2, so Python stops."
+    },
+    {
+     "q": "What does this print?",
+     "code": "chores = [\"dishes\", \"trash\"]\nfor n, chore in enumerate(chores, start=1):\n    print(n, chore)",
+     "options": [
+      "0 dishes, 1 trash",
+      "1 dishes, 2 trash",
+      "dishes 1, trash 2",
+      "1 dishes, 1 trash"
+     ],
+     "answer": 1,
+     "why": "start=1 makes the count begin at 1. The number comes first, because n is first in the print."
+    },
+    {
+     "q": "You need the word soap gone from a list called cart. You don't know its place. Which line does it?",
+     "asks": "other",
+     "options": [
+      "cart.remove(\"soap\")",
+      "cart.pop(\"soap\")",
+      "cart[\"soap\"] = \"\"",
+      "cart.append(\"soap\")"
+     ],
+     "answer": 0,
+     "why": "remove() looks for the item itself. pop() wants a place number, not a word."
     }
    ],
    "exercise": {
-    "title": "Winter Wishlist Cleaner",
-    "instructions": "Write tidy_list(items) that takes a list of strings and returns a NEW list where every item is lowercase with extra spaces removed, empty items are skipped, duplicates are removed (keep only the first copy), and the final result is sorted A to Z. Then write top_three(scores) that returns the three biggest numbers, biggest first, without changing the original list. If there are fewer than three scores, return as many as there are.",
-    "starter": "def tidy_list(items):\n    # TODO 1: make an empty list called cleaned\n    # TODO 2: loop through items; use strip() and lower() on each one\n    # TODO 3: skip empty text, and skip anything already in cleaned\n    # TODO 4: append the rest, then return sorted(cleaned)\n    pass\n\n\ndef top_three(scores):\n    # TODO 5: sort a copy from biggest to smallest (sorted with reverse=True)\n    # TODO 6: return only the first three (use a slice)\n    pass\n",
+    "title": "Winter wishlist cleaner",
+    "instructions": "Ask for a line of wishes, clean them up, and print them sorted with numbers.",
+    "starter": "# 1: ask for one line, and cut it at the commas\n\n# 2: start with an empty clean list\n\n# 3: loop: clean each wish, skip empty ones and doubles, append the rest\n\n# 4: print how many wishes there are\n\n# 5: print them sorted, with numbers from 1\n",
     "hints": [
-     "Use: item = raw.strip().lower() and then if item != \"\" and item not in cleaned:",
-     "sorted() returns a new list, so the original is not changed.",
-     "A slice like biggest_first[:3] safely gives at most three items, even for short lists."
+     "Clean first and check after: wish = raw.strip().lower()",
+     "The question has two parts: if wish != \"\" and wish not in clean:",
+     "For the last part: for number, wish in enumerate(sorted(clean), start=1): and then an f-string with a dot."
     ],
-    "tests": "original = ['  Mittens', 'HAT', 'hat ', '', 'scarf', '   ', 'mittens']\nbefore = list(original)\ngot = tidy_list(original)\nassert got == ['hat', 'mittens', 'scarf'], \"tidy_list should return ['hat', 'mittens', 'scarf'] but got \" + repr(got)\nassert original == before, 'tidy_list should not change the list it was given. Build a new list instead.'\nassert tidy_list([]) == [], 'tidy_list([]) should be an empty list.'\nscores = [4, 9, 1, 6, 7]\nkept = list(scores)\ngot = top_three(scores)\nassert got == [9, 7, 6], 'top_three([4, 9, 1, 6, 7]) should be [9, 7, 6] but got ' + repr(got)\nassert scores == kept, 'top_three should not change the original list. Use sorted() instead of sort().'\nassert top_three([5, 2]) == [5, 2], 'With fewer than 3 scores, return them all, biggest first. Got ' + repr(top_three([5, 2]))\nprint('PASS')\n",
-    "solution": "def tidy_list(items):\n    cleaned = []\n    for raw in items:\n        item = raw.strip().lower()\n        if item != \"\" and item not in cleaned:\n            cleaned.append(item)\n    return sorted(cleaned)\n\n\ndef top_three(scores):\n    biggest_first = sorted(scores, reverse=True)\n    return biggest_first[:3]\n"
+    "tests": "def go(t):\n    L = [x.strip() for x in __run__([t]).split(\"\\n\")]\n    k = [i for i, x in enumerate(L) if x.endswith(\"wishes\")]\n    assert k, \"There should be a line with the number of wishes, like: 3 wishes\"\n    return [L[k[-1]].split()[-2]] + L[k[-1] + 1:]\none = go(\"Sled, boots ,SLED,, new hat\")\nassert one[0] != \"5\", \"It counts 5 wishes. Skip the empty one, and skip the second sled.\"\nassert one[0] != \"4\", \"It counts 4 wishes. Either the empty one or the second sled is still in there.\"\nassert one[0] == \"3\", \"There should be 3 wishes: boots, new hat and sled. It counts \" + one[0] + \".\"\nassert one[1:] == [\"1. boots\", \"2. new hat\", \"3. sled\"], \"After the count it should print 1. boots, then 2. new hat, then 3. sled. It prints: \" + \", \".join(one[1:])\ntwo = go(\"zebra socks,Apple pie , APPLE PIE\")\nassert two == [\"2\", \"1. apple pie\", \"2. zebra socks\"], \"For zebra socks, Apple pie, APPLE PIE there should be 2 wishes, with apple pie first.\"\nprint(\"PASS\")",
+    "solution": "line = input(\"Wishes, with commas? \")\nwishes = line.split(\",\")\nclean = []\nfor raw in wishes:\n    wish = raw.strip().lower()\n    if wish != \"\" and wish not in clean:\n        clean.append(wish)\nprint(len(clean), \"wishes\")\nfor number, wish in enumerate(sorted(clean), start=1):\n    print(f\"{number}. {wish}\")\n",
+    "intro": "People type wishes in a hurry, with odd spaces, capitals and the same thing twice. Write a program that takes one line of wishes with commas between them and prints a clean list.",
+    "steps": [
+     "Ask for the wishes on one line. Cut the line at the commas with split().",
+     "Loop over the parts. Clean each one with strip() and lower().",
+     "Skip empty ones, and skip a wish that is already in your clean list. Append the rest.",
+     "Print how many wishes there are, like this: 3 wishes",
+     "Print them from A to Z, with numbers from 1. The first line could be: 1. boots"
+    ],
+    "stdin": "Sled, boots ,SLED,, new hat"
+   },
+   "scenario": {
+    "title": "The mountain rescue list",
+    "setup": [
+     "It's Sunday afternoon and fog rolls in over the ski area. Tomas runs the rescue hut. Skiers who are lost or hurt call in, and the team picks them up one by one.",
+     "The names used to go on a whiteboard. Last weekend somebody wiped off a name by accident, and a skier waited two hours in the cold.",
+     "Now the names go into a Python list on the hut computer. You are on the keyboard, and Tomas has the radio."
+    ],
+    "needs": "What the hut needs",
+    "picture": {
+     "src": "img/pic/py-5-story.webp",
+     "alt": "A small red rescue hut on a foggy mountain, with a snowmobile, a sled and skis standing in the snow"
+    },
+    "steps": [
+     {
+      "happened": "Three people are waiting: Ida, Marc and Sun. The radio crackles, and a fourth skier called Petra reports a twisted knee. New calls go to the end of the line.",
+      "see": [
+       "waiting holds Ida, Marc and Sun, in that order",
+       "Nobody may lose their place"
+      ],
+      "need": "Petra has to be last in the line, and the others stay where they are.",
+      "ask": "Which line adds Petra the right way?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "waiting.insert(0, \"Petra\")",
+        "why": "Place 0 is the front. Petra would jump ahead of three people who called first."
+       },
+       {
+        "t": "waiting.append(\"Petra\")",
+        "why": "append() puts the new name at the end. Ida, Marc and Sun keep their places."
+       },
+       {
+        "t": "waiting[-1] = \"Petra\"",
+        "why": "This swaps out the last item. Sun would be gone from the list, just like on the whiteboard."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "The snowmobile is ready. It picks up whoever called first. Tomas needs that name for the radio, and it should come off the list in the same step.",
+      "see": [
+       "Ida called first",
+       "If the name stays on the list, the team drives out twice"
+      ],
+      "need": "The first name in a variable, and gone from the list.",
+      "ask": "Which line does both?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "now = waiting[0]",
+        "why": "You get Ida's name, but it stays on the list. The team would drive out to Ida again."
+       },
+       {
+        "t": "now = waiting.pop()",
+        "why": "With empty brackets, pop() takes the last one. Petra would go first, and Ida waits even longer."
+       },
+       {
+        "t": "now = waiting.pop(0)",
+        "why": "It takes out the item at place 0 and hands it to you. Tomas gets the name, and the list is right."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "Next, Tomas wants numbers in front of the names, so everybody on the radio knows who comes next. The program prints them, but the crew is confused.",
+      "see": [
+       "The crew asks: who is number 0?",
+       "The names are in the right order"
+      ],
+      "need": "Marc should be number 1, not number 0.",
+      "code": "waiting = [\"Marc\", \"Sun\", \"Petra\"]\nfor number, name in enumerate(waiting):\n    print(number, name)",
+      "ask": "What should you change?",
+      "options": [
+       {
+        "t": "Add start=1 inside the brackets of enumerate",
+        "why": "Yes. enumerate() counts from 0 unless you tell it where to begin. The names stay as they are."
+       },
+       {
+        "t": "Put an extra name at the front of the waiting list",
+        "why": "Then a made up skier would be number 0. The team would look for somebody who isn't there."
+       },
+       {
+        "t": "Swap the words number and name in the for line",
+        "why": "Then number would hold the skier and name would hold the count. The 0 would still be there."
+       }
+      ],
+      "answer": 0,
+      "output": "0 Marc\n1 Sun\n2 Petra",
+      "error": ""
+     },
+     {
+      "happened": "Before the next trip, Tomas wants a copy of the list for the hospital. You save it as backup. Then Marc comes in on foot, and you take the name off the waiting list. The hospital calls: where is Marc?",
+      "see": [
+       "The hospital list has only Sun and Petra",
+       "Marc was taken off waiting, not off backup"
+      ],
+      "need": "The backup has to keep every name, whatever happens to the waiting list.",
+      "code": "waiting = [\"Marc\", \"Sun\", \"Petra\"]\nbackup = waiting\nwaiting.remove(\"Marc\")\nprint(backup)",
+      "ask": "Why is Marc missing from the backup?",
+      "options": [
+       {
+        "t": "remove() always takes the name out of every list there is",
+        "why": "remove() only touches the list in front of the dot. With two separate lists, the backup would be safe."
+       },
+       {
+        "t": "The backup was printed too late, after the name was gone",
+        "why": "A real copy could be printed at any time. Printing later doesn't change what is in a separate list."
+       },
+       {
+        "t": "backup is not a copy, just a second name for the same list",
+        "why": "Right. With waiting.copy() there are two lists, and the hospital keeps all three names."
+       }
+      ],
+      "answer": 2,
+      "output": "['Sun', 'Petra']",
+      "error": ""
+     },
+     {
+      "happened": "It's getting dark. The hut has the minutes that each trip took. Tomas wants to report the two longest ones, longest first. But the old order must stay, because it goes into the logbook.",
+      "see": [
+       "trips holds 25, 40, 15 and 55",
+       "The logbook needs them in the order they happened"
+      ],
+      "need": "The two biggest numbers, and trips stays unchanged.",
+      "ask": "Which line gives Tomas the two longest trips?",
+      "codeopts": true,
+      "options": [
+       {
+        "t": "longest = sorted(trips, reverse=True)[:2]",
+        "why": "sorted() makes a new list with the biggest first, and [:2] keeps two of them. trips stays as it was."
+       },
+       {
+        "t": "longest = trips.sort(reverse=True)[:2]",
+        "why": "sort() changes the list itself and gives back None. You can't cut a piece out of None, so Python stops."
+       },
+       {
+        "t": "longest = sorted(trips, reverse=True)[1:2]",
+        "why": "Places start at 0, so this skips the longest trip. And it stops before place 2, so only one trip is left."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "At six the list is empty. Everybody is in the hut with tea and a blanket. Tomas wipes the old whiteboard clean and writes on it: cocoa is ready."
+   },
+   "picture": {
+    "src": "img/pic/py-5.webp",
+    "alt": "A wooden rack inside a warm cabin with a row of winter boots and gloves on hooks, each in its own place",
+    "text": "A list is like this rack. Many things in one place, each with its own spot, and you can add or take away."
    }
   },
   {
