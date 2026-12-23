@@ -101,15 +101,15 @@
       "q": "You ask an LLM how to thank a neighbor. Where does the reply come from?",
       "options": [
        {
-        "t": "It finds a thank-you note someone saved and copies it out word for word.",
+        "t": "From a thank-you note that it saved and now copies",
         "why": "It is not opening a saved note. The reading stage is over."
        },
        {
-        "t": "It uses patterns from all the text it read in training.",
+        "t": "From patterns in all the text it read in training",
         "why": "Right. It has seen many thank-you notes, so it knows how they usually go."
        },
        {
-        "t": "A person at the company types it.",
+        "t": "From a person at the company who types the reply",
         "why": "No person writes the reply. The program builds it."
        }
       ],
@@ -212,15 +212,15 @@
       "q": "The text so far is \"Please close the\". What does the model do next?",
       "options": [
        {
-        "t": "It writes the rest of the paragraph in one step, then checks it.",
+        "t": "It writes the whole paragraph, and then it checks it.",
         "why": "It never adds a whole paragraph at once. It adds one piece, then looks again."
        },
        {
-        "t": "It checks which door you mean.",
+        "t": "It looks around to find out which door you mean.",
         "why": "It cannot see your room. It only has the text so far."
        },
        {
-        "t": "It picks one likely piece, such as \"door\", and adds it.",
+        "t": "It adds one likely piece to the end, such as “door”.",
         "why": "Yes. One piece goes on the end, and then the loop starts again."
        }
       ],
@@ -290,15 +290,15 @@
       "q": "You need the exact price printed on receipt number 88. Where should you look?",
       "options": [
        {
-        "t": "Ask an LLM, because it has read so much text already.",
+        "t": "Ask an LLM, because it has read so much text.",
         "why": "It read general text. It does not hold your exact receipts."
        },
        {
-        "t": "Look in the shop's database of receipts.",
+        "t": "Look in the shop's own database of receipts.",
         "why": "Right. Exact records live in a database."
        },
        {
-        "t": "Ask an LLM twice and compare.",
+        "t": "Ask an LLM two times and compare the replies.",
         "why": "Two guesses are still guesses. The exact number is in the records."
        }
       ],
@@ -342,15 +342,15 @@
       "q": "Two replies about a train ticket rule. One is polished. One is clumsy. Which one is true?",
       "options": [
        {
-        "t": "The polished one, because good writing means good facts.",
+        "t": "The polished one. Good writing needs good facts.",
         "why": "Good writing is what the model is built for. It says nothing about the facts."
        },
        {
-        "t": "The clumsy one, because it is more honest.",
+        "t": "The clumsy one. Nobody tried to make it sound good.",
         "why": "Clumsy writing is no proof either. How it sounds does not tell you."
        },
        {
-        "t": "You can't tell from the writing. Check the ticket rules.",
+        "t": "The writing can't tell you. Look at the ticket rules.",
         "why": "Yes. Smooth or clumsy, the only test is a source you trust."
        }
       ],
@@ -425,15 +425,15 @@
       "q": "Early in a very long chat you said your name. Now the chat calls you \"there\". What probably happened?",
       "options": [
        {
-        "t": "The model is annoyed with you.",
-        "why": "It has no feelings about the chat. Think about the bench."
+        "t": "The model decided that your name was not useful.",
+        "why": "It did not decide anything about you. Think about the space on the bench."
        },
        {
-        "t": "The model's weights forgot your name.",
+        "t": "Your name was erased from the model's weights.",
         "why": "Your name was never in the weights. They normally stay the same while you talk."
        },
        {
-        "t": "The message with your name no longer fits on the bench.",
+        "t": "The message with your name fell off the bench.",
         "why": "Yes. Say your name again and it is back on the bench."
        }
       ],
@@ -498,70 +498,142 @@
     ]
    },
    "scenario": {
-    "title": "The helpdesk bot that sounded sure",
-    "setup": "You work IT support for a small bike shop. The owner pastes a question into a chatbot about a warranty rule and gets a confident answer with a specific number. She asks you whether she can trust it.",
+    "title": "The new assistant at Nadia's pizza place",
+    "setup": [
+     "Nadia owns a small pizza place, and you help in the office. Last week she put a chat app on the office laptop. It is a plain LLM: it cannot search the web, and it is not connected to anything in the shop.",
+     "Today the big oven stopped working. It is the third busy day in a row, and she wants the app to help with everything."
+    ],
+    "needs": "What Nadia needs",
+    "picture": {
+     "src": "img/pic/llm-1-story.webp",
+     "alt": "The office corner of a pizza place. A gray robot stands beside a counter with an open laptop, a card reader and a stack of pizza boxes. A brick oven stands on the left with its fire out, and a paper with a seal hangs beside it."
+    },
     "steps": [
      {
-      "situation": "The bot says warranties last exactly 18 months for her supplier. She has not seen that anywhere. What do you say?",
+      "happened": "Nadia types, “How long is my oven under warranty?” The app answers at once: “Your oven is covered for exactly 18 months.” She bought the oven 16 months ago, so she smiles.",
+      "see": [
+       "The answer is one smooth sentence with an exact number.",
+       "She never told the app which oven she has.",
+       "The warranty paper that came with the oven is in a folder on the shelf."
+      ],
+      "need": "A repair costs $900. She wants to know if she can count on those 18 months.",
+      "ask": "What do you tell her?",
       "options": [
        {
-        "text": "An LLM predicts likely text, so it can state a made-up number smoothly. Check the supplier's actual warranty paper first.",
-        "best": true,
-        "feedback": "Correct. Fluent does not mean verified, and a specific number is exactly where hallucinations hide."
+        "t": "A computer gave an exact number, so she can count on it.",
+        "why": "A number is easy for an LLM to write. It makes text that sounds likely, and it had no facts about her oven."
        },
        {
-        "text": "It is a computer, so the number is probably right.",
-        "best": false,
-        "feedback": "Computers can be exact, but an LLM generates likely text, not looked-up records."
+        "t": "Ask the app again, and trust it if the number is the same.",
+        "why": "Two matching guesses are still guesses. The app has no more facts the second time."
        },
        {
-        "text": "Ask the bot again; if it repeats the number it must be true.",
-        "best": false,
-        "feedback": "Repeating a guess is still a guess; consistency is not proof."
+        "t": "The number may be made up, so read the warranty paper.",
+        "why": "The app writes what sounds likely. The paper is the source that can say if 18 months is true."
        }
-      ]
+      ],
+      "answer": 2
      },
      {
-      "situation": "She asks: does the bot remember her question from last week's chat?",
+      "happened": "The paper says 24 months, so the repair is covered. Now Nadia wants to order cheese. She asks the app, “How many large pizzas did we sell last Friday?” It answers, “You sold 64.”",
+      "see": [
+       "The card reader on the counter saves every sale in the shop's database.",
+       "Nobody typed any sales into the chat.",
+       "Last Friday felt much busier than 64 pizzas."
+      ],
+      "need": "The cheese order closes in ten minutes, and she needs the real count.",
+      "ask": "Where should she get the number?",
       "options": [
        {
-        "text": "Yes, it learns from every chat and updates itself.",
-        "best": false,
-        "feedback": "Normally the model's weights are fixed while you chat."
+        "t": "From the app, after she asks it to count more carefully.",
+        "why": "It has nothing to count. The sales were never in the chat, so being careful cannot help."
        },
        {
-        "text": "Yes, but only if she says please.",
-        "best": false,
-        "feedback": "Politeness does not create memory."
+        "t": "From the sales database that the card reader saves to.",
+        "why": "Each sale is an exact record. Exact records are looked up in a database, not guessed by an LLM."
        },
        {
-        "text": "Usually not. Unless the app saves and re-sends old messages, each chat starts with an empty workbench.",
-        "best": true,
-        "feedback": "Correct. Memory comes from the app feeding text back into the context window."
+        "t": "From a search engine, since it can find newer facts.",
+        "why": "A search engine finds pages on the web. Her own sales are not on a public page."
        }
-      ]
+      ],
+      "answer": 1
      },
      {
-      "situation": "She pastes a 40-page contract and asks for the termination clause, but the chat has gotten very long. What is the safest move?",
+      "happened": "The cheese is ordered. Next she asks the app for a flyer. The text stops in the middle: “Bring your family and”. Nadia says, “It knows the rest. It is just not showing me.”",
+      "see": [
+       "The app has a limit on how long one reply can be.",
+       "The flyer reads well up to the place where it stops."
+      ],
+      "need": "She wants the whole flyer, and she wants to know where the rest of it is.",
+      "ask": "What do you tell her?",
       "options": [
        {
-        "text": "Keep adding to the long chat; the bot will find it anyway.",
-        "best": false,
-        "feedback": "In a long chat important text can fall out of the window or get lost."
+        "t": "The rest is not written yet. Ask it to go on from there.",
+        "why": "An LLM adds one token at a time. It stopped after “and”, so the next words do not exist yet. It can read the text so far and go on."
        },
        {
-        "text": "Start a fresh chat, paste only the contract, and ask for the clause. Then check it against the document.",
-        "best": true,
-        "feedback": "Correct. Keeping the workbench focused helps, and you still verify against the source."
+        "t": "The rest is hidden. Close the app and open it once more.",
+        "why": "There is no hidden ending. The model never writes the whole reply first and then shows it."
        },
        {
-        "text": "Ask the bot to guess what such contracts usually say.",
-        "best": false,
-        "feedback": "That invites a made-up answer instead of using her real contract."
+        "t": "The rest is on a web page. Search for the same sentence.",
+        "why": "The app did not copy the flyer from a page. It was building it one token at a time."
        }
-      ]
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "The flyer is done. The next day she opens a new chat and asks for a door sign. The app writes, “Open until 9.” But last week, in another chat, she told it that the shop now closes at 10.",
+      "see": [
+       "This is a new chat, and it was empty when she started.",
+       "The app's help page says, “Old chats are not used in new chats.”"
+      ],
+      "need": "The sign goes on the door in an hour. She asks why it forgot, and what to do.",
+      "ask": "What do you tell her?",
+      "options": [
+       {
+        "t": "It learned the old hour first. Repeat the new hour until it sticks.",
+        "why": "Chatting is not training. The weights stay the same, however many times she says it."
+       },
+       {
+        "t": "It cannot see that chat. Type the closing hour into this one too.",
+        "why": "Only the text in this chat is on the workbench. Once the hour is there, the app can use it for the sign."
+       },
+       {
+        "t": "It is still learning the hour. Wait a day and ask for a new sign.",
+        "why": "The app does not study old chats at night. Tomorrow's new chat would start empty as well."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "Now a hard one. Nadia pasted her 40-page shop lease into a very long chat. She asks what it says about ending the lease early. The app says, “You must give 30 days' notice.” Then it calls her shop a bakery.",
+      "see": [
+       "The chat is far longer than the app's context window.",
+       "The lease was one of the first things in this chat.",
+       "The paper lease is in her desk."
+      ],
+      "need": "She may move the shop, and a wrong date could cost her a month of rent.",
+      "ask": "What is the best next step?",
+      "options": [
+       {
+        "t": "Stay in this chat, since the lease is already in it. Ask for page numbers.",
+        "why": "The start of a long chat may have fallen off the workbench. If the lease is gone, the page numbers would be guesses too."
+       },
+       {
+        "t": "Start a new chat and ask what leases like hers say most of the time.",
+        "why": "That gives her what is common, not what she signed. Her own lease may say something else."
+       },
+       {
+        "t": "Start a new chat with the lease in it. Check its answer in the paper.",
+        "why": "A new chat puts the lease back on the workbench. Reading that page of the paper catches a wrong answer that sounds right."
+       }
+      ],
+      "answer": 2
      }
-    ]
+    ],
+    "end": "The oven gets fixed for free, the cheese is right, and the sign on the door is true. You knew when the app was only sounding sure, when it could not see something, and when another tool should do the job."
    },
    "quiz": [
     {
@@ -578,10 +650,10 @@
     {
      "q": "Which statement about LLMs is accurate?",
      "options": [
-      "They always check facts before replying",
-      "They permanently learn from each chat",
-      "They are the same thing as a search engine",
-      "They can produce fluent text that is factually wrong"
+      "They look up each fact before they reply",
+      "They learn for good from every chat",
+      "They work the same way as a search engine",
+      "They can write smooth text that is wrong"
      ],
      "answer": 3,
      "why": "Fluent output does not guarantee accuracy; that is a hallucination."
@@ -589,10 +661,10 @@
     {
      "q": "What is the context window?",
      "options": [
-      "The amount of text, in tokens, the model can see at once",
-      "The model's long-term memory of all users",
-      "The screen where the chat is displayed",
-      "The list of words the model knows"
+      "The text the model can work with at one time",
+      "The memory it keeps about each of its users",
+      "The part of the screen that shows the chat",
+      "The list of all the words that it knows"
      ],
      "answer": 0,
      "why": "It is the limited workbench of text the model can use for a reply."
@@ -600,10 +672,10 @@
     {
      "q": "A chat runs very long and old messages no longer fit. What typically happens?",
      "options": [
-      "The model gets bigger to fit them",
-      "The model memorizes them forever",
-      "Older messages are dropped or summarized so the model no longer sees them fully",
-      "Nothing, the window is unlimited"
+      "The model grows, so all of it fits again",
+      "The model moves them into its weights",
+      "Older messages get dropped or summarized",
+      "The app stops until you delete a few"
      ],
      "answer": 2,
      "why": "The window has a limit, so something has to give."
@@ -611,10 +683,10 @@
     {
      "q": "A chat app has no search tool. You ask about something that happened an hour ago. What is the problem?",
      "options": [
-      "The model needs a longer question",
-      "The model is not connected to the live web",
-      "The model answers only once a day",
-      "The model's database is locked"
+      "The question needs more detail to work",
+      "The app cannot see new pages on the web",
+      "The app has used up its replies for today",
+      "The news is locked inside its database"
      ],
      "answer": 1,
      "why": "Without a search tool, an LLM is not browsing the live web."
@@ -622,10 +694,10 @@
     {
      "q": "Where do the patterns in an LLM come from?",
      "options": [
-      "From rules a programmer typed for each topic",
-      "From the messages you sent it today",
-      "From the huge amount of text it read in training",
-      "From a live link to a library"
+      "Rules that a programmer typed for each topic",
+      "The messages that people sent to it today",
+      "The huge amount of text it read in training",
+      "A live link to the shelves of a big library"
      ],
      "answer": 2,
      "why": "Training is the reading stage. That is where it picks up its patterns."
@@ -633,19 +705,19 @@
     {
      "q": "Which one is a hallucination?",
      "options": [
-      "A reply that names a book that does not exist, in a confident tone",
-      "A reply that says it is not sure and tells you to look the answer up yourself",
-      "A reply that takes a long time to appear",
-      "A reply that repeats your question back"
+      "A reply that names a book that does not exist",
+      "A reply that says it is not sure of the answer",
+      "A reply that takes a full minute to appear",
+      "A reply that repeats your own question to you"
      ],
      "answer": 0,
-     "why": "A hallucination is a wrong answer delivered with confidence."
+     "why": "A hallucination is a wrong answer delivered with confidence. A book that does not exist is a wrong fact, said as if it were true."
     },
     {
      "q": "What is a token?",
      "options": [
       "A password for the chat app",
-      "A finished paragraph",
+      "A paragraph that is finished",
       "A reward for a good answer",
       "A small piece of text"
      ],
@@ -656,7 +728,7 @@
      "q": "You need an exact list of everyone who paid in May. Which tool fits best?",
      "options": [
       "An LLM with no other tools",
-      "A poem generator",
+      "A notebook of old chats",
       "A search engine",
       "A database"
      ],
@@ -667,7 +739,7 @@
      "q": "While you chat, what normally happens to the model's weights?",
      "options": [
       "They grow with every message",
-      "They are erased when you close the tab",
+      "They reset when you close the chat",
       "They stay the same",
       "They turn into a summary"
      ],

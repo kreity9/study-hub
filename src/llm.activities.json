@@ -89,15 +89,15 @@
      "q": "A plain chat app with no search tool tells you who won last night's game, with the score. What do you do?",
      "options": [
       {
-       "t": "Trust it. A score is just a number.",
+       "t": "Share it. An exact score is hard to make up.",
        "why": "A made-up number is as easy to write as a real one."
       },
       {
-       "t": "Look at a sports site before you tell anyone.",
+       "t": "Check a sports site before you share the score.",
        "why": "Right. The app cannot browse, so this score may only be likely-sounding."
       },
       {
-       "t": "Ask it to say it again with more detail.",
+       "t": "Ask it for more details about how the game went.",
        "why": "More detail is more predicted text. It is still not a check."
       }
      ],
@@ -107,16 +107,16 @@
      "q": "At the start of a very long chat you said you can't eat nuts. Now you want snack ideas. What is the safest move?",
      "options": [
       {
-       "t": "Say it again: no nuts. Then ask.",
+       "t": "Tell it again that you can't eat nuts. Then ask.",
        "why": "Yes. That puts the fact back on the bench, right where the model can see it."
       },
       {
-       "t": "Just ask. It learned that about you.",
+       "t": "Just ask. It learned that about you in this chat.",
        "why": "Chatting does not change what it learned. The old message may have fallen off the bench."
       },
       {
-       "t": "Ask it to try to remember harder.",
-       "why": "If the message is gone, there is nothing to remember."
+       "t": "Ask it to think back to the start before it answers.",
+       "why": "If the message is gone from the bench, there is nothing to think back to."
       }
      ],
      "answer": 0
@@ -125,7 +125,7 @@
      "q": "A friend says the chatbot is broken. It gave them a different birthday poem than it gave you. What do you tell them?",
      "options": [
       {
-       "t": "One of the two apps must be out of date.",
+       "t": "One of the two apps is out of date.",
        "why": "Nothing here points to an old app. Think about how the text gets made."
       },
       {
@@ -133,7 +133,7 @@
        "why": "It has no database of poems. It writes from patterns."
       },
       {
-       "t": "It builds each poem piece by piece, so poems can come out different.",
+       "t": "It builds a new poem each time, piece by piece.",
        "why": "Right. It picks likely pieces one after another. It is not reading out a stored poem."
       }
      ],
@@ -143,16 +143,16 @@
      "q": "Your boss wants one tool to keep exact work hours for payroll. Someone suggests a chatbot. What do you say?",
      "options": [
       {
-       "t": "Use a database for the hours. The chatbot can help write the emails.",
+       "t": "Use a database. The chatbot can write the emails.",
        "why": "Yes. Exact records go in a database, and language tasks go to the LLM."
       },
       {
-       "t": "Use the chatbot. It has read about payroll.",
+       "t": "Use the chatbot. It has read a lot about payroll.",
        "why": "Reading about payroll is not the same as keeping your exact records."
       },
       {
-       "t": "Use the chatbot, but tell it to be careful.",
-       "why": "Being told to be careful does not turn it into a record keeper."
+       "t": "Use the chatbot, but tell it to save each number.",
+       "why": "Telling it to save does not turn it into a record keeper. A long chat can drop old messages."
       }
      ],
      "answer": 0

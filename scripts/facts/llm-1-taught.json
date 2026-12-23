@@ -34,5 +34,23 @@
   "loop",
   "isnot",
   "window"
+ ],
+ "scenario": [
+  [
+   "fluent"
+  ],
+  [
+   "isnot"
+  ],
+  [
+   "loop"
+  ],
+  [
+   "window"
+  ],
+  [
+   "window",
+   "fluent"
+  ]
  ]
 }
