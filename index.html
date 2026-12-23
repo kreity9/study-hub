@@ -1220,7 +1220,8 @@ function run(o) {
   const setup = [].concat(sc.setup), area = el("div", {}), pic = sc.picture || sc.view ? stage(sc) : null;
   const intro = el("section", { class: "card story" }, el("h2", {}, sc.title), setup.map(t => el("p", {}, t)));
   const again = el("details", { class: "more" }, el("summary", {}, "Read the start of the story again"), setup.map(t => el("p", {}, t))); again.hidden = true;
-  if (s.scen) body.append(el("div", { class: "msg ok" }, `Finished before. Best choices: ${s.scenBest || 0} of ${s.scenBestOf || 3}. You can play it again.`));
+  const was = el("div", { class: "msg ok" }, `Finished before. Best choices: ${s.scenBest || 0} of ${s.scenBestOf || 3}. You can play it again.`);
+  if (s.scen) body.append(was);
   body.append(intro, again, pic ? pic.fig : "", area);
   const dots = () => el("ol", { class: "sdots", "aria-label": "Your decisions" }, S.map((x, i) => el("li", { class: got[i] == null ? (i === k ? "on" : "") : got[i] ? "yes" : "no", "aria-label": `Decision ${i + 1}` + (got[i] == null ? "" : got[i] ? ", best choice" : ", not the best choice") }, got[i] ? UI.icon("check") : String(i + 1))));
   const row = (h, t) => t ? el("div", {}, el("dt", {}, h), el("dd", {}, Array.isArray(t) ? el("ul", {}, t.map(x => el("li", {}, x))) : t)) : null;
@@ -1242,6 +1243,7 @@ function run(o) {
     if (jump) { (pic ? pic.fig : card).scrollIntoView({ behavior: UI.reduce() ? "auto" : "smooth", block: "start" }); h.focus({ preventScroll: true }); }
   }
   function finish() {
+    was.remove();   // the old score would sit next to the new one
     const best = got.filter(Boolean).length; s.scen = true; UI.mergeScore(s, { scenBest: best, scenBestOf: n }, "scenBest", 3); save();
     area.replaceChildren(el("section", { class: "card dec" }, dots(), el("div", { class: "msg ok" }, `Story finished. You made the best choice ${best} of ${n} times.`), sc.end ? el("p", {}, sc.end) : null,
       el("h3", { tabindex: "-1" }, "The best choice each time"), el("ol", { class: "srecap" }, S.map(x => el("li", {}, el("span", {}, x.ask + " "), el("b", {}, x.options[x.answer].t)))),
