@@ -1,0 +1,57 @@
+{
+ "match": {
+  "Blind spot": "change",
+  "Barrier": "yellow",
+  "Limit line": "right",
+  "HOV lane": "special",
+  "Turnout": "special",
+  "Center left turn lane": "special",
+  "Weave": "change"
+ },
+ "sort": [
+  "white",
+  "yellow",
+  "bike",
+  "yellow",
+  "yellow",
+  "white",
+  "yellow",
+  "yellow"
+ ],
+ "decide": [
+  "right",
+  "yellow",
+  "bike",
+  "special"
+ ],
+ "quiz": [
+  "yellow",
+  "white",
+  "special",
+  "special",
+  "right",
+  "left",
+  "uturn",
+  "bike",
+  "white",
+  "change"
+ ],
+ "scenario": [
+  [
+   "yellow"
+  ],
+  [
+   "change"
+  ],
+  [
+   "left"
+  ],
+  [
+   "right"
+  ],
+  [
+   "change",
+   "uturn"
+  ]
+ ]
+}

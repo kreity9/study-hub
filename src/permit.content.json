@@ -1459,173 +1459,834 @@
    ],
    "lesson": [
     {
+     "id": "yellow",
      "heading": "Yellow lines",
-     "text": "A single solid yellow line marks the center of a two-way road. Do not pass if there is one lane in your direction and a solid yellow line on your side. Do not cross double solid yellow lines, except for an HOV lane with a left-side entrance, when signs direct you around a closed lane, or when turning left into or out of a driveway or private road or making a U-turn. A broken yellow line next to your lane means you may pass when it is safe.",
-     "key": [
-      "Single solid yellow: center of a two-way road, no passing on your side",
-      "Double solid yellow: do not cross (few exceptions)",
-      "Two sets of double yellow spaced two or more feet apart = a barrier",
-      "Broken yellow next to your lane: may pass when safe"
-     ]
+     "idea": [
+      "A yellow line marks the center of a two-way road. Traffic on the other side of it comes toward you.",
+      "A broken yellow line next to your lane means that you may pass when it is safe. To pass means to drive around a slower vehicle.",
+      "Do you have only one lane in your direction? Then a solid yellow line on your side means do not pass.",
+      "Do not cross a double solid yellow line. There are a few exceptions.",
+      "One exception is a turn. You may cross it to turn left into or out of a driveway or private road, or to make a U-turn.",
+      "You may also cross it when signs lead you around a closed lane. The last exception is a carpool lane with an entrance on the left.",
+      "Sometimes you see two sets of double yellow lines, two or more feet apart. Treat them like a wall."
+     ],
+     "terms": [
+      [
+       "Pass",
+       "drive around a slower vehicle"
+      ],
+      [
+       "Solid line",
+       "a line without gaps"
+      ],
+      [
+       "Broken line",
+       "a line with gaps"
+      ],
+      [
+       "Barrier",
+       "something you treat like a wall"
+      ]
+     ],
+     "picture": "Yellow lines are like doors in a hallway. Broken is an open door, solid is a closed door, and two double sets are a brick wall.",
+     "example": {
+      "say": "Look at your side of the line. You are the green car.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "ybroken",
+         "Broken yellow",
+         "You may pass when it is safe."
+        ],
+        [
+         "ysolid",
+         "Solid yellow on your side",
+         "Do not pass."
+        ],
+        [
+         "ydouble",
+         "Double solid yellow",
+         "Do not cross, with a few exceptions."
+        ],
+        [
+         "ywall",
+         "Two double sets",
+         "A barrier. Treat it like a wall."
+        ]
+       ]
+      },
+      "after": "Sometimes one side is broken and the other side is solid. The line on your side is the one that counts."
+     },
+     "mistake": {
+      "wrong": "I can see that the road is empty, so I may pass over a solid yellow line.",
+      "right": "The line tells you about dangers that you may not see. Solid on your side means do not pass."
+     },
+     "turn": {
+      "q": "You want to turn left into your friend's driveway. A double solid yellow line is in the middle of the road. No car is coming. May you turn?",
+      "options": [
+       {
+        "t": "No, a double yellow line may never be crossed.",
+        "why": "It has exceptions. A left turn into a driveway is one of them."
+       },
+       {
+        "t": "Yes, this turn is one of the exceptions.",
+        "why": "Right. You may cross it to turn left into a driveway."
+       },
+       {
+        "t": "Yes, any line may be crossed on an empty road.",
+        "why": "An empty road does not matter. The driveway turn is what makes it legal."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Yellow: people come toward me."
     },
     {
+     "id": "white",
      "heading": "White lines",
-     "text": "White lines separate traffic going the same direction. A single solid white line marks lanes going the same way, including one-way streets. Double solid white lines are a barrier between regular and preferential (carpool) lanes, and you never change lanes over them. Broken white lines separate lanes on roads with two or more lanes in one direction. A yield line is solid white triangles pointing toward approaching vehicles.",
-     "key": [
-      "White = same direction; yellow = center of two-way road",
-      "Double solid white: never change lanes over them",
-      "Broken white: separates lanes in the same direction",
-      "Yield line: white triangles point toward approaching vehicles"
-     ]
+     "idea": [
+      "White lines separate traffic that goes the same way.",
+      "A broken white line separates lanes on a road with two or more lanes in one direction. You may change lanes there.",
+      "A single solid white line marks lanes that go the same way. You also see it on one-way streets.",
+      "Double solid white lines are a barrier. They keep regular lanes apart from special lanes, like a carpool lane.",
+      "Never change lanes over double solid white lines. Wait until you see a single broken white line.",
+      "A yield line is a row of solid white triangles across your lane. The triangles point at you, and they show you where to yield."
+     ],
+     "terms": [
+      [
+       "Yield",
+       "let others go first"
+      ],
+      [
+       "Yield line",
+       "a row of white triangles that point at you"
+      ],
+      [
+       "Regular lane",
+       "a lane that everybody may use"
+      ]
+     ],
+     "picture": "White lines are like the lines between swimmers in a pool. Everybody swims the same way, and the line keeps them apart.",
+     "example": {
+      "say": "All of these are white, so both cars go the same way.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "wbroken",
+         "Broken white",
+         "You may change lanes when it is safe."
+        ],
+        [
+         "wsolid",
+         "Single solid white",
+         "It marks lanes that go the same way."
+        ],
+        [
+         "wdouble",
+         "Double solid white",
+         "A barrier. Never change lanes here."
+        ],
+        [
+         "wyield",
+         "Yield line",
+         "Slow down here, and let others go first."
+        ]
+       ]
+      },
+      "after": "First look at the color, then count the lines, and then look for gaps."
+     },
+     "mistake": {
+      "wrong": "Double white is only a stronger hint to be careful.",
+      "right": "It is a barrier. You never change lanes over it."
+     },
+     "turn": {
+      "q": "You turn onto a road that you do not know. The line on your left is broken and white. Which way do the cars on the other side of it go?",
+      "options": [
+       {
+        "t": "They come toward you on that side.",
+        "why": "Then the line would be yellow."
+       },
+       {
+        "t": "You can't tell that from a line.",
+        "why": "You can. The color tells you."
+       },
+       {
+        "t": "They go the same way as you.",
+        "why": "Right. White lines separate traffic that goes the same way."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "White: we all go my way."
     },
     {
-     "heading": "Choosing and changing lanes",
-     "text": "The left lane is Number 1, the fast lane. Use the left lane to pass or turn left. Use the right lane to enter or exit traffic. Before a lane change: signal, check mirrors, check traffic behind and beside you, look over your shoulder, check blind spots. It is not necessary to slow down before a lane change. Do not weave, and if you miss a turn, keep driving until you can safely and legally turn around.",
-     "key": [
-      "Left lane = Number 1 lane (fast lane)",
-      "Left lane to pass or turn left; right lane to enter or exit",
-      "Signal, mirrors, over the shoulder, blind spots",
-      "Miss a turn? Keep going until you can safely turn around"
-     ]
+     "id": "change",
+     "heading": "Picking a lane and changing it",
+     "idea": [
+      "Lanes are counted from the left. The left lane is the Number 1 lane, and people call it the fast lane.",
+      "Use the left lane to pass or to turn left. Use the right lane to enter or leave the traffic.",
+      "Before you change lanes, signal first. Then check your mirrors, and check the traffic behind you and beside you.",
+      "Next look over your shoulder, into the blind spot. A blind spot is a place that your mirrors do not show.",
+      "You do not need to slow down for a lane change.",
+      "Do not weave. Weaving means going from lane to lane again and again.",
+      "Did you miss a turn? Keep driving until you can turn around safely and legally."
+     ],
+     "terms": [
+      [
+       "Number 1 lane",
+       "the lane farthest to the left"
+      ],
+      [
+       "Blind spot",
+       "a place that your mirrors do not show"
+      ],
+      [
+       "Weave",
+       "change lanes again and again"
+      ]
+     ],
+     "picture": "A lane change is like walking into a moving line of people. You look, you keep walking at their speed, and you slide in.",
+     "example": {
+      "say": "Dee wants the lane on the left. These are the steps.",
+      "fig": {
+       "kind": "steps",
+       "rows": [
+        "Turn on the signal",
+        "Check the mirrors, behind and beside you",
+        "Look over the left shoulder",
+        "Keep your speed, and move over"
+       ]
+      },
+      "after": "In the third step Dee sees a motorcycle that no mirror showed. That is why this step is there."
+     },
+     "mistake": {
+      "wrong": "My mirrors are clear, so the lane is free.",
+      "right": "Mirrors have blind spots. Look over your shoulder every time."
+     },
+     "turn": {
+      "q": "You drive 40 in the right lane. The lane next to you moves at 40 too, and it has a nice big gap. You have signaled and checked everything. What about your speed?",
+      "options": [
+       {
+        "t": "Keep your speed, and move into the gap.",
+        "why": "Right. You do not need to slow down for a lane change."
+       },
+       {
+        "t": "Brake to 30 first, and then move over.",
+        "why": "Then the cars behind you come up fast, and the gap closes."
+       },
+       {
+        "t": "Stop, and wait until the lane is empty.",
+        "why": "Stopping in moving traffic is dangerous. You already have a gap."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Signal, mirrors, shoulder, go. No braking."
     },
     {
-     "heading": "Special lanes",
-     "text": "An HOV (carpool) lane is for carpools, buses, motorcycles or low-emission vehicles with decals, and is marked with a diamond. Do not cross double solid lines to enter or exit it. A center left turn lane is marked by two painted lines, the inner broken and the outer solid, and you may drive in it only for 200 feet. On a two-lane road, use a turnout to let traffic pass when five or more vehicles are following you and passing is unsafe.",
-     "key": [
-      "HOV lane: diamond symbol and the words Carpool Lane",
-      "Center left turn lane: drive in it only 200 feet",
-      "Turnout: required when five or more vehicles follow you",
-      "Center left turn lane is not a passing lane"
-     ]
+     "id": "special",
+     "heading": "Lanes with a special job",
+     "idea": [
+      "A carpool lane is also called an HOV lane. It has a painted diamond on it.",
+      "Carpools, buses and motorcycles may use it. So may low-emission vehicles that have the right sticker.",
+      "Never cross double solid lines to get into a carpool lane or out of it.",
+      "A center left turn lane is in the middle of a two-way street. Each side has two painted lines, broken on the inside and solid on the outside.",
+      "You may drive in that lane for only 200 feet. It is for turning, not for passing.",
+      "A turnout is a small extra piece of road where slow drivers can pull over.",
+      "On a two-lane road you must sometimes use it. The rule is that you are slow, passing is unsafe, and five or more vehicles follow you."
+     ],
+     "terms": [
+      [
+       "HOV lane",
+       "a carpool lane, marked with a diamond"
+      ],
+      [
+       "Center left turn lane",
+       "a middle lane, only for turning left"
+      ],
+      [
+       "Turnout",
+       "a place to pull over and let others pass"
+      ]
+     ],
+     "picture": "Special lanes are like the express line in a store. It is great when you fit the rule, and it is not yours when you do not.",
+     "example": {
+      "say": "Look down at the road. The paint tells you what the lane is for.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "hov",
+         "Carpool lane",
+         "Look for the diamond."
+        ],
+        [
+         "center",
+         "Center left turn lane",
+         "Broken inside, solid outside. Only 200 feet."
+        ]
+       ]
+      },
+      "after": "Arrows, diamonds and lines are all messages from the road."
+     },
+     "mistake": {
+      "wrong": "The center lane is empty, so I can use it to pass a slow truck.",
+      "right": "It is only for left turns, and you may drive in it for only 200 feet."
+     },
+     "turn": {
+      "q": "Your old van climbs a winding two-lane road at 25. Nobody can pass you safely. You count six cars behind you, and a turnout comes up. What do you do?",
+      "options": [
+       {
+        "t": "Drive on, because your speed is legal.",
+        "why": "With five or more vehicles behind you, the turnout is a must."
+       },
+       {
+        "t": "Pull into the turnout, and let them go by.",
+        "why": "Right. You are slow, passing is unsafe, and more than five vehicles follow you."
+       },
+       {
+        "t": "Wave them past, while you stay on the road.",
+        "why": "Passing is not safe here, and a wave does not make it safe."
+       }
+      ],
+      "answer": 1
+     },
+     "cue": "Diamond for carpools. Center lane, 200 feet. Five behind, turn out."
     },
     {
+     "id": "bike",
      "heading": "Bicycle lanes",
-     "text": "Bicycle lanes are for bicyclists only. They are typically marked by a single solid white line and signs, and are sometimes painted bright green. It is illegal to drive in one unless you are parking where permitted, entering or leaving the road, or turning within 200 feet of an intersection. Check your blind spots before entering a bike lane.",
-     "key": [
-      "Driving in a bike lane is illegal except parking, entering or leaving the road, and turning",
-      "You may enter a bike lane within 200 feet of the turn",
-      "Keep 3 feet between your car and a cyclist"
-     ]
+     "idea": [
+      "A bicycle lane is for people on bicycles.",
+      "It usually has a single solid white line and signs. Sometimes the whole lane is bright green.",
+      "It is illegal to drive in it, but there are three exceptions.",
+      "You may enter it to park where parking is allowed. You may cross it to enter or leave the road.",
+      "You may also enter it before a turn, but only within 200 feet of the intersection.",
+      "Check your blind spots before you enter it. Keep three feet between your car and a cyclist."
+     ],
+     "terms": [
+      [
+       "Bicycle lane",
+       "a lane for people on bicycles"
+      ],
+      [
+       "Cyclist",
+       "a person on a bicycle"
+      ],
+      [
+       "Intersection",
+       "a place where roads meet"
+      ]
+     ],
+     "picture": "A bike lane is like your neighbor's front yard. You may step on it for a moment to reach your door. You do not use it as your path.",
+     "example": {
+      "say": "The solid white line says that this part belongs to bikes.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "bike",
+         "Bicycle lane",
+         "Drive in it only to park, to enter or leave the road, or to turn within 200 feet."
+        ]
+       ]
+      },
+      "after": "Ravi turns right at the next corner. He is 150 feet away, so he checks his blind spot and moves into the bike lane."
+     },
+     "mistake": {
+      "wrong": "The bike lane is empty, so I can use it to get around the traffic.",
+      "right": "Empty or not, passing is not one of the three exceptions."
+     },
+     "turn": {
+      "q": "You turn right at the next light. It is 600 feet away. The bike lane beside you is empty. When may you move into it?",
+      "options": [
+       {
+        "t": "Now, so that you are in the right place early.",
+        "why": "That is too soon. You may use it only within 200 feet of the turn."
+       },
+       {
+        "t": "Only at the corner itself, while you turn.",
+        "why": "You may enter it a little earlier, within 200 feet of the turn."
+       },
+       {
+        "t": "When you are within 200 feet of the light.",
+        "why": "Right. Check your blind spot first, because a bike may be there."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Bikes only, except the last 200 feet."
     },
     {
+     "id": "right",
      "heading": "Right turns",
-     "text": "Drive close to the right edge, signal about 100 feet before the turn, look over your right shoulder, and stop behind the limit line. Look left-right-left and complete the turn in the right lane without swinging wide. You may turn right on a red light after a complete stop unless a NO TURN ON RED sign is posted, but never against a red arrow. You may cross a bus lane to make a right turn.",
-     "key": [
-      "Signal about 100 feet before the turn",
-      "Red light: complete stop, then turn right unless NO TURN ON RED",
-      "Red arrow: do NOT turn; wait for green",
-      "Finish a right turn in the right lane"
-     ]
+     "idea": [
+      "Drive close to the right edge of the road. Signal about 100 feet before the turn.",
+      "Look over your right shoulder for bikes and people. Then slow down.",
+      "Must you stop? Then stop behind the limit line. That is the wide white line across your lane.",
+      "Look left, look right, and look left again. Turn when it is safe, and finish in the right lane. Do not swing wide.",
+      "At a red light you may turn right after a complete stop. You may not do it when a sign says NO TURN ON RED.",
+      "A red arrow is different. Never turn right against a red arrow. Wait for green.",
+      "Is there a bus lane on the right? You may cross it to make your right turn."
+     ],
+     "terms": [
+      [
+       "Limit line",
+       "the wide white line where you stop"
+      ],
+      [
+       "Complete stop",
+       "the wheels do not move at all"
+      ],
+      [
+       "Swing wide",
+       "drift into the next lane while you turn"
+      ]
+     ],
+     "picture": "A round red light is a parent who says \"not now, but ask me again after you stop.\" A red arrow is a parent who says no.",
+     "example": {
+      "say": "Two red signals at a right turn. They do not mean the same.",
+      "fig": {
+       "kind": "signs",
+       "rows": [
+        [
+         "red",
+         "Round red light",
+         "Stop completely. Then you may turn right when it is safe and no sign forbids it."
+        ],
+        [
+         "redarrow",
+         "Red arrow",
+         "No turn. Wait for green."
+        ]
+       ]
+      },
+      "after": "So look at the shape of the light before you look at the traffic."
+     },
+     "mistake": {
+      "wrong": "I slowed down a lot, so I can roll through the right turn on red.",
+      "right": "It must be a complete stop. Slow is not stopped."
+     },
+     "turn": {
+      "q": "You turn right onto a street with two lanes in your new direction. Which lane do you finish in?",
+      "options": [
+       {
+        "t": "The right lane, close to the edge.",
+        "why": "Right. You start on the right, and you finish in the right lane."
+       },
+       {
+        "t": "The left lane, because it is faster.",
+        "why": "That is swinging wide. Turn first, and change lanes later."
+       },
+       {
+        "t": "Any lane that has no cars in it.",
+        "why": "A right turn ends in the right lane, even if both lanes are empty."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "Stop, left-right-left, stay in the right lane."
     },
     {
-     "heading": "Left turns and U-turns",
-     "text": "Signal 100 feet before a left turn, stay in or move into the proper lane, and keep your wheels straight until it is safe to turn. You may turn left on red only from a one-way street onto a one-way street. You may make a U-turn across a double yellow line, in a residential district if no vehicle is approaching within 200 feet, or on a green light at an intersection unless a NO U-TURN sign is posted. Never make a U-turn at a railroad crossing, on a one-way street, in front of a fire station, or when you cannot see clearly for 200 feet in each direction.",
-     "key": [
-      "Left turn: signal 100 feet before; wheels straight until safe",
-      "Left on red: only one-way street onto one-way street",
-      "U-turn in residential area: no vehicle within 200 feet",
-      "Never U-turn: railroad crossing, one-way street, fire station"
-     ]
+     "id": "left",
+     "heading": "Left turns",
+     "idea": [
+      "Signal 100 feet before a left turn. Stay in the correct lane, or move into it early.",
+      "While you wait, keep your wheels pointing straight. Turn them only when it is safe to go.",
+      "Why? If somebody hits you from behind, straight wheels push you forward. Turned wheels push you into oncoming cars.",
+      "Is a left turn on red ever allowed? Yes, in one case. You must turn from a one-way street onto another one-way street."
+     ],
+     "terms": [
+      [
+       "One-way street",
+       "a street where everybody drives the same way"
+      ],
+      [
+       "Oncoming",
+       "driving toward you"
+      ]
+     ],
+     "picture": "Waiting with turned wheels is like standing at the edge of a pool and leaning over. One small push from behind, and you are in.",
+     "example": {
+      "say": "Mia waits in the middle of the road to turn left. A truck behind her brakes too late and bumps her car.",
+      "after": "Her wheels were straight, so her car rolls forward. It does not roll into the oncoming lane."
+     },
+     "mistake": {
+      "wrong": "I turn my wheels to the left while I wait, so I can go faster.",
+      "right": "Keep them straight until it is safe to turn. A bump could push you into oncoming cars."
+     },
+     "turn": {
+      "q": "You drive on a two-way street, and the light is red. You want to turn left onto a one-way street. The road is clear. What do you do?",
+      "options": [
+       {
+        "t": "Stop completely, and then turn left on red.",
+        "why": "Both streets must be one-way. Yours is a two-way street."
+       },
+       {
+        "t": "Turn left on red, but let people walk first.",
+        "why": "That still needs two one-way streets. You are on a two-way street."
+       },
+       {
+        "t": "Stop, and wait for the green light.",
+        "why": "Right. Left on red needs a one-way street onto a one-way street."
+       }
+      ],
+      "answer": 2
+     },
+     "cue": "Wheels straight. Left on red: one-way to one-way."
+    },
+    {
+     "id": "uturn",
+     "heading": "U-turns",
+     "idea": [
+      "A U-turn is a turn that takes you back the way you came.",
+      "You may make one across a double yellow line. You may also make one at a green light, unless a sign says NO U-TURN.",
+      "On a street with homes, no vehicle may be coming within 200 feet.",
+      "Never make a U-turn on a one-way street, at a railroad crossing, or in front of a fire station.",
+      "Never make one when you can't see clearly for 200 feet in each direction."
+     ],
+     "terms": [
+      [
+       "U-turn",
+       "a turn that takes you back the way you came"
+      ],
+      [
+       "Railroad crossing",
+       "a place where train tracks cross the road"
+      ]
+     ],
+     "picture": "A U-turn is like turning around with a full shopping cart. You need space, and you need to see who is coming.",
+     "example": {
+      "say": "Here is where a U-turn is legal, and where it never is.",
+      "fig": {
+       "kind": "table",
+       "head": [
+        "Place",
+        "U-turn?"
+       ],
+       "rows": [
+        [
+         "Across a double yellow line",
+         "Yes, when it is safe"
+        ],
+        [
+         "Green light, no sign against it",
+         "Yes, when it is safe"
+        ],
+        [
+         "Street with homes, nobody within 200 feet",
+         "Yes"
+        ],
+        [
+         "One-way street",
+         "Never"
+        ],
+        [
+         "Railroad crossing",
+         "Never"
+        ],
+        [
+         "In front of a fire station",
+         "Never"
+        ]
+       ]
+      },
+      "after": "And in every place, you must see clearly for 200 feet both ways."
+     },
+     "mistake": {
+      "wrong": "A double yellow line means no U-turn.",
+      "right": "You may make a U-turn across a double yellow line. Two double sets are the ones that you never cross."
+     },
+     "turn": {
+      "q": "You drove past the house you were looking for. It is a quiet street with homes. A car comes toward you, about 150 feet away. What now?",
+      "options": [
+       {
+        "t": "Let the car go by, and then make the U-turn.",
+        "why": "Right. On a street with homes, nobody may be coming within 200 feet."
+       },
+       {
+        "t": "Make the U-turn now, because the car is slow.",
+        "why": "150 feet is less than 200 feet, so you must wait."
+       },
+       {
+        "t": "Drive on, because homes mean no U-turns.",
+        "why": "They are legal there when no vehicle comes within 200 feet."
+       }
+      ],
+      "answer": 0
+     },
+     "cue": "See 200 feet both ways, or don't."
     }
    ],
    "quiz": [
     {
-     "q": "You are on a road with one lane in each direction and a solid yellow line on your side. May you pass the vehicle ahead?",
+     "q": "The line between you and the next lane is yellow and broken. What does it tell you?",
      "options": [
-      "Yes, if the road is clear",
-      "Yes, if the other driver is slow",
-      "No, do not pass",
-      "Yes, if you signal first"
+      "Cars there go your way, and you may move over",
+      "Cars there come toward you, and you may not pass",
+      "Cars there go your way, and you must stay here",
+      "Cars there come toward you, and you may pass"
      ],
-     "answer": 2,
-     "why": "Do not pass if there is one lane in your direction and a solid yellow line on your side.",
+     "answer": 3,
+     "why": "Yellow means that the other side comes toward you. Broken means that you may pass when it is safe.",
      "ref": "Section 6: Navigating the Roads - Traffic Lanes"
     },
     {
-     "q": "What should you never do over double solid white lines?",
+     "q": "You want to get into the carpool lane. Two solid white lines, side by side, run between it and you. What do you do?",
      "options": [
-      "Drive straight",
-      "Change lanes",
-      "Slow down",
-      "Signal"
+      "Wait for a broken white line",
+      "Signal, and cross at any gap",
+      "Cross slowly with your flashers on",
+      "Cross it only behind a carpool"
      ],
-     "answer": 1,
-     "why": "Double solid white lines are a barrier. Never change lanes over them; wait for a single broken white line.",
+     "answer": 0,
+     "why": "Double solid white lines are a barrier. You never change lanes over them.",
      "ref": "Section 6: Navigating the Roads - Traffic Lanes"
     },
     {
      "q": "How far may you drive in a center left turn lane?",
      "options": [
       "50 feet",
-      "500 feet",
-      "As far as you want",
-      "200 feet"
+      "100 feet",
+      "200 feet",
+      "300 feet"
      ],
-     "answer": 3,
-     "why": "You may only drive for 200 feet in the center left turn lane.",
+     "answer": 2,
+     "why": "Only 200 feet. The lane is for turning left, not for driving along or passing.",
      "ref": "Section 6: Navigating the Roads - Traffic Lanes"
     },
     {
-     "q": "When are you required to use a turnout on a two-lane road?",
+     "q": "You drive slowly on a two-lane road where passing is unsafe. How many vehicles behind you mean that you must use a turnout?",
      "options": [
-      "Whenever one car is behind you",
-      "Whenever you are towing",
-      "Only when a police officer asks",
-      "When driving slowly, passing is unsafe and five or more vehicles are following you"
-     ],
-     "answer": 3,
-     "why": "You must use a turnout when you drive slowly where passing is unsafe and five or more vehicles are following.",
-     "ref": "Section 6: Navigating the Roads - Traffic Lanes"
-    },
-    {
-     "q": "You stop at a red light, no sign prohibits a right turn, and it is safe. What may you do?",
-     "options": [
-      "Turn right without stopping",
-      "Wait for green",
-      "Turn right after a complete stop",
-      "Turn right only if no one is behind you"
-     ],
-     "answer": 2,
-     "why": "You may turn right on red after a complete stop unless there is a NO TURN ON RED sign.",
-     "ref": "Section 6: Navigating the Roads - Turns"
-    },
-    {
-     "q": "A red ARROW shows at a corner where you want to turn right. What must you do?",
-     "options": [
-      "Turn right after stopping",
-      "Turn right if no cars are coming",
-      "Wait until the light changes to green",
-      "Turn right slowly"
-     ],
-     "answer": 2,
-     "why": "You may not turn right at a red arrow. Wait for green.",
-     "ref": "Section 6: Navigating the Roads - Turns"
-    },
-    {
-     "q": "Where is a U-turn illegal?",
-     "options": [
-      "Across a double yellow line",
-      "At an intersection on a green light with no sign",
-      "On a one-way street",
-      "On a divided highway with a center divider opening"
-     ],
-     "answer": 2,
-     "why": "Never make a U-turn on a one-way street. The other options are allowed.",
-     "ref": "Section 6: Navigating the Roads - Turns"
-    },
-    {
-     "q": "When may you drive in a bicycle lane?",
-     "options": [
-      "To pass a slow car",
-      "When turning within 200 feet of an intersection",
-      "To avoid traffic",
-      "Whenever it is empty"
+      "Two or more",
+      "Five or more",
+      "Three or more",
+      "Ten or more"
      ],
      "answer": 1,
-     "why": "It is illegal to drive in a bike lane unless parking, entering or leaving the road, or turning within 200 feet of an intersection.",
+     "why": "With five or more vehicles behind you, you must use a turnout and let them pass.",
+     "ref": "Section 6: Navigating the Roads - Traffic Lanes"
+    },
+    {
+     "q": "At a round red light you want to turn right. There is no sign against it, and the road is clear. What is the rule?",
+     "options": [
+      "Slow down a lot, and then turn right",
+      "Stop completely, and wait for green",
+      "Go right now, since the road is clear",
+      "Stop completely, and then turn right"
+     ],
+     "answer": 3,
+     "why": "Right on red is allowed after a complete stop, unless a NO TURN ON RED sign is posted.",
+     "ref": "Section 6: Navigating the Roads - Turns"
+    },
+    {
+     "q": "When may you turn left at a red light?",
+     "options": [
+      "From a one-way street onto a two-way one",
+      "From a two-way street onto a one-way one",
+      "From a one-way street onto a one-way one",
+      "From a two-way street onto a two-way one"
+     ],
+     "answer": 2,
+     "why": "Both streets must be one-way. It is the only left turn on red that is allowed.",
+     "ref": "Section 6: Navigating the Roads - Turns"
+    },
+    {
+     "q": "In which of these places is a U-turn legal?",
+     "options": [
+      "Across a double yellow line, with a clear view",
+      "In front of a fire station, with no trucks there",
+      "At a railroad crossing, with no train in sight",
+      "On a one-way street, with no cars behind you"
+     ],
+     "answer": 0,
+     "why": "A U-turn across a double yellow line is allowed. The other three places never allow one.",
+     "ref": "Section 6: Navigating the Roads - Turns"
+    },
+    {
+     "q": "For which of these may you drive in a bicycle lane?",
+     "options": [
+      "To pass on the right side of a slow car",
+      "To turn right at a corner 150 feet ahead",
+      "To turn right at a corner 500 feet ahead",
+      "To skip a line of cars that do not move"
+     ],
+     "answer": 1,
+     "why": "You may enter it within 200 feet of your turn. Passing cars and skipping traffic are never allowed there.",
      "ref": "Section 6: Navigating the Roads - Bicycle Lanes"
+    },
+    {
+     "q": "A row of white triangles is painted across your lane, and the tips point at you. What do they mean?",
+     "options": [
+      "Slow down, a hill is ahead",
+      "Move over, this lane ends",
+      "Yield here to other traffic",
+      "Stop, the road is closed"
+     ],
+     "answer": 2,
+     "why": "This is a yield line. It shows you where to let others go first.",
+     "ref": "Section 6: Navigating the Roads - Traffic Lanes"
+    },
+    {
+     "q": "A road has three lanes in your direction. What is the Number 1 lane for?",
+     "options": [
+      "Entering and leaving traffic",
+      "Carpools with three people",
+      "Slow vehicles and trucks",
+      "Passing and turning left"
+     ],
+     "answer": 3,
+     "why": "Lanes are counted from the left. Number 1 is the left lane, so it is for passing and for left turns.",
+     "ref": "Section 6: Navigating the Roads - Traffic Lanes"
     }
-   ]
+   ],
+   "picture": {
+    "src": "img/pic/permit-3.webp",
+    "alt": "A wide city street from above, with yellow lines in the middle, broken white lines between lanes, and a green bike lane",
+    "text": "Every line on this street is a message. Yellow is between the two directions. White is between lanes that go the same way. The green lane is for bikes."
+   },
+   "scenario": {
+    "title": "Grandpa's 80th birthday",
+    "setup": [
+     "Rosa's grandpa turns 80 today. You drive his birthday cake from a farm bakery to a restaurant in the city.",
+     "The cake stands on the floor of your car. The party starts at five, and it is ten past four now. You have enough time, if you drive calmly."
+    ],
+    "needs": "What the trip needs",
+    "picture": {
+     "src": "img/pic/permit-3-story.webp",
+     "alt": "A small teal car drives behind a red farm tractor on a snowy two-lane country road with yellow lines in the middle."
+    },
+    "steps": [
+     {
+      "happened": "You drive on a country road with one lane in each direction. A tractor in front of you goes 15 miles per hour.",
+      "see": [
+       "The yellow line on your side is solid.",
+       "The line on the far side is broken.",
+       "You see no car coming."
+      ],
+      "need": "You want to get there, but only in a legal way.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Pass now, because one of the two lines is broken.",
+        "why": "The broken line is for the drivers on the other side. Yours is solid."
+       },
+       {
+        "t": "Pass now, because you can see that nobody is coming.",
+        "why": "Solid yellow on your side means do not pass, even on a clear road."
+       },
+       {
+        "t": "Stay behind it until the line on your side is broken.",
+        "why": "The line on your side counts. When it is broken, you may pass if it is safe."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "The road turns into a wide city street, with two lanes in your direction. In half a mile you must turn left.",
+      "see": [
+       "You are in the right lane, and you go 35.",
+       "The left lane also goes 35, with a big gap.",
+       "You signaled, and your mirrors are clear."
+      ],
+      "need": "You must be in the left lane early, without a sudden move.",
+      "ask": "What comes next?",
+      "options": [
+       {
+        "t": "Look over your left shoulder, and move over at 35.",
+        "why": "The shoulder check shows the blind spot. You do not need to slow down."
+       },
+       {
+        "t": "Slow down to 20 first, and then move over to the left.",
+        "why": "Slowing down is not necessary. It makes the cars behind you brake."
+       },
+       {
+        "t": "Move over right now, because both mirrors are clear.",
+        "why": "Mirrors do not show the blind spot. A motorcycle could be right there."
+       }
+      ],
+      "answer": 0
+     },
+     {
+      "happened": "Now you are first in line in the left turn lane. The light is green, but you have to wait for oncoming cars.",
+      "see": [
+       "Four cars are still coming toward you.",
+       "A big truck rolls up behind you.",
+       "The cake slides a little when you move."
+      ],
+      "need": "If the truck bumps you, you must not end up in front of those cars.",
+      "ask": "How do you wait?",
+      "options": [
+       {
+        "t": "With the wheels turned left, so you are ready to go.",
+        "why": "A bump from behind would push you straight into the oncoming cars."
+       },
+       {
+        "t": "With the wheels straight, until it is safe to turn.",
+        "why": "If the truck bumps you now, you roll forward and stay out of the oncoming lane."
+       },
+       {
+        "t": "With the wheels turned right, away from the cars.",
+        "why": "A bump would push you into the lane beside you. Straight is the safe way."
+       }
+      ],
+      "answer": 1
+     },
+     {
+      "happened": "One more corner, and there you have to turn right. Your signal shows a red arrow that points to the right.",
+      "see": [
+       "No sign says NO TURN ON RED.",
+       "You have stopped completely.",
+       "The street is empty on both sides."
+      ],
+      "need": "The arrow decides here, not the empty street.",
+      "ask": "What do you do?",
+      "options": [
+       {
+        "t": "Turn right now, because you stopped completely.",
+        "why": "That works at a round red light. A red arrow means no turn at all."
+       },
+       {
+        "t": "Turn right now, because no sign says you can't.",
+        "why": "The red arrow itself says that you can't. It needs no extra sign."
+       },
+       {
+        "t": "Wait behind the limit line until you get a green.",
+        "why": "You may never turn right against a red arrow, even after a complete stop."
+       }
+      ],
+      "answer": 2
+     },
+     {
+      "happened": "You see the restaurant, but a second too late. You are already past its entrance. It is quarter to five.",
+      "see": [
+       "You are on a one-way street with two lanes.",
+       "There is no car behind you right now.",
+       "The next corner is 300 feet ahead."
+      ],
+      "need": "You have to get back without driving against the traffic.",
+      "ask": "How do you get back?",
+      "options": [
+       {
+        "t": "Drive on, and go around the block with legal turns.",
+        "why": "If you miss a turn, keep going until you can turn around safely and legally."
+       },
+       {
+        "t": "Make a quick U-turn here, while the street is empty.",
+        "why": "A U-turn on a one-way street is never legal. You would face the traffic."
+       },
+       {
+        "t": "Back up slowly to the entrance with the flashers on.",
+        "why": "Then you drive against the traffic, and drivers do not expect that."
+       }
+      ],
+      "answer": 0
+     }
+    ],
+    "end": "You walk in at eight minutes to five. The cake has one small dent, and nobody notices it. Grandpa blows out all 80 candles, and he needs only three tries."
+   }
   },
   {
    "id": 4,

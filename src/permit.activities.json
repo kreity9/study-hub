@@ -486,5 +486,169 @@
     }
    ]
   }
+ },
+ "3": {
+  "match": {
+   "title": "Match each word to its meaning",
+   "intro": "Pick a word, and then pick what it means.",
+   "pairs": [
+    [
+     "Blind spot",
+     "A place around your car that no mirror shows"
+    ],
+    [
+     "Barrier",
+     "Paint that you treat like a wall"
+    ],
+    [
+     "Limit line",
+     "The wide white line that you stop behind"
+    ],
+    [
+     "HOV lane",
+     "It has a diamond, and it is for carpools"
+    ],
+    [
+     "Turnout",
+     "A place where slow drivers let others go by"
+    ],
+    [
+     "Center left turn lane",
+     "A lane in the middle of a two-way street"
+    ],
+    [
+     "Weave",
+     "Go from lane to lane again and again"
+    ]
+   ]
+  },
+  "sort": {
+   "title": "May you cross this line?",
+   "intro": "Each card shows a line and what you want to do. The way is clear each time.",
+   "groups": [
+    "Yes, you may cross",
+    "No, do not cross"
+   ],
+   "items": [
+    {
+     "t": "A broken white line, to move one lane to the right",
+     "g": 0,
+     "why": "Broken white lines separate lanes that go the same way. You may change lanes there."
+    },
+    {
+     "t": "A double solid yellow line, to turn left into a gas station driveway",
+     "g": 0,
+     "why": "Turning left into a driveway is one of the exceptions."
+    },
+    {
+     "t": "A solid white bike lane line, 80 feet before your right turn",
+     "g": 0,
+     "why": "You are within 200 feet of your turn, so you may enter the bike lane."
+    },
+    {
+     "t": "A broken yellow line on your side, to get around a slow camper",
+     "g": 0,
+     "why": "Broken yellow next to your lane means that you may pass when it is safe."
+    },
+    {
+     "t": "A double solid yellow line, to get around a slow bus",
+     "g": 1,
+     "why": "Passing is not one of the exceptions. You stay on your side."
+    },
+    {
+     "t": "Double solid white lines, to get behind a faster car",
+     "g": 1,
+     "why": "They are a barrier. Wait for a broken white line."
+    },
+    {
+     "t": "Two sets of double yellow lines, to reach a driveway on the left",
+     "g": 1,
+     "why": "Two sets, two or more feet apart, count as a wall. Even the driveway exception does not work here."
+    },
+    {
+     "t": "A double solid yellow line, to take a free parking spot across the street",
+     "g": 1,
+     "why": "Parking is not one of the exceptions. Turn around legally, and come back on that side."
+    }
+   ]
+  },
+  "decide": {
+   "title": "What would you do?",
+   "intro": "Pick what you would do. A wrong pick tells you why, and you can try again.",
+   "items": [
+    {
+     "q": "You stop at a red light, and you want to turn right. A sign next to the light says NO TURN ON RED. Nobody is walking, and no car is coming.",
+     "options": [
+      {
+       "t": "Turn right, since you stopped completely.",
+       "why": "A complete stop is enough only when no sign forbids the turn."
+      },
+      {
+       "t": "Stay stopped until the light is green.",
+       "why": "The sign takes the right on red away, even on an empty road."
+      },
+      {
+       "t": "Wait ten seconds, and then turn right.",
+       "why": "Waiting does not change the sign. You need a green light."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Workers are fixing your lane. Signs and arrows lead you over the double solid yellow line, around the closed part.",
+     "options": [
+      {
+       "t": "Follow the signs over the yellow line.",
+       "why": "This is one of the exceptions. Signs may lead you around a closed lane."
+      },
+      {
+       "t": "Stop, since that line is never crossed.",
+       "why": "It has exceptions, and this is one of them. Stopping blocks everybody."
+      },
+      {
+       "t": "Turn around, and look for another street.",
+       "why": "You do not need to. The signs already show you a legal way."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Traffic stands still. You have been behind the same bus for five minutes. The bike lane next to you is empty, and your turn is half a mile away.",
+     "options": [
+      {
+       "t": "Use the bike lane, but drive slowly.",
+       "why": "Your speed does not matter. It is illegal to drive there now."
+      },
+      {
+       "t": "Use it, and leave if a bike comes.",
+       "why": "An empty bike lane is still for bikes. You may not use it to pass."
+      },
+      {
+       "t": "Stay behind the bus in your own lane.",
+       "why": "Passing traffic is not an exception. Half a mile is much more than 200 feet."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "q": "The bakery you want is on the left side of a busy two-way street. The street has a center left turn lane. The driveway is about 150 feet ahead.",
+     "options": [
+      {
+       "t": "Move into the center lane, and turn from there.",
+       "why": "That is what the lane is for, and 150 feet is less than the 200 feet you may drive in it."
+      },
+      {
+       "t": "Stop in your own lane until the way is clear.",
+       "why": "Then everybody behind you must stop too. The center lane is there for this turn."
+      },
+      {
+       "t": "Drive past it, since that lane is for passing.",
+       "why": "It is never for passing. It is for left turns like yours."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  }
  }
 }

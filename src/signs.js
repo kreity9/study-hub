@@ -21,6 +21,18 @@ const PIC = {
   diamond: () => `<path d="M50 12L96 58L50 104L4 58z" fill="${yel}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M44 84V66Q44 54 56 50" fill="none" stroke="${INK}" stroke-width="8"/><path d="M54 36L74 44L58 60z" fill="${INK}"/>`,
   rule: () => `<rect x="18" y="8" width="64" height="100" rx="5" fill="#fff" stroke="${INK}" stroke-width="3"/>` + txt(50, 32, 14, "SPEED", INK, 46) + txt(50, 49, 14, "LIMIT", INK, 42) + txt(50, 94, 42, "25", INK)
 };
+// pieces of road from above, for painted lines and curbs
+const tile = g => `<rect x="4" y="6" width="92" height="108" rx="9" fill="#5d656b"/>` + g, ln = (x, c, w, d) => `<path d="M${x} 10V110" stroke="${c}" stroke-width="${w || 5}"${d ? ` stroke-dasharray="${d}"` : ""}/>`, LY = "#f0b22a", LW = "#f3f5f4", mc = (x, y, c, r) => `<g transform="translate(${x} ${y}) rotate(${r || 0})"><rect x="-9" y="-15" width="18" height="30" rx="5" fill="${c}" stroke="#101417" stroke-width="1.5"/><rect x="-6.500" y="-7" width="13" height="7" rx="2" fill="#1d2a33"/></g>`;
+const curb = c => `<rect x="4" y="6" width="92" height="108" rx="9" fill="#5d656b"/><path d="M58 6H87Q96 6 96 15V105Q96 114 87 114H58z" fill="#c9cdca"/><path d="M62 6V114" stroke="${c}" stroke-width="13"/>` + mc(32, 60, "#1f8a86");
+Object.assign(PIC, {
+  ysolid: () => tile(ln(50, LY) + mc(74, 78, "#1f8a86") + mc(26, 40, "#3f7fe0", 180)), ydouble: () => tile(ln(45, LY) + ln(55, LY) + mc(77, 78, "#1f8a86") + mc(23, 40, "#3f7fe0", 180)), ybroken: () => tile(ln(50, LY, 5, "17 13") + mc(74, 78, "#1f8a86") + mc(26, 40, "#3f7fe0", 180)),
+  ywall: () => tile(ln(32, LY, 4) + ln(40, LY, 4) + ln(60, LY, 4) + ln(68, LY, 4) + mc(83, 78, "#1f8a86") + mc(17, 40, "#3f7fe0", 180)),
+  wsolid: () => tile(ln(50, LW) + mc(74, 78, "#1f8a86") + mc(26, 48, "#3f7fe0")), wdouble: () => tile(ln(45, LW) + ln(55, LW) + mc(77, 78, "#1f8a86") + `<path d="M24 38L34 58L24 78L14 58z" fill="none" stroke="${LW}" stroke-width="4"/>`), wbroken: () => tile(ln(50, LW, 5, "17 13") + mc(74, 78, "#1f8a86") + mc(26, 48, "#3f7fe0")),
+  wyield: () => tile([18, 39, 61, 82].map(x => `<path d="M${x - 8} 44H${x + 8}L${x} 62z" fill="${LW}"/>`).join("") + mc(50, 90, "#1f8a86")),
+  hov: () => tile(ln(14, LW, 4) + ln(86, LW, 4) + `<path d="M50 22L70 60L50 98L30 60z" fill="none" stroke="${LW}" stroke-width="7"/>`), center: () => tile(ln(24, LY, 4) + ln(32, LY, 4, "14 11") + ln(68, LY, 4, "14 11") + ln(76, LY, 4) + `<path d="M56 96V74Q56 62 42 62M49 54L41 62L49 70" fill="none" stroke="${LW}" stroke-width="5"/>`),
+  bike: () => tile(`<rect x="58" y="8" width="32" height="104" fill="#3f9a5b"/>` + ln(58, LW) + mc(30, 70, "#1f8a86") + `<g fill="none" stroke="${LW}" stroke-width="2.500"><circle cx="67" cy="66" r="5.500"/><circle cx="82" cy="66" r="5.500"/><path d="M67 66L72 56H79L82 66M72 56L75 66L79 56"/></g>`),
+  cred: () => curb("#d02a2a"), cyellow: () => curb("#f0b22a"), cgreen: () => curb("#2f9e57"), cwhite: () => curb("#ffffff"), cblue: () => curb("#2f6fd0"),
+});
 FIG.signs = f => el("div", { class: "signs" + (f.rows.length === 1 ? " one" : "") }, f.rows.map(([k, h, t]) => el("div", { class: "sgn" }, UI.svg(`<svg viewBox="0 0 100 120" aria-hidden="true">${PIC[k]()}</svg>`), el("div", {}, el("b", {}, h), t ? el("span", {}, t) : null))));
 
 // from above: 640 x 280. car = body facing up, then turned

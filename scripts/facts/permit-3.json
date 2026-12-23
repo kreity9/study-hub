@@ -1,0 +1,262 @@
+[
+ [
+  "Single yellow: center of two-way road",
+  "yellow",
+  "A yellow line marks the center of a two-way road."
+ ],
+ [
+  "One lane, solid on your side: no pass",
+  "yellow",
+  "Then a solid yellow line on your side means do not pass."
+ ],
+ [
+  "Double yellow: do not cross",
+  "yellow",
+  "Do not cross a double solid yellow line."
+ ],
+ [
+  "Exceptions: driveway, private road, U-turn",
+  "yellow",
+  "You may cross it to turn left into or out of a driveway or private road, or to make a U-turn."
+ ],
+ [
+  "Exception: signs, closed lane",
+  "yellow",
+  "You may also cross it when signs lead you around a closed lane."
+ ],
+ [
+  "Exception: HOV with left entrance",
+  "yellow",
+  "The last exception is a carpool lane with an entrance on the left."
+ ],
+ [
+  "Two double sets: barrier",
+  "yellow",
+  "two sets of double yellow lines, two or more feet apart. Treat them like a wall."
+ ],
+ [
+  "Broken yellow: may pass",
+  "yellow",
+  "A broken yellow line next to your lane means that you may pass when it is safe."
+ ],
+ [
+  "White = same direction",
+  "white",
+  "White lines separate traffic that goes the same way."
+ ],
+ [
+  "Single solid white, one-way streets",
+  "white",
+  "You also see it on one-way streets."
+ ],
+ [
+  "Double white barrier",
+  "white",
+  "Double solid white lines are a barrier."
+ ],
+ [
+  "Never change over them",
+  "white",
+  "Never change lanes over double solid white lines."
+ ],
+ [
+  "Broken white",
+  "white",
+  "A broken white line separates lanes on a road with two or more lanes in one direction."
+ ],
+ [
+  "Yield line triangles",
+  "white",
+  "A yield line is a row of solid white triangles across your lane. The triangles point at you"
+ ],
+ [
+  "Number 1 lane",
+  "change",
+  "The left lane is the Number 1 lane, and people call it the fast lane."
+ ],
+ [
+  "Left lane: pass, turn left",
+  "change",
+  "Use the left lane to pass or to turn left."
+ ],
+ [
+  "Right lane: enter, exit",
+  "change",
+  "Use the right lane to enter or leave the traffic."
+ ],
+ [
+  "Lane change steps",
+  "change",
+  "signal first. Then check your mirrors, and check the traffic behind you and beside you"
+ ],
+ [
+  "Shoulder, blind spot",
+  "change",
+  "Next look over your shoulder, into the blind spot."
+ ],
+ [
+  "No need to slow down",
+  "change",
+  "You do not need to slow down for a lane change."
+ ],
+ [
+  "Do not weave",
+  "change",
+  "Do not weave."
+ ],
+ [
+  "Missed a turn",
+  "change",
+  "Keep driving until you can turn around safely and legally."
+ ],
+ [
+  "HOV: diamond",
+  "special",
+  "It has a painted diamond on it."
+ ],
+ [
+  "HOV users",
+  "special",
+  "Carpools, buses and motorcycles may use it. So may low-emission vehicles that have the right sticker."
+ ],
+ [
+  "HOV: no double lines",
+  "special",
+  "Never cross double solid lines to get into a carpool lane or out of it."
+ ],
+ [
+  "Center lane markings",
+  "special",
+  "Each side has two painted lines, broken on the inside and solid on the outside."
+ ],
+ [
+  "Center lane 200 feet",
+  "special",
+  "You may drive in that lane for only 200 feet."
+ ],
+ [
+  "Not for passing",
+  "special",
+  "It is for turning, not for passing."
+ ],
+ [
+  "Turnout, five or more",
+  "special",
+  "you are slow, passing is unsafe, and five or more vehicles follow you"
+ ],
+ [
+  "Bike lane users",
+  "bike",
+  "A bicycle lane is for people on bicycles."
+ ],
+ [
+  "Bike lane look",
+  "bike",
+  "It usually has a single solid white line and signs. Sometimes the whole lane is bright green."
+ ],
+ [
+  "Bike lane: park, enter or leave",
+  "bike",
+  "You may enter it to park where parking is allowed. You may cross it to enter or leave the road."
+ ],
+ [
+  "Bike lane 200 feet",
+  "bike",
+  "only within 200 feet of the intersection"
+ ],
+ [
+  "Blind spots before bike lane",
+  "bike",
+  "Check your blind spots before you enter it."
+ ],
+ [
+  "Three feet from a cyclist",
+  "bike",
+  "Keep three feet between your car and a cyclist."
+ ],
+ [
+  "Right: edge, signal 100",
+  "right",
+  "Drive close to the right edge of the road. Signal about 100 feet before the turn."
+ ],
+ [
+  "Right shoulder",
+  "right",
+  "Look over your right shoulder"
+ ],
+ [
+  "Limit line",
+  "right",
+  "Then stop behind the limit line."
+ ],
+ [
+  "Left-right-left",
+  "right",
+  "Look left, look right, and look left again."
+ ],
+ [
+  "Finish right lane, not wide",
+  "right",
+  "finish in the right lane. Do not swing wide."
+ ],
+ [
+  "Right on red",
+  "right",
+  "At a red light you may turn right after a complete stop."
+ ],
+ [
+  "NO TURN ON RED",
+  "right",
+  "You may not do it when a sign says NO TURN ON RED."
+ ],
+ [
+  "Red arrow",
+  "right",
+  "Never turn right against a red arrow. Wait for green."
+ ],
+ [
+  "Bus lane",
+  "right",
+  "You may cross it to make your right turn."
+ ],
+ [
+  "Left: signal 100 feet",
+  "left",
+  "Signal 100 feet before a left turn."
+ ],
+ [
+  "Wheels straight",
+  "left",
+  "keep your wheels pointing straight"
+ ],
+ [
+  "Left on red",
+  "left",
+  "You must turn from a one-way street onto another one-way street."
+ ],
+ [
+  "U-turn double yellow",
+  "uturn",
+  "You may make one across a double yellow line."
+ ],
+ [
+  "U-turn green light",
+  "uturn",
+  "at a green light, unless a sign says NO U-TURN"
+ ],
+ [
+  "U-turn homes 200 feet",
+  "uturn",
+  "On a street with homes, no vehicle may be coming within 200 feet."
+ ],
+ [
+  "U-turn never",
+  "uturn",
+  "Never make a U-turn on a one-way street, at a railroad crossing, or in front of a fire station."
+ ],
+ [
+  "U-turn 200 feet view",
+  "uturn",
+  "Never make one when you can't see clearly for 200 feet in each direction."
+ ]
+]
