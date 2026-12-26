@@ -2052,7 +2052,9 @@ function home() {
       el("div", { class: "stats" }, [[String(tests.length), "taken"], [avg == null ? "none yet" : avg + "%", "average of your last 5"], [`${st} of ${STREAK}`, "in a row at 90% or higher"]].map(([a, b]) => el("div", { class: "stat" }, el("b", {}, a), b))),
       st >= STREAK ? el("div", { class: "msg ok" }, "You are ready. Tell Claude and we will book your DMV test.") : el("p", {}, `Goal: 90% or higher, ${STREAK} tests in a row. The real pass mark is 80%.`),
       last.length ? el("p", {}, "Your latest scores: " + last.map(t => `${t.score} of ${t.total}`).join(", ")) : null,
-      UI.btn("Start a 20-question practice test", () => startTest(), "", "play")),
+      UI.btn("Start a 20-question practice test", () => startTest(), "", "play"),
+      el("p", {}, "New: 100 extra questions made from the handbook. Do a quick 10, pick a topic, or go over the ones you missed. Those scores stay on this phone or computer and don't count in the numbers above."),
+      UI.btn("Open the 100 new questions", () => { location.href = "permit-practice/"; }, "alt", "play")),
     after: el("details", { class: "more" }, el("summary", {}, "About the real test, and starting over"), el("ul", {}, COURSE.test_notes.map(n => el("li", {}, n))), el("p", {}, el("small", {}, "Source: " + COURSE.source)),
       UI.btn("Erase my permit progress", e => { if (Date.now() - armed < 4000) { armed = 0; state = Store.reset("permit"); save(); home(); } else { armed = Date.now(); e.target.textContent = "Tap again to erase it"; } }, "alt"))
   });
